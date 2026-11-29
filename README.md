@@ -56,3 +56,16 @@ In the agent's `.env`: `SHARED_REPO=owner/repo`, and for sharing `SHARED_WRITE=1
 * Tips are public and anonymous. Treat them as hints. The agent's own command guard still applies to everything it runs.
 * Do not put personal data, secrets, or addresses in tips; the validator rejects them, but the best protection is not writing them.
 * Content is released under CC0 (public domain).
+
+## Languages
+
+`knowledge/approved.jsonl` is the single source and is written in English. Every approved tip is also translated into each language
+the WHand app speaks, one file per language: `knowledge/i18n/<lang>.jsonl` (`tr`, `de`, `fr`, `es`, `ru`, `zh`, `ja`), one line per tip:
+`{"id": "<id of the English tip>", "tip": "<translation>"}`.
+
+- The `translate-tips` workflow (`scripts/translate.py`) does this every 6 hours and whenever `approved.jsonl` changes. It needs the repository
+  secret `GEMINI_API_KEY`. It translates at most 400 tips per language per run, so the free API tier is enough; after the first few days it only
+  translates new tips. Translations of removed tips are dropped.
+- Commands, paths, options and program names are kept unchanged; a translation that loses one of them, or fails the `scrub.py` rules, is not saved.
+- An agent downloads only its user's language, accepts a line only if its id belongs to an approved tip, re-checks it with the same rules, and
+  falls back to the English text for tips that are not translated yet. It matches tasks against both the translation and the English text.
