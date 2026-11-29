@@ -1,0 +1,390 @@
+{"id": "43a2008d2bff", "tip": "Nachdem Chromium mit pkill beendet wurde, erscheint beim nächsten Start eine 'Restore pages'-Blase; setzen Sie exit_type auf Normal und exited_cleanly auf true in der Preferences-Datei des Profils, bevor Sie es starten."}
+{"id": "0d2d9d83d2f8", "tip": "pkill -f name findet auch die Shell, die den Befehl ausführt, und beendet sie mit Exit-Code -15; verwenden Sie pkill -x name oder ein Klammermuster wie [c]hromium."}
+{"id": "510c6997283f", "tip": "Zum Ausfüllen von Webformularen ist die Steuerung der Seite über das DOM (eine nummerierte Liste von Eingabefeldern mit Namen und Labels) weitaus zuverlässiger als das Klicken auf Bildschirm-Pixel."}
+{"id": "9dca82c483eb", "tip": "xdotool funktioniert nur unter X11; auf Raspberry Pi OS mit Wayland wechseln Sie die Sitzung mit raspi-config zu X11, bevor Sie Maus- und Tastaturautomatisierung verwenden."}
+{"id": "70e4f7b617de", "tip": "In einer systemd-Unit wird ein nachgestellter #-Kommentar in einer EnvironmentFile-Zeile Teil des Wertes und kann den Dienst zum Absturz bringen; halten Sie Kommentare in eigenen Zeilen."}
+{"id": "dfffd466ec87", "tip": "Setzen Sie Shell-Variablen in Anführungszeichen als \"$var\"; ein nicht in Anführungszeichen gesetzter Wert, der Leerzeichen oder Glob-Zeichen enthält, wird in mehrere Argumente aufgeteilt."}
+{"id": "48fa2cbde422", "tip": "Starten Sie Bash-Skripte mit set -euo pipefail, damit ein fehlschlagender Befehl, eine nicht gesetzte Variable oder ein Fehler innerhalb einer Pipe das Skript stoppt, anstatt ignoriert zu werden."}
+{"id": "2e72d6c413fe", "tip": "Ohne pipefail ist der Exit-Status einer Pipeline der Status ihres letzten Befehls, daher zählt false, das in true gepiped wird, als Erfolg."}
+{"id": "8d51a528f0bf", "tip": "Verwenden Sie mktemp, um temporäre Dateien oder Verzeichnisse zu erstellen; feste Namen im Temp-Ordner sind vorhersehbar und können zwischen Ausführungen kollidieren."}
+{"id": "eca42fb7823b", "tip": "Um einen Befehl nach dem Schließen des Terminals weiterlaufen zu lassen, starten Sie ihn mit nohup und leiten Sie seine Ausgabe um, zum Beispiel nohup cmd > out.log 2>&1 &."}
+{"id": "7bf86167059b", "tip": "pkill -f entspricht der gesamten Befehlszeile, einschließlich der Shell, die pkill selbst ausführt, was Ihren eigenen Befehl beenden kann; verwenden Sie pkill -x für einen exakten Prozessnamen oder ein Klammermuster wie [c]hromium."}
+{"id": "5bf927a929e0", "tip": "kill sendet standardmäßig SIGTERM, damit ein Programm aufräumen kann; reservieren Sie kill -9 für Prozesse, die dies ignorieren, da es das Aufräumen verhindert und Lock-Dateien hinterlassen kann."}
+{"id": "04936bfe266d", "tip": "Verwenden Sie timeout 30 cmd, um einen Befehl zu stoppen, der hängen bleiben könnte; er beendet sich mit Status 124, wenn das Zeitlimit erreicht ist."}
+{"id": "8828798860e0", "tip": "Leiten Sie beide Ausgabeströme mit cmd > file 2>&1 um; die Reihenfolge ist wichtig, da 2>&1 > file die Fehlerausgabe an das Terminal statt in die Datei sendet."}
+{"id": "7e8cc395f890", "tip": "tee -a file hängt die Befehlsausgabe an ein Log an, während sie weiterhin auf dem Bildschirm angezeigt wird; einfaches tee überschreibt die Datei."}
+{"id": "2e4f5b9e2b7a", "tip": "Vorschau eines Massenlöschvorgangs mit find: find . -name '*.log' -mtime +7 -print listet auf, was entfernt würde, bevor Sie -delete hinzufügen."}
+{"id": "6e476b03b128", "tip": "Kombinieren Sie find -print0 mit xargs -0, damit Dateinamen mit Leerzeichen oder Zeilenumbrüchen korrekt verarbeitet werden."}
+{"id": "681e9447687c", "tip": "grep -r --include='*.py' pattern . beschränkt eine rekursive Suche auf einen Dateityp, was bei großen Verzeichnisbäumen viel schneller ist."}
+{"id": "d2d4c0766bdc", "tip": "ss -tlnp listet lauschende TCP-Ports mit dem zugehörigen Prozess auf; es ersetzt netstat, das auf aktuellen Systemen oft nicht installiert ist."}
+{"id": "ec2919347d14", "tip": "Wenn ein Schreibvorgang mit No space left on device fehlschlägt, prüfen Sie sowohl df -h auf freien Speicherplatz als auch df -i auf freie Inodes; beides kann erschöpft sein."}
+{"id": "727200723c55", "tip": "Schreiben Sie cd dir || exit 1 in Skripte; wenn cd fehlschlägt und das Skript fortfährt, laufen spätere Befehle im falschen Verzeichnis."}
+{"id": "5debe514d8b0", "tip": "Ein nachgestelltes & versetzt einen Befehl nur innerhalb der aktuellen Shell-Sitzung in den Hintergrund; er wird normalerweise gestoppt, wenn die Sitzung endet, es sei denn, nohup oder setsid wird verwendet."}
+{"id": "833ce2b2c5d6", "tip": "Variablen, die in Ihrer Shell exportiert wurden, sind für einen systemd-Dienst nicht sichtbar; setzen Sie diese in der Unit mit Environment= oder in einer EnvironmentFile."}
+{"id": "14d86bf1286a", "tip": "sudo setzt die meisten Umgebungsvariablen für den Befehl, den es ausführt, zurück; übergeben Sie Werte explizit, zum Beispiel sudo VAR=value cmd, obwohl die sudoers-Richtlinie dies einschränken kann."}
+{"id": "c34327639ad8", "tip": "Ein Heredoc, dessen Begrenzer in Anführungszeichen steht, verhindert, dass die Shell Variablen und Befehlssubstitutionen innerhalb des Textes erweitert."}
+{"id": "7b30264b72a4", "tip": "Verwenden Sie printf anstelle von echo, wenn Text mit einem Bindestrich beginnen oder Backslashes enthalten könnte, da sich echo zwischen verschiedenen Shells unterschiedlich verhält."}
+{"id": "99f11f113496", "tip": "Dateien, die mit sudo erstellt wurden, gehören root und können später möglicherweise nicht von Ihrem normalen Benutzer bearbeitet werden; ls -l zeigt den Besitzer."}
+{"id": "b439578218dc", "tip": "Ein Skript benötigt das ausführbare Bit (chmod +x) und eine erste Zeile wie #!/usr/bin/env bash, andernfalls wird es von der Shell ausgeführt, die es gestartet hat."}
+{"id": "1a9ca0ef0faa", "tip": "Führen Sie vor einem destruktiven Befehl mit einem Platzhalter ls mit demselben Muster aus, um genau zu sehen, welche Dateien übereinstimmen."}
+{"id": "478322f87398", "tip": "diff -u old new zeigt genau, was sich zwischen zwei Dateien geändert hat, was eine gute Kontrolle ist, bevor eine mit der anderen überschrieben wird."}
+{"id": "f1ec13448edd", "tip": "Verwenden Sie $(command) für Befehlssubstitution anstelle von Backticks; es lässt sich sauber verschachteln und ist leichter zu lesen."}
+{"id": "dc10748a0694", "tip": "In Bash gibt ${var:-default} einen Standardwert, wenn var nicht gesetzt oder leer ist, und ${var:?message} bricht mit einer Meldung ab, wenn dies der Fall ist."}
+{"id": "73763847f9ea", "tip": "Verwenden Sie ${var%suffix} und ${var#prefix}, um Text von einer Variable zu entfernen, ohne sed oder cut aufzurufen."}
+{"id": "82c883f417c2", "tip": "Arrays in Bash werden als arr=(a b c) geschrieben und mit \"${arr[@]}\" in Anführungszeichen expandiert, was jedes Element als separates Wort beibehält."}
+{"id": "02ca55c14700", "tip": "read -r vermeidet die Behandlung von Backslashes als Escape-Zeichen beim Lesen von Zeilen, und while IFS= read -r line bewahrt führende Leerzeichen."}
+{"id": "e5cd5306ef15", "tip": "Eine while read-Schleife, die von einer Pipe gespeist wird, läuft in einer Subshell, daher gehen Variablen, die darin gesetzt werden, danach verloren; speisen Sie sie stattdessen mit Umleitung (done < file) ein."}
+{"id": "f2b4a6d35eb6", "tip": "Der Exit-Status des letzten Befehls steht in $?, wird aber von jedem späteren Befehl überschrieben, einschließlich eines Tests; speichern Sie ihn in einer Variable, wenn Sie ihn zweimal benötigen."}
+{"id": "9f719ac361ba", "tip": "Verwenden Sie trap 'cleanup' EXIT in einem Skript, um temporäre Dateien zu entfernen, egal ob das Skript normal oder mit einem Fehler endet."}
+{"id": "1da02a13791c", "tip": "wait ohne Argumente wartet auf alle Hintergrundprozesse der aktuellen Shell; dies ist der einfache Weg, mehrere Aufgaben parallel auszuführen und dann fortzufahren."}
+{"id": "e810cd2fdd2a", "tip": "Verwenden Sie sort | uniq -c | sort -rn, um zu zählen, wie oft jede Zeile vorkommt, und die häufigsten zuerst aufzulisten; uniq führt nur direkt aufeinanderfolgende Duplikate zusammen."}
+{"id": "6178e8c3dfd4", "tip": "Verwenden Sie cut -d, -f2, um eine Spalte aus einfachem, kommagetrenntem Text zu extrahieren, und awk -F,, wenn Felder Berechnungen oder Bedingungen erfordern."}
+{"id": "20fda2d5f83d", "tip": "sed -i bearbeitet eine Datei direkt; unter macOS ist ein Argument nach -i erforderlich, unter Linux funktioniert sed -i 's/a/b/' file direkt."}
+{"id": "f7ed6df7a955", "tip": "Verwenden Sie sed -n '10,20p' file, um nur einen Bereich von Zeilen auszugeben, oder head -n 20 file | tail -n 11 als Äquivalent."}
+{"id": "3d4b6fd0dde2", "tip": "Verwenden Sie basename und dirname, um einen Pfad ohne reguläre Ausdrücke in Dateiname und Ordner aufzuteilen."}
+{"id": "755dca016f73", "tip": "Verwenden Sie realpath, um einen relativen Pfad in einen absoluten umzuwandeln und symbolische Links aufzulösen."}
+{"id": "e524d840ae2d", "tip": "Verwenden Sie ln -s target linkname, um einen symbolischen Link zu erstellen; das Ziel wird so gespeichert, wie es geschrieben wurde, daher ist ein relatives Ziel relativ zum Ordner des Links."}
+{"id": "6fa49c44fe5d", "tip": "Verwenden Sie stat -c '%U %a %s' file, um Besitzer, oktale Berechtigungen und Größe in einer Zeile auszugeben."}
+{"id": "677db4ea560e", "tip": "Verwenden Sie du -sh * | sort -h, um zu sehen, welche Ordner den meisten Platz beanspruchen; sort -h versteht Einheiten wie K, M und G."}
+{"id": "663787eec1a6", "tip": "Verwenden Sie free -h, um die Speicherauslastung zu sehen; die Spalte available ist aussagekräftiger als free, da der Kernel freien Speicher für Caching nutzt."}
+{"id": "f4db0cb782c3", "tip": "Verwenden Sie top oder htop, um CPU-intensive Prozesse zu finden; drücken Sie in top 1, um jeden Kern einzeln zu sehen, und M, um nach Speicher zu sortieren."}
+{"id": "e66e8c55d1a0", "tip": "Verwenden Sie ps aux | grep [n]ame, um einen Prozess zu finden, ohne den grep-Befehl selbst zu treffen."}
+{"id": "33717e9fc058", "tip": "Verwenden Sie pgrep -a name, um passende Prozesse mit ihren vollständigen Befehlszeilen aufzulisten, und pgrep -c name, um sie zu zählen."}
+{"id": "9b6b435c557b", "tip": "Verwenden Sie lsof -i :8080, um zu sehen, welcher Prozess einen Port belegt; ss -tlnp ist eine leichtere Alternative, die kein zusätzliches Paket benötigt."}
+{"id": "57ecffefe3f9", "tip": "Verwenden Sie watch -n 2 command, um einen Befehl alle zwei Sekunden zu wiederholen und die sich ändernde Ausgabe anzuzeigen."}
+{"id": "8f46333f3b58", "tip": "Verwenden Sie date +%Y-%m-%d_%H-%M-%S, um Zeitstempel für Dateinamen zu erstellen, die in Verzeichnislisten korrekt sortiert werden."}
+{"id": "ca287fc70aa7", "tip": "Verwenden Sie cat -A file, um versteckte Zeichen wie Tabs, Wagenrückläufe und nachgestellte Leerzeichen aufzudecken, die Skripte und Konfigurationsdateien beschädigen."}
+{"id": "c764bec0fc94", "tip": "Windows-Zeilenenden (Wagenrücklauf plus Zeilenvorschub) führen in Shell-Skripten zu Fehlern wie bad interpreter; konvertieren Sie diese mit sed -i 's/\\r$//' file."}
+{"id": "f9a9f2681a90", "tip": "Verwenden Sie xargs -n1, um einen Befehl einmal pro Eingabeelement auszuführen, und xargs -P4, um bis zu vier gleichzeitig auszuführen."}
+{"id": "2470f5c4aed5", "tip": "Verwenden Sie env -i cmd, um einen Befehl mit einer leeren Umgebung auszuführen; dies ist nützlich, um Probleme durch fehlende Variablen zu reproduzieren."}
+{"id": "8db1981f1dc3", "tip": "Der Befehl alias wirkt sich nur auf interaktive Shells aus; Skripte expandieren keine Aliase, verwenden Sie dort eine Funktion oder den vollständigen Befehl."}
+{"id": "a3294c69767d", "tip": "Verwenden Sie type name, um zu sehen, ob ein Wort ein Alias, eine Funktion, ein Builtin oder ein Programm auf der Festplatte ist."}
+{"id": "5f4fff6aeb0d", "tip": "Ein Befehl, dem eine Variablenzuweisung vorangestellt ist, wie in LANG=C sort file, setzt diese Variable nur für diesen einen Befehl."}
+{"id": "356f96b97fa9", "tip": "Verwenden Sie Exit-Codes bewusst: 0 bedeutet Erfolg, Werte von 1 bis 255 bedeuten Fehler; 126 bedeutet gefunden, aber nicht ausführbar, und 127 bedeutet Befehl nicht gefunden."}
+{"id": "fdba05463c3d", "tip": "Ein von einem Tool gemeldeter Exit-Code -15 bedeutet, dass der Prozess SIGTERM empfangen hat; bei pkill -f ist dies oft der Befehl, der seine eigene Shell beendet."}
+{"id": "e2b84b563431", "tip": "Klammererweiterungen wie file_{a,b,c}.txt werden von bash vor der Befehlsausführung durchgeführt, daher funktionieren sie auch für Namen, die noch nicht existieren."}
+{"id": "4a13b710b8a5", "tip": "Verwenden Sie seq 1 10 oder {1..10}, um Zahlenfolgen für Schleifen zu generieren; die Klammerform kann keine Variablen enthalten."}
+{"id": "724d2c82cbf4", "tip": "Verwenden Sie eine for-Schleife über ein Glob (for f in *.txt) anstatt die Ausgabe von ls zu parsen, was bei Namen mit Leerzeichen fehlschlägt."}
+{"id": "ca7764991ccb", "tip": "Wenn ein Glob auf nichts passt, übergibt bash das Muster selbst an den Befehl; verwenden Sie shopt -s nullglob, um stattdessen eine leere Liste zu erhalten."}
+{"id": "1b845f72b146", "tip": "Verwenden Sie shopt -s globstar, damit ** in bash Dateien in verschachtelten Ordnern findet."}
+{"id": "36c0aab02c21", "tip": "Verwenden Sie rsync -a --dry-run src/ dst/, um eine Kopie zu simulieren; ein nachgestellter Schrägstrich bei der Quelle bedeutet, den Inhalt zu kopieren, ohne ihn wird der Ordner selbst kopiert."}
+{"id": "30007a17f202", "tip": "Verwenden Sie cp -a, um Ordner unter Beibehaltung von Berechtigungen, Zeitstempeln und Links zu kopieren; einfaches cp behält nicht alles bei."}
+{"id": "ef9e89b1524e", "tip": "Verwenden Sie mv file file.bak vor dem Bearbeiten einer wichtigen Datei, damit Sie sie wiederherstellen können; mv innerhalb eines Dateisystems ist atomar."}
+{"id": "c6e68efabee9", "tip": "Verwenden Sie tar -czf archive.tar.gz folder, um ein komprimiertes Archiv zu erstellen, und tar -tzf archive.tar.gz, um es ohne Entpacken aufzulisten."}
+{"id": "c74eba498d28", "tip": "Verwenden Sie tar -xzf archive.tar.gz -C target, um in einen bestimmten Ordner zu entpacken; der Ordner muss bereits existieren."}
+{"id": "f5a47d92983c", "tip": "Verwenden Sie zip -r und unzip -l für zip-Archive; unzip -o überschreibt vorhandene Dateien ohne Nachfrage."}
+{"id": "1802932a429a", "tip": "Verwenden Sie gzip -k file, um zu komprimieren und das Original zu behalten, sowie zcat oder zless, um komprimierte Dateien ohne Entpacken zu lesen."}
+{"id": "db03557212ab", "tip": "Verwenden Sie md5sum oder sha256sum, um Dateien zu vergleichen oder einen Download zu verifizieren; sha256sum -c prüft eine Liste gespeicherter Prüfsummen."}
+{"id": "da2af9d85495", "tip": "Verwenden Sie curl -fsSL, um bei HTTP-Fehlern abzubrechen und keine Ausgabe zu erzeugen; ohne -f gibt curl die Fehlerseite des Servers aus und beendet sich dennoch mit Erfolg."}
+{"id": "b7a85a5e6bcc", "tip": "Verwenden Sie curl -I, um nur die Antwort-Header anzuzeigen, und curl -o file, um einen Download zu speichern; wget -c setzt einen unterbrochenen Download fort."}
+{"id": "fcd2e1c71a14", "tip": "Verwenden Sie jq, um JSON auf der Befehlszeile zu lesen; zum Beispiel gibt jq -r '.name' file das Feld ohne Anführungszeichen aus."}
+{"id": "8836b610c3df", "tip": "Verwenden Sie column -t, um Text in lesbare Spalten auszurichten, und nl, um Zeilen zu nummerieren."}
+{"id": "1ca76a452dd2", "tip": "Verwenden Sie history | grep word, um einen alten Befehl zu finden, und drücken Sie Ctrl+R in einer interaktiven Shell, um die Historie während der Eingabe zu durchsuchen."}
+{"id": "90af3613fc3b", "tip": "Drücken Sie Ctrl+C, um einen laufenden Befehl zu unterbrechen, Ctrl+Z, um ihn anzuhalten, und dann bg, um ihn im Hintergrund fortzusetzen, oder fg, um ihn in den Vordergrund zu holen."}
+{"id": "78ce90b6c173", "tip": "Verwenden Sie screen oder tmux, um eine Terminal-Sitzung bei Verbindungsabbruch von SSH aktiv zu halten; verbinden Sie sich später mit screen -r oder tmux attach erneut."}
+{"id": "7d31f9343008", "tip": "Verwenden Sie script -c cmd file, um die Ausgabe eines Befehls inklusive Terminal-Steuerzeichen zur späteren Überprüfung aufzuzeichnen."}
+{"id": "69e0d8914c6a", "tip": "Verwenden Sie read -t 5, um eine Eingabeaufforderung mit einem Timeout zu versehen, und prüfen Sie den Exit-Status, da dieser bei Ablauf des Timeouts größer als 128 ist."}
+{"id": "b290f887c40e", "tip": "Verwenden Sie getopts oder eine case-Anweisung über $1, um Optionen in einem Skript zu parsen, anstatt positionelle Argumente manuell zu zählen."}
+{"id": "b33df667efdb", "tip": "Verwenden Sie \"$@\" in Anführungszeichen, um alle Argumente unverändert weiterzugeben; unquoted $@ oder $* trennt Argumente, die Leerzeichen enthalten."}
+{"id": "e565942425f5", "tip": "Arithmetik in bash verwendet $(( )), zum Beispiel $((a + b)); der Befehl expr ist langsamer und benötigt Leerzeichen sowie Escapes."}
+{"id": "98865ddebaae", "tip": "Gleitkommazahlen werden in der bash-Arithmetik nicht unterstützt; verwenden Sie bc oder awk für Dezimalzahlen."}
+{"id": "634cd4f80ac8", "tip": "Vergleichen Sie Zahlen mit -eq, -lt und -gt innerhalb von [ ]; die Verwendung von = oder < vergleicht sie als Text, sodass 10 vor 9 sortiert wird."}
+{"id": "06b0bbffac92", "tip": "Verwenden Sie set -x, um jeden Befehl bei der Ausführung anzuzeigen; dies ist der schnellste Weg, um zu sehen, warum sich ein Skript unerwartet verhält; set +x schaltet es aus."}
+{"id": "d1331b252844", "tip": "Verwenden Sie bash -n script, um die Syntax ohne Ausführung zu prüfen, und shellcheck für häufige Fehler, falls es installiert ist."}
+{"id": "32f51307d274", "tip": "Verwenden Sie eine Sperre, um zu verhindern, dass zwei Kopien eines Skripts gleichzeitig laufen, zum Beispiel flock -n lockfile cmd, das sofort beendet wird, wenn die Sperre belegt ist."}
+{"id": "fbec31be3cca", "tip": "Verwenden Sie disown oder setsid, wenn ein Hintergrundprozess das Hangup-Signal beim Schließen des Terminals nicht erhalten soll."}
+{"id": "a029a1fd16b2", "tip": "Verwenden Sie ulimit -n, um die maximale Anzahl offener Dateien zu sehen; Fehler durch zu viele offene Dateien in Servern erfordern oft ein höheres Limit im Dienst oder in der Sitzung."}
+{"id": "bea6a331c045", "tip": "Verwenden Sie uname -a, cat /etc/os-release und hostnamectl, um Betriebssystem, Kernel und Architektur zu identifizieren, bevor Sie nach Anleitungen suchen."}
+{"id": "9aedf9cccd6c", "tip": "Verwenden Sie uptime, um die durchschnittliche Auslastung zu sehen; eine Last über der Anzahl der CPU-Kerne bedeutet, dass Prozesse auf CPU oder Festplatte warten."}
+{"id": "ddd1b4ff846a", "tip": "Verwenden Sie which -a name, um jede Kopie eines Befehls im Pfad aufzulisten; dies erklärt, warum eine ältere Version ausgeführt wird als die gerade installierte."}
+{"id": "a3734ddd3da9", "tip": "Die PATH-Variable wird von links nach rechts durchsucht, daher überschreibt eine Kopie in einem früheren Ordner spätere; geben Sie sie mit echo $PATH aus."}
+{"id": "5c727d558279", "tip": "Führen Sie nach dem Bearbeiten einer beim Login gelesenen Datei wie .bashrc den Befehl source ~/.bashrc aus oder öffnen Sie ein neues Terminal, damit die Änderung wirksam wird."}
+{"id": "3cbaddd431b7", "tip": "Dateiberechtigungen bestehen aus drei oktalen Ziffern für Eigentümer, Gruppe und andere; 644 bedeutet Lesen und Schreiben für den Eigentümer, sonst nur Lesen, und 755 fügt Ausführungsrechte hinzu."}
+{"id": "06b74332d88c", "tip": "Ein Verzeichnis benötigt das Ausführungsbit, um betreten oder durchsucht zu werden; ein Ordner mit Lese- aber ohne Ausführungsberechtigung listet Namen auf, kann aber nicht geöffnet werden."}
+{"id": "a9c033faffc7", "tip": "chmod u+x file fügt Ausführungsrechte nur für den Eigentümer hinzu, während chmod a+r file die Datei für jeden lesbar macht."}
+{"id": "0fb5ca0ce89c", "tip": "Verwenden Sie chown user:group file, um den Eigentümer zu ändern; das Ändern des Eigentümers einer Datei auf einen anderen Benutzer erfordert normalerweise Root-Rechte."}
+{"id": "9c4852dbe387", "tip": "Permission denied bei einem Skript bedeutet meist, dass das Ausführungsbit fehlt; ls -l zeigt es an und chmod +x fügt es hinzu."}
+{"id": "a15542e9a455", "tip": "Eine Datei, die von einem als Root laufenden Programm erstellt wurde (z. B. ein systemd-Dienst), kann für Ihren normalen Benutzer unlesbar sein, bis ihr Modus oder Eigentümer geändert wird."}
+{"id": "e0c6c99f65ed", "tip": "Das Sticky-Bit in einem freigegebenen Ordner wie dem Temp-Verzeichnis verhindert, dass Benutzer die Dateien anderer löschen; ls -ld zeigt es als t am Ende an."}
+{"id": "d11d7da13843", "tip": "umask steuert die Standardberechtigungen neuer Dateien; mit umask 022 haben neue Dateien 644 und neue Ordner 755."}
+{"id": "98b186ecdf09", "tip": "Verwenden Sie ls -ld folder, um die Berechtigungen des Ordners selbst anstelle seines Inhalts zu sehen."}
+{"id": "42c09b7800fb", "tip": "Versteckte Dateien beginnen mit einem Punkt und werden von normalem ls nicht angezeigt oder vom *-Wildcard erfasst; verwenden Sie ls -a oder das Muster .[!.]*, um sie einzubeziehen."}
+{"id": "ba239d7dc06c", "tip": "Verwenden Sie mkdir -p a/b/c, um verschachtelte Ordner in einem Schritt zu erstellen; es gibt keine Fehlermeldung, wenn sie bereits existieren."}
+{"id": "9e5e634333af", "tip": "Verwenden Sie touch file, um eine leere Datei zu erstellen oder die Änderungszeit zu aktualisieren, und touch -d, um ein bestimmtes Datum festzulegen."}
+{"id": "d2b5658dd196", "tip": "Verwenden Sie rm file zum Löschen einer Datei und rmdir folder zum Löschen eines leeren Ordners; beide sind permanent, da es in der Befehlszeile keinen Papierkorb gibt."}
+{"id": "dc09c078c856", "tip": "Verwenden Sie ls -lh, um Größen in menschenlesbarer Form anzuzeigen, und ls -lt, um nach dem neuesten Datum zu sortieren."}
+{"id": "fc17f82be777", "tip": "Verwenden Sie find / -name pattern 2>/dev/null, um die gesamte Festplatte zu durchsuchen und dabei Berechtigungsfehler auszublenden."}
+{"id": "87e9ac234105", "tip": "Verwenden Sie find -type f -size +100M, um große Dateien zu finden, und find -newer file, um Dateien aufzulisten, die nach einer Referenzdatei geändert wurden."}
+{"id": "654a114d7585", "tip": "Verwenden Sie locate name für eine schnelle Dateisuche; es liest eine Datenbank, die durch updatedb aktualisiert wird, daher erscheinen neue Dateien möglicherweise noch nicht."}
+{"id": "d0e49c20f521", "tip": "Verwenden Sie head -n 20 file für den Anfang und tail -n 20 file für das Ende einer Datei; tail -f folgt Zeilen, während sie angehängt werden."}
+{"id": "cc7f087d85e9", "tip": "Verwenden Sie less file, um durch eine große Datei zu scrollen; drücken Sie den Schrägstrich zum Suchen, n für den nächsten Treffer und q zum Beenden."}
+{"id": "164caed47c61", "tip": "Verwenden Sie wc -l file zum Zählen von Zeilen, wc -w für Wörter und wc -c für Bytes."}
+{"id": "19e43d55c181", "tip": "Verwenden Sie file name, um den echten Typ einer Datei zu identifizieren; die Erweiterung kann falsch oder fehlend sein."}
+{"id": "3afd9e32c830", "tip": "Verwenden Sie strings binary, um druckbaren Text in einer Binärdatei zu lesen, und xxd oder hexdump -C, um die Rohbytes zu sehen."}
+{"id": "8bda777b4ea9", "tip": "Verwenden Sie grep -n, um Zeilennummern anzuzeigen, grep -i für eine Suche ohne Berücksichtigung der Groß-/Kleinschreibung und grep -v, um die Übereinstimmung umzukehren."}
+{"id": "d29226bb9908", "tip": "Verwenden Sie grep -E für erweiterte reguläre Ausdrücke und grep -F, um nach einer literalen Zeichenfolge zu suchen, die Sonderzeichen enthält."}
+{"id": "6d85b5dc4a73", "tip": "Verwenden Sie grep -c zum Zählen übereinstimmender Zeilen und grep -l, um nur die Namen der übereinstimmenden Dateien aufzulisten."}
+{"id": "34857d403b2f", "tip": "Verwenden Sie grep -A 3 -B 3, um drei Zeilen Kontext nach und vor jedem Treffer auszugeben."}
+{"id": "39e4a14b8f26", "tip": "Verwenden Sie awk '{print $1}', um die erste durch Leerzeichen getrennte Spalte auszugeben, und awk '{s+=$1} END {print s}', um eine Spalte zu summieren."}
+{"id": "52ee6b74fa24", "tip": "Verwenden Sie sed 's/old/new/g', um jedes Vorkommen in jeder Zeile zu ersetzen; ohne g wird nur die erste Übereinstimmung in einer Zeile geändert."}
+{"id": "224cc3dcd41a", "tip": "Wenn ein sed-Muster Schrägstriche enthält, verwenden Sie ein anderes Trennzeichen wie sed 's|/old/path|/new/path|', um Escaping zu vermeiden."}
+{"id": "0f0d17e8c631", "tip": "Verwenden Sie tr -d '\\r', um Wagenrückläufe zu entfernen, und tr a-z A-Z, um die Groß-/Kleinschreibung in einem Stream zu ändern."}
+{"id": "115e74e77cb1", "tip": "Verwenden Sie sort -u zum Sortieren und Entfernen von Duplikaten in einem Schritt, und sort -n für numerische Reihenfolge."}
+{"id": "7e10d7b59739", "tip": "Verwenden Sie comm -12 auf zwei sortierten Dateien, um die gemeinsamen Zeilen aufzulisten, und diff, um alle Unterschiede zu sehen."}
+{"id": "f800d5373d35", "tip": "Verwenden Sie paste, um Dateien nebeneinander zu verbinden, und join, um Zeilen zusammenzuführen, die ein gemeinsames Schlüsselfeld haben."}
+{"id": "962f97c1090e", "tip": "Verwenden Sie split -l 1000 file prefix, um eine große Datei in Stücke von 1000 Zeilen zu schneiden."}
+{"id": "3b67019017be", "tip": "Verwenden Sie cat file1 file2 > both zum Verbinden von Dateien, und cat > file gefolgt von Ctrl+D, um Text in eine neue Datei einzugeben."}
+{"id": "771058ff7aa6", "tip": "Verwenden Sie echo text >> file zum Anhängen einer Zeile und echo text > file zum Überschreiben der Datei; der einzelne Pfeil zerstört den alten Inhalt."}
+{"id": "124e89cbb5e8", "tip": "Das Umleiten einer Datei auf sich selbst, wie in sort file > file, leert sie, bevor sort sie liest; schreiben Sie in eine temporäre Datei oder verwenden Sie sort -o file file."}
+{"id": "af5dbd12ec68", "tip": "Verwenden Sie sort -o file file, um eine Datei sicher an Ort und Stelle zu sortieren, da sort das Lesen beendet, bevor es schreibt."}
+{"id": "8f91128a9de2", "tip": "Verwenden Sie truncate -s 0 file, um eine Datei zu leeren, ohne sie zu löschen, wodurch Besitzer, Modus und offene Handles gültig bleiben."}
+{"id": "2edf872e67de", "tip": "Eine gelöschte Datei, die ein Prozess noch geöffnet hält, belegt weiterhin Speicherplatz, bis dieser Prozess beendet wird; lsof | grep deleted findet solche Dateien."}
+{"id": "869a246d3fe0", "tip": "Verwenden Sie readlink -f, um anzuzeigen, wohin ein symbolischer Link letztendlich zeigt, und ls -l, um das unmittelbare Ziel zu sehen."}
+{"id": "33e74d6cf259", "tip": "Ein Hardlink ist ein weiterer Name für dieselben Dateidaten und kann keine Dateisystemgrenzen überschreiten; ein symbolischer Link ist ein Zeiger, der ungültig werden kann, wenn sich das Ziel bewegt."}
+{"id": "07d89d203cc5", "tip": "Verwenden Sie mount oder findmnt, um zu sehen, welche Dateisysteme wo eingehängt sind, und lsblk, um Festplatten und Partitionen aufzulisten."}
+{"id": "200e2350a247", "tip": "Ein USB-Laufwerk, das nur lesbar eingehängt wird, hat oft Dateisystemfehler; der Kernel hängt es nach Fehlern nur lesbar ein, und dmesg zeigt die Ursache."}
+{"id": "89f2980431c3", "tip": "Verwenden Sie fsck nur auf einem nicht eingehängten Dateisystem; das Ausführen auf einem eingehängten Dateisystem kann Daten beschädigen."}
+{"id": "bec3d8bbb1f8", "tip": "Verwenden Sie df -h /path, um den freien Speicherplatz auf dem Dateisystem anzuzeigen, das einen bestimmten Ordner enthält."}
+{"id": "bd0cec6eeb89", "tip": "Der Ordner /tmp wird oft beim Neustart geleert und kann im Arbeitsspeicher liegen, bewahren Sie dort also keine Dateien auf, die einen Neustart überleben müssen."}
+{"id": "4bfd566f7044", "tip": "Verwenden Sie ~ oder $HOME für den Home-Ordner in Skripten; ein Pfad, der mit ~ beginnt, wird von der Shell nur erweitert, wenn die Tilde nicht in Anführungszeichen steht."}
+{"id": "c575d7fb7352", "tip": "Konfigurationsdateien mit einer Erweiterung wie .conf sind reiner Text, aber ein überflüssiges Leerzeichen, Tab oder fehlender Zeilenumbruch am Ende kann das Parsen stören; prüfen Sie dies mit cat -A."}
+{"id": "a99fa9996994", "tip": "JSON-Dateien erlauben keine Kommentare oder nachgestellte Kommas; python3 -m json.tool file validiert und formatiert eine Datei schön."}
+{"id": "6ac720910a93", "tip": "YAML verwendet Leerzeichen für die Einrückung und verbietet Tabs; ein Tab-Zeichen in einer YAML-Datei verursacht einen Parsing-Fehler."}
+{"id": "b9646592e8ee", "tip": "CSV-Felder, die Kommas oder Zeilenumbrüche enthalten, müssen in doppelte Anführungszeichen gesetzt werden; verwenden Sie eine CSV-Bibliothek anstelle des Aufteilens nach Kommas."}
+{"id": "144ff7b5f57e", "tip": "Textdateien sollten explizit als UTF-8 gelesen und geschrieben werden; das Verlassen auf die Standardkodierung des Systems kann Umlaute auf anderen Systemen beschädigen."}
+{"id": "d67861cf3dd3", "tip": "Ein Byte Order Mark am Anfang einer UTF-8-Datei kann dazu führen, dass die erste Zeile oder der erste Schlüssel falsch aussieht; öffnen Sie sie in Python mit der Kodierung utf-8-sig, um es zu entfernen."}
+{"id": "eb5e2aeaa686", "tip": "Verwenden Sie iconv -f latin1 -t utf-8, um eine Datei von einer alten Kodierung in UTF-8 zu konvertieren."}
+{"id": "3e21fee1d36c", "tip": "Verwenden Sie ls | wc -l, um Einträge in einem Ordner zu zählen, und find . -type f | wc -l, um alle Dateien darunter zu zählen."}
+{"id": "b6225e3d4fb3", "tip": "Verwenden Sie du -sh --apparent-size, um die logische Größe von Dateien zu sehen, die sich bei Sparse-Dateien und kleinen Dateien von der Festplattennutzung unterscheidet."}
+{"id": "614e8f521bb7", "tip": "Erstellen Sie eine Sicherungskopie, bevor Sie eine Konfigurationsdatei ändern, zum Beispiel cp file file.bak, und stellen Sie sie mit cp file.bak file wieder her, falls etwas kaputt geht."}
+{"id": "e7288988242d", "tip": "Verwenden Sie diff file.bak file, um eine Konfigurationsänderung zu überprüfen, und patch, um ein gespeichertes Diff auf eine andere Kopie anzuwenden."}
+{"id": "d012a454be93", "tip": "Verwenden Sie inotifywait -m folder aus dem Paket inotify-tools, um einen Ordner auf Änderungen zu überwachen."}
+{"id": "9457257966c6", "tip": "Verwenden Sie logrotate oder eine Größenprüfung, um zu verhindern, dass Protokolldateien die Festplatte füllen; ein Dienst, der jede Sekunde protokolliert, kann eine kleine SD-Karte innerhalb weniger Tage füllen."}
+{"id": "2d43644e3325", "tip": "SD-Karten verschleißen durch ständige Schreibvorgänge; halten Sie Protokolle im Arbeitsspeicher oder reduzieren Sie Schreibvorgänge mit einem Tool wie log2ram, wenn die Karte wichtige Daten enthält."}
+{"id": "c19816e9a5ec", "tip": "Verwenden Sie cat /proc/cpuinfo, /proc/meminfo und /proc/loadavg, um Systeminformationen direkt aus dem Kernel zu lesen."}
+{"id": "379f0477af40", "tip": "Verwenden Sie ls /dev/tty* und dmesg, um den Namen eines neu angeschlossenen seriellen Geräts zu finden; USB-Seriell-Adapter erscheinen normalerweise als ttyUSB0 oder ttyACM0."}
+{"id": "884399dcc371", "tip": "Ein Benutzer muss in der Gruppe dialout sein, um serielle Ports ohne sudo zu öffnen; fügen Sie ihn mit usermod -aG dialout user hinzu und melden Sie sich erneut an."}
+{"id": "f451d5de63a1", "tip": "Gruppenänderungen, die mit usermod -aG vorgenommen wurden, werden erst in neuen Anmeldesitzungen wirksam; führen Sie id aus, um die Gruppen der aktuellen Sitzung zu sehen."}
+{"id": "fcad198af6a4", "tip": "Verwenden Sie getent passwd user, um ein Benutzerkonto nachzuschlagen, und id user, um dessen numerische ID und Gruppen zu sehen."}
+{"id": "a315088f6fbc", "tip": "Verwenden Sie stat file, um Zugriffs-, Änderungs- und Statusänderungszeiten zu sehen; die Statusänderungszeit aktualisiert sich, wenn Berechtigungen oder der Besitzer geändert werden, nicht nur bei Inhaltsänderungen."}
+{"id": "8ff5c5e8b3c9", "tip": "Verwenden Sie ls -i, um Inode-Nummern anzuzeigen; zwei Namen mit derselben Inode sind Hardlinks zur selben Datei."}
+{"id": "ce42650e4704", "tip": "Leerzeichen in Dateinamen müssen in der Shell in Anführungszeichen gesetzt oder maskiert werden; vermeiden Sie Leerzeichen in Namen, die von Skripten verarbeitet werden."}
+{"id": "08d7252e9264", "tip": "Die Tilde-Sicherungsendung und die .swp-Endung werden von Editoren hinterlassen; eine .swp-Datei neben einer Konfiguration bedeutet, dass ein Editor abgestürzt ist oder noch geöffnet ist."}
+{"id": "09e1bb9121a2", "tip": "Verwenden Sie nano file für einen einfachen Terminal-Editor; Strg+O speichert, Strg+X beendet und Strg+W sucht."}
+{"id": "b74d502bc845", "tip": "Drücken Sie in vim i, um Text einzufügen, Escape, um den Einfügemodus zu verlassen, :wq zum Speichern und Beenden, und :q!, um ohne Speichern zu beenden."}
+{"id": "030ca0aa095f", "tip": "Verwenden Sie sudoedit file anstelle von sudo nano file beim Bearbeiten von Systemdateien, damit der Editor als Ihr Benutzer läuft und nur das Speichern als root erfolgt."}
+{"id": "682c3dc327e0", "tip": "Verwenden Sie install -m 644 src dst, um eine Datei zu kopieren und ihren Modus in einem Schritt festzulegen, was in Setup-Skripten praktisch ist."}
+{"id": "7ff41c723de8", "tip": "Schreiben Sie Dateien atomar, indem Sie sie unter einem temporären Namen im selben Ordner speichern und dann umbenennen; Leser sehen niemals eine halb geschriebene Datei."}
+{"id": "fc2a8306b51d", "tip": "Verwenden Sie ls -la --time-style=full-iso, um exakte Änderungszeiten zu sehen, wenn Sie vergleichen, welche von zwei Dateien neuer ist."}
+{"id": "4044c713826a", "tip": "Verwenden Sie cmp file1 file2, um zu prüfen, ob zwei Dateien Byte für Byte identisch sind; es gibt nichts aus, wenn sie übereinstimmen."}
+{"id": "59b7cbb33795", "tip": "Verwenden Sie ls -d */, um nur Verzeichnisse im aktuellen Ordner aufzulisten."}
+{"id": "83260a8060c6", "tip": "Verwenden Sie tree -L 2, um eine Ordnerstruktur zwei Ebenen tief zu sehen; falls tree fehlt, liefert find . -maxdepth 2 eine ähnliche Ansicht."}
+{"id": "5a52aae4ad85", "tip": "git status zeigt, was geändert und bereitgestellt wurde, git diff zeigt nicht bereitgestellte Änderungen, während git diff --staged zeigt, was der nächste Commit enthalten wird."}
+{"id": "aa0376528636", "tip": "Überprüfen Sie git status vor jedem Commit und git diff --staged vor dem Committen, um sicherzustellen, dass nur die beabsichtigten Änderungen enthalten sind."}
+{"id": "740f8899d5d7", "tip": "Legen Sie Ihre Identität einmalig mit git config --global user.name und user.email fest; andernfalls schlagen Commits mit einer Fehlermeldung fehl, die fragt, wer Sie sind."}
+{"id": "eb5f163d2304", "tip": "Verwenden Sie git add -p, um Änderungen Stück für Stück zu überprüfen und bereitzustellen, was das Committen von Debugging-Resten vermeidet."}
+{"id": "12d49add8839", "tip": "Verwenden Sie git restore file, um nicht bereitgestellte Änderungen in einer Datei zu verwerfen, und git restore --staged file, um sie aus der Bereitstellung zu entfernen; beide lassen andere Dateien unberührt."}
+{"id": "ddf74a955a84", "tip": "Verwenden Sie git log --oneline --graph --decorate für eine kompakte Historie und git log -p file, um jede Änderung einer Datei zu sehen."}
+{"id": "83e5adfdd469", "tip": "Verwenden Sie git show commit, um zu sehen, was ein Commit geändert hat, und git blame file, um zu sehen, wer zuletzt jede Zeile geändert hat."}
+{"id": "299dfe6542e4", "tip": "Erstellen Sie einen Branch mit git switch -c name und kehren Sie mit git switch main zurück; das Wechseln mit nicht committeten Änderungen kann fehlschlagen, wenn sie in Konflikt stehen."}
+{"id": "5447f3fd0621", "tip": "Verwenden Sie git stash, um nicht committete Arbeit beiseite zu legen, git stash list, um sie zu sehen, und git stash pop, um sie zurückzuholen."}
+{"id": "389dff9dd703", "tip": "Machen Sie den letzten Commit rückgängig, behalten Sie aber seine Änderungen mit git reset --soft HEAD~1; git reset --hard HEAD~1 verwirft auch die Änderungen."}
+{"id": "b1f14a16ef55", "tip": "git reflog listet auf, wo HEAD war, sodass ein Commit, der nach einem Reset oder einem schlechten Rebase verloren scheint, oft daraus wiederhergestellt werden kann."}
+{"id": "59d1641b58c5", "tip": "Verwenden Sie git commit --amend, um die letzte Commit-Nachricht zu korrigieren oder eine vergessene Datei hinzuzufügen, vermeiden Sie dies jedoch, nachdem der Commit gepusht und geteilt wurde."}
+{"id": "a0161b3dc321", "tip": "Verwenden Sie git revert commit, um einen Commit durch Erstellen eines neuen Commits rückgängig zu machen; dies ist sicher für die Historie, die andere bereits haben."}
+{"id": "8a33bc090f7d", "tip": "Eine .gitignore-Datei betrifft nur nicht verfolgte Dateien; eine bereits committete Datei bleibt verfolgt, bis sie mit git rm --cached file entfernt wird."}
+{"id": "c783fcef173b", "tip": "Platzieren Sie Geheimnisse wie Schlüssel und .env-Dateien vor dem ersten Commit in .gitignore; das spätere Entfernen eines Geheimnisses entfernt es nicht aus der Historie."}
+{"id": "fbf83c1289a6", "tip": "Wenn ein Geheimnis committet wurde, behandeln Sie es als geleakt und ersetzen Sie es beim Anbieter, da das Löschen der Datei in einem neuen Commit es in der Historie belässt."}
+{"id": "44db632f786d", "tip": "Verwenden Sie git clone --depth 1 url für einen flachen Klon, der nur den neuesten Snapshot herunterlädt, was bei großen Repositories viel schneller ist."}
+{"id": "884e9207b962", "tip": "Verwenden Sie git pull --rebase, um eine lineare Historie beizubehalten, wenn Sie lokale Commits haben und das Remote-Repository fortgeschritten ist; lösen Sie Konflikte und dann git rebase --continue."}
+{"id": "9f95cd0eca6b", "tip": "Verwenden Sie git merge --abort oder git rebase --abort, um zum Zustand vor einem fehlgeschlagenen Merge oder Rebase zurückzukehren."}
+{"id": "535452aeefda", "tip": "git push wird als non fast forward abgelehnt, wenn das Remote-Repository Commits hat, die Ihnen fehlen; fetchen und integrieren Sie diese zuerst, anstatt den Push zu erzwingen."}
+{"id": "07502b0a10fb", "tip": "Wenn ein Force-Push wirklich notwendig ist, verwenden Sie git push --force-with-lease, was das Überschreiben von Commits verweigert, die Sie noch nicht gesehen haben."}
+{"id": "05e1c965469b", "tip": "Verwenden Sie git remote -v, um zu sehen, wohin ein Repository pusht und fetched, und git remote set-url origin url, um dies zu ändern."}
+{"id": "fd51556daafe", "tip": "Verwenden Sie git fetch, um neue Commits herunterzuladen, ohne Ihre Dateien zu ändern, und vergleichen Sie dann mit git log HEAD..origin/main."}
+{"id": "74351d92025c", "tip": "Verwenden Sie git branch -d name, um einen gemergten Branch zu löschen, und git branch -D name, um einen nicht gemergten zu löschen; der Großbuchstabe erzwingt dies."}
+{"id": "78a9ee72e8f4", "tip": "Verwenden Sie git tag v1.0, um ein Release zu markieren, und git push origin v1.0, um es zu veröffentlichen; Tags werden nicht durch einen normalen Push gepusht."}
+{"id": "5b47bf670d8b", "tip": "Verwenden Sie git diff --stat für eine kurze Zusammenfassung der geänderten Dateien und git diff --name-only, um nur deren Namen aufzulisten."}
+{"id": "a4ae3872475b", "tip": "Verwenden Sie git clean -n, um eine Vorschau der nicht verfolgten Dateien zu erhalten, die git clean löschen würde, bevor Sie git clean -f ausführen."}
+{"id": "32262d69e1c8", "tip": "Verwenden Sie git config --list --show-origin, um zu sehen, welche Konfigurationsdatei einen Wert setzt, wenn sich git unerwartet verhält."}
+{"id": "86cd0c195fae", "tip": "Verwenden Sie git log --since='2 days ago' --author=name, um die Historie nach Zeit und Autor zu filtern."}
+{"id": "12d0982c20a7", "tip": "Verwenden Sie git bisect, um den Commit zu finden, der einen Fehler eingeführt hat, indem Sie Commits als gut oder schlecht markieren; git bisect run script kann dies automatisieren."}
+{"id": "d7e5434e9beb", "tip": "Verwenden Sie git cherry-pick commit, um einen einzelnen Commit auf den aktuellen Branch zu kopieren."}
+{"id": "1afc8b881a85", "tip": "Die Authentifizierung über HTTPS akzeptiert keine Account-Passwörter mehr auf GitHub; verwenden Sie ein Personal Access Token oder SSH-Schlüssel, wenn nach Anmeldedaten gefragt wird."}
+{"id": "fb88d1cee205", "tip": "Verwenden Sie ein fein abgestimmtes Token, das auf ein Repository und die minimalen Berechtigungen beschränkt ist; ein geleaktes, weitreichendes Token legt alles offen, worauf der Account zugreifen kann."}
+{"id": "bc0dda393d44", "tip": "Verwenden Sie git config --global credential.helper store nur auf vertrauenswürdigen Maschinen, da es das Token im Klartext speichert; ein Cache-Helper hält es für eine begrenzte Zeit im Speicher."}
+{"id": "48fdc029743a", "tip": "Verwenden Sie git rev-parse --short HEAD, um eine kurze Commit-ID für Logs oder Versionszeichenfolgen zu erhalten."}
+{"id": "0fbf6d23e3b9", "tip": "Verwenden Sie git describe --tags --always, um einen lesbaren Versionsnamen aus dem nächsten Tag oder der Commit-ID zu erstellen."}
+{"id": "d947131fa635", "tip": "Große Binärdateien machen Repositories langsam; halten Sie sie aus git heraus oder verwenden Sie Git LFS, und beachten Sie, dass Dateien über 100 Megabyte von GitHub abgelehnt werden."}
+{"id": "27f7bf573ddc", "tip": "Commiten Sie Zeilenenden konsistent; eine .gitattributes-Datei mit text=auto reduziert verrauschte Diffs zwischen Windows und Linux."}
+{"id": "ec133848d8a2", "tip": "Ein detached HEAD bedeutet, dass Sie einen Commit anstelle eines Branch ausgecheckt haben; erstellen Sie einen Branch mit git switch -c name vor dem Committen, sonst sind die Commits leicht zu verlieren."}
+{"id": "de8d248bd090", "tip": "Verwenden Sie git commit -m mit einer kurzen, klaren Betreffzeile; eine Historie von Nachrichten wie fix oder update macht das spätere Debugging viel schwieriger."}
+{"id": "dfb5f0fe4af4", "tip": "Verwenden Sie git worktree add path branch, um einen zweiten Arbeitsordner für einen anderen Branch zu haben, ohne erneut klonen zu müssen."}
+{"id": "42ef04236925", "tip": "Verwenden Sie git submodule update --init --recursive nach dem Klonen eines Repositorys, das Submodule enthält, sonst bleiben diese Ordner leer."}
+{"id": "4d29db8873eb", "tip": "Verwenden Sie git grep pattern, um schnell in verfolgten Dateien zu suchen; es ignoriert nicht verfolgte und ignorierte Dateien."}
+{"id": "dd6b67f01f51", "tip": "Verwenden Sie git shortlog -sn, um Commits pro Autor zu zählen."}
+{"id": "e71b9f2fc957", "tip": "Setzen Sie git config pull.rebase true oder merge einmal, sonst warnen aktuelle git-Versionen beim Pull vor divergenten Branches."}
+{"id": "50371bdc48f3", "tip": "Verwenden Sie git config core.fileMode false, wenn Dateiänderungsberechtigungen nach dem Kopieren eines Repositorys zwischen Systemen als geänderte Dateien angezeigt werden."}
+{"id": "2e03820a02b0", "tip": "Ein Repository-Ordner, der einem anderen Benutzer gehört, löst einen Fehler wegen zweifelhafter Eigentümerschaft aus; korrigieren Sie den Besitzer oder markieren Sie ihn als sicher mit git config --global --add safe.directory path."}
+{"id": "e32453d77b0c", "tip": "Das Ausführen von git als root in einem Ordner, der einem anderen Benutzer gehört, zum Beispiel durch sudo, kann Dateien im Besitz von root innerhalb von .git erstellen, die später die normale Nutzung stören."}
+{"id": "c7891fe8547d", "tip": "Verwenden Sie git archive --format=zip HEAD -o out.zip, um einen sauberen Snapshot ohne den .git-Ordner zu exportieren."}
+{"id": "e6117f80ca1e", "tip": "Verwenden Sie git update-index --assume-unchanged nur als temporären Hack; für lokale Einstellungen behalten Sie eine separate, nicht verfolgte Datei und ignorieren Sie diese."}
+{"id": "8a449e3b77a7", "tip": "Erstellen Sie vor einem riskanten History-Rewrite einen Backup-Branch mit git branch backup, damit Sie jederzeit zum alten Zustand zurückkehren können."}
+{"id": "63d48b12163e", "tip": "Verwenden Sie git checkout -- path oder git restore path nur, wenn Sie sicher sind; das Verwerfen nicht übertragener Änderungen kann nicht rückgängig gemacht werden."}
+{"id": "adf30e37b95d", "tip": "Verwenden Sie git ls-files, um verfolgte Dateien aufzulisten, und git ls-files --others --exclude-standard, um nicht verfolgte Dateien aufzulisten, die nicht ignoriert werden."}
+{"id": "f60c49a1cb82", "tip": "Verwenden Sie git commit --allow-empty -m message, um einen Commit ohne Änderungen zu erstellen, beispielsweise um einen Build auszulösen."}
+{"id": "be8bc1c82c07", "tip": "Verwenden Sie beim ersten Mal git push -u origin branch, um einen lokalen Branch mit dem Remote zu verknüpfen, damit spätere git push und git pull keine Argumente benötigen."}
+{"id": "171b2cf4e486", "tip": "Ein leeres Remote-Repository hat noch keinen Branch; der erste Push mit git push -u origin main erstellt ihn."}
+{"id": "c9a556e6e20b", "tip": "Hooks in .git/hooks sind nicht Teil des Repositorys; teilen Sie Prüfungen über einen verfolgten Ordner und git config core.hooksPath."}
+{"id": "8313e87d5721", "tip": "Verwenden Sie python3 -m venv .venv und source .venv/bin/activate, um Projektpakete getrennt zu halten; die Installation in das System-Python kann mit vom Betriebssystem verwalteten Paketen in Konflikt geraten."}
+{"id": "58a4be629b28", "tip": "Führen Sie pip als python3 -m pip aus, damit es für denselben Interpreter installiert wird, der auch Ihr Skript ausführt."}
+{"id": "0d51042db09c", "tip": "ModuleNotFoundError bedeutet normalerweise, dass das Paket nicht für den Interpreter installiert ist, der das Skript ausführt; prüfen Sie dies mit python3 -c 'import sys; print(sys.executable)'."}
+{"id": "8961cdcd8cb4", "tip": "Ein Skript, das nach einer Bibliothek benannt ist, wie random.py oder flask.py, überschattet diese Bibliothek und verursacht verwirrende Importfehler; benennen Sie die Datei um und löschen Sie den zugehörigen __pycache__-Ordner."}
+{"id": "4dbc984942b6", "tip": "Verwenden Sie if __name__ == \"__main__\":, um Code nur dann auszuführen, wenn die Datei direkt ausgeführt wird, nicht wenn sie importiert wird."}
+{"id": "c33a69c415a3", "tip": "Ein veränderbares Standardargument wie def f(x=[]) wird einmal erstellt und von jedem Aufruf geteilt; verwenden Sie None als Standardwert und erstellen Sie die Liste innerhalb der Funktion."}
+{"id": "d645cacfc6cd", "tip": "Die Python-Einrückung muss konsistent sein; das Mischen von Tabs und Leerzeichen verursacht TabError, konfigurieren Sie daher den Editor auf vier Leerzeichen."}
+{"id": "382089d504f3", "tip": "Verwenden Sie f-strings wie f\"{name}: {value:.2f}\" zur Formatierung; der Teil nach dem Doppelpunkt steuert das Format einer Zahl."}
+{"id": "4e58d1fecb09", "tip": "Verwenden Sie with open(path, encoding='utf-8') as f:, damit die Datei auch bei einem Fehler geschlossen wird, und legen Sie die Kodierung explizit fest."}
+{"id": "01d9eaf2770c", "tip": "Verwenden Sie pathlib.Path für Dateipfade: Path('a') / 'b' verbindet Teile, Path.exists() testet, und read_text() sowie write_text() lesen und schreiben Dateien."}
+{"id": "c7e08dd139b1", "tip": "Fangen Sie spezifische Ausnahmen wie FileNotFoundError oder ValueError ab; ein nacktes except verbirgt echte Fehler und fängt auch KeyboardInterrupt ab."}
+{"id": "9cc7a621558a", "tip": "Die Ausgabe eines Python-Programms, das von systemd oder einer Pipe gestartet wurde, kann gepuffert sein und verzögert erscheinen; verwenden Sie python3 -u oder print(..., flush=True)."}
+{"id": "87cbb058c46d", "tip": "Verwenden Sie json.dumps(obj, ensure_ascii=False), um Nicht-ASCII-Zeichen in der Ausgabe lesbar zu halten, und json.loads zum Parsen von Text."}
+{"id": "e51c9a611f65", "tip": "Die Iterationsreihenfolge von Dictionaries folgt im modernen Python der Einfügereihenfolge, aber ändern Sie niemals ein Dictionary, während Sie darüber iterieren; iterieren Sie stattdessen über list(d)."}
+{"id": "27c992f5d3fa", "tip": "Verwenden Sie enumerate(items), wenn Sie einen Index benötigen, und zip(a, b), um zwei Listen gemeinsam zu durchlaufen; zip stoppt bei der kürzeren Liste."}
+{"id": "d3c7a0710a12", "tip": "Verwenden Sie eine List Comprehension [x*2 for x in items if x > 0] für einfache Transformationen und einen Generator-Ausdruck innerhalb von sum(), um das Erstellen einer Liste zu vermeiden."}
+{"id": "5f72e270d126", "tip": "Verwenden Sie collections.Counter zum Zählen von Elementen und collections.defaultdict(list) zum Gruppieren von Elementen, ohne zu prüfen, ob ein Schlüssel existiert."}
+{"id": "7ef65058b10b", "tip": "Vergleichen Sie Gleitkommazahlen mit math.isclose; 0.1 + 0.2 ist aufgrund der binären Darstellung nicht exakt 0.3."}
+{"id": "a03c3c903fef", "tip": "Die Division mit / gibt in Python 3 immer einen Float zurück und // gibt den Ganzzahlanteil zurück; verwenden Sie //, wenn Sie ein ganzzahliges Ergebnis benötigen."}
+{"id": "b805cc88b1f5", "tip": "Strings sind unveränderlich; das Erstellen eines langen Strings mit += in einer Schleife ist langsam, sammeln Sie daher die Teile in einer Liste und verwenden Sie ''.join(parts)."}
+{"id": "e301e5aa1afc", "tip": "Verwenden Sie str.strip(), split() und partition() für die Textverarbeitung; split() ohne Argumente trennt an jedem Leerzeichen und verwirft leere Teile."}
+{"id": "179fddbbfebf", "tip": "Verwenden Sie das re-Modul mit Raw-Strings, r'\\d+', damit Backslashes die Regular-Expression-Engine unverändert erreichen."}
+{"id": "8b4abca0d9b0", "tip": "Verwenden Sie datetime.now(timezone.utc) für zeitzonenbewusste Zeiten; datetime.utcnow() gibt ein naives Objekt zurück und ist veraltet."}
+{"id": "acd2eb09c50a", "tip": "Verwenden Sie time.monotonic(), um die verstrichene Zeit zu messen; time.time() kann springen, wenn die Systemzeit korrigiert wird, was auf einem Raspberry Pi ohne Batterie-Uhr häufig vorkommt."}
+{"id": "07b311194d75", "tip": "Verwenden Sie argparse für Befehlszeilenoptionen; es generiert Hilfetexte, meldet Fehler und ist Teil der Standardbibliothek."}
+{"id": "6c7d201d3174", "tip": "Lesen Sie Umgebungsvariablen mit os.environ.get('NAME', 'default'); os.environ['NAME'] löst einen KeyError aus, wenn die Variable fehlt."}
+{"id": "69afc09dbeb1", "tip": "Umgebungswerte sind immer Strings, konvertieren Sie sie daher mit int() oder vergleichen Sie sie mit 'true'; der String '0' ist in einem if-Test wahr."}
+{"id": "eb5018c4ff49", "tip": "Verwenden Sie threading.Thread(target=fn, daemon=True) für Hintergrundarbeiten, die das Programm nicht am Leben erhalten sollen, und join(), um auf einen normalen Thread zu warten."}
+{"id": "a6373fb7784c", "tip": "Aufgrund des Global Interpreter Lock beschleunigen Threads keinen CPU-intensiven Python-Code; verwenden Sie dafür Multiprocessing und Threads für das Warten auf Netzwerk oder Festplatte."}
+{"id": "7d4dedc6e3fd", "tip": "Verwenden Sie concurrent.futures.ThreadPoolExecutor, um viele Netzwerkanfragen parallel auszuführen und Ergebnisse mit map oder as_completed zu sammeln."}
+{"id": "147fddf6ef5e", "tip": "Schützen Sie gemeinsam genutzte Daten zwischen Threads mit threading.Lock und verwenden Sie queue.Queue, um Arbeit zwischen ihnen zu übergeben; Queue ist bereits threadsicher."}
+{"id": "cb6db9d555e8", "tip": "Ein mit signal.signal registrierter Signal-Handler kann nur im Haupt-Thread gesetzt werden; verwenden Sie ihn, um einen Dienst bei SIGTERM sauber herunterzufahren."}
+{"id": "849d99870d61", "tip": "Verwenden Sie requests mit einem Timeout, wie z. B. requests.get(url, timeout=10); ohne Timeout kann ein Aufruf ewig warten."}
+{"id": "27bc92bdafef", "tip": "Rufen Sie response.raise_for_status() nach einem requests-Aufruf auf, damit HTTP-Fehler wie 404 oder 500 eine Ausnahme auslösen, anstatt als Daten behandelt zu werden."}
+{"id": "b1b626f3d61d", "tip": "Die Standardbibliothek urllib.request benötigt keine Installation; setzen Sie einen User-Agent-Header, da einige Server den Standard-Header ablehnen."}
+{"id": "e156b5a55f76", "tip": "Verwenden Sie sqlite3 aus der Standardbibliothek für kleine lokale Datenbanken; nutzen Sie ?-Platzhalter anstelle von String-Formatierung, um SQL-Injection zu vermeiden."}
+{"id": "b5163fd05fd6", "tip": "SQLite-Verbindungen sollten geschlossen oder mit einem Kontext-Manager verwendet werden, der ein Commit durchführt; Änderungen gehen verloren, wenn Sie conn.commit() vergessen."}
+{"id": "7733e783e752", "tip": "Verwenden Sie dataclasses mit @dataclass für einfache Datensatztypen; sie generieren __init__ und __repr__ für Sie."}
+{"id": "ab1f120db297", "tip": "Verwenden Sie Typ-Hinweise und führen Sie einen Checker wie mypy nur aus, wenn es hilft; Hinweise werden bei der Programmausführung nicht erzwungen."}
+{"id": "0f5ad7490986", "tip": "Verwenden Sie pytest für Tests: Benennen Sie Dateien test_*.py und Funktionen test_*, und führen Sie dann pytest im Projektordner aus."}
+{"id": "4287921bb367", "tip": "Verwenden Sie python3 -m py_compile file.py, um Syntaxfehler zu finden, ohne das Programm auszuführen, und python3 -m pyflakes für ungenutzte Namen."}
+{"id": "fbfb74888b8d", "tip": "Verwenden Sie python3 -X dev oder python3 -W error, um Warnungen während des Testens in sichtbare Probleme umzuwandeln."}
+{"id": "80b5f3cc3851", "tip": "Verwenden Sie breakpoint(), um den Debugger an einer Zeile zu starten, und python3 -m pdb script.py, um von Anfang an zu debuggen."}
+{"id": "b19aa6375ad7", "tip": "Verwenden Sie traceback.print_exc() innerhalb eines except-Blocks, um den vollständigen Stack-Trace eines behandelten Fehlers zu protokollieren."}
+{"id": "0f4b6aaa2a4e", "tip": "Eine Funktion ohne return-Anweisung gibt None zurück, daher liefert die Verwendung des Ergebnisses von list.sort() oder list.append() None; diese Methoden ändern die Liste direkt."}
+{"id": "6d9596bcfb9a", "tip": "Verwenden Sie sorted(items, key=lambda x: x[1], reverse=True), um zu sortieren, ohne die ursprüngliche Liste zu ändern."}
+{"id": "bcf979c96ec6", "tip": "Kopieren Sie eine Liste mit list(items) oder items.copy(); eine einfache Zuweisung kopiert nur die Referenz, und verschachtelte Listen benötigen copy.deepcopy."}
+{"id": "c958bcae6f3d", "tip": "Verwenden Sie is None anstelle von == None für die None-Prüfung und verwenden Sie == zum Vergleichen von Werten, nicht is."}
+{"id": "c437153bbb4b", "tip": "Verwenden Sie try / finally oder einen Kontext-Manager, um Ressourcen wie Sockets, Dateien und GPIO-Pins freizugeben, selbst wenn ein Fehler auftritt."}
+{"id": "228c19289919", "tip": "Verwenden Sie contextlib.suppress(FileNotFoundError), um einen erwarteten Fehler auf saubere Weise zu ignorieren."}
+{"id": "ad8733439717", "tip": "Verwenden Sie itertools für gängige Schleifen: chain verbindet Sequenzen, islice nimmt einen Ausschnitt aus einem Iterator und product erstellt Kombinationen."}
+{"id": "d00a0a842ca0", "tip": "Generatoren mit yield erzeugen Elemente verzögert (lazily), sodass sie Dateien, die größer als der Arbeitsspeicher sind, Zeile für Zeile verarbeiten können."}
+{"id": "d72577236333", "tip": "Verwenden Sie functools.lru_cache bei einer reinen Funktion, um Ergebnisse wiederholter Aufrufe zwischenzuspeichern."}
+{"id": "36c46a10b67a", "tip": "Halten Sie Konfigurationen aus dem Code fern: Lesen Sie sie aus einer .env-Datei oder Umgebungsvariablen und committen Sie niemals Schlüssel oder Tokens."}
+{"id": "1ca098cfc156", "tip": "Verwenden Sie secrets.token_hex(16), um zufällige Tokens zu erstellen; das random-Modul ist nicht für Passwörter oder Schlüssel geeignet."}
+{"id": "e00532091069", "tip": "Verwenden Sie hmac.compare_digest, um Tokens oder Signaturen zu vergleichen; ein normaler Vergleich kann Informationen durch Timing-Unterschiede preisgeben."}
+{"id": "d4b52f714543", "tip": "Verwenden Sie hashlib.sha256(data).hexdigest() für Prüfsummen; md5 und sha1 sind für die Überprüfung von Dateiänderungen in Ordnung, aber nicht für die Sicherheit."}
+{"id": "9fc879fd634b", "tip": "Verwenden Sie struct.pack und struct.unpack, um Binärdaten wie Sensor-Frames mit festem Layout zu lesen und zu schreiben."}
+{"id": "b956ef5b0160", "tip": "Verwenden Sie bytes.hex() und bytes.fromhex(), um zwischen Binärdaten und lesbarem hexadezimalem Text zu konvertieren."}
+{"id": "e49dfd11bcba", "tip": "Verwenden Sie io.BytesIO oder io.StringIO, um Text oder Bytes im Speicher wie eine Datei zu behandeln, was bei Tests und für Bilder nützlich ist."}
+{"id": "43e2f0a2f3b2", "tip": "Verwenden Sie shutil.copy, shutil.move und shutil.rmtree für Dateioperationen in Python; shutil.which findet ein Programm im Pfad."}
+{"id": "b8792196aa56", "tip": "Verwenden Sie tempfile.TemporaryDirectory() für temporäre Ordner, die automatisch bereinigt werden."}
+{"id": "470310c972dd", "tip": "Verwenden Sie glob.glob('*.txt') oder Path.glob('**/*.txt'), um Dateien nach Mustern zu finden; die Reihenfolge der Ergebnisse ist nicht garantiert, also sortieren Sie sie."}
+{"id": "2457264c0458", "tip": "Verwenden Sie os.makedirs(path, exist_ok=True), um Ordner zu erstellen, ohne einen Fehler auszulösen, wenn sie bereits existieren."}
+{"id": "028147ae6a48", "tip": "os.getcwd() hängt davon ab, wo das Programm gestartet wurde, z. B. durch systemd; verwenden Sie Path(__file__).resolve().parent für Dateien, die neben dem Skript liegen."}
+{"id": "bb522b03bca9", "tip": "Verwenden Sie socket.create_connection((host, port), timeout=3), um zu prüfen, ob ein TCP-Port von Python aus erreichbar ist."}
+{"id": "f56e8b99af4b", "tip": "Verwenden Sie http.server für einen schnellen lokalen Dateiserver: python3 -m http.server 8000 bedient den aktuellen Ordner, ist aber nicht für die Produktion gedacht."}
+{"id": "f357b35861e1", "tip": "Verwenden Sie serial.Serial('/dev/ttyUSB0', 115200, timeout=1) von pyserial für serielle Geräte und setzen Sie immer ein Timeout, damit Lesezugriffe nicht ewig blockieren."}
+{"id": "595700312c1e", "tip": "Verwenden Sie gpiozero für einfache GPIO-Arbeiten auf einem Raspberry Pi, zum Beispiel LED(17).on(); es verbirgt Details zur Pin-Einrichtung und bereinigt beim Beenden."}
+{"id": "bf31c765877e", "tip": "Verwenden Sie time.sleep in Schleifen, die Hardware oder einen Netzwerkdienst abfragen; eine Schleife ohne Pause kann einen ganzen CPU-Kern auslasten."}
+{"id": "c7e744222e85", "tip": "Verwenden Sie Pillow für die Bildbearbeitung: Image.open(path), img.resize((w, h)) und img.save(path); installieren Sie es mit apt python3-pil oder pip install pillow."}
+{"id": "9c3950ed8896", "tip": "Verwenden Sie numpy für schnelle Array-Mathematik; eine Python-Schleife über Millionen von Zahlen ist viel langsamer als ein vektorisierter numpy-Ausdruck."}
+{"id": "b08caa8fe844", "tip": "Ein UnicodeDecodeError bedeutet, dass die Bytes in der gewählten Kodierung nicht gültig sind; versuchen Sie encoding='latin-1' oder errors='replace', um die Daten zu sehen."}
+{"id": "3e45cce18e00", "tip": "Ein KeyError benennt den fehlenden Schlüssel; verwenden Sie dict.get(key, default), wenn ein fehlender Schlüssel normal ist."}
+{"id": "df194b0357ed", "tip": "Ein RecursionError bedeutet, dass eine Funktion sich zu tief selbst aufruft; ersetzen Sie die Rekursion durch eine Schleife oder prüfen Sie die Abbruchbedingung."}
+{"id": "467645f2ec2d", "tip": "Verwenden Sie isinstance(x, (int, float)) zum Testen von Typen; type(x) == int schlägt bei Unterklassen fehl."}
+{"id": "4ffb085a3c7f", "tip": "Verwenden Sie set für schnelle Mitgliedschaftstests: x in a_set ist bei großen Sammlungen viel schneller als x in a_list."}
+{"id": "2ecce97d6a28", "tip": "Verwenden Sie str.format oder f-strings für Nachrichten und vermeiden Sie es, SQL- oder Shell-Befehle aus Benutzereingaben damit zu erstellen."}
+{"id": "066280587647", "tip": "Verwenden Sie python3 -c 'import module; print(module.__file__)', um zu sehen, woher ein importiertes Modul stammt, wenn die falsche Version geladen wird."}
+{"id": "6bba33f3c195", "tip": "Verwenden Sie pip list --outdated und pip show package, um Versionen zu prüfen, und pip freeze > requirements.txt, um die funktionierenden Versionen festzuhalten."}
+{"id": "902815fdf920", "tip": "Fixieren Sie Versionen in requirements.txt, zum Beispiel flask==3.0.0, damit ein späteres Release kein funktionierendes Setup beschädigt."}
+{"id": "988dd75bd2d1", "tip": "Führen Sie langlebige Python-Programme unter systemd oder einem Supervisor aus und lassen Sie sie bei Fehlern neu starten; eine unbehandelte Ausnahme beendet den Prozess."}
+{"id": "bb33301b22e0", "tip": "Verwenden Sie atexit.register(function), um Aufräumcode auszuführen, wenn der Interpreter normal beendet wird; dies läuft nicht, wenn der Prozess mit SIGKILL beendet wird."}
+{"id": "a4a78e2510b3", "tip": "Verwenden Sie logging.basicConfig(level=logging.DEBUG) beim Debuggen und ein höheres Level im Normalbetrieb; Nachrichten unter dem gewählten Level werden nicht angezeigt."}
+{"id": "2d38aad13c64", "tip": "Verwenden Sie python3 -m http.server --bind localhost, um einen schnellen Testserver auf die lokale Maschine zu beschränken, anstatt auf jedes Netzwerkinterface."}
+{"id": "74e429e906d6", "tip": "Eine minimale Flask-App benötigt app = Flask(__name__), eine Funktion mit @app.route('/') und app.run mit der host-Option auf alle Interfaces gesetzt, um von anderen Geräten erreichbar zu sein."}
+{"id": "0947527b3efc", "tip": "Standardmäßig hört Flask nur auf der Loopback-Adresse; übergeben Sie den Host-Wert für alle Interfaces an app.run, um es von anderen Computern im Netzwerk zu erreichen."}
+{"id": "83ea06735b37", "tip": "Führen Sie niemals den Flask-Debug-Modus auf einem netzwerkseitigen Server aus; der interaktive Debugger erlaubt das Ausführen von Code aus dem Browser."}
+{"id": "680383be4674", "tip": "Der eingebaute Flask-Server ist für die Entwicklung; für den echten Einsatz setzen Sie die App hinter gunicorn oder einen anderen Produktionsserver."}
+{"id": "5e58184478d6", "tip": "Flask findet Templates in einem Ordner namens templates und statische Dateien in einem Ordner namens static neben dem Anwendungsmodul."}
+{"id": "60a3d0451031", "tip": "TemplateNotFound bedeutet meist, dass der templates-Ordner falsch platziert oder geschrieben ist oder das Arbeitsverzeichnis vom Speicherort der App abweicht."}
+{"id": "284aa4e9ffc2", "tip": "Verwenden Sie render_template('page.html', value=x), um ein Jinja-Template zu füllen; Jinja maskiert HTML standardmäßig, markieren Sie Benutzereingaben also nicht als sicher."}
+{"id": "eb485cb441f2", "tip": "Verwenden Sie request.form für übermittelte Formularfelder, request.args für Abfrageparameter und request.get_json() für einen JSON-Body."}
+{"id": "f3f384b2b857", "tip": "Eine Route akzeptiert nur GET, es sei denn, Sie übergeben methods=['GET', 'POST']; ein 405 Method Not Allowed Fehler bedeutet, dass die Methode nicht gelistet ist."}
+{"id": "e869be17823f", "tip": "Geben Sie jsonify(data) oder ein einfaches dict aus einer View zurück, um JSON mit dem richtigen Content-Type zu senden."}
+{"id": "2ed3762bb3be", "tip": "Verwenden Sie redirect(url_for('endpoint')) nach der Verarbeitung eines POST, damit ein Neuladen der Seite das Formular nicht erneut sendet."}
+{"id": "056ee5c0d6d4", "tip": "Setzen Sie app.secret_key auf einen langen zufälligen Wert aus der Umgebung, bevor Sie session verwenden; Sessions werden damit signiert und Benutzer könnten sie fälschen, falls er leckt."}
+{"id": "cf473bece36a", "tip": "Verwenden Sie abort(404), um eine Fehlerseite zurückzugeben, und @app.errorhandler(404), um sie anzupassen."}
+{"id": "fb602967f8f1", "tip": "Verwenden Sie app.test_client(), um Routen zu testen, ohne einen Server zu starten."}
+{"id": "c147ad7873c8", "tip": "Verwenden Sie @app.before_request, um die Authentifizierung für jede Route zu prüfen; die Rückgabe einer Antwort stoppt die Anfrage."}
+{"id": "b9475e18c386", "tip": "Setzen Sie Cookies mit response.set_cookie(..., httponly=True, samesite='Strict') und fügen Sie secure=True hinzu, wenn die Seite über HTTPS bereitgestellt wird."}
+{"id": "326e7ea9e886", "tip": "Ein als Secure markiertes Cookie wird nicht gespeichert, wenn die Seite über einfaches HTTP geladen wurde; Login-Seiten, die eines über HTTP setzen, scheinen sich einzuloggen und springen dann zurück."}
+{"id": "d7cf57bcf784", "tip": "Begrenzen Sie Login-Versuche und vergleichen Sie Passwörter mit hmac.compare_digest; ein einfaches geteiltes Token benötigt ebenfalls Ratenbegrenzung."}
+{"id": "e665b54e3e68", "tip": "Verwenden Sie app.config['MAX_CONTENT_LENGTH'], um die Upload-Größe zu begrenzen; größere Anfragen erhalten einen 413-Fehler."}
+{"id": "1f3b65eb8ede", "tip": "Verwenden Sie werkzeug.utils.secure_filename auf hochgeladenen Dateinamen vor dem Speichern und verwenden Sie niemals den Namen des Clients als Pfad."}
+{"id": "861da83cacc6", "tip": "Verwenden Sie send_from_directory, um Downloads aus einem Ordner bereitzustellen; es blockiert Pfade, die diesen Ordner verlassen."}
+{"id": "0974c89c82e3", "tip": "Flask-Apps, die in mehreren Threads laufen, benötigen Locks um geteilte globale Daten; Variablen auf Modulebene werden von allen Anfragen geteilt."}
+{"id": "4626561b795c", "tip": "Verwenden Sie app.run(threaded=True), was der Standard ist, wenn lange Anfragen wie Streaming andere nicht blockieren sollen."}
+{"id": "a05f2d02c395", "tip": "Streamen Sie lange Antworten mit einem Generator und Response(generate(), mimetype='text/event-stream') für Server-Sent Events; deaktivieren Sie das Buffering in jedem Proxy davor."}
+{"id": "0111104fa2af", "tip": "Browser cachen statische Dateien; fügen Sie einen Versions-Query-String wie ?v=2 hinzu oder setzen Sie einen Cache-Control-Header, wenn eine geänderte Datei nicht angezeigt wird."}
+{"id": "46493e09e9ee", "tip": "Eine Seite, die über HTTPS lädt, darf keine Skripte oder APIs über einfaches HTTP anfordern; Browser blockieren dies als Mixed Content."}
+{"id": "4b45b919b96f", "tip": "Verwenden Sie flask --app file run --debug während der Entwicklung; es lädt bei Codeänderungen neu, während die Produktion ohne Debug laufen sollte."}
+{"id": "6cce84f25cee", "tip": "Verwenden Sie CORS-Header nur für die Ursprünge, die sie benötigen; das Erlauben aller Ursprünge mit Anmeldeinformationen ist ein häufiger Sicherheitsfehler."}
+{"id": "7b611d6ed127", "tip": "Verwenden Sie url_for('static', filename='x.css') anstelle von hartcodierten Pfaden, damit Links weiterhin funktionieren, wenn die App unter einem Präfix bereitgestellt wird."}
+{"id": "76fddddb64b5", "tip": "Verwenden Sie gunicorn mit -w 2 und einer bind-Option sowie module:app, um eine Flask-App bereitzustellen; auf einem kleinen Raspberry Pi reichen zwei Worker normalerweise aus."}
+{"id": "38b13189a6ca", "tip": "HTTP-Status 200 bedeutet Erfolg, 301 und 302 bedeuten Weiterleitungen, 400 eine fehlerhafte Anfrage, 401 nicht authentifiziert, 403 nicht erlaubt, 404 nicht gefunden und 500 ein Serverfehler."}
+{"id": "d6975312d217", "tip": "Ein 502 oder 504 von einem Proxy bedeutet, dass das Programm dahinter nicht rechtzeitig geantwortet hat oder nicht läuft; überprüfen Sie zuerst diesen Dienst."}
+{"id": "145ca17c219d", "tip": "Der HTTP-Header Content-Type teilt dem Browser mit, wie der Body zu lesen ist; ein falscher Typ wie text/plain für HTML zeigt den Quellcode anstelle der Seite."}
+{"id": "96ca00ad2d2b", "tip": "Verwenden Sie curl -v, um Anfrage- und Antwort-Header sowie den TLS-Handshake zu sehen, wenn eine Anfrage auf unklare Weise fehlschlägt."}
+{"id": "46229d62b243", "tip": "Ein Browser sendet eine Preflight-OPTIONS-Anfrage vor Cross-Origin-Aufrufen, die benutzerdefinierte Header oder andere als einfache Methoden verwenden."}
+{"id": "6aaa2ffc1740", "tip": "Ein Zertifikat ist nur für die exakten Namen gültig, die es auflistet; das Öffnen eines Servers über seine numerische Adresse zeigt eine Warnung, es sei denn, das Zertifikat listet diese Adresse auf."}
+{"id": "ce51fc3eb157", "tip": "Browser vertrauen nur Zertifikaten von Behörden in ihrem Speicher; ein selbstsigniertes Zertifikat verursacht immer eine Warnung, bis Sie es als vertrauenswürdig hinzufügen."}
+{"id": "75942a723492", "tip": "Lassen Sie einen Reverse-Proxy wie nginx oder caddy HTTPS vor einer kleinen App handhaben; die App selbst kann auf dem lokalen Rechner bei einfachem HTTP bleiben."}
+{"id": "27cc2208c6db", "tip": "Portnummern unter 1024 benötigen normalerweise Root-Rechte; führen Sie eine App auf 8080 oder höher aus oder geben Sie ihr die Berechtigung, niedrige Ports zu binden."}
+{"id": "01737d6b7018", "tip": "Der Host-Header wählt die Website auf Servern aus, die mehrere hosten; das Senden einer Anfrage an den falschen Namen gibt eine andere Website oder einen Fehler zurück."}
+{"id": "f5a1f418926d", "tip": "Cookies werden nur an den Host und Pfad gesendet, für den sie gesetzt wurden; ein Cookie, das auf einem Port eines Hosts gesetzt wurde, wird auch an andere Ports desselben Hosts gesendet, da Cookies Ports ignorieren."}
+{"id": "c9785bc9ce9b", "tip": "Große JSON-Antworten lassen sich gut komprimieren; aktivieren Sie gzip im Proxy für Textinhalte, um Bandbreite bei langsamen Verbindungen zu sparen."}
+{"id": "95371f5e1d21", "tip": "Ein Timeout und eine verweigerte Verbindung sind unterschiedliche Probleme: verweigert bedeutet, dass nichts auf diesem Port lauscht, Timeout bedeutet normalerweise eine Firewall oder eine falsche Adresse."}
+{"id": "96072d327597", "tip": "Verwenden Sie ETag- oder Last-Modified-Header und bedingte Anfragen, um das wiederholte Herunterladen unveränderter Daten zu vermeiden."}
+{"id": "61d0cafc2811", "tip": "URL-kodieren Sie Abfragewerte mit urllib.parse.quote oder urlencode; Zeichen wie &, Leerzeichen und Nicht-ASCII-Buchstaben unterbrechen unkodierte URLs."}
+{"id": "ac9de2e8da12", "tip": "Ein Webhook-Endpunkt muss schnell mit einem 2xx-Status antworten; erledigen Sie langsame Arbeit im Hintergrund und antworten Sie zuerst, sonst versucht es der Absender erneut."}
+{"id": "11264f63b2af", "tip": "Ratenbegrenzungen geben den Status 429 zurück, oft mit einem Retry-After-Header; warten Sie so lange und versuchen Sie es dann mit wachsenden Verzögerungen erneut, anstatt sofort neu zu versuchen."}
+{"id": "27fe0814826d", "tip": "Wiederholen Sie nur Anfragen, die sicher zu wiederholen sind, wie GET; das Wiederholen eines POST kann doppelte Bestellungen oder Datensätze erzeugen."}
+{"id": "2d2c4667dd6a", "tip": "Verwenden Sie ping -c 4 auf einem Hostnamen, um die Erreichbarkeit zu testen; wenn eine numerische Adresse funktioniert, aber der Name fehlschlägt, liegt das Problem bei DNS und nicht bei der Verbindung."}
+{"id": "cd3d872c62f0", "tip": "Verwenden Sie ip addr, um Schnittstellen und Adressen aufzulisten; der ältere ifconfig-Befehl ist auf neueren Systemen möglicherweise nicht installiert."}
+{"id": "1c8c64e43de5", "tip": "Verwenden Sie ip route, um das Standard-Gateway zu sehen; keine Standardroute bedeutet, dass kein Datenverkehr das lokale Netzwerk verlässt."}
+{"id": "ca4b498b6ac6", "tip": "Verwenden Sie ss -tlnp, um lauschende TCP-Ports und das Programm, das sie besitzt, aufzulisten; ein Dienst, der an die Loopback-Adresse gebunden ist, kann von anderen Maschinen nicht erreicht werden."}
+{"id": "3f3f7b6509e6", "tip": "Verwenden Sie curl -I, um nur die Antwort-Header einer Seite abzurufen, was ein schneller Weg ist, um Weiterleitungen und Statuscodes zu sehen."}
+{"id": "6691d378a7dd", "tip": "Verwenden Sie curl -L, um Weiterleitungen zu folgen, und curl -o file, um das Ergebnis zu speichern, anstatt es auszugeben."}
+{"id": "64fa4fb5bc69", "tip": "Verwenden Sie curl -sS -f in Skripten, damit Fehler angezeigt werden und ein fehlerhafter HTTP-Status einen Exit-Code ungleich Null ergibt."}
+{"id": "0f0b9515c937", "tip": "Verwenden Sie curl --max-time 10 in Skripten, damit ein hängender Server das Skript nicht für immer blockieren kann."}
+{"id": "ead33d10c7e5", "tip": "Verwenden Sie curl --retry 3, um vorübergehende Fehler automatisch erneut zu versuchen."}
+{"id": "a13b191357b2", "tip": "Verwenden Sie wget -c, um einen unterbrochenen Download einer großen Datei fortzusetzen."}
+{"id": "c29e52a88240", "tip": "Verwenden Sie nslookup oder dig, um DNS-Antworten zu überprüfen; vergleichen Sie dies mit einem öffentlichen Resolver, um festzustellen, ob Ihr lokaler Resolver falsch ist."}
+{"id": "3fb4b0427097", "tip": "Wenn ein Name langsam aufgelöst wird, prüfen Sie, ob IPv6-Lookups ein Timeout haben; viele kleine Geräte warten mehrere Sekunden, bevor sie auf IPv4 zurückgreifen."}
+{"id": "73bdafc76e07", "tip": "Verwenden Sie hostname -I, um die Adressen der Maschine in einer Zeile auszugeben."}
+{"id": "1d81d8d9efd1", "tip": "Statische Adressen auf dem aktuellen Raspberry Pi OS werden über NetworkManager mit nmcli festgelegt, nicht durch Bearbeiten von dhcpcd.conf wie bei älteren Releases."}
+{"id": "7b12b2d9a412", "tip": "Verwenden Sie nmcli device status, um zu sehen, welche Verbindungen aktiv sind, und nmcli connection show, um gespeicherte Profile aufzulisten."}
+{"id": "03e230904dfa", "tip": "Verwenden Sie nmcli device wifi list, um nach drahtlosen Netzwerken zu suchen, und nmcli device wifi connect mit dem Namen und einer Passwort-Option, um einem beizutreten."}
+{"id": "2bedab7539c5", "tip": "Wi-Fi-Energiesparmodus kann auf einem Raspberry Pi zu Verzögerungen und Verbindungsabbrüchen führen; prüfen Sie dies mit iw dev wlan0 get power_save und schalten Sie es aus, wenn die Verbindung instabil ist."}
+{"id": "a5edd5991a78", "tip": "Verwenden Sie rfkill list, um zu sehen, ob Wi-Fi oder Bluetooth per Software blockiert ist; rfkill unblock all hebt die Blockierung auf."}
+{"id": "3a1e44528b28", "tip": "Stellen Sie das Wi-Fi-Land mit raspi-config ein; ohne dies kann das Funkmodul beim ersten Booten deaktiviert bleiben."}

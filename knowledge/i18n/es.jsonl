@@ -1,0 +1,391 @@
+{"id": "43a2008d2bff", "tip": "Después de cerrar Chromium con pkill, el siguiente inicio muestra una burbuja de 'Restaurar páginas'; establezca exit_type en Normal y exited_cleanly en true en el archivo Preferences del perfil antes de iniciar."}
+{"id": "0d2d9d83d2f8", "tip": "pkill -f name también coincide con el shell que ejecuta el comando y lo termina con el código de salida -15; use pkill -x name o un patrón de corchetes como [c]hromium."}
+{"id": "510c6997283f", "tip": "Para rellenar formularios web, controlar la página a través de su DOM (una lista numerada de entradas con nombres y etiquetas) es mucho más fiable que hacer clic en píxeles de la pantalla."}
+{"id": "9dca82c483eb", "tip": "xdotool solo funciona en X11; en Raspberry Pi OS con Wayland, cambie la sesión a X11 con raspi-config antes de usar la automatización de ratón y teclado."}
+{"id": "70e4f7b617de", "tip": "En una unidad de systemd, un comentario # al final de una línea EnvironmentFile se convierte en parte del valor y puede bloquear el servicio; mantenga los comentarios en sus propias líneas."}
+{"id": "dfffd466ec87", "tip": "Ponga las variables de shell entre comillas como \"$var\"; un valor sin comillas que contenga espacios o caracteres comodín se divide en varios argumentos."}
+{"id": "48fa2cbde422", "tip": "Inicie los scripts de bash con set -euo pipefail para que un comando fallido, una variable no definida o un fallo dentro de una tubería detengan el script en lugar de ser ignorados."}
+{"id": "2e72d6c413fe", "tip": "Sin pipefail, el estado de salida de una tubería es el estado de su último comando, por lo que false canalizado a true cuenta como éxito."}
+{"id": "8d51a528f0bf", "tip": "Use mktemp para crear archivos o directorios temporales; los nombres fijos en la carpeta temporal son predecibles y pueden colisionar entre ejecuciones."}
+{"id": "eca42fb7823b", "tip": "Para mantener un comando ejecutándose después de cerrar el terminal, inícielo con nohup y redirija su salida, por ejemplo nohup cmd > out.log 2>&1 &."}
+{"id": "7bf86167059b", "tip": "pkill -f coincide con toda la línea de comandos, incluido el shell que ejecuta pkill, lo que puede terminar su propio comando; use pkill -x para un nombre de proceso exacto o un patrón de corchetes como [c]hromium."}
+{"id": "5bf927a929e0", "tip": "kill envía SIGTERM por defecto para que un programa pueda limpiarse; reserve kill -9 para procesos que lo ignoran, ya que impide la limpieza y puede dejar archivos de bloqueo."}
+{"id": "04936bfe266d", "tip": "Use timeout 30 cmd para detener un comando que pueda bloquearse; sale con el estado 124 cuando se alcanza el límite de tiempo."}
+{"id": "8828798860e0", "tip": "Redirija ambos flujos de salida con cmd > file 2>&1; el orden importa, porque 2>&1 > file envía la salida de error al terminal en lugar de al archivo."}
+{"id": "7e8cc395f890", "tip": "tee -a file añade la salida del comando a un registro mientras se muestra en pantalla; tee simple sobrescribe el archivo."}
+{"id": "2e4f5b9e2b7a", "tip": "Previsualice una eliminación masiva con find primero: find . -name '*.log' -mtime +7 -print enumera lo que se eliminaría antes de añadir -delete."}
+{"id": "6e476b03b128", "tip": "Combine find -print0 con xargs -0 para que los nombres de archivo que contienen espacios o saltos de línea se manejen correctamente."}
+{"id": "681e9447687c", "tip": "grep -r --include='*.py' pattern . restringe una búsqueda recursiva a un tipo de archivo, lo cual es mucho más rápido en árboles grandes."}
+{"id": "d2d4c0766bdc", "tip": "ss -tlnp enumera los puertos TCP en escucha con el proceso propietario; reemplaza a netstat, que a menudo no está instalado en sistemas actuales."}
+{"id": "ec2919347d14", "tip": "Cuando una escritura falla con No space left on device, verifique tanto df -h para espacio libre como df -i para inodos libres; cualquiera de los dos puede agotarse."}
+{"id": "727200723c55", "tip": "Escriba cd dir || exit 1 en los scripts; si cd falla y el script continúa, los comandos posteriores se ejecutarán en el directorio incorrecto."}
+{"id": "5debe514d8b0", "tip": "Un & al final solo pone en segundo plano un comando dentro de la sesión de shell actual; generalmente se detiene cuando la sesión termina a menos que se use nohup o setsid."}
+{"id": "833ce2b2c5d6", "tip": "Las variables exportadas en su shell no son visibles para un servicio de systemd; establézcalas en la unidad con Environment= o en un EnvironmentFile."}
+{"id": "14d86bf1286a", "tip": "sudo restablece la mayoría de las variables de entorno para el comando que ejecuta; pase los valores explícitamente, por ejemplo sudo VAR=value cmd, aunque la política de sudoers puede restringir esto."}
+{"id": "c34327639ad8", "tip": "Un heredoc cuyo delimitador está entre comillas evita que el shell expanda variables y sustituciones de comandos dentro del texto."}
+{"id": "7b30264b72a4", "tip": "Use printf en lugar de echo cuando el texto pueda comenzar con un guion o contener barras invertidas, porque echo se comporta de manera diferente entre shells."}
+{"id": "99f11f113496", "tip": "Los archivos creados con sudo pertenecen a root y es posible que su usuario normal no pueda editarlos más tarde; ls -l muestra el propietario."}
+{"id": "b439578218dc", "tip": "Un script necesita el bit de ejecución (chmod +x) y una primera línea como #!/usr/bin/env bash, de lo contrario es ejecutado por cualquier shell que lo haya iniciado."}
+{"id": "1a9ca0ef0faa", "tip": "Antes de un comando destructivo con un comodín, ejecute ls con el mismo patrón para ver exactamente qué archivos coinciden."}
+{"id": "478322f87398", "tip": "diff -u old new muestra exactamente qué cambió entre dos archivos, lo cual es una buena comprobación antes de sobrescribir uno con el otro."}
+{"id": "f1ec13448edd", "tip": "Use $(command) para la sustitución de comandos en lugar de comillas invertidas; se anida limpiamente y es más fácil de leer."}
+{"id": "dc10748a0694", "tip": "En bash, ${var:-default} da un valor predeterminado cuando var no está definido o está vacío, y ${var:?message} aborta con un mensaje cuando lo está."}
+{"id": "73763847f9ea", "tip": "Use ${var%suffix} y ${var#prefix} para eliminar texto de una variable sin llamar a sed o cut."}
+{"id": "82c883f417c2", "tip": "Los arrays en bash se escriben arr=(a b c) y se expanden con \"${arr[@]}\" entre comillas, lo que mantiene cada elemento como una palabra separada."}
+{"id": "02ca55c14700", "tip": "read -r evita tratar las barras invertidas como escapes al leer líneas, y while IFS= read -r line preserva los espacios iniciales."}
+{"id": "e5cd5306ef15", "tip": "Un bucle while read alimentado por una tubería se ejecuta en un subshell, por lo que las variables establecidas dentro se pierden después; aliméntelo con redirección (done < file) en su lugar."}
+{"id": "f2b4a6d35eb6", "tip": "El estado de salida del último comando está en $?, pero es sobrescrito por cada comando posterior, incluida una prueba; guárdelo en una variable si lo necesita dos veces."}
+{"id": "9f719ac361ba", "tip": "Use trap 'cleanup' EXIT en un script para eliminar archivos temporales tanto si el script termina normalmente como si termina con un error."}
+{"id": "1da02a13791c", "tip": "wait sin argumentos espera a todos los trabajos en segundo plano del shell actual, lo cual es la forma sencilla de ejecutar varias tareas en paralelo y luego continuar."}
+{"id": "e810cd2fdd2a", "tip": "Usa sort | uniq -c | sort -rn para contar con qué frecuencia ocurre cada línea y listar primero las más frecuentes; uniq solo fusiona duplicados adyacentes."}
+{"id": "6178e8c3dfd4", "tip": "Usa cut -d, -f2 para tomar una columna de texto simple separado por comas, y awk -F, cuando los campos necesiten aritmética o condiciones."}
+{"id": "20fda2d5f83d", "tip": "sed -i edita un archivo en el lugar; en macOS necesita un argumento después de -i, pero en Linux sed -i 's/a/b/' file funciona directamente."}
+{"id": "f7ed6df7a955", "tip": "Usa sed -n '10,20p' file para imprimir solo un rango de líneas, y head -n 20 file | tail -n 11 como equivalente."}
+{"id": "3d4b6fd0dde2", "tip": "Usa basename y dirname para dividir una ruta en nombre de archivo y carpeta sin expresiones regulares."}
+{"id": "755dca016f73", "tip": "Usa realpath para convertir una ruta relativa en una absoluta y para resolver enlaces simbólicos."}
+{"id": "e524d840ae2d", "tip": "Usa ln -s target linkname para crear un enlace simbólico; el destino se almacena tal como se escribe, por lo que un destino relativo es relativo a la carpeta del enlace."}
+{"id": "6fa49c44fe5d", "tip": "Usa stat -c '%U %a %s' file para imprimir el propietario, los permisos octales y el tamaño en una sola línea."}
+{"id": "677db4ea560e", "tip": "Usa du -sh * | sort -h para ver qué carpetas ocupan más espacio; sort -h entiende unidades como K, M y G."}
+{"id": "663787eec1a6", "tip": "Usa free -h para ver el uso de memoria; la columna available es más significativa que free porque el kernel usa la memoria libre para caché."}
+{"id": "f4db0cb782c3", "tip": "Usa top o htop para encontrar procesos que usan CPU; en top presiona 1 para ver cada núcleo por separado y M para ordenar por memoria."}
+{"id": "e66e8c55d1a0", "tip": "Usa ps aux | grep [n]ame para encontrar un proceso sin que coincida con el propio comando grep."}
+{"id": "33717e9fc058", "tip": "Usa pgrep -a name para listar procesos coincidentes con sus líneas de comando completas, y pgrep -c name para contarlos."}
+{"id": "9b6b435c557b", "tip": "Usa lsof -i :8080 para ver qué proceso ocupa un puerto; ss -tlnp es una alternativa más ligera que no necesita paquetes adicionales."}
+{"id": "57ecffefe3f9", "tip": "Usa watch -n 2 command para repetir un comando cada dos segundos y mostrar la salida cambiante."}
+{"id": "8f46333f3b58", "tip": "Usa date +%Y-%m-%d_%H-%M-%S para crear marcas de tiempo para nombres de archivos que se ordenen correctamente en los listados de directorios."}
+{"id": "ca287fc70aa7", "tip": "Usa cat -A file para revelar caracteres ocultos como tabulaciones, retornos de carro y espacios finales que rompen scripts y archivos de configuración."}
+{"id": "c764bec0fc94", "tip": "Los finales de línea de Windows (retorno de carro más salto de línea) rompen los scripts de shell con errores como bad interpreter; conviértelos con sed -i 's/\\r$//' file."}
+{"id": "f9a9f2681a90", "tip": "Usa xargs -n1 para ejecutar un comando una vez por cada elemento de entrada y xargs -P4 para ejecutar hasta cuatro a la vez."}
+{"id": "2470f5c4aed5", "tip": "Usa env -i cmd para ejecutar un comando con un entorno vacío, lo cual es útil para reproducir problemas causados por variables faltantes."}
+{"id": "8db1981f1dc3", "tip": "El comando alias solo afecta a los shells interactivos; los scripts no expanden alias, así que usa una función o el comando completo allí."}
+{"id": "a3294c69767d", "tip": "Usa type name para ver si una palabra es un alias, una función, un comando interno o un programa en el disco."}
+{"id": "5f4fff6aeb0d", "tip": "Un comando precedido por una asignación de variable, como LANG=C sort file, establece esa variable solo para ese comando."}
+{"id": "356f96b97fa9", "tip": "Usa códigos de salida deliberadamente: 0 significa éxito, y los valores de 1 a 255 significan fallo; 126 significa encontrado pero no ejecutable y 127 significa comando no encontrado."}
+{"id": "fdba05463c3d", "tip": "El código de salida -15 reportado por una herramienta significa que el proceso recibió SIGTERM; con pkill -f esto suele ser el comando matando a su propio shell."}
+{"id": "e2b84b563431", "tip": "La expansión de llaves como file_{a,b,c}.txt la realiza bash antes de que se ejecute el comando, por lo que funciona incluso para nombres que aún no existen."}
+{"id": "4a13b710b8a5", "tip": "Usa seq 1 10 o {1..10} para generar secuencias numéricas para bucles; la forma de llaves no puede contener variables."}
+{"id": "724d2c82cbf4", "tip": "Usa un bucle for sobre un glob (for f in *.txt) en lugar de analizar la salida de ls, que falla con nombres que contienen espacios."}
+{"id": "ca7764991ccb", "tip": "Si un glob no coincide con nada, bash pasa el patrón mismo al comando; usa shopt -s nullglob para obtener una lista vacía en su lugar."}
+{"id": "1b845f72b146", "tip": "Usa shopt -s globstar para permitir que ** coincida con archivos en carpetas anidadas en bash."}
+{"id": "36c0aab02c21", "tip": "Usa rsync -a --dry-run src/ dst/ para previsualizar una copia; una barra diagonal al final en el origen significa copiar el contenido, sin ella se copia la carpeta misma."}
+{"id": "30007a17f202", "tip": "Usa cp -a para copiar carpetas preservando permisos, marcas de tiempo y enlaces; cp simple no los mantiene todos."}
+{"id": "ef9e89b1524e", "tip": "Usa mv file file.bak antes de editar un archivo importante para poder restaurarlo; mv dentro de un mismo sistema de archivos es atómico."}
+{"id": "c6e68efabee9", "tip": "Usa tar -czf archive.tar.gz folder para crear un archivo comprimido y tar -tzf archive.tar.gz para listarlo sin extraerlo."}
+{"id": "c74eba498d28", "tip": "Usa tar -xzf archive.tar.gz -C target para extraer en una carpeta específica; la carpeta debe existir previamente."}
+{"id": "f5a47d92983c", "tip": "Usa zip -r y unzip -l para archivos zip; unzip -o sobrescribe archivos existentes sin preguntar."}
+{"id": "1802932a429a", "tip": "Usa gzip -k file para comprimir manteniendo el original, y zcat o zless para leer archivos comprimidos sin descomprimirlos."}
+{"id": "db03557212ab", "tip": "Usa md5sum o sha256sum para comparar archivos o verificar una descarga; sha256sum -c verifica una lista de sumas almacenadas."}
+{"id": "da2af9d85495", "tip": "Usa curl -fsSL para fallar ante errores HTTP y permanecer en silencio; sin -f, curl imprime la página de error del servidor y aun así termina con éxito."}
+{"id": "b7a85a5e6bcc", "tip": "Usa curl -I para ver solo los encabezados de respuesta y curl -o file para guardar una descarga; wget -c reanuda una descarga interrumpida."}
+{"id": "fcd2e1c71a14", "tip": "Usa jq para leer JSON en la línea de comandos, por ejemplo jq -r '.name' file imprime el campo sin comillas."}
+{"id": "8836b610c3df", "tip": "Usa column -t para alinear texto en columnas legibles y nl para numerar líneas."}
+{"id": "1ca76a452dd2", "tip": "Usa history | grep word para encontrar un comando antiguo, y presiona Ctrl+R en una terminal interactiva para buscar en el historial mientras escribes."}
+{"id": "90af3613fc3b", "tip": "Presiona Ctrl+C para interrumpir un comando en ejecución, Ctrl+Z para suspenderlo, y luego bg para continuarlo en segundo plano o fg para traerlo de vuelta."}
+{"id": "78ce90b6c173", "tip": "Usa screen o tmux para mantener viva una sesión de terminal cuando la conexión SSH se cae; reconéctate más tarde con screen -r o tmux attach."}
+{"id": "7d31f9343008", "tip": "Usa script -c cmd file para grabar la salida de un comando, incluyendo caracteres de control de terminal, para revisarla después."}
+{"id": "69e0d8914c6a", "tip": "Usa read -t 5 para dar un tiempo de espera a un prompt, y prueba el estado de salida porque es mayor a 128 cuando el tiempo expira."}
+{"id": "b290f887c40e", "tip": "Usa getopts o una sentencia case sobre $1 para analizar opciones en un script en lugar de contar argumentos posicionales a mano."}
+{"id": "b33df667efdb", "tip": "Usa \"$@\" entre comillas para pasar todos los argumentos sin cambios; $@ o $* sin comillas divide los argumentos que contienen espacios."}
+{"id": "e565942425f5", "tip": "La aritmética en bash usa $(( )), por ejemplo $((a + b)); el comando expr es más lento y necesita espacios y escapes."}
+{"id": "98865ddebaae", "tip": "Los números de punto flotante no son compatibles con la aritmética de bash; usa bc o awk para decimales."}
+{"id": "634cd4f80ac8", "tip": "Compara números con -eq, -lt y -gt dentro de [ ]; usar = o < los compara como texto, por lo que 10 se ordena antes que 9."}
+{"id": "06b0bbffac92", "tip": "Usa set -x para imprimir cada comando mientras se ejecuta, que es la forma más rápida de ver por qué un script se comporta inesperadamente; set +x lo desactiva."}
+{"id": "d1331b252844", "tip": "Usa bash -n script para verificar la sintaxis sin ejecutarlo, y shellcheck para errores comunes cuando esté instalado."}
+{"id": "32f51307d274", "tip": "Usa un bloqueo para evitar que dos copias de un script se ejecuten a la vez, por ejemplo flock -n lockfile cmd, que sale inmediatamente si el bloqueo está tomado."}
+{"id": "fbec31be3cca", "tip": "Usa disown o setsid cuando un proceso en segundo plano no deba recibir la señal de colgar (hangup) al cerrar la terminal."}
+{"id": "a029a1fd16b2", "tip": "Usa ulimit -n para ver el número máximo de archivos abiertos; los errores de demasiados archivos abiertos en servidores a menudo necesitan un límite mayor en el servicio o sesión."}
+{"id": "bea6a331c045", "tip": "Usa uname -a, cat /etc/os-release y hostnamectl para identificar el sistema operativo, kernel y arquitectura antes de buscar instrucciones."}
+{"id": "9aedf9cccd6c", "tip": "Usa uptime para ver el promedio de carga; una carga superior al número de núcleos de CPU significa que los procesos están esperando por CPU o disco."}
+{"id": "ddd1b4ff846a", "tip": "Usa which -a name para listar cada copia de un comando en el path, lo que explica por qué se ejecuta una versión anterior a la recién instalada."}
+{"id": "a3734ddd3da9", "tip": "La variable PATH se busca de izquierda a derecha, por lo que una copia en una carpeta anterior oculta a las posteriores; imprímela con echo $PATH."}
+{"id": "5c727d558279", "tip": "Después de editar un archivo leído por el shell al iniciar sesión, como .bashrc, ejecuta source ~/.bashrc o abre una nueva terminal para que el cambio se aplique."}
+{"id": "3cbaddd431b7", "tip": "Los permisos de archivo son tres dígitos octales para propietario, grupo y otros; 644 significa lectura y escritura para el propietario, solo lectura para los demás, y 755 añade ejecución."}
+{"id": "06b74332d88c", "tip": "Un directorio necesita el bit de ejecución para ser accedido o buscado; una carpeta con permiso de lectura pero sin ejecución lista nombres pero no puede abrirse."}
+{"id": "a9c033faffc7", "tip": "chmod u+x file añade ejecución solo para el propietario, mientras que chmod a+r file lo hace legible para todos."}
+{"id": "0fb5ca0ce89c", "tip": "Usa chown user:group file para cambiar el propietario; cambiar el propietario de un archivo a otro usuario normalmente requiere root."}
+{"id": "9c4852dbe387", "tip": "Permiso denegado en un script usualmente significa que falta el bit de ejecución; ls -l lo muestra y chmod +x lo añade."}
+{"id": "a15542e9a455", "tip": "Un archivo creado por un programa ejecutándose como root, como un servicio iniciado por systemd, puede ser ilegible para tu usuario normal hasta que su modo o propietario sea cambiado."}
+{"id": "e0c6c99f65ed", "tip": "El sticky bit en una carpeta compartida como el directorio temporal evita que los usuarios borren los archivos de otros; ls -ld lo muestra como una t al final."}
+{"id": "d11d7da13843", "tip": "umask controla los permisos predeterminados de archivos nuevos; con umask 022 los archivos nuevos son 644 y las carpetas nuevas son 755."}
+{"id": "98b186ecdf09", "tip": "Usa ls -ld folder para ver los permisos de la carpeta misma en lugar de su contenido."}
+{"id": "42c09b7800fb", "tip": "Los archivos ocultos comienzan con un punto y no se muestran con ls simple ni coinciden con el comodín *; usa ls -a o el patrón .[!.]* para incluirlos."}
+{"id": "ba239d7dc06c", "tip": "Usa mkdir -p a/b/c para crear carpetas anidadas en un solo paso; no se queja si ya existen."}
+{"id": "9e5e634333af", "tip": "Usa touch file para crear un archivo vacío o actualizar una fecha de modificación, y touch -d para establecer una fecha específica."}
+{"id": "d2b5658dd196", "tip": "Usa rm file para borrar un archivo y rmdir folder para borrar una carpeta vacía; ambos son permanentes porque no hay papelera en la línea de comandos."}
+{"id": "dc09c078c856", "tip": "Usa ls -lh para mostrar tamaños en formato legible para humanos y ls -lt para ordenar por los más recientes primero."}
+{"id": "fc17f82be777", "tip": "Usa find / -name pattern 2>/dev/null para buscar en todo el disco mientras ocultas los errores de permiso."}
+{"id": "87e9ac234105", "tip": "Usa find -type f -size +100M para localizar archivos grandes, y find -newer file para listar archivos modificados después de un archivo de referencia."}
+{"id": "654a114d7585", "tip": "Usa locate name para una búsqueda rápida de nombres de archivo; lee una base de datos que se actualiza con updatedb, por lo que los archivos nuevos podrían no aparecer aún."}
+{"id": "d0e49c20f521", "tip": "Usa head -n 20 file para el inicio y tail -n 20 file para el final de un archivo; tail -f sigue las líneas a medida que se añaden."}
+{"id": "cc7f087d85e9", "tip": "Usa less file para desplazarte por un archivo grande; presiona barra diagonal para buscar, n para la siguiente coincidencia y q para salir."}
+{"id": "164caed47c61", "tip": "Usa wc -l file para contar líneas, wc -w para palabras y wc -c para bytes."}
+{"id": "19e43d55c181", "tip": "Usa file name para identificar el tipo real de un archivo; la extensión puede ser incorrecta o faltar."}
+{"id": "3afd9e32c830", "tip": "Usa strings binary para leer texto imprimible dentro de un archivo binario, y xxd o hexdump -C para ver sus bytes sin procesar."}
+{"id": "8bda777b4ea9", "tip": "Usa grep -n para mostrar números de línea, grep -i para búsqueda insensible a mayúsculas y grep -v para invertir la coincidencia."}
+{"id": "d29226bb9908", "tip": "Usa grep -E para expresiones regulares extendidas y grep -F para buscar una cadena literal que contenga caracteres especiales."}
+{"id": "6d85b5dc4a73", "tip": "Usa grep -c para contar líneas coincidentes y grep -l para listar solo los nombres de los archivos que coinciden."}
+{"id": "34857d403b2f", "tip": "Usa grep -A 3 -B 3 para imprimir tres líneas de contexto después y antes de cada coincidencia."}
+{"id": "39e4a14b8f26", "tip": "Usa awk '{print $1}' para imprimir la primera columna separada por espacios en blanco, y awk '{s+=$1} END {print s}' para sumar una columna."}
+{"id": "52ee6b74fa24", "tip": "Usa sed 's/old/new/g' para reemplazar cada ocurrencia en cada línea; sin g solo cambia la primera coincidencia en una línea."}
+{"id": "224cc3dcd41a", "tip": "Cuando un patrón de sed contiene barras diagonales, usa otro delimitador como sed 's|/old/path|/new/path|' para evitar el escape."}
+{"id": "0f0d17e8c631", "tip": "Usa tr -d '\\r' para eliminar retornos de carro y tr a-z A-Z para cambiar el caso de las letras en un flujo."}
+{"id": "115e74e77cb1", "tip": "Usa sort -u para ordenar y eliminar duplicados en un solo paso, y sort -n para orden numérico."}
+{"id": "7e10d7b59739", "tip": "Usa comm -12 en dos archivos ordenados para listar las líneas que tienen en común, y diff para ver todas las diferencias."}
+{"id": "f800d5373d35", "tip": "Usa paste para unir archivos lado a lado y join para fusionar líneas que comparten un campo clave."}
+{"id": "962f97c1090e", "tip": "Usa split -l 1000 file prefix para cortar un archivo grande en piezas de 1000 líneas."}
+{"id": "3b67019017be", "tip": "Usa cat file1 file2 > both para unir archivos, y cat > file seguido de Ctrl+D para escribir texto en un archivo nuevo."}
+{"id": "771058ff7aa6", "tip": "Usa echo text >> file para añadir una línea y echo text > file para sobrescribir el archivo; la flecha simple destruye el contenido anterior."}
+{"id": "124e89cbb5e8", "tip": "Redirigir un archivo sobre sí mismo, como en sort file > file, lo vacía antes de que sort lo lea; escribe en un archivo temporal o usa sort -o file file."}
+{"id": "af5dbd12ec68", "tip": "Usa sort -o file file para ordenar un archivo en su lugar de forma segura, porque sort termina de leer antes de escribir."}
+{"id": "8f91128a9de2", "tip": "Usa truncate -s 0 file para vaciar un archivo sin borrarlo, lo que mantiene su propietario, modo y cualquier manejador abierto válido."}
+{"id": "2edf872e67de", "tip": "Un archivo borrado que un proceso mantiene abierto sigue usando espacio en disco hasta que ese proceso termina; lsof | grep deleted encuentra tales archivos."}
+{"id": "869a246d3fe0", "tip": "Usa readlink -f para imprimir a dónde apunta finalmente un enlace simbólico, y ls -l para ver el destino inmediato."}
+{"id": "33e74d6cf259", "tip": "Un enlace duro es otro nombre para los mismos datos de archivo y no puede cruzar sistemas de archivos; un enlace simbólico es un puntero que puede romperse si el destino se mueve."}
+{"id": "07d89d203cc5", "tip": "Usa mount o findmnt para ver qué sistemas de archivos están montados y dónde, y lsblk para listar discos y particiones."}
+{"id": "200e2350a247", "tip": "Una unidad USB que se monta como solo lectura a menudo tiene errores en el sistema de archivos; el kernel vuelve a montar como solo lectura tras errores, y dmesg muestra la causa."}
+{"id": "89f2980431c3", "tip": "Usa fsck solo en un sistema de archivos no montado; ejecutarlo en uno montado puede corromper los datos."}
+{"id": "bec3d8bbb1f8", "tip": "Usa df -h /path para ver el espacio libre en el sistema de archivos que contiene una carpeta dada."}
+{"id": "bd0cec6eeb89", "tip": "La carpeta /tmp a menudo se limpia al reiniciar y puede vivir en la memoria, así que no guardes allí archivos que deban sobrevivir a un reinicio."}
+{"id": "4bfd566f7044", "tip": "Usa ~ o $HOME para la carpeta de inicio en scripts; una ruta que comienza con ~ es expandida por el shell solo cuando la tilde no está entre comillas."}
+{"id": "c575d7fb7352", "tip": "Los archivos de configuración que tienen una extensión como .conf son texto plano, pero un espacio perdido, tabulación o salto de línea faltante al final aún pueden romper el análisis; verifica con cat -A."}
+{"id": "a99fa9996994", "tip": "Los archivos JSON no permiten comentarios ni comas finales; python3 -m json.tool file valida y formatea un archivo."}
+{"id": "6ac720910a93", "tip": "YAML usa espacios para la sangría y prohíbe las tabulaciones; un carácter de tabulación en un archivo YAML causa un error de análisis."}
+{"id": "b9646592e8ee", "tip": "Los campos CSV que contienen comas o saltos de línea deben estar envueltos en comillas dobles; usa una biblioteca CSV en lugar de dividir por comas."}
+{"id": "144ff7b5f57e", "tip": "Los archivos de texto deben leerse y escribirse explícitamente como UTF-8; confiar en la codificación predeterminada del sistema puede romper las letras acentuadas en otros sistemas."}
+{"id": "d67861cf3dd3", "tip": "Una marca de orden de bytes al principio de un archivo UTF-8 puede hacer que la primera línea o clave parezca incorrecta; ábralo con la codificación utf-8-sig en Python para eliminarla."}
+{"id": "eb5e2aeaa686", "tip": "Use iconv -f latin1 -t utf-8 para convertir un archivo de una codificación antigua a UTF-8."}
+{"id": "3e21fee1d36c", "tip": "Use ls | wc -l para contar entradas en una carpeta y find . -type f | wc -l para contar todos los archivos debajo de ella."}
+{"id": "b6225e3d4fb3", "tip": "Use du -sh --apparent-size para ver el tamaño lógico de los archivos, que difiere del uso del disco para archivos dispersos y archivos pequeños."}
+{"id": "614e8f521bb7", "tip": "Mantenga una copia de seguridad antes de cambiar un archivo de configuración, por ejemplo cp file file.bak, y restáurelo con cp file.bak file si algo se rompe."}
+{"id": "e7288988242d", "tip": "Use diff file.bak file para revisar un cambio de configuración, y patch para aplicar un diff guardado a otra copia."}
+{"id": "d012a454be93", "tip": "Use inotifywait -m folder del paquete inotify-tools para vigilar una carpeta en busca de cambios."}
+{"id": "9457257966c6", "tip": "Use logrotate o una comprobación de tamaño para evitar que los archivos de registro llenen el disco; un servicio que registra cada segundo puede llenar una tarjeta SD pequeña en días."}
+{"id": "2d43644e3325", "tip": "Las tarjetas SD se desgastan con escrituras constantes; mantenga los registros en memoria o reduzca las escrituras con una herramienta como log2ram si la tarjeta contiene datos importantes."}
+{"id": "c19816e9a5ec", "tip": "Use cat /proc/cpuinfo, /proc/meminfo y /proc/loadavg para leer información del sistema directamente desde el kernel."}
+{"id": "379f0477af40", "tip": "Use ls /dev/tty* y dmesg para encontrar el nombre de un dispositivo serie recién conectado; los adaptadores serie USB suelen aparecer como ttyUSB0 o ttyACM0."}
+{"id": "884399dcc371", "tip": "Un usuario debe estar en el grupo dialout para abrir puertos serie sin sudo; agréguelo con usermod -aG dialout user y vuelva a iniciar sesión."}
+{"id": "f451d5de63a1", "tip": "Los cambios de grupo realizados con usermod -aG solo surten efecto en nuevas sesiones de inicio de sesión; ejecute id para ver los grupos de la sesión actual."}
+{"id": "fcad198af6a4", "tip": "Use getent passwd user para buscar una cuenta de usuario e id user para ver su id numérico y grupos."}
+{"id": "a315088f6fbc", "tip": "Use stat file para ver los tiempos de acceso, modificación y cambio; el tiempo de cambio se actualiza cuando cambian los permisos o el propietario, no solo cuando cambia el contenido."}
+{"id": "8ff5c5e8b3c9", "tip": "Use ls -i para mostrar números de inodo; dos nombres con el mismo inodo son enlaces duros al mismo archivo."}
+{"id": "ce42650e4704", "tip": "Los espacios en los nombres de archivo deben estar entre comillas o escapados en el shell; considere evitar espacios en nombres que los scripts manejarán."}
+{"id": "08d7252e9264", "tip": "El sufijo de respaldo tilde y el sufijo .swp son dejados por los editores; un archivo .swp junto a una configuración significa que un editor falló o sigue abierto."}
+{"id": "09e1bb9121a2", "tip": "Use nano file para un editor de terminal simple; Ctrl+O guarda, Ctrl+X sale y Ctrl+W busca."}
+{"id": "b74d502bc845", "tip": "En vim presione i para insertar texto, Escape para salir del modo de inserción, :wq para guardar y salir, y :q! para salir sin guardar."}
+{"id": "030ca0aa095f", "tip": "Use sudoedit file en lugar de sudo nano file al editar archivos del sistema, para que el editor se ejecute como su usuario y solo el guardado se realice como root."}
+{"id": "682c3dc327e0", "tip": "Use install -m 644 src dst para copiar un archivo y establecer su modo en un solo paso, lo cual es útil en scripts de configuración."}
+{"id": "7ff41c723de8", "tip": "Escriba archivos de forma atómica guardando en un nombre temporal en la misma carpeta y luego renombrándolo; los lectores nunca ven un archivo escrito a medias."}
+{"id": "fc2a8306b51d", "tip": "Use ls -la --time-style=full-iso para ver tiempos de modificación exactos cuando compare cuál de dos archivos es más nuevo."}
+{"id": "4044c713826a", "tip": "Use cmp file1 file2 para comprobar si dos archivos son idénticos byte por byte; no imprime nada cuando coinciden."}
+{"id": "59b7cbb33795", "tip": "Use ls -d */ para listar solo directorios en la carpeta actual."}
+{"id": "83260a8060c6", "tip": "Use tree -L 2 para ver una estructura de carpetas con dos niveles de profundidad; si falta tree, find . -maxdepth 2 ofrece una vista similar."}
+{"id": "5a52aae4ad85", "tip": "git status muestra qué ha cambiado y está preparado, y git diff muestra cambios no preparados mientras que git diff --staged muestra lo que contendrá la próxima confirmación."}
+{"id": "aa0376528636", "tip": "Compruebe git status antes de cada confirmación y git diff --staged antes de confirmar para asegurarse de que solo se incluyan los cambios previstos."}
+{"id": "740f8899d5d7", "tip": "Establezca su identidad una vez con git config --global user.name y user.email; de lo contrario, las confirmaciones fallarán con un error preguntando quién es usted."}
+{"id": "eb5f163d2304", "tip": "Use git add -p para revisar y preparar cambios pieza por pieza, lo que evita confirmar restos de depuración."}
+{"id": "12d49add8839", "tip": "Use git restore file para descartar cambios no preparados en un archivo y git restore --staged file para des-prepararlo; ambos mantienen otros archivos intactos."}
+{"id": "ddf74a955a84", "tip": "Use git log --oneline --graph --decorate para un historial compacto, y git log -p file para ver cada cambio de un archivo."}
+{"id": "83e5adfdd469", "tip": "Use git show commit para ver qué cambió una confirmación y git blame file para ver quién cambió cada línea por última vez."}
+{"id": "299dfe6542e4", "tip": "Cree una rama con git switch -c name y regrese con git switch main; cambiar con cambios no confirmados puede fallar si entran en conflicto."}
+{"id": "5447f3fd0621", "tip": "Use git stash para dejar de lado el trabajo no confirmado, git stash list para verlo y git stash pop para recuperarlo."}
+{"id": "389dff9dd703", "tip": "Deshaga la última confirmación pero mantenga sus cambios con git reset --soft HEAD~1; git reset --hard HEAD~1 también descarta los cambios."}
+{"id": "b1f14a16ef55", "tip": "git reflog enumera dónde ha estado HEAD, por lo que una confirmación que parece perdida después de un reinicio o un mal rebase a menudo se puede recuperar desde allí."}
+{"id": "59d1641b58c5", "tip": "Usa git commit --amend para corregir el último mensaje de commit o añadir un archivo olvidado, pero evítalo después de que el commit haya sido enviado y compartido."}
+{"id": "a0161b3dc321", "tip": "Usa git revert commit para deshacer un commit creando uno nuevo; es seguro para el historial que otros ya tienen."}
+{"id": "8a33bc090f7d", "tip": "Un archivo .gitignore solo afecta a archivos no rastreados; un archivo que ya fue enviado permanece rastreado hasta que se elimine con git rm --cached file."}
+{"id": "c783fcef173b", "tip": "Pon secretos como claves y archivos .env en .gitignore antes del primer commit; eliminar un secreto después no lo borra del historial."}
+{"id": "fbf83c1289a6", "tip": "Si un secreto fue enviado, trátalo como filtrado y reemplázalo en el proveedor, porque borrar el archivo en un nuevo commit lo deja en el historial."}
+{"id": "44db632f786d", "tip": "Usa git clone --depth 1 url para un clon superficial que descarga solo la última instantánea, lo cual es mucho más rápido para repositorios grandes."}
+{"id": "884e9207b962", "tip": "Usa git pull --rebase para mantener un historial lineal cuando tienes commits locales y el remoto ha avanzado; resuelve conflictos y luego usa git rebase --continue."}
+{"id": "9f95cd0eca6b", "tip": "Usa git merge --abort o git rebase --abort para volver al estado anterior a una fusión o rebase que salió mal."}
+{"id": "535452aeefda", "tip": "git push es rechazado como non fast forward cuando el remoto tiene commits que te faltan; obtén e intégralos primero en lugar de forzar el push."}
+{"id": "07502b0a10fb", "tip": "Si realmente se necesita un push forzado, usa git push --force-with-lease, que se niega a sobrescribir commits que no has visto."}
+{"id": "05e1c965469b", "tip": "Usa git remote -v para ver dónde un repositorio envía y obtiene, y git remote set-url origin url para cambiarlo."}
+{"id": "fd51556daafe", "tip": "Usa git fetch para descargar nuevos commits sin cambiar tus archivos, luego compara con git log HEAD..origin/main."}
+{"id": "74351d92025c", "tip": "Usa git branch -d name para borrar una rama fusionada y git branch -D name para borrar una no fusionada; la letra mayúscula lo fuerza."}
+{"id": "78a9ee72e8f4", "tip": "Usa git tag v1.0 para marcar una versión y git push origin v1.0 para publicarla; las etiquetas no se envían con un push normal."}
+{"id": "5b47bf670d8b", "tip": "Usa git diff --stat para obtener un resumen corto de archivos cambiados y git diff --name-only para listar solo sus nombres."}
+{"id": "a4ae3872475b", "tip": "Usa git clean -n para previsualizar qué archivos no rastreados borraría git clean antes de ejecutar git clean -f."}
+{"id": "32262d69e1c8", "tip": "Usa git config --list --show-origin para ver qué archivo de configuración establece un valor cuando git se comporta de forma inesperada."}
+{"id": "86cd0c195fae", "tip": "Usa git log --since='2 days ago' --author=name para filtrar el historial por tiempo y autor."}
+{"id": "12d0982c20a7", "tip": "Usa git bisect para encontrar el commit que introdujo un error marcando commits como buenos o malos; git bisect run script puede automatizarlo."}
+{"id": "d7e5434e9beb", "tip": "Usa git cherry-pick commit para copiar un solo commit a la rama actual."}
+{"id": "1afc8b881a85", "tip": "La autenticación vía HTTPS ya no acepta contraseñas de cuenta en GitHub; usa un token de acceso personal o claves SSH cuando se te pidan credenciales."}
+{"id": "fb88d1cee205", "tip": "Usa un token de grano fino limitado a un repositorio y con los permisos mínimos; un token amplio filtrado expone todo lo que la cuenta puede acceder."}
+{"id": "bc0dda393d44", "tip": "Usa git config --global credential.helper store solo en máquinas de confianza, porque guarda el token en texto plano; un ayudante de caché lo mantiene en memoria por tiempo limitado."}
+{"id": "48fdc029743a", "tip": "Usa git rev-parse --short HEAD para obtener un id de commit corto para registros o cadenas de versión."}
+{"id": "0fbf6d23e3b9", "tip": "Usa git describe --tags --always para construir un nombre de versión legible a partir de la etiqueta más cercana o el id del commit."}
+{"id": "d947131fa635", "tip": "Los archivos binarios grandes hacen que los repositorios sean lentos; mantenlos fuera de git o usa Git LFS, y ten en cuenta que los archivos de más de 100 megabytes son rechazados por GitHub."}
+{"id": "27f7bf573ddc", "tip": "Envía los finales de línea de forma consistente; un archivo .gitattributes con text=auto reduce las diferencias ruidosas entre Windows y Linux."}
+{"id": "ec133848d8a2", "tip": "Un HEAD separado significa que revisaste un commit en lugar de una rama; crea una rama con git switch -c name antes de hacer commit, o los commits serán fáciles de perder."}
+{"id": "de8d248bd090", "tip": "Usa git commit -m con una línea de asunto clara y corta; un historial de mensajes como fix o update hace que la depuración posterior sea mucho más difícil."}
+{"id": "dfb5f0fe4af4", "tip": "Usa git worktree add path branch para tener una segunda carpeta de trabajo para otra rama sin clonar de nuevo."}
+{"id": "42ef04236925", "tip": "Usa git submodule update --init --recursive después de clonar un repositorio que contiene submódulos, o esas carpetas permanecerán vacías."}
+{"id": "4d29db8873eb", "tip": "Usa git grep pattern para buscar archivos rastreados rápidamente; ignora archivos no rastreados e ignorados."}
+{"id": "dd6b67f01f51", "tip": "Usa git shortlog -sn para contar commits por autor."}
+{"id": "e71b9f2fc957", "tip": "Configura git config pull.rebase true o merge una vez, de lo contrario las versiones recientes de git advierten sobre ramas divergentes al hacer pull."}
+{"id": "50371bdc48f3", "tip": "Usa git config core.fileMode false cuando los cambios en los permisos de archivo después de copiar un repositorio entre sistemas aparezcan como archivos modificados."}
+{"id": "2e03820a02b0", "tip": "Una carpeta de repositorio propiedad de un usuario diferente activa un error de propiedad dudosa; corrige el propietario o márcalo como seguro con git config --global --add safe.directory path."}
+{"id": "e32453d77b0c", "tip": "Ejecutar git como root en una carpeta propiedad de otro usuario, por ejemplo a través de sudo, puede crear archivos propiedad de root dentro de .git que luego rompen el uso normal."}
+{"id": "c7891fe8547d", "tip": "Usa git archive --format=zip HEAD -o out.zip para exportar una instantánea limpia sin la carpeta .git."}
+{"id": "e6117f80ca1e", "tip": "Usa git update-index --assume-unchanged solo como un truco temporal; para configuraciones locales, mantén un archivo separado no rastreado e ignóralo."}
+{"id": "8a449e3b77a7", "tip": "Antes de una reescritura arriesgada del historial, crea una rama de respaldo con git branch backup, para que puedas volver al estado anterior en cualquier momento."}
+{"id": "63d48b12163e", "tip": "Usa git checkout -- path o git restore path solo cuando estés seguro; descartar ediciones no confirmadas no se puede deshacer."}
+{"id": "adf30e37b95d", "tip": "Usa git ls-files para listar archivos rastreados y git ls-files --others --exclude-standard para listar archivos no rastreados que no están ignorados."}
+{"id": "f60c49a1cb82", "tip": "Usa git commit --allow-empty -m message para crear un commit sin cambios, por ejemplo para activar una compilación."}
+{"id": "be8bc1c82c07", "tip": "Usa git push -u origin branch la primera vez para vincular una rama local con la remota, de modo que después git push y git pull no necesiten argumentos."}
+{"id": "171b2cf4e486", "tip": "Un repositorio remoto vacío aún no tiene ramas; el primer push con git push -u origin main lo crea."}
+{"id": "c9a556e6e20b", "tip": "Los hooks en .git/hooks no son parte del repositorio; comparte las comprobaciones a través de una carpeta rastreada y git config core.hooksPath."}
+{"id": "8313e87d5721", "tip": "Usa python3 -m venv .venv y source .venv/bin/activate para mantener los paquetes del proyecto separados; instalar en el Python del sistema puede entrar en conflicto con los paquetes gestionados por el sistema operativo."}
+{"id": "ad51eead87b2", "tip": "En las versiones recientes de Debian y Raspberry Pi OS, pip rechaza las instalaciones a nivel de sistema con un error de externally-managed-environment; usa un entorno virtual, paquetes apt o pip --break-system-packages cuando aceptes el riesgo."}
+{"id": "58a4be629b28", "tip": "Ejecuta pip como python3 -m pip para que se instale en el mismo intérprete que ejecutará tu script."}
+{"id": "0d51042db09c", "tip": "ModuleNotFoundError generalmente significa que el paquete no está instalado para el intérprete que ejecuta el script; verifícalo con python3 -c 'import sys; print(sys.executable)'."}
+{"id": "8961cdcd8cb4", "tip": "Un script con el nombre de una biblioteca, como random.py o flask.py, oculta esa biblioteca y causa errores de importación confusos; cambia el nombre del archivo y elimina su carpeta __pycache__."}
+{"id": "4dbc984942b6", "tip": "Usa if __name__ == \"__main__\": para ejecutar código solo cuando el archivo se ejecuta directamente, no cuando se importa."}
+{"id": "c33a69c415a3", "tip": "Un argumento predeterminado mutable como def f(x=[]) se crea una vez y se comparte en cada llamada; usa None como valor predeterminado y crea la lista dentro de la función."}
+{"id": "d645cacfc6cd", "tip": "La sangría en Python debe ser consistente; mezclar tabulaciones y espacios causa TabError, así que configura el editor para usar cuatro espacios."}
+{"id": "382089d504f3", "tip": "Usa f-strings como f\"{name}: {value:.2f}\" para dar formato; la parte después de los dos puntos controla el formato de un número."}
+{"id": "4e58d1fecb09", "tip": "Usa with open(path, encoding='utf-8') as f: para que el archivo se cierre incluso cuando ocurre un error, y establece la codificación explícitamente."}
+{"id": "01d9eaf2770c", "tip": "Usa pathlib.Path para rutas de archivos: Path('a') / 'b' une partes, Path.exists() prueba la existencia, y read_text() y write_text() leen y escriben archivos."}
+{"id": "c7e08dd139b1", "tip": "Captura excepciones específicas como FileNotFoundError o ValueError; un except vacío oculta errores reales y también captura KeyboardInterrupt."}
+{"id": "9cc7a621558a", "tip": "La salida de un programa de Python iniciado por systemd o una tubería puede almacenarse en búfer y aparecer tarde; usa python3 -u o print(..., flush=True)."}
+{"id": "87cbb058c46d", "tip": "Usa json.dumps(obj, ensure_ascii=False) para mantener los caracteres no ASCII legibles en la salida, y json.loads para analizar texto."}
+{"id": "e51c9a611f65", "tip": "El orden de iteración de los diccionarios sigue el orden de inserción en el Python moderno, pero nunca modifiques un diccionario mientras iteras sobre él; itera sobre list(d) en su lugar."}
+{"id": "27c992f5d3fa", "tip": "Usa enumerate(items) cuando necesites un índice y zip(a, b) para recorrer dos listas juntas; zip se detiene en la lista más corta."}
+{"id": "d3c7a0710a12", "tip": "Usa una comprensión de lista [x*2 for x in items if x > 0] para transformaciones simples, y una expresión generadora dentro de sum() para evitar construir una lista."}
+{"id": "5f72e270d126", "tip": "Usa collections.Counter para contar elementos y collections.defaultdict(list) para agrupar elementos sin verificar si una clave existe."}
+{"id": "7ef65058b10b", "tip": "Compara números de punto flotante con math.isclose; 0.1 + 0.2 no es exactamente 0.3 debido a la representación binaria."}
+{"id": "a03c3c903fef", "tip": "La división con / siempre devuelve un float en Python 3 y // devuelve la parte entera; usa // cuando necesites un resultado entero."}
+{"id": "b805cc88b1f5", "tip": "Las cadenas son inmutables; construir una cadena larga con += en un bucle es lento, así que recolecta las partes en una lista y usa ''.join(parts)."}
+{"id": "e301e5aa1afc", "tip": "Usa str.strip(), split() y partition() para el procesamiento de texto; split() sin argumentos divide en cualquier espacio en blanco y elimina las partes vacías."}
+{"id": "179fddbbfebf", "tip": "Usa el módulo re con cadenas sin procesar (raw strings), r'\\d+', para que las barras invertidas lleguen al motor de expresiones regulares sin cambios."}
+{"id": "8b4abca0d9b0", "tip": "Usa datetime.now(timezone.utc) para tiempos conscientes de la zona horaria; datetime.utcnow() devuelve un objeto ingenuo y está obsoleto."}
+{"id": "acd2eb09c50a", "tip": "Usa time.monotonic() para medir el tiempo transcurrido; time.time() puede saltar cuando se corrige el reloj del sistema, lo cual sucede a menudo en una Raspberry Pi sin un reloj con batería."}
+{"id": "07b311194d75", "tip": "Usa argparse para opciones de línea de comandos; genera texto de ayuda e informa errores, y es parte de la biblioteca estándar."}
+{"id": "6c7d201d3174", "tip": "Lee variables de entorno con os.environ.get('NAME', 'default'); os.environ['NAME'] genera un KeyError cuando la variable falta."}
+{"id": "69afc09dbeb1", "tip": "Los valores de entorno siempre son cadenas, así que conviértelos con int() o compáralos con 'true'; la cadena '0' es verdadera en una prueba if."}
+{"id": "eb5018c4ff49", "tip": "Usa threading.Thread(target=fn, daemon=True) para trabajos en segundo plano que no deberían mantener vivo el programa, y join() para esperar a un hilo normal."}
+{"id": "a6373fb7784c", "tip": "Debido al bloqueo global del intérprete (GIL), los hilos no aceleran el código de Python intensivo en CPU; usa multiprocessing para eso y hilos para esperar en red o disco."}
+{"id": "7d4dedc6e3fd", "tip": "Usa concurrent.futures.ThreadPoolExecutor para ejecutar muchas solicitudes de red en paralelo y recopilar resultados con map o as_completed."}
+{"id": "147fddf6ef5e", "tip": "Protege los datos compartidos entre hilos con threading.Lock y usa queue.Queue para pasar trabajo entre ellos; Queue ya es seguro para hilos."}
+{"id": "cb6db9d555e8", "tip": "Un manejador de señales registrado con signal.signal solo puede configurarse en el hilo principal; úsalo para cerrar un servicio limpiamente ante SIGTERM."}
+{"id": "849d99870d61", "tip": "Usa requests con un timeout, como requests.get(url, timeout=10); sin un timeout, una llamada puede esperar para siempre."}
+{"id": "27bc92bdafef", "tip": "Llama a response.raise_for_status() después de una llamada de requests para que los errores HTTP como 404 o 500 lancen una excepción en lugar de ser tratados como datos."}
+{"id": "b1b626f3d61d", "tip": "La biblioteca estándar urllib.request no necesita instalación; establece una cabecera User-Agent, porque algunos servidores rechazan la predeterminada."}
+{"id": "e156b5a55f76", "tip": "Usa sqlite3 de la biblioteca estándar para bases de datos locales pequeñas; usa marcadores de posición ? en lugar de formateo de cadenas para evitar la inyección SQL."}
+{"id": "b5163fd05fd6", "tip": "Las conexiones SQLite deben cerrarse o usarse con un gestor de contexto que haga commit; los cambios se pierden si olvidas conn.commit()."}
+{"id": "7733e783e752", "tip": "Usa dataclasses con @dataclass para tipos de registro simples; generan __init__ y __repr__ por ti."}
+{"id": "ab1f120db297", "tip": "Usa sugerencias de tipo (typing hints) y ejecuta un verificador como mypy solo si ayuda; las sugerencias no se aplican cuando el programa se ejecuta."}
+{"id": "0f5ad7490986", "tip": "Usa pytest para pruebas: nombra los archivos test_*.py y las funciones test_*, luego ejecuta pytest en la carpeta del proyecto."}
+{"id": "4287921bb367", "tip": "Usa python3 -m py_compile file.py para encontrar errores de sintaxis sin ejecutar el programa, y python3 -m pyflakes para nombres no utilizados."}
+{"id": "fbfb74888b8d", "tip": "Usa python3 -X dev o python3 -W error para convertir advertencias en problemas visibles mientras pruebas."}
+{"id": "80b5f3cc3851", "tip": "Usa breakpoint() para iniciar el depurador en una línea, y python3 -m pdb script.py para depurar desde el inicio."}
+{"id": "b19aa6375ad7", "tip": "Usa traceback.print_exc() dentro de un bloque except para registrar el seguimiento de pila completo de un error manejado."}
+{"id": "0f4b6aaa2a4e", "tip": "Una función sin una sentencia return devuelve None, por lo que usar el resultado de list.sort() o list.append() da None; esos métodos cambian la lista en el lugar."}
+{"id": "6d9596bcfb9a", "tip": "Usa sorted(items, key=lambda x: x[1], reverse=True) para ordenar sin cambiar la lista original."}
+{"id": "bcf979c96ec6", "tip": "Copia una lista con list(items) o items.copy(); la asignación simple solo copia la referencia, y las listas anidadas necesitan copy.deepcopy."}
+{"id": "c958bcae6f3d", "tip": "Usa is None en lugar de == None para la comprobación de None, y usa == para comparar valores, no is."}
+{"id": "c437153bbb4b", "tip": "Usa try / finally o un gestor de contexto para liberar recursos como sockets, archivos y pines GPIO incluso cuando ocurre un error."}
+{"id": "228c19289919", "tip": "Usa contextlib.suppress(FileNotFoundError) para ignorar un error esperado de forma limpia."}
+{"id": "ad8733439717", "tip": "Usa itertools para bucles comunes: chain une secuencias, islice toma una porción de un iterador y product construye combinaciones."}
+{"id": "d00a0a842ca0", "tip": "Los generadores con yield producen elementos de forma perezosa, por lo que pueden procesar archivos más grandes que la memoria línea por línea."}
+{"id": "d72577236333", "tip": "Usa functools.lru_cache en una función pura para cachear resultados de llamadas repetidas."}
+{"id": "36c46a10b67a", "tip": "Mantén la configuración fuera del código: léela desde un archivo .env o variables de entorno, y nunca subas claves o tokens al repositorio."}
+{"id": "1ca098cfc156", "tip": "Usa secrets.token_hex(16) para crear tokens aleatorios; el módulo random no es adecuado para contraseñas o claves."}
+{"id": "e00532091069", "tip": "Usa hmac.compare_digest para comparar tokens o firmas; una comparación normal puede filtrar información a través del tiempo de ejecución."}
+{"id": "d4b52f714543", "tip": "Usa hashlib.sha256(data).hexdigest() para sumas de verificación; md5 y sha1 están bien para comprobar cambios en archivos pero no para seguridad."}
+{"id": "9fc879fd634b", "tip": "Usa struct.pack y struct.unpack para leer y escribir datos binarios como tramas de sensores con un diseño fijo."}
+{"id": "b956ef5b0160", "tip": "Usa bytes.hex() y bytes.fromhex() para convertir entre datos binarios y texto hexadecimal legible."}
+{"id": "e49dfd11bcba", "tip": "Usa io.BytesIO o io.StringIO para tratar texto o bytes en memoria como un archivo, lo cual es útil en pruebas y para imágenes."}
+{"id": "43e2f0a2f3b2", "tip": "Usa shutil.copy, shutil.move y shutil.rmtree para operaciones de archivos en Python; shutil.which encuentra un programa en el path."}
+{"id": "b8792196aa56", "tip": "Usa tempfile.TemporaryDirectory() para carpetas temporales que se limpian automáticamente."}
+{"id": "470310c972dd", "tip": "Usa glob.glob('*.txt') o Path.glob('**/*.txt') para encontrar archivos por patrón; el orden del resultado no está garantizado, así que ordénalo."}
+{"id": "2457264c0458", "tip": "Usa os.makedirs(path, exist_ok=True) para crear carpetas sin lanzar un error cuando ya existen."}
+{"id": "028147ae6a48", "tip": "os.getcwd() depende de dónde se inició el programa, por ejemplo por systemd; usa Path(__file__).resolve().parent para archivos que viven junto al script."}
+{"id": "bb522b03bca9", "tip": "Usa socket.create_connection((host, port), timeout=3) para comprobar si un puerto TCP es alcanzable desde Python."}
+{"id": "f56e8b99af4b", "tip": "Usa http.server para un servidor de archivos local rápido: python3 -m http.server 8000 sirve la carpeta actual, pero no está pensado para producción."}
+{"id": "f357b35861e1", "tip": "Usa serial.Serial('/dev/ttyUSB0', 115200, timeout=1) de pyserial para dispositivos seriales, y establece siempre un timeout para que las lecturas no se bloqueen para siempre."}
+{"id": "595700312c1e", "tip": "Usa gpiozero para trabajo simple con GPIO en una Raspberry Pi, por ejemplo LED(17).on(); oculta los detalles de configuración de pines y limpia al salir."}
+{"id": "bf31c765877e", "tip": "Usa time.sleep en bucles que consultan hardware o un servicio de red; un bucle sin pausa puede usar un núcleo de CPU completo."}
+{"id": "c7e744222e85", "tip": "Usa Pillow para trabajar con imágenes: Image.open(path), img.resize((w, h)) e img.save(path); instálalo con apt python3-pil o pip install pillow."}
+{"id": "9c3950ed8896", "tip": "Usa numpy para matemáticas de arrays rápidas; un bucle de Python sobre millones de números es mucho más lento que una expresión vectorizada de numpy."}
+{"id": "b08caa8fe844", "tip": "Un UnicodeDecodeError significa que los bytes no son válidos en la codificación elegida; prueba encoding='latin-1' o errors='replace' para ver los datos."}
+{"id": "3e45cce18e00", "tip": "Un KeyError nombra la clave faltante; usa dict.get(key, default) cuando una clave faltante sea normal."}
+{"id": "df194b0357ed", "tip": "Un RecursionError significa que una función se llama a sí misma demasiado profundamente; reemplaza la recursión con un bucle o verifica la condición de parada."}
+{"id": "467645f2ec2d", "tip": "Usa isinstance(x, (int, float)) para probar tipos; type(x) == int falla para subclases."}
+{"id": "4ffb085a3c7f", "tip": "Usa set para pruebas de pertenencia rápidas: x in a_set es mucho más rápido que x in a_list para colecciones grandes."}
+{"id": "2ecce97d6a28", "tip": "Usa str.format o f-strings para mensajes, y evita construir comandos SQL o de shell a partir de la entrada del usuario con ellos."}
+{"id": "066280587647", "tip": "Usa python3 -c 'import module; print(module.__file__)' para ver de dónde proviene un módulo importado cuando se carga la versión incorrecta."}
+{"id": "6bba33f3c195", "tip": "Usa pip list --outdated y pip show package para verificar versiones, y pip freeze > requirements.txt para registrar las versiones exactas que funcionan."}
+{"id": "902815fdf920", "tip": "Fija las versiones en requirements.txt, por ejemplo flask==3.0.0, para que una versión posterior no pueda romper una configuración que funciona."}
+{"id": "988dd75bd2d1", "tip": "Ejecuta programas de Python de larga duración bajo systemd o un supervisor y deja que se reinicien en caso de fallo; una excepción no controlada termina el proceso."}
+{"id": "bb33301b22e0", "tip": "Usa atexit.register(function) para ejecutar código de limpieza cuando el intérprete sale normalmente; no se ejecuta si el proceso es terminado con SIGKILL."}
+{"id": "a4a78e2510b3", "tip": "Usa logging.basicConfig(level=logging.DEBUG) mientras depuras y un nivel más alto en uso normal; los mensajes por debajo del nivel elegido no se muestran."}
+{"id": "2d38aad13c64", "tip": "Usa python3 -m http.server --bind localhost para limitar un servidor de prueba rápido a la máquina local en lugar de a cada interfaz de red."}
+{"id": "74e429e906d6", "tip": "Una aplicación Flask mínima necesita app = Flask(__name__), una función con @app.route('/') y app.run con la opción host configurada en todas las interfaces para ser accesible desde otros dispositivos."}
+{"id": "0947527b3efc", "tip": "Por defecto, Flask escucha solo en la dirección de loopback; pasa el valor de host de todas las interfaces a app.run para acceder desde otras computadoras en la red."}
+{"id": "83ea06735b37", "tip": "Nunca ejecutes el modo de depuración de Flask en un servidor expuesto a la red; el depurador interactivo permite ejecutar código desde el navegador."}
+{"id": "680383be4674", "tip": "El servidor integrado de Flask es para desarrollo; para uso real, coloca la aplicación detrás de gunicorn u otro servidor de producción."}
+{"id": "5e58184478d6", "tip": "Flask encuentra plantillas en una carpeta llamada templates y archivos estáticos en una carpeta llamada static junto al módulo de la aplicación."}
+{"id": "60a3d0451031", "tip": "TemplateNotFound generalmente significa que la carpeta de plantillas está mal ubicada o mal escrita, o que el directorio de trabajo difiere de la ubicación de la aplicación."}
+{"id": "284aa4e9ffc2", "tip": "Usa render_template('page.html', value=x) para completar una plantilla Jinja; Jinja escapa HTML por defecto, así que no marques la entrada del usuario como segura."}
+{"id": "eb485cb441f2", "tip": "Usa request.form para campos de formulario enviados, request.args para parámetros de consulta y request.get_json() para un cuerpo JSON."}
+{"id": "f3f384b2b857", "tip": "Una ruta acepta solo GET a menos que pases methods=['GET', 'POST']; un error 405 Method Not Allowed significa que el método no está listado."}
+{"id": "e869be17823f", "tip": "Devuelve jsonify(data) o un dict simple desde una vista para enviar JSON con el tipo de contenido correcto."}
+{"id": "2ed3762bb3be", "tip": "Usa redirect(url_for('endpoint')) después de manejar un POST para que una recarga de página no envíe el formulario nuevamente."}
+{"id": "056ee5c0d6d4", "tip": "Establece app.secret_key en un valor aleatorio largo desde el entorno antes de usar session; las sesiones se firman con él y los usuarios podrían falsificarlas si se filtra."}
+{"id": "cf473bece36a", "tip": "Usa abort(404) para devolver una página de error y @app.errorhandler(404) para personalizarla."}
+{"id": "fb602967f8f1", "tip": "Usa app.test_client() para probar rutas sin iniciar un servidor."}
+{"id": "c147ad7873c8", "tip": "Usa @app.before_request para verificar la autenticación en cada ruta; devolver una respuesta desde ahí detiene la solicitud."}
+{"id": "b9475e18c386", "tip": "Establece cookies con response.set_cookie(..., httponly=True, samesite='Strict'), y añade secure=True cuando el sitio se sirve a través de HTTPS."}
+{"id": "326e7ea9e886", "tip": "Una cookie marcada como Secure no se almacena cuando la página se cargó a través de HTTP plano; las páginas de inicio de sesión que establecen una en HTTP parecerán iniciar sesión y luego rebotarán."}
+{"id": "d7cf57bcf784", "tip": "Limita los intentos de inicio de sesión y compara contraseñas con hmac.compare_digest; un token compartido simple también necesita limitación de tasa."}
+{"id": "e665b54e3e68", "tip": "Usa app.config['MAX_CONTENT_LENGTH'] para limitar el tamaño de carga; las solicitudes más grandes obtienen un error 413."}
+{"id": "1f3b65eb8ede", "tip": "Usa werkzeug.utils.secure_filename en los nombres de archivos cargados antes de guardarlos, y nunca uses el nombre del cliente como ruta."}
+{"id": "861da83cacc6", "tip": "Usa send_from_directory para servir descargas desde una carpeta; bloquea rutas que salen de esa carpeta."}
+{"id": "0974c89c82e3", "tip": "Las aplicaciones Flask que se ejecutan en varios hilos necesitan bloqueos alrededor de los datos globales compartidos; las variables a nivel de módulo son compartidas por todas las solicitudes."}
+{"id": "4626561b795c", "tip": "Usa app.run(threaded=True), que es el valor predeterminado, si las solicitudes largas como el streaming no deben bloquear a otras."}
+{"id": "a05f2d02c395", "tip": "Transmite respuestas largas con un generador y Response(generate(), mimetype='text/event-stream') para eventos enviados por el servidor; deshabilita el almacenamiento en búfer en cualquier proxy frontal."}
+{"id": "0111104fa2af", "tip": "Los navegadores almacenan en caché los archivos estáticos; añade una cadena de consulta de versión como ?v=2 o establece un encabezado de control de caché cuando un archivo cambiado no aparece."}
+{"id": "46493e09e9ee", "tip": "Una página que se carga a través de HTTPS no debe solicitar scripts o APIs a través de HTTP plano; los navegadores bloquean esto como contenido mixto."}
+{"id": "4b45b919b96f", "tip": "Usa flask --app file run --debug durante el desarrollo; se recarga ante cambios de código, mientras que la producción debe ejecutarse sin depuración."}
+{"id": "6cce84f25cee", "tip": "Usa cabeceras CORS solo para los orígenes que las necesiten; permitir cualquier origen con credenciales es un error de seguridad común."}
+{"id": "7b611d6ed127", "tip": "Usa url_for('static', filename='x.css') en lugar de rutas codificadas para que los enlaces sigan funcionando cuando la aplicación se monta bajo un prefijo."}
+{"id": "76fddddb64b5", "tip": "Usa gunicorn con -w 2 y una opción bind más module:app para servir una aplicación Flask; en una Raspberry Pi pequeña, dos workers suelen ser suficientes."}
+{"id": "38b13189a6ca", "tip": "El estado HTTP 200 significa éxito, 301 y 302 significan redirecciones, 400 una solicitud incorrecta, 401 no autenticado, 403 no permitido, 404 no encontrado y 500 un error del servidor."}
+{"id": "d6975312d217", "tip": "Un 502 o 504 de un proxy significa que el programa detrás de él no respondió a tiempo o no se está ejecutando; verifica ese servicio primero."}
+{"id": "145ca17c219d", "tip": "La cabecera HTTP Content-Type le dice al navegador cómo leer el cuerpo; un tipo incorrecto como text/plain para HTML muestra el código fuente en lugar de la página."}
+{"id": "96ca00ad2d2b", "tip": "Usa curl -v para ver las cabeceras de solicitud y respuesta y el handshake TLS cuando una solicitud falla de forma poco clara."}
+{"id": "46229d62b243", "tip": "Un navegador envía una solicitud OPTIONS de preflight antes de llamadas de origen cruzado que usan cabeceras personalizadas o métodos distintos a los simples."}
+{"id": "6aaa2ffc1740", "tip": "Un certificado solo es válido para los nombres exactos que enumera; abrir un servidor por su dirección numérica muestra una advertencia a menos que el certificado enumere esa dirección."}
+{"id": "ce51fc3eb157", "tip": "Los navegadores confían en certificados solo de autoridades en su almacén; un certificado autofirmado siempre causa una advertencia hasta que lo añades como confiable."}
+{"id": "75942a723492", "tip": "Deja que un proxy inverso como nginx o caddy maneje HTTPS frente a una aplicación pequeña; la aplicación en sí puede permanecer en HTTP plano en la máquina local."}
+{"id": "27cc2208c6db", "tip": "Los números de puerto inferiores a 1024 normalmente necesitan root; ejecuta una aplicación en 8080 o superior, o dale la capacidad de enlazar puertos bajos."}
+{"id": "01737d6b7018", "tip": "La cabecera Host selecciona el sitio en servidores que alojan varios; enviar una solicitud al nombre incorrecto devuelve otro sitio o un error."}
+{"id": "f5a1f418926d", "tip": "Las cookies se envían solo al host y la ruta para los que fueron configuradas; una cookie configurada en un puerto de un host también se envía a otros puertos del mismo host, porque las cookies ignoran los puertos."}
+{"id": "c9785bc9ce9b", "tip": "Las respuestas JSON grandes se comprimen bien; habilita gzip en el proxy para contenido de texto para ahorrar ancho de banda en enlaces lentos."}
+{"id": "95371f5e1d21", "tip": "Un tiempo de espera y una conexión rechazada son problemas diferentes: rechazada significa que nada escucha en ese puerto, tiempo de espera suele significar un firewall o una dirección incorrecta."}
+{"id": "96072d327597", "tip": "Usa cabeceras ETag o Last-Modified y solicitudes condicionales para evitar descargar datos sin cambios repetidamente."}
+{"id": "61d0cafc2811", "tip": "Codifica los valores de consulta de URL con urllib.parse.quote o urlencode; caracteres como &, espacios y letras no ASCII rompen las URLs no codificadas."}
+{"id": "ac9de2e8da12", "tip": "Un endpoint de webhook debe responder rápidamente con un estado 2xx; realiza el trabajo lento en segundo plano y responde primero, o el remitente volverá a intentar."}
+{"id": "11264f63b2af", "tip": "Los límites de tasa devuelven el estado 429, a menudo con una cabecera Retry-After; espera ese tiempo y luego reintenta con retrasos crecientes en lugar de reintentar al instante."}
+{"id": "27fe0814826d", "tip": "Reintenta solo las solicitudes que son seguras de repetir, como GET; repetir un POST puede crear pedidos o registros duplicados."}
+{"id": "2d2c4667dd6a", "tip": "Usa ping -c 4 en un nombre de host para probar la accesibilidad; si una dirección numérica funciona pero el nombre falla, el problema es DNS y no el enlace."}
+{"id": "cd3d872c62f0", "tip": "Usa ip addr para listar interfaces y direcciones; el comando antiguo ifconfig puede no estar instalado en sistemas recientes."}
+{"id": "1c8c64e43de5", "tip": "Usa ip route para ver la puerta de enlace predeterminada; sin una ruta predeterminada, ningún tráfico sale de la red local."}
+{"id": "ca4b498b6ac6", "tip": "Usa ss -tlnp para listar puertos TCP en escucha y el programa que posee cada uno; un servicio vinculado a la dirección de loopback no puede ser alcanzado desde otras máquinas."}
+{"id": "3f3f7b6509e6", "tip": "Usa curl -I para obtener solo las cabeceras de respuesta de una página, lo cual es una forma rápida de ver redirecciones y códigos de estado."}
+{"id": "6691d378a7dd", "tip": "Usa curl -L para seguir redirecciones y curl -o file para guardar el resultado en lugar de imprimirlo."}
+{"id": "64fa4fb5bc69", "tip": "Usa curl -sS -f en scripts para que se muestren los errores y un estado HTTP fallido dé un código de salida distinto de cero."}
+{"id": "0f0b9515c937", "tip": "Usa curl --max-time 10 en scripts para que un servidor colgado no pueda bloquear el script para siempre."}
+{"id": "ead33d10c7e5", "tip": "Usa curl --retry 3 para reintentar fallos transitorios automáticamente."}
+{"id": "a13b191357b2", "tip": "Usa wget -c para reanudar una descarga interrumpida de un archivo grande."}
+{"id": "c29e52a88240", "tip": "Usa nslookup o dig para verificar respuestas DNS; compara con un resolvedor público para saber si tu resolvedor local es incorrecto."}
+{"id": "3fb4b0427097", "tip": "Si un nombre se resuelve lentamente, verifica si las búsquedas IPv6 agotan el tiempo de espera; muchos dispositivos pequeños esperan varios segundos antes de volver a IPv4."}
+{"id": "73bdafc76e07", "tip": "Usa hostname -I para imprimir las direcciones de la máquina en una línea."}
+{"id": "1d81d8d9efd1", "tip": "Las direcciones estáticas en el SO actual de Raspberry Pi se configuran a través de NetworkManager con nmcli, no editando dhcpcd.conf como en versiones anteriores."}
+{"id": "7b12b2d9a412", "tip": "Usa nmcli device status para ver qué conexiones están activas y nmcli connection show para listar perfiles guardados."}
+{"id": "03e230904dfa", "tip": "Usa nmcli device wifi list para buscar redes inalámbricas y nmcli device wifi connect con el nombre y una opción de contraseña para unirse a una."}
+{"id": "2bedab7539c5", "tip": "El ahorro de energía de Wi-Fi puede causar retrasos y conexiones caídas en una Raspberry Pi; verifícalo con iw dev wlan0 get power_save y desactívalo si el enlace es inestable."}
+{"id": "a5edd5991a78", "tip": "Usa rfkill list para ver si el Wi-Fi o Bluetooth está bloqueado por software; rfkill unblock all levanta el bloqueo."}
+{"id": "3a1e44528b28", "tip": "Configura el país de Wi-Fi con raspi-config; sin esto, la radio inalámbrica puede permanecer deshabilitada en el primer arranque."}
