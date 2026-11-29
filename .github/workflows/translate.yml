@@ -31,5 +31,6 @@ jobs:
         run: |
           git config user.name "ajan-ortak-bot"
           git config user.email "ajan-ortak-bot@users.noreply.github.com"
-          git add knowledge/i18n
+          python scripts/make_version.py
+          git add knowledge/i18n knowledge/version.json
           git diff --cached --quiet || (git commit -m "Translate tips" && git pull --rebase && git push)

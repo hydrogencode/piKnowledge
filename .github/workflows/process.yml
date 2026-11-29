@@ -27,5 +27,6 @@ jobs:
         run: |
           git config user.name "ajan-ortak-bot"
           git config user.email "ajan-ortak-bot@users.noreply.github.com"
+          python scripts/make_version.py
           git add registry knowledge
           git diff --cached --quiet || (git commit -m "process submission" && git push)

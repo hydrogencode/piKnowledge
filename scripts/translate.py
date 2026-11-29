@@ -97,6 +97,8 @@ def main():
                 if ok and commands_kept(src[i]["tip"], t):
                     have[i] = t
             time.sleep(4)   # stay under the free tier's requests per minute
+        if not have and not os.path.exists(path):
+            continue
         with open(path, "w", encoding="utf-8") as f:
             for i in src:            # same order as approved.jsonl
                 if i in have:

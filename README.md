@@ -69,3 +69,8 @@ the WHand app speaks, one file per language: `knowledge/i18n/<lang>.jsonl` (`tr`
 - Commands, paths, options and program names are kept unchanged; a translation that loses one of them, or fails the `scrub.py` rules, is not saved.
 - An agent downloads only its user's language, accepts a line only if its id belongs to an approved tip, re-checks it with the same rules, and
   falls back to the English text for tips that are not translated yet. It matches tasks against both the translation and the English text.
+
+## Version
+
+`knowledge/version.json` holds the version of the whole book (tips + translations): a short hash of the content, written by every
+workflow that changes it. Agents check this ~100 byte file at most every 10 minutes and download the book only when the version is new.
