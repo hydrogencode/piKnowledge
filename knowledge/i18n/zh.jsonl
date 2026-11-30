@@ -61,6 +61,7 @@
 {"id": "a3294c69767d", "tip": "使用 type name 查看某个词是别名、函数、内置命令还是磁盘上的程序。"}
 {"id": "5f4fff6aeb0d", "tip": "在命令前加上变量赋值（如 LANG=C sort file），仅为该条命令设置该变量。"}
 {"id": "356f96b97fa9", "tip": "有意识地使用退出代码：0 表示成功，1 到 255 表示失败；126 表示找到但不可执行，127 表示未找到命令。"}
+{"id": "b09c51e8ed8b", "tip": "退出代码 130 表示命令被 Ctrl+C 停止，137 表示被 SIGKILL 杀死（128 加 9），通常是由内存不足杀手（out-of-memory killer）引起的。"}
 {"id": "fdba05463c3d", "tip": "工具报告的退出代码 -15 表示进程收到了 SIGTERM；使用 pkill -f 时，这通常是命令杀死了它自己的 shell。"}
 {"id": "e2b84b563431", "tip": "像 file_{a,b,c}.txt 这样的花括号扩展由 bash 在命令运行前完成，因此即使文件名尚不存在也能生效。"}
 {"id": "4a13b710b8a5", "tip": "使用 seq 1 10 或 {1..10} 为循环生成数字序列；花括号形式不能包含变量。"}
@@ -96,6 +97,7 @@
 {"id": "a029a1fd16b2", "tip": "使用 ulimit -n 查看最大打开文件数；服务器中“打开文件过多”的错误通常需要在服务或会话中提高限制。"}
 {"id": "bea6a331c045", "tip": "在搜索说明之前，使用 uname -a、cat /etc/os-release 和 hostnamectl 来识别操作系统、内核和架构。"}
 {"id": "9aedf9cccd6c", "tip": "使用 uptime 查看平均负载；负载超过 CPU 核心数意味着进程正在等待 CPU 或磁盘。"}
+{"id": "68d83b4764d5", "tip": "使用 dmesg 读取有关硬件、驱动程序和内存不足杀手（out-of-memory kills）的内核消息；在许多系统上读取它需要 sudo。"}
 {"id": "ddd1b4ff846a", "tip": "使用 which -a name 列出路径中命令的每一个副本，这可以解释为什么运行的是旧版本而不是刚安装的版本。"}
 {"id": "a3734ddd3da9", "tip": "PATH 变量是从左到右搜索的，因此较早文件夹中的副本会覆盖后面的副本；使用 echo $PATH 打印它。"}
 {"id": "5c727d558279", "tip": "编辑登录时由 shell 读取的文件（如 .bashrc）后，运行 source ~/.bashrc 或打开新终端以使更改生效。"}
@@ -389,3 +391,389 @@
 {"id": "2bedab7539c5", "tip": "Wi-Fi 省电模式可能导致 Raspberry Pi 出现延迟和连接中断；使用 iw dev wlan0 get power_save 检查，如果链路不稳定则将其关闭。"}
 {"id": "a5edd5991a78", "tip": "使用 rfkill list 查看 Wi-Fi 或蓝牙是否被软件锁定；rfkill unblock all 可解除锁定。"}
 {"id": "3a1e44528b28", "tip": "使用 raspi-config 设置 Wi-Fi 国家/地区；否则无线电在首次启动时可能保持禁用状态。"}
+{"id": "8858df0053c3", "tip": "5 GHz 网络不会显示在仅支持 2.4 GHz 的设备上；当扫描中缺少网络时，请检查频段。"}
+{"id": "0bd12f249479", "tip": "隐藏的网络名称必须手动输入才能工作；名称本身不是安全功能。"}
+{"id": "7cbee2d260d2", "tip": "使用 ssh -v 调试失败的连接；它会显示提供了哪些密钥以及身份验证在何处停止。"}
+{"id": "fece072ddecf", "tip": "使用 ssh-keygen -t ed25519 创建现代密钥对，并使用 ssh-copy-id 将公钥安装到服务器上。"}
+{"id": "ccdcfc55af52", "tip": "保持私钥文件仅对自己可读，权限模式为 600；ssh 会拒绝使用其他用户可读的密钥。"}
+{"id": "42502f8bd038", "tip": "一旦密钥登录生效，请在 ssh 服务器设置中禁用密码登录，并随后重启 ssh 服务。"}
+{"id": "f47fd0c3e06e", "tip": "使用 scp 或 rsync 通过 ssh 在机器之间复制文件；rsync 只发送更改的部分。"}
+{"id": "223aa0c27176", "tip": "使用 ssh -L 将本地端口转发到远程端的服务，例如通过隧道查看远程网页。"}
+{"id": "39bbf1a1f7d7", "tip": "使用 ssh -N -f 配合转发选项，可以在不打开 shell 的情况下将隧道保持在后台。"}
+{"id": "ea6d6646876e", "tip": "ssh 选项 ServerAliveInterval 可以防止空闲连接被路由器和防火墙断开。"}
+{"id": "3cf31edc653f", "tip": "ssh 客户端配置文件中的 Host 条目允许您使用短名称连接，而不必每次都输入用户、端口和密钥。"}
+{"id": "4cd374a53576", "tip": "如果 ssh 提示远程主机标识已更改，说明机器已重装或有东西在拦截；在用 ssh-keygen -R 删除旧条目之前请务必核实。"}
+{"id": "c5769b7fb110", "tip": "mDNS 名称（如 raspberrypi 后跟 local 后缀）仅在设备上运行 avahi 且客户端支持多播 DNS 时才有效。"}
+{"id": "8988657e5e6e", "tip": "使用 arp -a 或 ip neigh 列出本地网络中最近发现的设备。"}
+{"id": "86ed234ee726", "tip": "在自己的子网上使用 nmap -sn 查找在线设备；仅扫描您拥有或有权扫描的网络。"}
+{"id": "d5de3151b8cb", "tip": "使用 traceroute 或 mtr 查找路径中数据包延迟或丢失的位置。"}
+{"id": "701bfc7007b7", "tip": "在两台机器之间使用 iperf3 来测量实际网络吞吐量，而不受磁盘影响。"}
+{"id": "5edce70a4768", "tip": "仅将 speedtest 风格的检查作为粗略参考；比较 Wi-Fi 时，与路由器的有线连接是基准。"}
+{"id": "d4964302cfcc", "tip": "弱 Wi-Fi 信号会在 iwconfig 或 iw dev wlan0 link 中显示为低信号电平；移动设备或为服务器使用有线连接。"}
+{"id": "854ab7dc4f87", "tip": "使用 tcpdump -i any port 80 -n 监视一个端口的流量；仅捕获您需要的内容并在事后删除文件。"}
+{"id": "aaee8d509b72", "tip": "使用 ufw status 查看防火墙；仅允许您需要的端口，例如 ufw allow 22/tcp。"}
+{"id": "c11e996eb052", "tip": "仅在允许 ssh 后启用防火墙，否则您可能会将自己锁定在远程机器之外。"}
+{"id": "d3ad3b536f4c", "tip": "在互联网可访问的机器上使用 fail2ban 或 ssh 速率限制；自动登录尝试在暴露后的几分钟内就会开始。"}
+{"id": "f6dc4072595d", "tip": "不要在没有身份验证的情况下将路由器端口转发到服务；请改用 WireGuard 等 VPN 来访问家庭设备。"}
+{"id": "249e028774bb", "tip": "使用 wg show 检查 WireGuard 隧道；握手时间超过几分钟前意味着对等方没有交换流量。"}
+{"id": "195a92a0675e", "tip": "WireGuard 密钥是私钥和公钥对；仅共享公钥，并将私钥排除在他人可读的备份之外。"}
+{"id": "1c831b167601", "tip": "如果 VPN 中断了本地网络访问，请检查它是否通过隧道路由了所有流量，并为本地子网添加规则。"}
+{"id": "ad8c6d118c9a", "tip": "动态家庭地址会发生变化；当您需要从外部访问设备时，请使用动态 DNS 服务或隧道。"}
+{"id": "b92cee26c8c6", "tip": "运营商级 NAT 即使在端口转发的情况下也会阻止传入连接；检查路由器的外部地址是否与 what is my address 网站显示的一致。"}
+{"id": "3187387932f1", "tip": "使用 timedatectl 设置系统时间；时间错误会导致 HTTPS 因证书尚未生效错误而失败。"}
+{"id": "0e7bde491b32", "tip": "使用 timedatectl status 检查时钟是否同步；Raspberry Pi 没有电池时钟，启动后依赖网络时间。"}
+{"id": "0b9a9d5e44c6", "tip": "在启用 systemd-resolved 的系统上，使用 resolvectl status 查看正在使用的 DNS 服务器。"}
+{"id": "f96078bfea9f", "tip": "仅在了解其管理方式时才编辑 /etc/resolv.conf；NetworkManager 或 resolved 会覆盖手动更改。"}
+{"id": "c41b1ba5fdd9", "tip": "使用 getent hosts name 以程序相同的方式测试名称解析，包括 hosts 文件。"}
+{"id": "eaea2c1f36a8", "tip": "hosts 文件在查询 DNS 之前将名称映射到地址；其中过时的条目可能会覆盖正确的 DNS。"}
+{"id": "acbdcf0ee703", "tip": "使用 nc -zv host port 检查 TCP 端口是否打开，使用 nc -l 进行快速监听测试。"}
+{"id": "c16e0a6e438c", "tip": "在文件夹中使用 python3 -m http.server 8000 可临时共享本地网络上的文件；完成后请停止它。"}
+{"id": "6c85e91ac730", "tip": "curl 可以连接但浏览器无法连接的情况，通常是代理、证书或缓存问题，而非网络问题。"}
+{"id": "8bd92dbf3590", "tip": "环境变量 HTTP_PROXY 和 HTTPS_PROXY 会影响许多命令行工具；当工具无法访问本地服务时，请取消设置它们。"}
+{"id": "9e700fdb8422", "tip": "使用 no_proxy 将本地名称和地址从代理设置中排除。"}
+{"id": "fb8588c7ec23", "tip": "以太网链路问题通常源于线缆损坏；检查链路指示灯并使用 ethtool 读取协商速度。"}
+{"id": "25e4654e6069", "tip": "千兆端口上的 100 Mbit 协商速度通常意味着线缆或连接器损坏。"}
+{"id": "f9a3e1b6fbd9", "tip": "使用 ip link set wlan0 down 和 up 重启接口，无需重启系统。"}
+{"id": "3271bba17658", "tip": "使用 journalctl -u NetworkManager 查看连接失败或断开的原因。"}
+{"id": "287b2e89c949", "tip": "当网络状态卡住时使用 systemctl restart NetworkManager，但请记住这会短暂断开远程会话。"}
+{"id": "60b0554cea4e", "tip": "具有两个活动接口的设备可能会在一个接口上应答，却从另一个接口发送回复，这会破坏连接；请为所需接口设置较低的路由度量值。"}
+{"id": "8105ef2bfd35", "tip": "使用 bluetoothctl 从命令行扫描、配对、信任和连接蓝牙设备。"}
+{"id": "af9df533708a", "tip": "配对仅在设备处于配对模式时有效；之后请信任该设备，以便它自动重新连接。"}
+{"id": "ee88deffc0f0", "tip": "将套接字绑定到回环地址以用于本地数据库等内部服务；这默认使它们不暴露在网络上。"}
+{"id": "a814f1dc2c05", "tip": "80 和 443 端口是 Web 默认端口，22 是 ssh，53 是 DNS，123 是时间，5353 是多播 DNS。"}
+{"id": "1441f7b905e5", "tip": "当程序提示地址已被占用时，使用 lsof -i :8000 查看哪个进程占用了该端口。"}
+{"id": "f828aff9d861", "tip": "错误 address already in use 通常意味着程序的旧副本仍在运行或端口处于 TIME_WAIT 状态；停止旧进程并重试。"}
+{"id": "1a14b13e35f5", "tip": "编写服务器时使用 SO_REUSEADDR，以便它可以在同一端口上快速重启。"}
+{"id": "98eda0040a23", "tip": "在 Python 中使用 settimeout 设置套接字超时；没有超时的阻塞套接字调用可能会导致程序永久挂起。"}
+{"id": "b01f7125fd1b", "tip": "使用带有 timeout 参数的 requests；默认情况下 requests 会无限期等待响应。"}
+{"id": "19e0720ef536", "tip": "在向同一服务器进行多次调用时，使用 requests.Session 来重用连接。"}
+{"id": "a426b50ce876", "tip": "在 Python 中使用响应体之前，请检查 response.status_code 或调用 raise_for_status。"}
+{"id": "666679d63fe8", "tip": "在必须在不安装额外包的情况下运行的脚本中使用 urllib.request。"}
+{"id": "c9c60277c95d", "tip": "在 Python 中使用 ipaddress 模块来验证和比较地址及子网，而不是使用正则表达式。"}
+{"id": "a8c1d74a44a8", "tip": "私有地址范围为 10.x.x.x、172.16 到 172.31 以及 192.168.x.x；它们无法从互联网访问。"}
+{"id": "8023f0bd0688", "tip": "/24 子网意味着前三个数字标识网络，最后一个标识设备，这允许 254 个可用设备。"}
+{"id": "13584e619f9b", "tip": "在路由器的 DHCP 设置中为设备保留固定地址，而不是在设备上设置；这可以避免冲突。"}
+{"id": "910f228035d0", "tip": "使用 systemctl status name 查看服务是否正在运行、其最近的日志行以及最后的退出代码。"}
+{"id": "ab928abd36cf", "tip": "使用 systemctl enable --now name 立即启动服务并在每次启动时自动运行。"}
+{"id": "ee5bb184041e", "tip": "编辑单元文件后运行 systemctl daemon-reload，否则 systemd 将继续使用旧版本。"}
+{"id": "a332ebc8d5e9", "tip": "使用 journalctl -u name -f 实时跟踪服务日志，使用 -n 100 仅查看最后一百行。"}
+{"id": "925ba1005cbd", "tip": "使用 journalctl -b 仅显示当前启动以来的消息，使用 -b -1 显示上一次启动的消息。"}
+{"id": "3fb58f580e97", "tip": "使用 journalctl -p err 仅显示错误及更严重的消息，这可以快速过滤掉冗余日志。"}
+{"id": "3d037f2e2b46", "tip": "使用 journalctl --since \"1 hour ago\" 按时间限制日志。"}
+{"id": "f7407ab30627", "tip": "在 journald 设置中使用 SystemMaxUse 限制日志大小，以免日志填满小型 SD 卡。"}
+{"id": "ba02c154077a", "tip": "使用 journalctl --disk-usage 查看日志占用的空间，并使用 journalctl --vacuum-size=200M 进行清理。"}
+{"id": "b63ab91aeb27", "tip": "在服务中设置 Restart=on-failure 和 RestartSec=5，这样在崩溃后服务会重启，且不会陷入频繁重启的死循环。"}
+{"id": "e8db6aa72c43", "tip": "设置 StartLimitIntervalSec 和 StartLimitBurst 以防止损坏的服务无限重启；超过限制的服务会显示为 failed 状态。"}
+{"id": "e2e41e5f1e69", "tip": "对于启动时需要网络连接的服务，使用 After=network-online.target 和 Wants=network-online.target。"}
+{"id": "c0143e8bf8a8", "tip": "network.target 仅表示网络软件已启动；network-online.target 则会等待连接建立。"}
+{"id": "3d283cef48ef", "tip": "在单元文件中使用 WorkingDirectory，以便程序中的相对路径解析方式与手动测试时一致。"}
+{"id": "4b660d96559e", "tip": "使用 User= 以普通用户身份运行服务而非 root；这可以在程序被攻破时限制损害。"}
+{"id": "feab827cadb2", "tip": "使用 Environment= 或 EnvironmentFile= 传递设置；环境文件中的引号和行内注释的处理方式与 shell 不同。"}
+{"id": "7cec0f5c53ec", "tip": "在 ExecStart 中使用完整路径；systemd 不会使用你 shell 的 PATH 或别名。"}
+{"id": "0b0c6d011406", "tip": "除非显式通过 shell 运行，否则管道、重定向和变量扩展等 shell 特性在 ExecStart 中无法工作。"}
+{"id": "a6d7e973596a", "tip": "使用 ExecStartPre 进行设置步骤，如果该步骤失败可以忽略，请在命令前加上减号。"}
+{"id": "d44f6bbb0dcc", "tip": "Python 在非终端运行时输出会被缓冲；设置 PYTHONUNBUFFERED=1 或使用 python3 -u，以便日志能立即显示在 journal 中。"}
+{"id": "9d23452d4d07", "tip": "对于在前台运行的程序，使用 Type=simple，这适用于大多数 Python 和 Node 服务。"}
+{"id": "0194b911437a", "tip": "使用 systemctl list-units --failed 查看机器上所有失败的服务。"}
+{"id": "6ed6d93b8849", "tip": "修复服务后，使用 systemctl reset-failed 清除失败状态。"}
+{"id": "c400f7c63b4b", "tip": "使用 systemctl edit name 创建覆盖文件，而不是修改打包的单元文件；覆盖配置在软件包更新后依然有效。"}
+{"id": "cb650ac4a8ac", "tip": "使用 systemctl cat name 查看包含覆盖配置在内的完整有效单元文件。"}
+{"id": "59adba3466e9", "tip": "使用 systemd-analyze blame 查看哪些服务拖慢了启动速度，使用 systemd-analyze critical-chain 查看等待链。"}
+{"id": "4bb9f221cd8f", "tip": "使用 systemctl list-timers 查看已计划的定时器单元及其下次运行时间。"}
+{"id": "825c7ecd32b9", "tip": "systemd 定时器需要 .timer 文件和 .service 文件；请启用定时器，而不是服务。"}
+{"id": "6668f73ab2ee", "tip": "在定时器中使用 OnCalendar 进行基于时钟的调度，使用 OnBootSec 进行启动后的延迟；Persistent=true 会在停机后补运行错过的任务。"}
+{"id": "8e3c9f16bf50", "tip": "在依赖某个表达式之前，使用 systemd-analyze calendar 检查它何时触发。"}
+{"id": "c8c8b04f8739", "tip": "对于属于你登录会话的服务，使用 systemctl --user；它们需要 loginctl enable-linger 才能在未登录时运行。"}
+{"id": "2754cb5d5270", "tip": "使用 loginctl enable-linger username，这样用户服务在注销后仍能继续运行并在启动时自动开启。"}
+{"id": "d93bbb47141e", "tip": "通过 ssh 启动时，用户服务需要设置 XDG_RUNTIME_DIR 变量；否则 systemctl --user 可能会提示无法连接到总线。"}
+{"id": "bd8a5bdf75bf", "tip": "服务在没有屏幕的情况下运行；服务启动的图形程序需要设置 DISPLAY 和 XAUTHORITY 以指向已登录的桌面会话。"}
+{"id": "21e1ed4d9ef8", "tip": "在单元文件中使用 MemoryMax 和 CPUQuota，防止失控程序冻结小型机器。"}
+{"id": "98575220836d", "tip": "使用 TimeoutStopSec 控制 systemd 在杀死服务前等待其停止的时长。"}
+{"id": "0164d752d49f", "tip": "处于 activating 状态的服务通常意味着程序退出或从未报告就绪；请检查类型和日志。"}
+{"id": "933b88710168", "tip": "退出状态 203 EXEC 表示 systemd 无法运行该程序；请检查路径和执行权限。"}
+{"id": "ca39675cd526", "tip": "退出状态 217 USER 表示单元中指定的用户不存在。"}
+{"id": "704a74803c9f", "tip": "退出状态 200 CHDIR 表示工作目录不存在。"}
+{"id": "5929649588b0", "tip": "退出状态 226 NAMESPACE 或权限错误通常源于 ProtectSystem 或 PrivateTmp 等保护设置，它们会阻止程序访问所需的路径。"}
+{"id": "d4713c725c8e", "tip": "在 ProtectSystem=strict 下使用 ReadWritePaths，仅允许服务写入真正需要的文件夹。"}
+{"id": "ad220f72eeec", "tip": "在不需要获取额外权限的服务中使用 NoNewPrivileges=true；这是一种低成本的加固选项。"}
+{"id": "4ab15c3861d3", "tip": "使用 systemd-run --user --scope 在受管组内启动一次性命令，这样以后可以轻松限制或停止它。"}
+{"id": "d896cbec94a8", "tip": "使用 systemctl mask name 完全禁止服务启动，即使作为依赖项也不行；使用 unmask 取消禁止。"}
+{"id": "1fd634a1837f", "tip": "在脚本中使用 systemctl is-active name；它会打印状态，并在服务未运行时返回非零代码。"}
+{"id": "b0994a19b58d", "tip": "使用 systemctl is-enabled name 查看服务是否在启动时开启。"}
+{"id": "54ea51c5e589", "tip": "使用 logger -t mytag message 从 shell 脚本向系统日志发送一行信息。"}
+{"id": "467490a326a0", "tip": "在 unit file 中使用 SyslogIdentifier 为日志行添加可读的标签。"}
+{"id": "6a04e2bd4215", "tip": "如果除了 journal 之外还需要一个纯文本日志文件，请使用 StandardOutput=append:/var/log/name.log。"}
+{"id": "e91ddd181b92", "tip": "对纯文本日志文件使用 logrotate；如果不进行轮转，它们会不断增长直到磁盘空间耗尽。"}
+{"id": "9c84c3a72977", "tip": "使用 dmesg -T 查看带有可读时间戳的内核消息；可以在此处查找磁盘、USB 和电源问题。"}
+{"id": "5f052e4dbe05", "tip": "Raspberry Pi 的 dmesg 中出现关于 under-voltage 的消息，意味着电源或线缆供电不足。"}
+{"id": "309693d46c2f", "tip": "在插入 USB 硬件时，使用 udevadm monitor 监视设备事件。"}
+{"id": "59a7f55e7bea", "tip": "使用带有 SYMLINK 的 udev 规则，为 USB 设备提供一个不会随插入顺序改变的稳定名称。"}
+{"id": "af51aa6af19a", "tip": "使用 lsusb 列出 USB 设备，使用 lsblk 列出磁盘和分区。"}
+{"id": "16b2fb34cf2d", "tip": "对于外部驱动器，在 fstab 中使用 nofail 选项，这样缺失的驱动器不会导致启动停止。"}
+{"id": "d134132d0cff", "tip": "在 fstab 中使用 UUID 而不是 sda1 等设备名称，因为后者在启动间可能会发生变化。"}
+{"id": "fca45aed680d", "tip": "使用 blkid 查找分区的 UUID，并在重启前使用 findmnt --verify 检查 fstab。"}
+{"id": "d0a6ab9361fa", "tip": "在重启前使用 mount -a 测试 fstab 的更改；错误的配置行可能导致系统进入紧急模式。"}
+{"id": "59ed22b013ea", "tip": "使用 systemctl get-default 和 systemctl set-default multi-user.target 在没有图形桌面的情况下启动。"}
+{"id": "b2ab2085f492", "tip": "使用 systemctl poweroff 或 reboot 而不是直接断电；突然断电可能会损坏 SD 卡。"}
+{"id": "956b46c9ba1d", "tip": "使用 hostnamectl set-hostname 更改机器名称，并同时更新 hosts 文件。"}
+{"id": "725ba0eb790d", "tip": "使用 timedatectl set-timezone Europe/Istanbul 格式的名称来设置时区；使用 timedatectl list-timezones 列出所有名称。"}
+{"id": "30fc870ab581", "tip": "对于简单的开机启动任务，使用 cron 的 @reboot；如果需要重启、日志和顺序控制，systemd 服务更好。"}
+{"id": "2b749febb957", "tip": "cron 任务在最小化环境中运行；请使用完整路径，并在调度文件的顶部设置 PATH。"}
+{"id": "fc5b86b9efb4", "tip": "将 cron 任务的输出重定向到日志文件，因为通常未配置邮件发送，错误信息会静默消失。"}
+{"id": "d1d6b97c6077", "tip": "百分号在 cron 行中有特殊含义，必须使用反斜杠进行转义。"}
+{"id": "3029ed3bd718", "tip": "使用 flock 防止两个相同的调度脚本同时运行。"}
+{"id": "167f5a4b4271", "tip": "使用 flock -n lockfile 命令，这样当第一个进程仍在运行时，第二个进程会立即退出。"}
+{"id": "5497dc8a828f", "tip": "使用 nice 和 ionice 运行繁重的后台任务，而不会拖慢交互式操作。"}
+{"id": "a3d724d43ba5", "tip": "使用 timeout 30 命令停止挂起的命令，并检查退出代码 124 以检测超时。"}
+{"id": "d276e99e1209", "tip": "使用 nohup 或 systemd 让任务在终端关闭后继续运行；普通的后台任务会在会话结束时终止。"}
+{"id": "9c9276742245", "tip": "使用 tmux 或 screen 在不稳定的 ssh 连接中保持交互式会话存活。"}
+{"id": "b1195ab0781e", "tip": "使用 watch -n 2 命令重复执行命令并查看实时变化，例如 watch -n 2 vcgencmd measure_temp。"}
+{"id": "56f1d1c7983f", "tip": "使用 uptime 查看负载平均值；在四核机器上，负载远高于四意味着进程正在等待 CPU。"}
+{"id": "61226ea70a9d", "tip": "使用 top 或 htop 并按内存排序，以查找占用 RAM 最多的程序；在 top 中按 M 可按内存排序。"}
+{"id": "47b25bd3f99d", "tip": "使用 free -h 查看内存；available 列比 free 列更重要，因为 Linux 会利用空闲内存进行缓存。"}
+{"id": "c202cff9e8c0", "tip": "使用 swapon --show 查看交换空间；在 SD 卡上进行频繁的交换操作速度很慢且会损耗卡片寿命。"}
+{"id": "1154bab5a794", "tip": "使用 df -h 查看剩余磁盘空间，在文件夹中使用 du -sh * 查找占用空间的内容。"}
+{"id": "761f6a9e127e", "tip": "安装后使用 ncdu 以交互方式查看每个文件夹的磁盘使用情况。"}
+{"id": "de18f4189c1e", "tip": "磁盘如果充满了小文件可能会耗尽 inode；df -i 可显示 inode 使用情况。"}
+{"id": "6ca1d48392a4", "tip": "在 kill -KILL 之前使用 kill -TERM，以便程序有机会进行清理；使用 pkill -f 时要小心，因为它会匹配整个命令行。"}
+{"id": "47487ccaa336", "tip": "在杀死进程前，使用 pgrep -af pattern 列出匹配的进程及其完整命令行。"}
+{"id": "24f00320864c", "tip": "处于 D 状态的进程正在等待输入或输出且无法被杀死；请检查磁盘或网络挂载问题。"}
+{"id": "bdb5a86cbab6", "tip": "僵尸进程已经死亡，只等待其父进程回收；请修复或重启父进程。"}
+{"id": "836a1c10707c", "tip": "使用 ulimit -n 查看打开文件限制；打开大量套接字的程序可能需要在 unit file 中通过 LimitNOFILE 提高该限制。"}
+{"id": "bbdf1f293c4b", "tip": "使用 strace -p pid -f 查看卡死的程序在系统调用层面的行为。"}
+{"id": "a7a53cf99eb3", "tip": "在 apt install 之前运行 apt update 以确保软件包列表是最新的；从旧列表安装通常会因 404 错误而失败。"}
+{"id": "0a882049e7c2", "tip": "使用 apt upgrade 进行常规更新，当需要添加或删除软件包以完成升级时使用 apt full-upgrade。"}
+{"id": "8a4e1ef3e658", "tip": "在安装前使用 apt search keyword 和 apt show name 来查找软件包并阅读其描述。"}
+{"id": "64282e87ea84", "tip": "使用 apt list --installed 配合 grep 来检查软件包是否已安装。"}
+{"id": "39f40cd27119", "tip": "使用 dpkg -L package 列出软件包安装的文件，使用 dpkg -S path 查找哪个软件包拥有该文件。"}
+{"id": "100dc2a6054a", "tip": "使用 apt remove 保留配置文件，使用 apt purge 同时删除它们；apt autoremove 可清除未使用的依赖项。"}
+{"id": "c734c5af411d", "tip": "使用 apt -s install package 在执行前模拟安装并查看会发生什么变化。"}
+{"id": "69241838b427", "tip": "使用 apt-mark hold package 阻止某个软件包被升级，使用 unhold 恢复其升级权限。"}
+{"id": "e430ec0eda08", "tip": "错误 could not get lock 表示另一个 apt 进程正在运行；请等待它结束，而不是删除锁文件。"}
+{"id": "00b444da4bc1", "tip": "如果 apt 报告软件包损坏，请在采取更激进的措施前尝试 apt --fix-broken install 和 dpkg --configure -a。"}
+{"id": "4e246b2ec06b", "tip": "使用 apt clean 释放下载的软件包文件所占用的磁盘空间；这在小型 SD 卡上是安全的。"}
+{"id": "1981c7c396a2", "tip": "使用 apt-cache policy package 查看已安装版本、候选版本以及提供它的存储库。"}
+{"id": "2750dcb5fb0a", "tip": "仅从您信任的来源添加第三方存储库；它们可能会用自己的版本替换系统软件包。"}
+{"id": "9d89a01a6785", "tip": "在脚本中使用 sudo -n true 来测试 sudo 是否无需密码提示即可工作。"}
+{"id": "0c0d78aa818c", "tip": "在脚本中使用 DEBIAN_FRONTEND=noninteractive 配合 apt -y，这样安装过程就不会在配置问题处停止。"}
+{"id": "21c808515947", "tip": "在无人值守的机器上使用 unattended-upgrades 进行安全更新，并偶尔检查其日志。"}
+{"id": "35a7810f13e4", "tip": "当前的 Debian 系统上的 pip 会因 externally managed environment 错误而拒绝系统级安装；请使用虚拟环境或显式使用 break system packages 选项。"}
+{"id": "6517584be758", "tip": "使用 python3 -m venv .venv 创建虚拟环境，并使用 source .venv/bin/activate 激活它，以保持项目包的独立性。"}
+{"id": "da3d89ec82b8", "tip": "在服务和 cron 任务中直接运行虚拟环境的解释器（例如 .venv/bin/python script.py），而不是激活它。"}
+{"id": "cff0b5d339ba", "tip": "使用 python3 -m pip，这样 pip 就属于您运行脚本时所用的同一个解释器。"}
+{"id": "4cb32fdbd9dd", "tip": "使用 pip freeze 列出已安装的版本，并使用需求文件在另一台机器上重现环境。"}
+{"id": "e565ceb5eb51", "tip": "使用 pip install -r requirements.txt 安装软件包列表，并使用双等号固定版本以实现可重复安装。"}
+{"id": "b425ad964d89", "tip": "使用 pip show package 查看已安装的版本及其存放位置。"}
+{"id": "8f507b96446d", "tip": "使用 pip install --upgrade package 更新单个软件包，使用 pip list --outdated 查看哪些有更新版本。"}
+{"id": "0d8d0ee0bdea", "tip": "在磁盘空间较小的设备上使用 pip install --no-cache-dir。"}
+{"id": "2660d36e33ca", "tip": "当 pip 构建软件包失败时，检查是否存在现成的 apt 软件包（如 python3-numpy）；它在 Raspberry Pi 上安装速度更快。"}
+{"id": "9f8b5b36501c", "tip": "新版 Python 可能缺少 ARM 的 Wheels；在 Raspberry Pi 上编译可能需要很长时间，并且可能需要 build-essential 和开发头文件。"}
+{"id": "51bbabd1e145", "tip": "安装后出现 No module named x 错误通常意味着 pip 和 python 属于不同的解释器。"}
+{"id": "5c8f74f31628", "tip": "使用 python3 -c \"import sys; print(sys.executable)\" 查看正在运行的解释器。"}
+{"id": "e62dee5c17ae", "tip": "使用 python3 -m site 查看软件包的搜索路径；当找不到已安装的模块时非常有用。"}
+{"id": "cecb94cbe08e", "tip": "使用 pipx 在各自的环境中安装用 Python 编写的命令行工具。"}
+{"id": "f099ccd040f8", "tip": "在包含包文件的文件夹中使用 npm install，使用 npm ci 从锁文件进行精确安装。"}
+{"id": "74b7be963fdd", "tip": "使用 npm ls --depth=0 列出顶级软件包，使用 npm outdated 查看更新。"}
+{"id": "0ad682893e57", "tip": "使用 npx package 运行工具而无需全局安装它。"}
+{"id": "0e10c508c5d3", "tip": "使用 node --version 和 npm --version 检查版本；系统存储库中的旧 Node 版本可能对当前软件包来说太旧了。"}
+{"id": "824add3efae0", "tip": "不要在项目安装时使用 sudo 运行 npm；它会创建 root 拥有的文件，从而导致后续的权限错误。"}
+{"id": "fa9a696e400c", "tip": "使用 nvm 或供应商的存储库获取当前的 Node 版本，而不是使用发行版提供的旧版本。"}
+{"id": "4a61b31518d5", "tip": "更改 Node 版本后如果出现奇怪的模块错误，请删除 node_modules 文件夹并重新安装。"}
+{"id": "726294310a18", "tip": "使用 pip download 或 apt download 在一台机器上获取软件包，然后将它们复制到没有互联网的机器上。"}
+{"id": "34a6d8c08dc1", "tip": "使用 dpkg -i file 后跟 apt -f install 来安装已下载的 deb 文件并拉取其依赖项。"}
+{"id": "e1d26a33d097", "tip": "仅在必要时使用 snap 或 flatpak；它们在小型设备上会占用更多磁盘空间且启动较慢。"}
+{"id": "d9508d87bbcc", "tip": "使用 apt-get changelog package 或软件包自带的 changelog 查看更新内容。"}
+{"id": "4f41b7875d6c", "tip": "升级后使用 needrestart 或 checkrestart 查看哪些服务仍在使用旧库并应重启。"}
+{"id": "7bc333560a95", "tip": "使用 sudo apt install --reinstall package 修复文件损坏或被删除的软件包。"}
+{"id": "2676bb8598ab", "tip": "使用 dpkg --get-selections 或 apt-mark showmanual 记录手动安装的软件包，以便日后重建机器。"}
+{"id": "0388ffc488a5", "tip": "使用 ldd 程序查看程序所需的共享库；缺失的库会显示为 not found。"}
+{"id": "f666c0fd4d33", "tip": "Error while loading shared libraries 表示缺少库；使用 apt-file 或 apt search 搜索该软件包。"}
+{"id": "30a432bb0919", "tip": "使用 which 和 type -a 命令查找安装多个版本时实际运行的是哪个程序副本。"}
+{"id": "bb0cbd332535", "tip": "使用 update-alternatives --config 在 python 或编辑器等工具的已安装版本之间进行选择。"}
+{"id": "c073c3611dab", "tip": "在 Raspberry Pi 3 或更小设备上使用 make -j2；编译时使用所有核心可能会导致内存耗尽。"}
+{"id": "c1335880aace", "tip": "当项目支持时使用 cmake 和 ninja；构建速度通常比普通的 make 更快。"}
+{"id": "3291cb8e61c5", "tip": "使用 uname -m 检查架构；aarch64 和 arm64 是相同的 64 位 ARM，armv7l 是 32 位 ARM，x86_64 是普通 PC。"}
+{"id": "84a339148bee", "tip": "下载与架构匹配的构建版本；exec format error 表示二进制文件适用于其他处理器类型。"}
+{"id": "7821d71186bd", "tip": "使用 getconf LONG_BIT 查看用户空间是 32 位还是 64 位，这在 Raspberry Pi 上可能与内核不同。"}
+{"id": "c801b504a53f", "tip": "在遵循指南前，使用 lsb_release -a 或 cat /etc/os-release 查看发行版和发布名称。"}
+{"id": "3d3c56cbf6ce", "tip": "为旧版本编写的指南通常使用已重命名的命令；复制设置前请检查发布名称。"}
+{"id": "7e395a8aa93e", "tip": "使用 cargo 和 rustup 处理 Rust 工具，但要注意在小型板卡上编译时间较长；优先寻找预编译的二进制文件。"}
+{"id": "48e9b16b36cc", "tip": "使用 go install 或下载的二进制文件处理 Go 工具；Go 程序通常是一个易于复制的静态文件。"}
+{"id": "0a08f00eb0b7", "tip": "仅在需要隔离时使用 docker；在小型板卡上它会消耗内存和磁盘，且容器仍需更新。"}
+{"id": "8fb9f0a39ee6", "tip": "使用 docker ps -a 查看所有容器，使用 docker logs name 读取其输出。"}
+{"id": "7cf8e3950649", "tip": "使用 docker system df 和 docker system prune 查看并清理镜像和已停止容器占用的磁盘空间。"}
+{"id": "4a2991455ef9", "tip": "仅将必要的文件夹挂载到容器中，并尽可能避免以 root 身份运行它们。"}
+{"id": "4880010078a7", "tip": "使用 docker compose up -d 启动定义好的服务集，使用 docker compose logs -f 进行跟踪。"}
+{"id": "8b2d12b8dbd0", "tip": "除非必须可访问，否则不要将容器端口发布到每个接口；将其绑定到回环地址以供本地使用。"}
+{"id": "b22485e53626", "tip": "使用 sqlite3 file.db 配合 .tables 和 .schema 从命令行检查数据库。"}
+{"id": "31a77c7c8122", "tip": "使用 sqlite3 .backup 或备份 API 安全复制正在使用的数据库；在写入时直接复制文件可能导致备份损坏。"}
+{"id": "db2361552747", "tip": "使用 PRAGMA journal_mode=WAL 让 SQLite 的读取者和写入者可以同时工作。"}
+{"id": "3e0948612c38", "tip": "在 SQL 查询中使用参数占位符而不是字符串格式化；这可以防止注入和引用错误。"}
+{"id": "0b5edb6f82c5", "tip": "在 Python sqlite3 中使用 with conn:，以便事务在成功时提交，在出错时回滚。"}
+{"id": "de0552d81518", "tip": "在过滤或连接的列上使用 CREATE INDEX；大表上的慢查询通常只需要一个索引。"}
+{"id": "abfae9a10f26", "tip": "使用 EXPLAIN QUERY PLAN 查看查询是否使用了索引。"}
+{"id": "200053d05f4b", "tip": "SQLite 一次只允许一个写入者；database is locked 错误意味着另一个连接持有写入权限；请使用超时设置和短事务。"}
+{"id": "b5817fec118c", "tip": "保存 JSON 文件时使用 json 配合 ensure_ascii=False，以保持非 ASCII 字符可读。"}
+{"id": "ab5df84aca13", "tip": "显式使用 utf-8 编码写入文件；默认编码在不同系统间可能不同，从而导致非 ASCII 文本损坏。"}
+{"id": "84e3bd2536bc", "tip": "写入临时文件然后重命名覆盖目标文件，这样崩溃时永远不会留下半写的文件。"}
+{"id": "e547df626f7d", "tip": "使用 csv.DictReader 按列名而不是位置读取电子表格导出文件。"}
+{"id": "80a3d3e15cb2", "tip": "使用 openssl rand -hex 16 创建密码或密钥的随机令牌，而不是手动编造。"}
+{"id": "0935b913860a", "tip": "在 Python 中使用 secrets 模块生成令牌和密码，不要使用 random 模块。"}
+{"id": "ee129b2f9846", "tip": "将密钥存储在项目文件夹外权限为 600 的环境变量文件中，且永远不要将其提交到 git。"}
+{"id": "59cc79bf22ec", "tip": "在将备份复制到无法完全控制的地方之前，使用 gpg 或 age 对其进行加密。"}
+{"id": "954821831a5d", "tip": "在运行或安装下载的文件之前，请使用 sha256sum 根据已发布的校验和进行验证。"}
+{"id": "a547d73f0bda", "tip": "镜像文件夹时，请先使用 rsync -a --delete 并加上试运行选项 (-n)，因为 delete 会删除目标中的文件。"}
+{"id": "431afde580e7", "tip": "使用 dd 时请务必小心；请务必用 lsblk 仔细检查目标设备名称，因为写入错误的磁盘会销毁其数据。"}
+{"id": "945dc5913d33", "tip": "在首次启动前，请使用 Raspberry Pi Imager 及其高级设置来配置主机名、用户、Wi-Fi 和 ssh。"}
+{"id": "f2254c38816f", "tip": "在进行重大更改前，请备份整个 SD 卡镜像；仅备份关键文件夹不足以快速恢复正常工作的系统。"}
+{"id": "dec28e4575d2", "tip": "使用 vcgencmd measure_temp 读取处理器温度；持续超过 80 度会导致降频。"}
+{"id": "982abb6e20e1", "tip": "细长的 USB 线会导致电压下降；请为电源使用短而粗的线缆。"}
+{"id": "1e6517c0e81a", "tip": "为持续运行的 Raspberry Pi 4 添加散热片或风扇；仅靠被动散热在负载下通常会达到降频温度。"}
+{"id": "8a223d41d7d9", "tip": "使用 raspi-config 设置 Wi-Fi 国家/地区、ssh、I2C 和 SPI 等接口以及启动选项。"}
+{"id": "c4a896fc538a", "tip": "通过在启动分区中放置一个名为 ssh 的空文件，或使用 imager 设置，在首次启动时启用 ssh。"}
+{"id": "dfdf2cc0567b", "tip": "请使用高质量的 A1 或 A2 级 SD 卡；廉价卡容易过早损坏并拖慢系统速度。"}
+{"id": "7e4b20db3572", "tip": "持续写入会损耗 SD 卡；对于必须运行多年的设备，请将日志记录到内存或减少写入操作。"}
+{"id": "6d46b4688143", "tip": "通过 USB 从 SSD 启动以获得更好的速度和可靠性；Raspberry Pi 4 在固件更新后支持 USB 启动。"}
+{"id": "a20ffe1767c5", "tip": "使用 sudo rpi-eeprom-update 检查 Pi 4 或 Pi 5 的启动固件。"}
+{"id": "ce8e515af772", "tip": "在脚本中使用 sudo raspi-config nonint 命令，无需菜单即可更改设置。"}
+{"id": "f04825bc6051", "tip": "使用 cat /proc/cpuinfo 或 cat /proc/device-tree/model 查看您的 Raspberry Pi 型号。"}
+{"id": "3ae37ec6ef88", "tip": "在终端中使用 pinout 查看您开发板的 GPIO 引脚图。"}
+{"id": "ca82e713e99f", "tip": "GPIO 引脚工作电压为 3.3 V；将 5 V 信号直接连接到输入引脚可能会损坏该引脚。"}
+{"id": "e4ec355c9bbf", "tip": "切勿从 GPIO 引脚汲取超过几毫安的电流；驱动 LED 请使用电阻，驱动电机请使用晶体管或驱动板。"}
+{"id": "b4480687d5af", "tip": "在 3.3 V 引脚上的 LED 串联一个约 330 欧姆的电阻。"}
+{"id": "55fd430b3739", "tip": "在 Python 中使用 gpiozero 进行简单的 GPIO 操作；LED、Button 和 Servo 类隐藏了底层细节。"}
+{"id": "1c86f277d608", "tip": "在 Raspberry Pi 5 上，较旧的 GPIO 库（如 RPi.GPIO）可能无法工作；请改用带有 lgpio 或 libgpiod 的 gpiozero。"}
+{"id": "95dedaed837d", "tip": "在按钮输入端使用上拉或下拉电阻；悬空输入会读取到随机值。"}
+{"id": "b6988254c652", "tip": "使用短延迟或 bounce_time 选项在软件中对按钮进行去抖动，否则一次按压可能会被计数多次。"}
+{"id": "877b3d69a3f8", "tip": "使用 PWM 调光 LED 或驱动舵机；硬件 PWM 引脚比软件 PWM 提供更稳定的信号。"}
+{"id": "1a601243bbd1", "tip": "舵机在移动时会产生大电流；请使用独立电源供电并将地线连接在一起。"}
+{"id": "0abe97bf2d2c", "tip": "始终将独立供电部件的地线连接到 Raspberry Pi 的地线。"}
+{"id": "234047536933", "tip": "在 raspi-config 中启用 I2C，并使用 i2cdetect -y 1 列出已连接设备的地址。"}
+{"id": "23f2725c3e1d", "tip": "如果 i2cdetect 未显示设备，请检查 SDA 和 SCL 的接线、模块电源以及 I2C 是否已启用。"}
+{"id": "1cb2ecd71027", "tip": "许多 I2C 模块已有上拉电阻；并联更多电阻可能会导致总线不稳定。"}
+{"id": "0f9c093c3809", "tip": "两个地址相同的 I2C 设备会冲突；许多模块有跳线可以更改地址。"}
+{"id": "779fca1de9a1", "tip": "在 raspi-config 中启用 SPI，并检查 /dev 下是否存在 spidev 设备文件。"}
+{"id": "25d46c457d0d", "tip": "在 3.3 V 逻辑和 5 V 模块之间的 I2C 和串行连接中使用电平转换器。"}
+{"id": "08d7d61fc814", "tip": "串行控制台和串行设备会争用同一个 UART；连接硬件时，请在 raspi-config 中禁用串行登录 shell。"}
+{"id": "13ad0b4af01b", "tip": "在代码中使用设备文件 /dev/serial0；它在不同型号上始终指向正确的 UART。"}
+{"id": "f0fd0d45d393", "tip": "将您的用户添加到 dialout 组以在无需 root 权限的情况下打开串行端口，并重新登录以使更改生效。"}
+{"id": "65f0f3f005c3", "tip": "当程序在硬件上遇到权限拒绝时，请将您的用户添加到 gpio、i2c 和 spi 组。"}
+{"id": "d92f1993e8fe", "tip": "在当前的 Raspberry Pi OS 上使用 rpicam-still 和 rpicam-vid 操作摄像头；旧的 raspistill 工具已被取代。"}
+{"id": "8a862a5e36bc", "tip": "在调试软件之前，请使用 rpicam-hello 测试摄像头是否被检测到。"}
+{"id": "b8c4837ab7cb", "tip": "摄像头排线必须完全插入且触点方向正确；排线松动是导致无法检测到摄像头的最常见原因。"}
+{"id": "83802b7509b5", "tip": "仅在 Raspberry Pi 断电时插拔摄像头排线。"}
+{"id": "772ee983f2d0", "tip": "CSI 摄像头请使用基于 libcamera 的工具，USB 网络摄像头请使用 Video4Linux 工具。"}
+{"id": "2862d51fd180", "tip": "使用 v4l2-ctl --list-devices 查看现有的视频设备，使用 v4l2-ctl --list-formats-ext 查看支持的分辨率。"}
+{"id": "f7dfea1c010f", "tip": "使用 ffmpeg 配合 v4l2 输入来录制 USB 网络摄像头，如果设备运行缓慢，请降低帧尺寸。"}
+{"id": "d5bab03923ae", "tip": "使用 aplay -l 和 arecord -l 列出声卡，使用 alsamixer 设置音量。"}
+{"id": "b1afdb1acbe1", "tip": "通过 raspi-config 或桌面音量菜单选择音频输出；HDMI 音频可能会覆盖耳机插孔的输出。"}
+{"id": "0dfb52c89cdb", "tip": "使用 speaker-test -t wav -c 2 检查音频输出是否正常工作。"}
+{"id": "1b97b526c223", "tip": "USB 麦克风会显示为新的采集卡；如果程序使用了错误的输入，请在 ALSA 设置中将其设为默认值。"}
+{"id": "a5240b39837a", "tip": "在没有互联网的情况下，使用 espeak 或类似的离线引擎进行简单的语音输出。"}
+{"id": "4ec39b542469", "tip": "如果 HDMI 没有显示，请检查启动分区配置文件中的 hdmi_force_hotplug 和 hdmi_group 设置，并尝试更换线缆。"}
+{"id": "f8f393b9097a", "tip": "使用启动分区中的配置文件来设置硬件选项（如 overlays）；如果系统无法启动，请仅在有备份的情况下，通过读卡器进行编辑。"}
+{"id": "ceb333ad6081", "tip": "使用启动配置文件中的 dtoverlay 条目来启用额外硬件，并查看 overlay 文档以获取参数。"}
+{"id": "771f0fe1dc84", "tip": "使用 vcgencmd get_mem arm 和 gpu 查看内存分配；无头模式（headless）的 Pi 可以减少分配给 GPU 的内存。"}
+{"id": "c0ad43dee892", "tip": "Raspberry Pi 4 没有真正的关机按钮；使用 GPIO 引脚配合 gpio-shutdown overlay 来添加一个安全的电源按钮。"}
+{"id": "314e82372ad9", "tip": "Raspberry Pi 4 关机后仅进入低功耗状态；在拔掉电源线之前它仍会消耗电力。"}
+{"id": "06629c8d2035", "tip": "如果设备在没有网络的情况下运行且需要在启动时获取正确时间，请使用基于 DS3231 等芯片的实时时钟模块。"}
+{"id": "e518e3103fcb", "tip": "伪硬件时钟会在启动时恢复上次保存的时间；在网络时间同步之前，时间可能仍然不准确。"}
+{"id": "fc26ec07cec3", "tip": "对于多个 USB 设备，请使用带有独立电源的 USB 集线器；Pi 无法独立为高功耗驱动器供电。"}
+{"id": "826d69a57139", "tip": "USB 3 设备会干扰 2.4 GHz Wi-Fi 和蓝牙；请使用短延长线将其远离 Pi。"}
+{"id": "d7af5397eb8a", "tip": "对于便携式项目，请使用 UPS 板或电池 HAT，如果板子支持，可以通过 I2C 读取电池电量。"}
+{"id": "536e427e48a4", "tip": "仅使用合适的充电电路为锂电池充电；切勿将裸电池连接到其他用途的充电器上。"}
+{"id": "e1785e72451b", "tip": "由低电量触发的关机可以保护 SD 卡；请编写脚本，在电池电量达到低水平时执行安全关机。"}
+{"id": "9ea3d78e69f6", "tip": "使用带有独立 5 V 电源的可寻址 LED 灯带；尽可能连接地线并使用电平转换器处理数据线。"}
+{"id": "4d7eb413a64f", "tip": "通过三个引脚上的 PWM 控制普通 RGB LED，并为每种颜色使用电阻。"}
+{"id": "828b082db58f", "tip": "共阳极 RGB LED 在引脚为低电平时点亮；共阴极 LED 在引脚为高电平时点亮。"}
+{"id": "c4d240459886", "tip": "使用 MOSFET 模块通过 GPIO 引脚切换风扇或继电器，切换线圈时需使用续流二极管。"}
+{"id": "b3b679f5c40c", "tip": "标记为低电平触发（active low）的继电器模块在输入端接地时开启；请先在未连接负载的情况下进行测试。"}
+{"id": "92d76f2e5d4e", "tip": "除非受过专业培训，否则切勿切换市电电压；请使用低压继电器和现成的认证智能插座。"}
+{"id": "2a523db6364c", "tip": "使用 DHT22 或 BME280 传感器测量温度和湿度；BME280 通过 I2C 通信比有定时要求的 DHT 传感器更可靠。"}
+{"id": "950f9eb0bdb4", "tip": "像 HC-SR04 这样的距离传感器在 echo 引脚上输出 5 V 电压；在连接到 Raspberry Pi 之前，请使用分压器。"}
+{"id": "351c65e391c3", "tip": "由于 Raspberry Pi 没有模拟输入，请使用 ADS1115 等 ADC 芯片来连接模拟传感器。"}
+{"id": "435f9e5f0921", "tip": "对于必须运行数月的程序，请使用心跳文件或看门狗，并在程序停止时让 systemd 重启它们。"}
+{"id": "d87d6e7c94c9", "tip": "在 systemd 设置中启用硬件看门狗，以便死机的 Pi 可以自动重启。"}
+{"id": "6ca6cbddcfab", "tip": "对于经常断电的自助服务终端（kiosk），请使用 raspi-config 中的 overlay filesystem 选项将根文件系统设为只读。"}
+{"id": "d7754040b800", "tip": "使用 zram 压缩内存并减少对 SD 卡的交换写入。"}
+{"id": "7f69e028a373", "tip": "对于经常更改的临时文件，请使用 tmpfs，这样它们会驻留在 RAM 中而不是 SD 卡上。"}
+{"id": "b5b46eff0934", "tip": "如果 Pi 没有音频插孔，请使用廉价的 USB 声卡；其音质通常优于板载输出。"}
+{"id": "fb4982ad1c0b", "tip": "启动后黑屏但网络正常，通常意味着显示设置错误，而非系统故障；请尝试通过 ssh 连接。"}
+{"id": "b74e6d964f64", "tip": "开机时出现彩虹屏意味着GPU已启动但无法加载系统；请重新烧录SD卡或检查引导文件。"}
+{"id": "d12fca8ac9c7", "tip": "红灯常亮且绿灯不闪烁意味着有电源但无引导活动；请检查SD卡和固件。"}
+{"id": "d2c203e0b935", "tip": "绿灯闪烁表示正在读取SD卡；启动时缓慢且不规则的闪烁可能是特定错误的模式。"}
+{"id": "a89f77c9b6d1", "tip": "当文件系统损坏时，请在另一台计算机上对SD卡使用fsck，并先进行备份。"}
+{"id": "cf2d7915ae1f", "tip": "在断电前使用sudo shutdown -h now，并等待绿灯停止闪烁。"}
+{"id": "ae1e3dc95b82", "tip": "在raspi-config或桌面设置中使用屏幕消隐设置，以防止信息亭屏幕关闭。"}
+{"id": "3f6c39632b1d", "tip": "在信息亭和触摸屏上使用unclutter隐藏鼠标指针。"}
+{"id": "89476d4ed040", "tip": "如果显示器报告的尺寸错误，请在引导设置中使用固定的屏幕分辨率。"}
+{"id": "cb8bf56c0793", "tip": "触摸屏可以通过显示旋转设置和匹配的触摸矩阵进行旋转；两者需要同时更改。"}
+{"id": "9a7403f71c2d", "tip": "在Bookworm上，较新的型号默认使用Wayland桌面；为X11制作的工具（如xdotool）可能无法控制原生的Wayland窗口。"}
+{"id": "8ccf460071ed", "tip": "当自动化工具需要X11时，请使用raspi-config在X11和Wayland之间切换。"}
+{"id": "fdf0da7b45b1", "tip": "使用echo $XDG_SESSION_TYPE查看当前会话是X11还是Wayland。"}
+{"id": "b8c165785a55", "tip": "当桌面在Pi上运行时，对于从ssh启动图形程序的命令，请使用DISPLAY=:0。"}
+{"id": "b03d645dd89f", "tip": "根据会话使用的是X11还是Wayland，使用scrot、grim或桌面截图工具进行截图。"}
+{"id": "db8ae889b190", "tip": "在Wayland上使用wlr-randr或在X11上使用xrandr来查看和更改显示设置。"}
+{"id": "e959d5e5b6dd", "tip": "从桌面的autostart文件夹或窗口管理器配置中自动启动图形程序，而不是从系统引导服务中启动。"}
+{"id": "be8bb8bb9202", "tip": "使用vncserver-virtual或raspi-config中的内置VNC选项来远程控制桌面；为无头使用设置屏幕分辨率。"}
+{"id": "6a65a1daa3bb", "tip": "无头Pi可能未设置桌面分辨率；添加虚拟显示器或虚拟HDMI插头以提供VNC显示的屏幕。"}
+{"id": "52eedb084985", "tip": "将CPU温度与负载进行比较；高空闲温度指向通风口堵塞或繁重的后台进程。"}
+{"id": "72872d2f9a2b", "tip": "使用cpufreq-info或cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq查看当前时钟速度。"}
+{"id": "1e7424f84b63", "tip": "不要对必须可靠的设备进行超频；额外的热量和不稳定的电压会导致难以追踪的随机崩溃。"}
+{"id": "3838350af05a", "tip": "使用“恢复页面”气泡修复：在启动前将配置文件Preferences文件中的exit_type设置为Normal并将exited_cleanly设置为true，这样Chromium在崩溃后就不会询问。"}
+{"id": "d7b71bb9cbb8", "tip": "干净地关闭Chromium或让代理以正常信号停止它；使用SIGKILL强制终止会在下次启动时触发恢复页面气泡。"}
+{"id": "8a64f625f721", "tip": "为自动化使用带有--user-data-dir的专用用户数据目录，这样测试会话就不会触及您的正常配置文件。"}
+{"id": "effadc29800d", "tip": "使用--remote-debugging-port让Playwright等工具连接到已运行的Chromium。"}
+{"id": "bc736bb44f77", "tip": "仅将远程调试端口绑定到回环地址；任何能访问它的人都可以控制整个浏览器。"}
+{"id": "5b90eebddfd2", "tip": "Chromium拒绝在同一配置文件目录上运行第二个实例；崩溃后残留的SingletonLock文件可能会阻止启动，在没有浏览器运行时可以将其删除。"}
+{"id": "af4395ea738a", "tip": "在信息亭和自动化中使用--no-first-run和--no-default-browser-check跳过首次启动对话框。"}
+{"id": "6996d4dc3fae", "tip": "使用--kiosk进行无浏览器控件的全屏显示，使用--app=URL进行单页窗口显示。"}
+{"id": "b975db5dcacd", "tip": "使用--disable-infobars和--noerrdialogs隐藏专用显示器上的通知栏。"}
+{"id": "3d4aae2aabef", "tip": "当从脚本启动Chromium时，使用--password-store=basic以避免Raspberry Pi OS上的密钥环提示。"}
+{"id": "82fdc0391a70", "tip": "启动时的密钥环解锁提示来自密码存储；basic存储选项可以避免此问题。"}
+{"id": "d78fccc50914", "tip": "当Chromium在Raspberry Pi上显示黑色或闪烁页面时，使用--disable-gpu或降低GPU设置。"}
+{"id": "3e9cc463a9bb", "tip": "在自动化点击之前，使用--window-size和--window-position可预测地放置窗口。"}
+{"id": "84965f63634b", "tip": "使用--incognito进行没有保存Cookie的干净会话，但请注意每次都需要重新登录。"}
+{"id": "60107f6768f1", "tip": "在没有显示器的情况下使用无头模式进行抓取或测试；检测无头浏览器的页面可能会有不同的行为。"}
+{"id": "2360e6a15b3c", "tip": "当网站显示错误的语言时，使用--lang=tr-TR或接受语言设置。"}
+{"id": "2a1fb6fc0e66", "tip": "缩放级别是按站点保存的；当页面看起来太大或太小且自动化坐标偏移时，使用ctrl+0进行重置。"}
+{"id": "85a5176420b6", "tip": "弹出窗口拦截器会阻止未经用户点击打开的窗口；如果下载或登录窗口从未打开，请在其设置中允许该站点的弹出窗口。"}
+{"id": "c2a157189772", "tip": "使用 chrome://settings/content 查看网站的权限，如弹出窗口、通知和摄像头。"}
+{"id": "4d8337854422", "tip": "Cookie 横幅可能会遮挡按钮；在寻找页面控件前，请先接受或关闭它们。"}
+{"id": "1da4a668a19d", "tip": "快速允许或通过策略禁用剪贴板、通知或位置提示；它们可能会阻挡其后方页面的点击。"}
+{"id": "53fdbfdbc7bb", "tip": "权限提示属于浏览器窗口而非页面；DOM 工具无法点击它，因此请在配置文件或通过 flags 预先授予权限。"}
+{"id": "0519356faa66", "tip": "按 F12 或使用 ctrl+shift+i 打开开发者工具；控制台显示脚本错误，网络选项卡显示失败的请求。"}
+{"id": "a682942fcedd", "tip": "使用网络选项卡查找页面背后的真实请求；许多页面从 JSON 地址加载数据，这比页面本身更易于阅读。"}
+{"id": "31466c30556b", "tip": "当页面显示旧内容时，使用 ctrl+shift+r 进行忽略缓存的强制刷新。"}
+{"id": "d16a5f2954e1", "tip": "使用 ctrl+l 聚焦地址栏，ctrl+t 新建标签页，ctrl+w 关闭标签页，ctrl+shift+t 重新打开已关闭的标签页。"}
+{"id": "d409eea550f6", "tip": "使用 alt+left 后退，alt+right 前进；当没有按钮时，自动化流程可以使用这些快捷键。"}
+{"id": "d7d2d5aee86f", "tip": "使用 ctrl+f 在页面内搜索，ctrl+g 跳转到下一个匹配项。"}
+{"id": "8f82480218f3", "tip": "当网站因旧 Cookie 行为异常时，使用 ctrl+shift+delete 打开清除浏览数据对话框。"}
+{"id": "2e647b3677dc", "tip": "使用 chrome://version 查看确切版本和正在使用的配置文件路径。"}
+{"id": "57941af2ea44", "tip": "使用 chrome://crashes 或配置文件崩溃文件夹查看浏览器是否崩溃；在 Pi 上频繁崩溃通常意味着内存不足。"}
+{"id": "8edb868201ca", "tip": "在导航后等待特定元素或网络空闲，而不是使用固定的 sleep；固定延迟要么太慢，要么太短。"}
+{"id": "0a0bae56f5f9", "tip": "加载时间过长的页面可能在等待被拦截的追踪器或脚本；请刷新页面或为该网站禁用拦截器。"}
+{"id": "4976bc8b03f4", "tip": "下载内容默认进入下载文件夹；对于无人值守的运行，请设置文件夹并禁用“询问保存位置”选项。"}
+{"id": "0bdee2b2ec01", "tip": "请谨慎使用 --enable-features 和 --disable-features 标志；标志会随版本更改，且未知的名称会被静默忽略。"}
+{"id": "66454e46cd26", "tip": "Chromium 扩展程序可以使用 --load-extension 进行测试，但它们会以配置文件的权限运行。"}
+{"id": "a56afadee69b", "tip": "在手机布局上正常但在桌面端无法工作的网站可能在检测用户代理；尝试更改窗口大小或用户代理。"}
+{"id": "6867b40db288", "tip": "使用稳定的 CSS 选择器，如 ids、names、aria labels 或 data attributes，避免使用页面更改时会失效的长路径。"}
+{"id": "4f52f6a99fc1", "tip": "优先通过标签文本或 name 属性选择表单字段，而不是通过屏幕位置；位置会随窗口大小改变。"}
+{"id": "44278c268add", "tip": "点击前请等待元素可见且已启用；过早点击是自动化失败的最常见原因。"}
+{"id": "9209fd9627fc", "tip": "单页应用在不加载页面的情况下更改内容；请等待新元素，而不是等待导航事件。"}
+{"id": "e31e7c1b363d", "tip": "点击前将元素滚动到视图中；隐藏或屏幕外的元素可能无法接受点击。"}
+{"id": "4266373abf12", "tip": "被模态框或横幅覆盖的元素会接收到点击而非目标元素；请先关闭覆盖层。"}
+{"id": "f1b1d918b9af", "tip": "iframe 内部的元素需要先选中框架；主页面的选择器无法看到其内部。"}
+{"id": "56c8bdb68d18", "tip": "shadow root 内部的元素需要能够穿透 shadow DOM 的工具；普通选择器无法匹配它们。"}
+{"id": "12a6e50a045f", "tip": "有些网站会在新标签页中打开链接；点击后切换到最新的标签页，并在读取前等待其加载完成。"}
+{"id": "236b2e3ff528", "tip": "在继续工作流之前，使用页面标题和地址检查是否处于预期的页面。"}
+{"id": "f3b7f563250e", "tip": "当需要查找控件时，读取页面的可见文本或辅助功能树，而不是截图；这样更快且更精确。"}
+{"id": "a7c4164dcb7d", "tip": "当布局、颜色或图像很重要，以及在重要操作后确认结果时，请使用截图。"}
+{"id": "caff0e49d066", "tip": "提交表单后，检查是否有成功消息或页面更改；不要假设点击一定成功。"}
+{"id": "126b2b7ddac0", "tip": "提交失败后，查看字段附近的验证错误；必填字段和格式规则通常以红色小字显示。"}
+{"id": "4574b868b651", "tip": "日期字段通常需要特定格式，如“日月年”或 ISO 日期；请检查字段的占位符文本。"}
+{"id": "b346a744c769", "tip": "日期选择器可能会忽略输入的文本；请打开选择器并选择日期，或通过输入框自身的事件设置值。"}
+{"id": "b690851eec4b", "tip": "由普通 div 构成的下拉菜单不是真正的 select 元素；点击以打开它们，然后点击选项文本。"}
+{"id": "e16a5a5eb181", "tip": "对于真正的 select 元素，通过其可见标签或值来选择选项，而不是点击列表。"}
+{"id": "915f1abd447e", "tip": "复选框和单选按钮应先读取其当前状态，以确保点击不会意外将其关闭。"}
+{"id": "0a81c299caa6", "tip": "带有输入掩码的字段（如电话号码和卡号字段）可能需要逐个字符输入，而不是粘贴。"}

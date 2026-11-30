@@ -390,3 +390,391 @@
 {"id": "2bedab7539c5", "tip": "L'économie d'énergie Wi-Fi peut causer des lags et des déconnexions sur un Raspberry Pi ; vérifiez-le avec iw dev wlan0 get power_save et désactivez-le si la liaison est instable."}
 {"id": "a5edd5991a78", "tip": "Utilisez rfkill list pour voir si le Wi-Fi ou le Bluetooth est bloqué par logiciel ; rfkill unblock all lève le blocage."}
 {"id": "3a1e44528b28", "tip": "Définissez le pays Wi-Fi avec raspi-config ; sans cela, la radio sans fil peut rester désactivée au premier démarrage."}
+{"id": "8858df0053c3", "tip": "Un réseau 5 GHz n'apparaîtra pas sur un appareil qui ne prend en charge que le 2,4 GHz ; vérifiez la bande lorsqu'un réseau est absent de l'analyse."}
+{"id": "0bd12f249479", "tip": "Les noms de réseaux masqués doivent être saisis manuellement et fonctionnent toujours ; le nom n'est pas une fonctionnalité de sécurité."}
+{"id": "7cbee2d260d2", "tip": "Utilisez ssh -v pour déboguer une connexion défaillante ; cela montre quelles clés sont proposées et où l'authentification s'arrête."}
+{"id": "fece072ddecf", "tip": "Utilisez ssh-keygen -t ed25519 pour créer une paire de clés moderne et ssh-copy-id pour installer la clé publique sur un serveur."}
+{"id": "ccdcfc55af52", "tip": "Gardez le fichier de clé privée lisible uniquement par vous, mode 600 ; ssh refuse d'utiliser une clé que d'autres utilisateurs peuvent lire."}
+{"id": "42502f8bd038", "tip": "Désactivez la connexion par mot de passe dans les paramètres du serveur ssh une fois que la connexion par clé fonctionne, et redémarrez le service ssh ensuite."}
+{"id": "f47fd0c3e06e", "tip": "Utilisez scp ou rsync via ssh pour copier des fichiers entre des machines ; rsync n'envoie que les parties modifiées."}
+{"id": "223aa0c27176", "tip": "Utilisez ssh -L pour transférer un port local vers un service distant, par exemple pour visualiser une page web distante via un tunnel."}
+{"id": "39bbf1a1f7d7", "tip": "Utilisez ssh -N -f avec une option de transfert pour maintenir un tunnel en arrière-plan sans ouvrir de shell."}
+{"id": "ea6d6646876e", "tip": "L'option ssh ServerAliveInterval empêche les connexions inactives d'être interrompues par les routeurs et les pare-feux."}
+{"id": "3cf31edc653f", "tip": "Une entrée Host dans le fichier de configuration du client ssh vous permet de vous connecter avec un nom court au lieu de taper l'utilisateur, le port et la clé à chaque fois."}
+{"id": "4cd374a53576", "tip": "Si ssh indique que l'identification de l'hôte distant a changé, la machine a été réinstallée ou quelque chose intercepte ; vérifiez avant de supprimer l'ancienne entrée avec ssh-keygen -R."}
+{"id": "c5769b7fb110", "tip": "Les noms mDNS tels que raspberrypi suivis du suffixe local ne fonctionnent que lorsque avahi est en cours d'exécution sur l'appareil et que le client prend en charge le DNS multicast."}
+{"id": "8988657e5e6e", "tip": "Utilisez arp -a ou ip neigh pour lister les appareils récemment vus sur le réseau local."}
+{"id": "86ed234ee726", "tip": "Utilisez nmap -sn sur votre propre sous-réseau pour trouver des appareils actifs ; scannez uniquement les réseaux que vous possédez ou pour lesquels vous avez l'autorisation de scanner."}
+{"id": "d5de3151b8cb", "tip": "Utilisez traceroute ou mtr pour trouver où, le long du chemin, les paquets sont retardés ou perdus."}
+{"id": "701bfc7007b7", "tip": "Utilisez iperf3 entre deux machines pour mesurer le débit réseau réel sans effets de disque."}
+{"id": "5edce70a4768", "tip": "Utilisez les vérifications de type speedtest uniquement comme guide approximatif ; une connexion filaire au routeur est la référence lors de la comparaison du Wi-Fi."}
+{"id": "d4964302cfcc", "tip": "Un signal Wi-Fi faible apparaît dans iwconfig ou iw dev wlan0 link comme un niveau de signal bas ; déplacez l'appareil ou utilisez une connexion filaire pour les serveurs."}
+{"id": "854ab7dc4f87", "tip": "Utilisez tcpdump -i any port 80 -n pour surveiller le trafic d'un port ; capturez uniquement ce dont vous avez besoin et supprimez les fichiers par la suite."}
+{"id": "aaee8d509b72", "tip": "Utilisez ufw status pour voir le pare-feu ; autorisez uniquement les ports dont vous avez besoin, par exemple ufw allow 22/tcp."}
+{"id": "c11e996eb052", "tip": "Activez le pare-feu uniquement après avoir autorisé ssh, sinon vous pourriez vous verrouiller hors d'une machine distante."}
+{"id": "d3ad3b536f4c", "tip": "Utilisez fail2ban ou des limites de débit ssh sur les machines accessibles depuis Internet ; les tentatives de connexion automatisées commencent quelques minutes après l'exposition."}
+{"id": "f6dc4072595d", "tip": "Ne transférez pas de ports sur le routeur vers des services sans authentification ; utilisez plutôt un VPN tel que WireGuard pour atteindre les appareils domestiques."}
+{"id": "249e028774bb", "tip": "Utilisez wg show pour vérifier un tunnel WireGuard ; un temps de handshake de plus de quelques minutes signifie que les pairs n'échangent pas de trafic."}
+{"id": "195a92a0675e", "tip": "Les clés WireGuard sont une paire privée et publique ; partagez uniquement la clé publique et gardez la clé privée hors des sauvegardes que d'autres peuvent lire."}
+{"id": "1c831b167601", "tip": "Si un VPN interrompt l'accès au réseau local, vérifiez s'il achemine tout le trafic via le tunnel et ajoutez une règle pour le sous-réseau local."}
+{"id": "ad8c6d118c9a", "tip": "Une adresse domestique dynamique change ; utilisez un service DNS dynamique ou un tunnel lorsque vous devez atteindre l'appareil depuis l'extérieur."}
+{"id": "b92cee26c8c6", "tip": "Le NAT de niveau opérateur bloque les connexions entrantes même avec la redirection de port ; vérifiez si l'adresse externe du routeur correspond à ce qu'affiche un site de type what is my address."}
+{"id": "3187387932f1", "tip": "Réglez l'heure du système avec timedatectl ; une heure incorrecte fait échouer HTTPS avec des erreurs de certificat non encore valide."}
+{"id": "0e7bde491b32", "tip": "Utilisez timedatectl status pour vérifier que l'horloge est synchronisée ; un Raspberry Pi n'a pas d'horloge à batterie et dépend de l'heure réseau après le démarrage."}
+{"id": "0b9a9d5e44c6", "tip": "Utilisez resolvectl status pour voir quels serveurs DNS sont utilisés sur les systèmes avec systemd-resolved."}
+{"id": "f96078bfea9f", "tip": "Modifiez /etc/resolv.conf uniquement si vous savez qui le gère ; NetworkManager ou resolved écraseront les modifications manuelles."}
+{"id": "c41b1ba5fdd9", "tip": "Utilisez getent hosts name pour tester la résolution de noms de la même manière que les programmes, y compris le fichier hosts."}
+{"id": "eaea2c1f36a8", "tip": "Le fichier hosts associe des noms à des adresses avant que le DNS ne soit interrogé ; une entrée obsolète peut outrepasser un DNS correct."}
+{"id": "acbdcf0ee703", "tip": "Utilisez nc -zv host port pour vérifier si un port TCP est ouvert, et nc -l pour écouter lors d'un test rapide."}
+{"id": "c16e0a6e438c", "tip": "Utilisez python3 -m http.server 8000 dans un dossier pour partager temporairement des fichiers sur le réseau local ; arrêtez-le une fois terminé."}
+{"id": "6c85e91ac730", "tip": "Une connexion qui fonctionne avec curl mais pas dans un navigateur est souvent un problème de proxy, de certificat ou de cache plutôt qu'un problème réseau."}
+{"id": "8bd92dbf3590", "tip": "Les variables d'environnement HTTP_PROXY et HTTPS_PROXY affectent de nombreux outils en ligne de commande ; annulez-les lorsqu'un outil ne peut pas atteindre un service local."}
+{"id": "9e700fdb8422", "tip": "Utilisez no_proxy pour exclure les noms et adresses locaux des paramètres de proxy."}
+{"id": "fb8588c7ec23", "tip": "Les problèmes de liaison Ethernet proviennent souvent d'un câble défectueux ; vérifiez le voyant de liaison et utilisez ethtool pour lire la vitesse négociée."}
+{"id": "25e4654e6069", "tip": "Une vitesse négociée de 100 Mbit sur un port gigabit suggère un câble ou un connecteur endommagé."}
+{"id": "f9a3e1b6fbd9", "tip": "Utilisez ip link set wlan0 down et up pour redémarrer une interface sans redémarrer le système."}
+{"id": "3271bba17658", "tip": "Utilisez journalctl -u NetworkManager pour voir pourquoi une connexion a échoué ou a été interrompue."}
+{"id": "287b2e89c949", "tip": "Utilisez systemctl restart NetworkManager lorsque l'état du réseau est bloqué, mais n'oubliez pas que cela déconnecte brièvement les sessions distantes."}
+{"id": "60b0554cea4e", "tip": "Un appareil avec deux interfaces actives peut répondre sur l'une et envoyer les réponses par l'autre, ce qui interrompt les connexions ; donnez à l'interface souhaitée la métrique de route la plus basse."}
+{"id": "8105ef2bfd35", "tip": "Utilisez bluetoothctl pour scanner, appairer, approuver et connecter des appareils Bluetooth depuis la ligne de commande."}
+{"id": "af9df533708a", "tip": "L'appairage ne fonctionne que lorsque l'appareil est en mode appairage ; approuvez l'appareil ensuite pour qu'il se reconnecte automatiquement."}
+{"id": "ee88deffc0f0", "tip": "Utilisez des sockets liés à l'adresse de bouclage (loopback) pour les services internes tels qu'une base de données locale ; cela les maintient hors du réseau par défaut."}
+{"id": "a814f1dc2c05", "tip": "Les ports 80 et 443 sont les standards web, 22 est ssh, 53 est DNS, 123 est l'heure et 5353 est le DNS multicast."}
+{"id": "1441f7b905e5", "tip": "Utilisez lsof -i :8000 pour voir quel processus occupe un port lorsqu'un programme indique que l'adresse est déjà utilisée."}
+{"id": "f828aff9d861", "tip": "L'erreur address already in use signifie généralement qu'une ancienne copie du programme est toujours en cours d'exécution ou que le port est en TIME_WAIT ; arrêtez l'ancien processus et réessayez."}
+{"id": "1a14b13e35f5", "tip": "Utilisez SO_REUSEADDR lors de l'écriture d'un serveur afin qu'il puisse redémarrer rapidement sur le même port."}
+{"id": "98eda0040a23", "tip": "Utilisez les délais d'attente de socket en Python avec settimeout ; un appel de socket bloquant sans délai d'attente peut bloquer un programme indéfiniment."}
+{"id": "b01f7125fd1b", "tip": "Utilisez requests avec un argument timeout ; par défaut, requests attend indéfiniment une réponse."}
+{"id": "19e0720ef536", "tip": "Utilisez requests.Session pour réutiliser les connexions lors de nombreux appels vers le même serveur."}
+{"id": "a426b50ce876", "tip": "Vérifiez response.status_code ou appelez raise_for_status avant d'utiliser un corps de réponse en Python."}
+{"id": "666679d63fe8", "tip": "Utilisez urllib.request dans les scripts qui doivent s'exécuter sans installer de paquets supplémentaires."}
+{"id": "c9c60277c95d", "tip": "Utilisez le module ipaddress en Python pour valider et comparer les adresses et sous-réseaux au lieu d'expressions régulières."}
+{"id": "a8c1d74a44a8", "tip": "Les plages d'adresses privées sont 10.x.x.x, 172.16 à 172.31 et 192.168.x.x ; elles ne sont pas accessibles depuis Internet."}
+{"id": "8023f0bd0688", "tip": "Un sous-réseau /24 signifie que les trois premiers nombres identifient le réseau et le dernier identifie l'appareil, ce qui permet 254 appareils utilisables."}
+{"id": "13584e619f9b", "tip": "Réservez une adresse fixe pour un appareil dans les paramètres DHCP du routeur au lieu de la définir sur l'appareil ; cela évite les conflits."}
+{"id": "4e93a849ced0", "tip": "Deux appareils avec la même adresse provoquent des déconnexions aléatoires ; vérifiez les doublons avec arping -D lorsqu'une connexion ne fonctionne que par intermittence."}
+{"id": "910f228035d0", "tip": "Utilisez systemctl status name pour voir si un service est en cours d'exécution, ses dernières lignes de log et le dernier code de sortie."}
+{"id": "ab928abd36cf", "tip": "Utilisez systemctl enable --now name pour démarrer un service immédiatement et à chaque démarrage."}
+{"id": "ee5bb184041e", "tip": "Après avoir modifié un fichier d'unité, exécutez systemctl daemon-reload, sinon systemd continue d'utiliser l'ancienne version."}
+{"id": "a332ebc8d5e9", "tip": "Utilisez journalctl -u name -f pour suivre le log d'un service en direct, et -n 100 pour ne voir que les cent dernières lignes."}
+{"id": "925ba1005cbd", "tip": "Utilisez journalctl -b pour afficher uniquement les messages depuis le démarrage actuel et -b -1 pour le démarrage précédent."}
+{"id": "3fb58f580e97", "tip": "Utilisez journalctl -p err pour afficher uniquement les erreurs et plus grave, ce qui permet de filtrer rapidement les logs bruyants."}
+{"id": "3d037f2e2b46", "tip": "Utilisez journalctl --since \"1 hour ago\" pour limiter les logs par temps."}
+{"id": "f7407ab30627", "tip": "Limitez la taille du journal avec SystemMaxUse dans les paramètres de journald afin que les logs ne remplissent pas une petite carte SD."}
+{"id": "ba02c154077a", "tip": "Utilisez journalctl --disk-usage pour voir l'espace occupé par les logs et journalctl --vacuum-size=200M pour les réduire."}
+{"id": "b63ab91aeb27", "tip": "Définissez Restart=on-failure et RestartSec=5 dans un service pour qu'il redémarre après un plantage sans boucler indéfiniment."}
+{"id": "e8db6aa72c43", "tip": "Définissez StartLimitIntervalSec et StartLimitBurst pour empêcher un service défectueux de redémarrer en boucle ; un service dépassant la limite sera marqué comme failed."}
+{"id": "e2e41e5f1e69", "tip": "Utilisez After=network-online.target et Wants=network-online.target pour les services nécessitant un réseau fonctionnel au démarrage."}
+{"id": "c0143e8bf8a8", "tip": "La cible network.target indique seulement que le logiciel réseau a démarré ; network-online.target attend qu'une connexion soit établie."}
+{"id": "3d283cef48ef", "tip": "Utilisez WorkingDirectory dans le fichier d'unité pour que les chemins relatifs de votre programme se résolvent comme lors de vos tests manuels."}
+{"id": "4b660d96559e", "tip": "Utilisez User= pour exécuter un service en tant qu'utilisateur normal plutôt qu'en root ; cela limite les dégâts si le programme est compromis."}
+{"id": "feab827cadb2", "tip": "Utilisez Environment= ou EnvironmentFile= pour transmettre des paramètres ; les guillemets et commentaires en ligne dans un fichier d'environnement ne sont pas gérés comme dans un shell."}
+{"id": "7cec0f5c53ec", "tip": "Utilisez des chemins complets dans ExecStart ; systemd n'utilise pas le PATH ou les alias de votre shell."}
+{"id": "0b0c6d011406", "tip": "Les fonctionnalités shell comme les pipes, redirections et expansion de variables ne fonctionnent pas dans ExecStart à moins d'exécuter explicitement via un shell."}
+{"id": "a6d7e973596a", "tip": "Utilisez ExecStartPre pour les étapes de configuration et préfixez la commande par un signe moins si un échec à ce niveau doit être ignoré."}
+{"id": "d44f6bbb0dcc", "tip": "La sortie Python est mise en tampon hors terminal ; définissez PYTHONUNBUFFERED=1 ou utilisez python3 -u pour que les logs apparaissent immédiatement dans le journal."}
+{"id": "9d23452d4d07", "tip": "Utilisez Type=simple pour les programmes restant au premier plan, ce qui est correct pour la plupart des services Python et Node."}
+{"id": "0194b911437a", "tip": "Utilisez systemctl list-units --failed pour voir tous les services en échec sur la machine."}
+{"id": "6ed6d93b8849", "tip": "Utilisez systemctl reset-failed pour effacer l'état d'échec après avoir réparé un service."}
+{"id": "c400f7c63b4b", "tip": "Utilisez systemctl edit name pour créer un fichier de remplacement au lieu de modifier l'unité fournie ; les remplacements survivent aux mises à jour de paquets."}
+{"id": "cb650ac4a8ac", "tip": "Utilisez systemctl cat name pour voir l'unité effective complète, incluant les remplacements."}
+{"id": "59adba3466e9", "tip": "Utilisez systemd-analyze blame pour voir quels services ralentissent le démarrage et systemd-analyze critical-chain pour la chaîne des attentes."}
+{"id": "4bb9f221cd8f", "tip": "Utilisez systemctl list-timers pour voir les unités de timer planifiées et leur prochaine exécution."}
+{"id": "825c7ecd32b9", "tip": "Un timer systemd nécessite à la fois un fichier .timer et un fichier .service ; activez le timer, pas le service."}
+{"id": "6668f73ab2ee", "tip": "Utilisez OnCalendar dans un timer pour des planifications basées sur l'horloge et OnBootSec pour des délais après démarrage ; Persistent=true exécute les tâches manquées après une interruption."}
+{"id": "8e3c9f16bf50", "tip": "Utilisez systemd-analyze calendar avec une expression pour vérifier quand il se déclenchera avant de vous y fier."}
+{"id": "c8c8b04f8739", "tip": "Utilisez systemctl --user pour les services appartenant à votre session ; ils nécessitent loginctl enable-linger pour fonctionner sans être connecté."}
+{"id": "2754cb5d5270", "tip": "Utilisez loginctl enable-linger username pour que les services utilisateur continuent de tourner après déconnexion et démarrent au boot."}
+{"id": "d93bbb47141e", "tip": "Les services utilisateur nécessitent la variable XDG_RUNTIME_DIR définie lors d'un démarrage via ssh ; sinon systemctl --user peut indiquer une impossibilité de se connecter au bus."}
+{"id": "bd8a5bdf75bf", "tip": "Les services tournent sans écran ; les programmes graphiques lancés par un service nécessitent DISPLAY et XAUTHORITY définis sur la session de bureau active."}
+{"id": "21e1ed4d9ef8", "tip": "Utilisez MemoryMax et CPUQuota dans un fichier d'unité pour empêcher un programme incontrôlé de geler une petite machine."}
+{"id": "98575220836d", "tip": "Utilisez TimeoutStopSec pour contrôler combien de temps systemd attend qu'un service s'arrête avant de le tuer."}
+{"id": "0164d752d49f", "tip": "Un service bloqué en activating signifie généralement que le programme quitte ou ne signale jamais être prêt ; vérifiez le type et le log."}
+{"id": "933b88710168", "tip": "Le code de sortie 203 EXEC signifie que systemd n'a pas pu exécuter le programme ; vérifiez le chemin et les permissions d'exécution."}
+{"id": "ca39675cd526", "tip": "Le code de sortie 217 USER signifie que l'utilisateur nommé dans l'unité n'existe pas."}
+{"id": "704a74803c9f", "tip": "Le code de sortie 200 CHDIR signifie que le répertoire de travail n'existe pas."}
+{"id": "5929649588b0", "tip": "Le code de sortie 226 NAMESPACE ou les erreurs de permission proviennent souvent de paramètres de protection comme ProtectSystem ou PrivateTmp qui bloquent des chemins nécessaires au programme."}
+{"id": "d4713c725c8e", "tip": "Utilisez ReadWritePaths avec ProtectSystem=strict pour autoriser l'écriture uniquement dans les dossiers dont un service a réellement besoin."}
+{"id": "ad220f72eeec", "tip": "Utilisez NoNewPrivileges=true dans les services qui n'ont pas besoin d'élever leurs droits ; c'est une option de durcissement peu coûteuse."}
+{"id": "4ab15c3861d3", "tip": "Utilisez systemd-run --user --scope pour lancer une commande ponctuelle dans un groupe géré, ce qui facilite sa limitation ou son arrêt ultérieur."}
+{"id": "d896cbec94a8", "tip": "Utilisez systemctl mask name pour empêcher totalement le démarrage d'un service, même en tant que dépendance ; unmask annule cette action."}
+{"id": "1fd634a1837f", "tip": "Utilisez systemctl is-active name dans les scripts ; cela affiche l'état et renvoie un code non nul si le service ne tourne pas."}
+{"id": "b0994a19b58d", "tip": "Utilisez systemctl is-enabled name pour voir si un service démarre au boot."}
+{"id": "54ea51c5e589", "tip": "Utilisez logger -t mytag message pour envoyer une ligne au journal système depuis un script shell."}
+{"id": "467490a326a0", "tip": "Utilisez SyslogIdentifier dans le fichier d'unité pour donner aux lignes de log une étiquette lisible."}
+{"id": "6a04e2bd4215", "tip": "Utilisez StandardOutput=append:/var/log/name.log si vous souhaitez un fichier journal simple en plus du journal système."}
+{"id": "e91ddd181b92", "tip": "Utilisez logrotate pour les fichiers journaux simples ; sans rotation, ils grossissent jusqu'à saturer le disque."}
+{"id": "9c84c3a72977", "tip": "Utilisez dmesg -T pour voir les messages du noyau avec une heure lisible ; vérifiez-les en cas de problèmes de disque, d'USB ou d'alimentation."}
+{"id": "309693d46c2f", "tip": "Utilisez udevadm monitor pour surveiller les événements des périphériques lors du branchement de matériel USB."}
+{"id": "59a7f55e7bea", "tip": "Utilisez une règle udev avec un SYMLINK pour donner à un périphérique USB un nom stable qui ne change pas avec l'ordre de branchement."}
+{"id": "af51aa6af19a", "tip": "Utilisez lsusb pour lister les périphériques USB et lsblk pour lister les disques et les partitions."}
+{"id": "16b2fb34cf2d", "tip": "Utilisez fstab avec l'option nofail pour les disques externes afin qu'un disque manquant n'arrête pas le démarrage."}
+{"id": "d134132d0cff", "tip": "Utilisez les UUID dans fstab au lieu des noms de périphériques comme sda1, qui peuvent changer entre les démarrages."}
+{"id": "fca45aed680d", "tip": "Utilisez blkid pour trouver l'UUID d'une partition et findmnt --verify pour vérifier fstab avant de redémarrer."}
+{"id": "d0a6ab9361fa", "tip": "Testez les modifications de fstab avec mount -a avant de redémarrer ; une ligne erronée peut faire basculer le système en mode urgence."}
+{"id": "59ed22b013ea", "tip": "Utilisez systemctl get-default et systemctl set-default multi-user.target pour démarrer sans bureau graphique."}
+{"id": "b2ab2085f492", "tip": "Utilisez systemctl poweroff ou reboot au lieu de couper l'alimentation ; une coupure brutale peut corrompre une carte SD."}
+{"id": "956b46c9ba1d", "tip": "Utilisez hostnamectl set-hostname pour changer le nom de la machine et mettre également à jour le fichier hosts."}
+{"id": "725ba0eb790d", "tip": "Utilisez des noms du type timedatectl set-timezone Europe/Istanbul pour définir la zone ; listez les noms avec timedatectl list-timezones."}
+{"id": "30fc870ab581", "tip": "Utilisez cron avec @reboot pour une tâche simple au démarrage ; les services systemd sont préférables si vous avez besoin de redémarrages, de journaux et d'ordonnancement."}
+{"id": "2b749febb957", "tip": "Une tâche cron s'exécute avec un environnement minimal ; utilisez des chemins complets et définissez PATH en haut du fichier de planification."}
+{"id": "fc5b86b9efb4", "tip": "Redirigez la sortie des tâches cron vers un fichier journal, car la distribution de courrier n'est généralement pas configurée et les erreurs disparaissent silencieusement."}
+{"id": "d1d6b97c6077", "tip": "Le signe pourcentage a une signification spéciale dans les lignes cron et doit être échappé avec une barre oblique inverse."}
+{"id": "3029ed3bd718", "tip": "Utilisez flock pour empêcher deux copies d'un script planifié de s'exécuter en même temps."}
+{"id": "167f5a4b4271", "tip": "Utilisez la commande flock -n lockfile pour qu'une seconde exécution se termine immédiatement si la première est toujours en cours."}
+{"id": "5497dc8a828f", "tip": "Utilisez nice et ionice pour exécuter des tâches d'arrière-plan lourdes sans ralentir l'utilisation interactive."}
+{"id": "a3d724d43ba5", "tip": "Utilisez la commande timeout 30 pour arrêter une commande qui bloque, et vérifiez le code de sortie 124 pour détecter le dépassement de délai."}
+{"id": "d276e99e1209", "tip": "Utilisez nohup ou systemd pour maintenir une tâche en cours après la fermeture du terminal ; les tâches d'arrière-plan simples se terminent à la fin de la session."}
+{"id": "9c9276742245", "tip": "Utilisez tmux ou screen pour maintenir une session interactive active sur une connexion ssh instable."}
+{"id": "b1195ab0781e", "tip": "Utilisez la commande watch -n 2 pour répéter une commande et voir les changements sur place, par exemple watch -n 2 vcgencmd measure_temp."}
+{"id": "56f1d1c7983f", "tip": "Utilisez uptime pour voir les moyennes de charge ; sur une machine à quatre cœurs, une charge bien supérieure à quatre signifie que des processus attendent le CPU."}
+{"id": "61226ea70a9d", "tip": "Utilisez top ou htop triés par mémoire pour trouver les programmes qui utilisent le plus de RAM ; appuyez sur M dans top pour trier par mémoire."}
+{"id": "47b25bd3f99d", "tip": "Utilisez free -h pour voir la mémoire ; la colonne available compte plus que la colonne free car Linux utilise la mémoire libre pour la mise en cache."}
+{"id": "c202cff9e8c0", "tip": "Utilisez swapon --show pour voir le swap ; un swap intensif sur une carte SD est lent et use la carte."}
+{"id": "1154bab5a794", "tip": "Utilisez df -h pour voir l'espace disque libre et du -sh * dans un dossier pour trouver ce qui occupe l'espace."}
+{"id": "761f6a9e127e", "tip": "Utilisez ncdu lorsqu'il est installé pour une vue interactive de l'utilisation du disque par dossier."}
+{"id": "de18f4189c1e", "tip": "Un disque rempli de petits fichiers peut manquer d'inodes ; df -i affiche l'utilisation des inodes."}
+{"id": "6ca1d48392a4", "tip": "Utilisez kill -TERM avant kill -KILL pour qu'un programme ait une chance de se nettoyer ; utilisez pkill -f avec précaution car il correspond à des lignes de commande entières."}
+{"id": "47487ccaa336", "tip": "Utilisez pgrep -af pattern pour lister les processus correspondants avec leurs lignes de commande complètes avant de tuer quoi que ce soit."}
+{"id": "24f00320864c", "tip": "Un processus en état D attend une entrée ou une sortie et ne peut pas être tué ; recherchez des problèmes de disque ou de montage réseau."}
+{"id": "bdb5a86cbab6", "tip": "Un processus zombie est déjà mort et attend seulement que son parent le récupère ; corrigez ou redémarrez le parent."}
+{"id": "836a1c10707c", "tip": "Utilisez ulimit -n pour voir la limite de fichiers ouverts ; les programmes qui ouvrent de nombreux sockets peuvent avoir besoin qu'elle soit augmentée dans le fichier d'unité avec LimitNOFILE."}
+{"id": "bbdf1f293c4b", "tip": "Utilisez strace -p pid -f pour voir ce qu'un programme bloqué fait au niveau des appels système."}
+{"id": "a7a53cf99eb3", "tip": "Exécutez apt update avant apt install pour que la liste des paquets soit à jour ; l'installation à partir d'une ancienne liste échoue souvent avec des erreurs 404."}
+{"id": "0a882049e7c2", "tip": "Utilisez apt upgrade pour les mises à jour normales et apt full-upgrade lorsque des paquets doivent être ajoutés ou supprimés pour terminer la mise à niveau."}
+{"id": "8a4e1ef3e658", "tip": "Utilisez apt search keyword et apt show name pour trouver un paquet et lire sa description avant de l'installer."}
+{"id": "64282e87ea84", "tip": "Utilisez apt list --installed avec grep pour vérifier si un paquet est déjà installé."}
+{"id": "39f40cd27119", "tip": "Utilisez dpkg -L package pour lister les fichiers installés par un paquet et dpkg -S path pour trouver quel paquet possède un fichier."}
+{"id": "100dc2a6054a", "tip": "Utilisez apt remove pour conserver les fichiers de configuration et apt purge pour les supprimer également ; apt autoremove nettoie les dépendances inutilisées."}
+{"id": "c734c5af411d", "tip": "Utilisez apt -s install package pour simuler une installation et voir ce qui changerait avant de le faire."}
+{"id": "69241838b427", "tip": "Utilisez apt-mark hold package pour empêcher la mise à niveau d'un paquet et unhold pour l'autoriser à nouveau."}
+{"id": "e430ec0eda08", "tip": "L'erreur could not get lock signifie qu'un autre processus apt est en cours ; attendez qu'il se termine au lieu de supprimer le fichier de verrouillage."}
+{"id": "00b444da4bc1", "tip": "Si apt signale des paquets cassés, essayez apt --fix-broken install et dpkg --configure -a avant toute mesure plus radicale."}
+{"id": "4e246b2ec06b", "tip": "Utilisez apt clean pour libérer l'espace disque utilisé par les fichiers de paquets téléchargés ; c'est sans risque sur une petite carte SD."}
+{"id": "1981c7c396a2", "tip": "Utilisez apt-cache policy package pour voir la version installée, la version candidate et quel dépôt la fournit."}
+{"id": "2750dcb5fb0a", "tip": "N'ajoutez des dépôts tiers qu'à partir de sources de confiance ; ils peuvent remplacer les paquets système par les leurs."}
+{"id": "9d89a01a6785", "tip": "Utilisez sudo -n true pour tester si sudo fonctionne sans demande de mot de passe dans les scripts."}
+{"id": "0c0d78aa818c", "tip": "Utilisez DEBIAN_FRONTEND=noninteractive avec apt -y dans les scripts pour que les installations ne s'arrêtent pas aux questions de configuration."}
+{"id": "21c808515947", "tip": "Utilisez unattended-upgrades pour les mises à jour de sécurité sur les machines sans surveillance, et vérifiez son journal occasionnellement."}
+{"id": "35a7810f13e4", "tip": "pip sur les systèmes basés sur Debian refuse les installations au niveau du système avec une erreur externally managed environment ; utilisez un environnement virtuel ou l'option break system packages volontairement."}
+{"id": "6517584be758", "tip": "Créez un environnement virtuel avec python3 -m venv .venv et activez-le avec source .venv/bin/activate pour garder les paquets de projet séparés."}
+{"id": "da3d89ec82b8", "tip": "Exécutez directement l'interpréteur de l'environnement virtuel, comme .venv/bin/python script.py, dans les services et les tâches cron au lieu de l'activer."}
+{"id": "cff0b5d339ba", "tip": "Utilisez python3 -m pip pour que pip appartienne au même interpréteur que celui avec lequel vous exécuterez le script."}
+{"id": "4cb32fdbd9dd", "tip": "Utilisez pip freeze pour lister les versions installées et les fichiers requirements pour reproduire un environnement sur une autre machine."}
+{"id": "e565ceb5eb51", "tip": "Utilisez pip install -r requirements.txt pour installer une liste de paquets et fixez les versions avec double égal pour des installations reproductibles."}
+{"id": "b425ad964d89", "tip": "Utilisez pip show package pour voir la version installée et son emplacement."}
+{"id": "8f507b96446d", "tip": "Utilisez pip install --upgrade package pour mettre à jour un paquet et pip list --outdated pour voir les versions plus récentes."}
+{"id": "0d8d0ee0bdea", "tip": "Utilisez pip install --no-cache-dir sur les appareils avec peu d'espace disque."}
+{"id": "2660d36e33ca", "tip": "Lorsque pip échoue à construire un paquet, vérifiez si un paquet apt prêt à l'emploi existe, comme python3-numpy ; il s'installe plus rapidement sur un Raspberry Pi."}
+{"id": "9f8b5b36501c", "tip": "Les wheels pour ARM peuvent manquer pour les nouvelles versions de Python ; la compilation peut prendre beaucoup de temps sur un Raspberry Pi et peut nécessiter build-essential et les en-têtes de développement."}
+{"id": "51bbabd1e145", "tip": "L'erreur No module named x après l'installation signifie généralement que pip et python appartiennent à des interpréteurs différents."}
+{"id": "5c8f74f31628", "tip": "Utilisez python3 -c \"import sys; print(sys.executable)\" pour voir quel interpréteur est en cours d'exécution."}
+{"id": "e62dee5c17ae", "tip": "Utilisez python3 -m site pour voir où les paquets sont recherchés ; utile lorsqu'un module installé n'est pas trouvé."}
+{"id": "cecb94cbe08e", "tip": "Utilisez pipx pour installer des outils en ligne de commande écrits en Python dans leurs propres environnements."}
+{"id": "f099ccd040f8", "tip": "Utilisez npm install dans un dossier contenant un fichier package et npm ci pour des installations exactes à partir du fichier lock."}
+{"id": "74b7be963fdd", "tip": "Utilisez npm ls --depth=0 pour lister les paquets de premier niveau et npm outdated pour voir les mises à jour."}
+{"id": "0ad682893e57", "tip": "Utilisez npx package pour exécuter un outil sans l'installer globalement."}
+{"id": "0e10c508c5d3", "tip": "Utilisez node --version et npm --version pour vérifier les versions ; les anciennes versions de Node des dépôts système peuvent être trop vieilles pour les paquets actuels."}
+{"id": "824add3efae0", "tip": "N'exécutez pas npm avec sudo pour les installations de projet ; cela crée des fichiers appartenant à root qui causent plus tard des erreurs de permission."}
+{"id": "fa9a696e400c", "tip": "Utilisez nvm ou le dépôt du fournisseur pour obtenir une version actuelle de Node au lieu de l'ancienne version de la distribution."}
+{"id": "4a61b31518d5", "tip": "Supprimez le dossier node_modules et réinstallez lorsque des erreurs de module étranges apparaissent après avoir changé de version de Node."}
+{"id": "726294310a18", "tip": "Utilisez pip download ou apt download pour récupérer des paquets sur une machine et les copier sur une machine sans internet."}
+{"id": "34a6d8c08dc1", "tip": "Utilisez dpkg -i file suivi de apt -f install pour installer un fichier deb téléchargé et récupérer ses dépendances."}
+{"id": "e1d26a33d097", "tip": "Utilisez snap ou flatpak seulement si vous en avez besoin ; ils utilisent plus d'espace disque et démarrent plus lentement sur les petits appareils."}
+{"id": "d9508d87bbcc", "tip": "Utilisez apt-get changelog package ou le changelog du paquet lui-même pour voir ce qui a changé lors d'une mise à jour."}
+{"id": "4f41b7875d6c", "tip": "Utilisez needrestart ou checkrestart après des mises à jour pour voir quels services utilisent encore d'anciennes bibliothèques et devraient être redémarrés."}
+{"id": "7bc333560a95", "tip": "Utilisez sudo apt install --reinstall package pour réparer un paquet dont les fichiers ont été endommagés ou supprimés."}
+{"id": "2676bb8598ab", "tip": "Utilisez dpkg --get-selections ou apt-mark showmanual pour enregistrer les paquets installés manuellement et reconstruire une machine plus tard."}
+{"id": "0388ffc488a5", "tip": "Utilisez le programme ldd pour voir quelles bibliothèques partagées sont nécessaires à un programme ; celles qui manquent apparaissent comme not found."}
+{"id": "f666c0fd4d33", "tip": "L'erreur \"Error while loading shared libraries\" signifie qu'une bibliothèque est manquante ; recherchez le paquet avec apt-file ou apt search."}
+{"id": "30a432bb0919", "tip": "Utilisez which et type -a pour trouver quelle copie d'un programme s'exécute lorsque plusieurs versions sont installées."}
+{"id": "bb0cbd332535", "tip": "Utilisez update-alternatives --config pour choisir entre les versions installées d'un outil tel que python ou un éditeur."}
+{"id": "c073c3611dab", "tip": "Utilisez make -j2 sur un Raspberry Pi 3 ou plus petit ; utiliser tous les cœurs lors de la compilation peut saturer la mémoire."}
+{"id": "c1335880aace", "tip": "Utilisez cmake et ninja lorsqu'un projet les prend en charge ; les compilations sont généralement plus rapides qu'avec un simple make."}
+{"id": "3291cb8e61c5", "tip": "Vérifiez l'architecture avec uname -m ; aarch64 et arm64 sont le même ARM 64 bits, armv7l est un ARM 32 bits et x86_64 est un PC standard."}
+{"id": "84a339148bee", "tip": "Téléchargez la version correspondant à l'architecture ; une erreur \"exec format error\" signifie que le binaire est destiné à un autre type de processeur."}
+{"id": "7821d71186bd", "tip": "Utilisez getconf LONG_BIT pour voir si l'espace utilisateur est en 32 ou 64 bits, ce qui peut différer du noyau sur Raspberry Pi."}
+{"id": "c801b504a53f", "tip": "Utilisez lsb_release -a ou cat /etc/os-release pour voir la distribution et le nom de la version avant de suivre un guide."}
+{"id": "3d3c56cbf6ce", "tip": "Les guides écrits pour d'anciennes versions utilisent souvent des commandes renommées ; vérifiez le nom de la version avant de copier des paramètres."}
+{"id": "7e395a8aa93e", "tip": "Utilisez cargo et rustup pour les outils Rust, mais attendez-vous à des temps de compilation longs sur les petites cartes ; cherchez d'abord des binaires précompilés."}
+{"id": "48e9b16b36cc", "tip": "Utilisez go install ou des binaires téléchargés pour les outils Go ; un programme Go est généralement un fichier statique facile à copier."}
+{"id": "0a08f00eb0b7", "tip": "Utilisez docker uniquement lorsque vous avez besoin d'isolation ; sur les petites cartes, cela consomme de la mémoire et du disque, et les conteneurs nécessitent toujours des mises à jour."}
+{"id": "8fb9f0a39ee6", "tip": "Utilisez docker ps -a pour voir tous les conteneurs et docker logs name pour lire leur sortie."}
+{"id": "7cf8e3950649", "tip": "Utilisez docker system df et docker system prune pour voir et nettoyer l'utilisation disque des images et des conteneurs arrêtés."}
+{"id": "4a2991455ef9", "tip": "Montez uniquement les dossiers nécessaires dans les conteneurs et évitez de les exécuter en tant que root si possible."}
+{"id": "4880010078a7", "tip": "Utilisez docker compose up -d pour démarrer un ensemble défini de services et docker compose logs -f pour les suivre."}
+{"id": "8b2d12b8dbd0", "tip": "Ne publiez pas un port de conteneur sur chaque interface à moins qu'il ne doive être accessible ; liez-le à l'adresse de bouclage pour une utilisation locale uniquement."}
+{"id": "b22485e53626", "tip": "Utilisez sqlite3 file.db avec .tables et .schema pour inspecter une base de données depuis la ligne de commande."}
+{"id": "31a77c7c8122", "tip": "Utilisez sqlite3 .backup ou l'API de sauvegarde pour une copie sécurisée d'une base de données en cours d'utilisation ; copier le fichier pendant qu'il est écrit peut donner une copie corrompue."}
+{"id": "db2361552747", "tip": "Utilisez PRAGMA journal_mode=WAL pour permettre aux lecteurs et à un écrivain de travailler simultanément dans SQLite."}
+{"id": "3e0948612c38", "tip": "Utilisez des espaces réservés (placeholders) dans les requêtes SQL au lieu du formatage de chaîne ; cela empêche les injections et les erreurs de citation."}
+{"id": "0b5edb6f82c5", "tip": "Utilisez with conn: dans le module sqlite3 de Python pour qu'une transaction soit validée en cas de succès et annulée en cas d'erreur."}
+{"id": "de0552d81518", "tip": "Utilisez CREATE INDEX sur les colonnes que vous filtrez ou joignez ; une requête lente sur une grande table nécessite souvent simplement un index."}
+{"id": "abfae9a10f26", "tip": "Utilisez EXPLAIN QUERY PLAN pour voir si une requête utilise un index."}
+{"id": "200053d05f4b", "tip": "SQLite autorise un seul écrivain à la fois ; une erreur \"database is locked\" signifie qu'une autre connexion détient une écriture ; utilisez un délai d'attente et des transactions courtes."}
+{"id": "b5817fec118c", "tip": "Utilisez json avec ensure_ascii=False pour garder les caractères non ASCII lisibles lors de l'enregistrement de fichiers JSON."}
+{"id": "ab5df84aca13", "tip": "Écrivez les fichiers avec l'encodage utf-8 explicitement ; l'encodage par défaut peut différer entre les systèmes et corrompre le texte non ASCII."}
+{"id": "84e3bd2536bc", "tip": "Écrivez dans un fichier temporaire puis renommez-le sur la cible afin qu'un plantage ne laisse jamais un fichier à moitié écrit."}
+{"id": "e547df626f7d", "tip": "Utilisez csv.DictReader pour lire les exportations de tableur par nom de colonne plutôt que par position."}
+{"id": "80a3d3e15cb2", "tip": "Utilisez openssl rand -hex 16 pour créer un jeton aléatoire pour un mot de passe ou un secret au lieu d'en inventer un."}
+{"id": "0935b913860a", "tip": "Utilisez le module secrets en Python pour les jetons et les mots de passe, pas le module random."}
+{"id": "ee129b2f9846", "tip": "Stockez les secrets dans des fichiers d'environnement avec le mode 600 en dehors du dossier du projet, et ne les validez jamais dans git."}
+{"id": "59cc79bf22ec", "tip": "Utilisez gpg ou age pour chiffrer les sauvegardes avant de les copier vers des endroits que vous ne contrôlez pas entièrement."}
+{"id": "954821831a5d", "tip": "Utilisez sha256sum pour vérifier un fichier téléchargé par rapport à la somme de contrôle publiée avant de l'exécuter ou de l'installer."}
+{"id": "a547d73f0bda", "tip": "Utilisez rsync -a --delete avec un essai à blanc (-n) lors de la synchronisation de dossiers, car delete supprime les fichiers dans la cible."}
+{"id": "431afde580e7", "tip": "Utilisez dd avec une grande prudence ; vérifiez deux fois le nom du périphérique cible avec lsblk, car écrire sur le mauvais disque détruit ses données."}
+{"id": "945dc5913d33", "tip": "Utilisez Raspberry Pi Imager et ses paramètres avancés pour définir le hostname, l'utilisateur, le Wi-Fi et ssh avant le premier démarrage."}
+{"id": "f2254c38816f", "tip": "Sauvegardez l'image complète de la carte SD avant des changements importants ; une copie des dossiers clés ne suffit pas pour restaurer rapidement un système fonctionnel."}
+{"id": "dec28e4575d2", "tip": "Utilisez vcgencmd measure_temp pour lire la température du processeur ; des valeurs soutenues au-dessus de 80 degrés provoquent un bridage (throttling)."}
+{"id": "982abb6e20e1", "tip": "Les câbles USB longs et fins font chuter la tension ; utilisez un câble court et épais pour l'alimentation."}
+{"id": "1e6517c0e81a", "tip": "Ajoutez un dissipateur thermique ou un ventilateur à un Raspberry Pi 4 qui fonctionne en continu ; le refroidissement passif seul atteint souvent des températures de bridage sous charge."}
+{"id": "8a223d41d7d9", "tip": "Utilisez raspi-config pour le pays Wi-Fi, ssh, les interfaces telles que I2C et SPI, et les options de démarrage."}
+{"id": "c4a896fc538a", "tip": "Activez ssh au premier démarrage en plaçant un fichier vide nommé ssh dans la partition boot, ou utilisez les paramètres de l'imager."}
+{"id": "dfdf2cc0567b", "tip": "Utilisez une carte SD de bonne qualité de classe A1 ou A2 ; les cartes bon marché tombent en panne rapidement et ralentissent tout."}
+{"id": "7e4b20db3572", "tip": "Les écritures constantes usent une carte SD ; enregistrez les logs en mémoire ou réduisez les écritures sur les appareils qui doivent fonctionner pendant des années."}
+{"id": "6d46b4688143", "tip": "Démarrez depuis un SSD via USB pour une meilleure vitesse et fiabilité ; le Raspberry Pi 4 prend en charge le démarrage USB après une mise à jour du firmware."}
+{"id": "a20ffe1767c5", "tip": "Utilisez sudo rpi-eeprom-update pour vérifier le firmware de démarrage d'un Pi 4 ou Pi 5."}
+{"id": "ce8e515af772", "tip": "Utilisez les commandes sudo raspi-config nonint dans des scripts pour modifier les paramètres sans le menu."}
+{"id": "f04825bc6051", "tip": "Utilisez cat /proc/cpuinfo ou cat /proc/device-tree/model pour découvrir quel modèle de Raspberry Pi vous possédez."}
+{"id": "3ae37ec6ef88", "tip": "Utilisez pinout dans le terminal pour voir un schéma du connecteur GPIO de votre carte."}
+{"id": "ca82e713e99f", "tip": "Les broches GPIO fonctionnent à 3.3 V ; connecter des signaux 5 V directement à une entrée peut détruire la broche."}
+{"id": "e4ec355c9bbf", "tip": "Ne tirez jamais plus de quelques milliampères d'une broche GPIO ; pilotez les LED via une résistance et les moteurs via un transistor ou une carte de pilotage."}
+{"id": "b4480687d5af", "tip": "Utilisez une résistance d'environ 330 ohm en série avec une LED sur une broche 3.3 V."}
+{"id": "55fd430b3739", "tip": "Utilisez gpiozero pour un travail GPIO simple en Python ; les classes LED, Button et Servo masquent les détails de bas niveau."}
+{"id": "1c86f277d608", "tip": "Sur Raspberry Pi 5, les anciennes bibliothèques GPIO telles que RPi.GPIO peuvent ne pas fonctionner ; utilisez gpiozero avec lgpio ou libgpiod à la place."}
+{"id": "95dedaed837d", "tip": "Utilisez des résistances de tirage (pull up ou pull down) sur les entrées des boutons ; une entrée flottante lit des valeurs aléatoires."}
+{"id": "b6988254c652", "tip": "Éliminez les rebonds des boutons (debounce) par logiciel avec un court délai ou l'option bounce_time, sinon une pression peut compter plusieurs fois."}
+{"id": "877b3d69a3f8", "tip": "Utilisez PWM pour varier l'intensité des LED ou piloter des servos ; les broches PWM matérielles donnent des signaux plus stables que le PWM logiciel."}
+{"id": "1a601243bbd1", "tip": "Les servos peuvent consommer un courant important lors de leurs mouvements ; alimentez-les depuis une source séparée et reliez les masses ensemble."}
+{"id": "0abe97bf2d2c", "tip": "Reliez toujours la masse des composants alimentés séparément à la masse du Raspberry Pi."}
+{"id": "234047536933", "tip": "Activez I2C dans raspi-config et utilisez i2cdetect -y 1 pour lister les adresses des appareils connectés."}
+{"id": "23f2725c3e1d", "tip": "Si i2cdetect ne montre aucun appareil, vérifiez le câblage de SDA et SCL, l'alimentation du module et si I2C est activé."}
+{"id": "1cb2ecd71027", "tip": "De nombreux modules I2C possèdent déjà des résistances de tirage ; en ajouter d'autres en parallèle peut rendre le bus instable."}
+{"id": "0f9c093c3809", "tip": "Deux appareils I2C avec la même adresse entrent en conflit ; de nombreux modules ont des cavaliers pour changer l'adresse."}
+{"id": "779fca1de9a1", "tip": "Activez SPI dans raspi-config et vérifiez que les fichiers de périphérique spidev existent sous /dev."}
+{"id": "25d46c457d0d", "tip": "Utilisez un convertisseur de niveau logique entre la logique 3.3 V et les modules 5 V pour les connexions I2C et série."}
+{"id": "08d7d61fc814", "tip": "La console série et un périphérique série se disputent le même UART ; désactivez le shell de connexion série dans raspi-config lors de la connexion de matériel."}
+{"id": "13ad0b4af01b", "tip": "Utilisez le fichier de périphérique /dev/serial0 dans le code ; il pointe toujours vers le bon UART sur les différents modèles."}
+{"id": "f0fd0d45d393", "tip": "Ajoutez votre utilisateur au groupe dialout pour ouvrir les ports série sans root, et reconnectez-vous pour que le changement soit appliqué."}
+{"id": "65f0f3f005c3", "tip": "Ajoutez votre utilisateur aux groupes gpio, i2c et spi lorsqu'un programme obtient une erreur de permission refusée sur le matériel."}
+{"id": "d92f1993e8fe", "tip": "Utilisez la caméra avec rpicam-still et rpicam-vid sur le Raspberry Pi OS actuel ; les anciens outils raspistill ont été remplacés."}
+{"id": "8a862a5e36bc", "tip": "Utilisez rpicam-hello pour tester que la caméra est détectée avant de déboguer le logiciel."}
+{"id": "b8c4837ab7cb", "tip": "Les câbles rubans de la caméra doivent être insérés complètement avec les contacts orientés du bon côté ; un câble mal branché est la raison la plus fréquente pour laquelle la caméra n'est pas détectée."}
+{"id": "83802b7509b5", "tip": "Ne manipulez le câble ruban de la caméra que lorsque le Raspberry Pi est hors tension."}
+{"id": "772ee983f2d0", "tip": "Utilisez les outils basés sur libcamera pour les caméras CSI et les outils Video4Linux pour les webcams USB."}
+{"id": "2862d51fd180", "tip": "Utilisez v4l2-ctl --list-devices pour voir quels périphériques vidéo existent et v4l2-ctl --list-formats-ext pour les résolutions prises en charge."}
+{"id": "f7dfea1c010f", "tip": "Utilisez ffmpeg avec l'entrée v4l2 pour enregistrer depuis une webcam USB, et réduisez la taille de l'image si le périphérique est lent."}
+{"id": "d5bab03923ae", "tip": "Utilisez aplay -l et arecord -l pour lister les cartes son, et alsamixer pour régler les volumes."}
+{"id": "b1afdb1acbe1", "tip": "Sélectionnez la sortie audio avec raspi-config ou le menu de volume du bureau ; l'audio HDMI peut prendre le pas sur la prise casque."}
+{"id": "0dfb52c89cdb", "tip": "Utilisez speaker-test -t wav -c 2 pour vérifier que la sortie audio fonctionne."}
+{"id": "1b97b526c223", "tip": "Les microphones USB apparaissent comme une nouvelle carte de capture ; définissez-la comme défaut dans les paramètres ALSA si les programmes utilisent la mauvaise entrée."}
+{"id": "a5240b39837a", "tip": "Utilisez espeak ou un moteur similaire hors ligne pour une sortie vocale simple sans internet."}
+{"id": "4ec39b542469", "tip": "Si le HDMI n'affiche rien, vérifiez les paramètres hdmi_force_hotplug et hdmi_group dans le fichier de configuration de la partition de démarrage, et essayez un autre câble."}
+{"id": "f8f393b9097a", "tip": "Utilisez le fichier de configuration dans la partition de démarrage pour les options matérielles telles que les overlays ; modifiez-le uniquement avec une sauvegarde et depuis un lecteur de carte fonctionnel si le système ne démarre pas."}
+{"id": "ceb333ad6081", "tip": "Utilisez les entrées dtoverlay dans le fichier de configuration de démarrage pour activer du matériel supplémentaire, et consultez la documentation des overlays pour les paramètres."}
+{"id": "771f0fe1dc84", "tip": "Utilisez vcgencmd get_mem arm et gpu pour voir le partage de la mémoire ; un Pi sans écran peut allouer moins de mémoire au GPU."}
+{"id": "c0ad43dee892", "tip": "Le Raspberry Pi 4 n'a pas de vrai bouton d'arrêt ; utilisez une broche GPIO avec l'overlay gpio-shutdown pour ajouter un bouton d'alimentation sécurisé."}
+{"id": "314e82372ad9", "tip": "Un Raspberry Pi 4 s'éteint uniquement vers un état de basse consommation ; il consomme du courant jusqu'à ce que le câble soit débranché."}
+{"id": "06629c8d2035", "tip": "Utilisez un module d'horloge temps réel comme celui basé sur le DS3231 si l'appareil fonctionne sans réseau et a besoin de l'heure correcte au démarrage."}
+{"id": "e518e3103fcb", "tip": "Une fausse horloge matérielle restaure la dernière heure enregistrée au démarrage ; l'heure peut toujours être fausse jusqu'à ce que l'heure réseau arrive."}
+{"id": "fc26ec07cec3", "tip": "Utilisez un hub USB avec sa propre alimentation pour de nombreux périphériques USB ; le Pi ne peut pas alimenter seul des disques gourmands en énergie."}
+{"id": "826d69a57139", "tip": "Les périphériques USB 3 peuvent perturber le Wi-Fi 2,4 GHz et le Bluetooth ; utilisez une courte rallonge pour les éloigner du Pi."}
+{"id": "d7af5397eb8a", "tip": "Utilisez une carte UPS ou un HAT de batterie pour les projets portables, et lisez le niveau de la batterie via I2C si la carte le permet."}
+{"id": "536e427e48a4", "tip": "Chargez les batteries au lithium uniquement avec un circuit de charge approprié ; ne connectez jamais une cellule nue à un chargeur destiné à autre chose."}
+{"id": "e1785e72451b", "tip": "Un arrêt déclenché par une batterie faible protège la carte SD ; scriptez un arrêt propre lorsque la batterie atteint un niveau bas."}
+{"id": "9ea3d78e69f6", "tip": "Utilisez une bande LED adressable avec sa propre alimentation 5 V ; connectez les masses et utilisez un convertisseur de niveau pour la ligne de données si possible."}
+{"id": "4d7eb413a64f", "tip": "Contrôlez les LED RVB courantes via PWM sur trois broches, et utilisez une résistance pour chaque couleur."}
+{"id": "828b082db58f", "tip": "Une LED RVB à anode commune s'allume lorsque la broche est à l'état bas ; une à cathode commune s'allume lorsque la broche est à l'état haut."}
+{"id": "c4d240459886", "tip": "Utilisez un module MOSFET pour commuter un ventilateur ou un relais depuis une broche GPIO, avec une diode de roue libre lors de la commutation de bobines."}
+{"id": "b3b679f5c40c", "tip": "Les modules de relais marqués active low s'allument lorsque l'entrée est tirée à la masse ; testez d'abord sans rien connecter."}
+{"id": "92d76f2e5d4e", "tip": "Ne commutez jamais la tension secteur à moins d'être formé ; utilisez des relais basse tension et des prises intelligentes certifiées prêtes à l'emploi."}
+{"id": "2a523db6364c", "tip": "Utilisez les capteurs DHT22 ou BME280 pour la température et l'humidité ; le BME280 via I2C est plus fiable que les capteurs DHT avec leurs besoins de timing."}
+{"id": "950f9eb0bdb4", "tip": "Un capteur de distance comme le HC-SR04 donne 5 V sur sa broche echo ; utilisez un pont diviseur de tension avant de le connecter à un Raspberry Pi."}
+{"id": "351c65e391c3", "tip": "Utilisez des puces ADC comme l'ADS1115 pour les capteurs analogiques, car le Raspberry Pi n'a pas d'entrées analogiques."}
+{"id": "435f9e5f0921", "tip": "Utilisez un fichier de battement de cœur ou un watchdog pour les programmes qui doivent tourner pendant des mois, et laissez systemd les redémarrer lorsqu'ils s'arrêtent."}
+{"id": "d87d6e7c94c9", "tip": "Activez le watchdog matériel dans les paramètres de systemd pour qu'un Pi figé redémarre tout seul."}
+{"id": "6ca6cbddcfab", "tip": "Utilisez l'option overlay filesystem dans raspi-config pour rendre le système de fichiers racine en lecture seule pour les bornes qui perdent souvent l'alimentation."}
+{"id": "d7754040b800", "tip": "Utilisez zram pour compresser la mémoire et réduire les écritures de swap sur la carte SD."}
+{"id": "7f69e028a373", "tip": "Utilisez tmpfs pour les fichiers temporaires qui changent souvent afin qu'ils résident en RAM au lieu de la carte SD."}
+{"id": "b5b46eff0934", "tip": "Utilisez une carte son USB bon marché si le Pi n'a pas de prise jack ; la qualité est généralement meilleure que la sortie intégrée."}
+{"id": "fb4982ad1c0b", "tip": "Un écran noir après le démarrage avec un réseau fonctionnel signifie souvent que les paramètres d'affichage sont incorrects, pas que le système a échoué ; essayez de vous connecter via ssh."}
+{"id": "b74e6d964f64", "tip": "Un écran arc-en-ciel à la mise sous tension signifie que le GPU a démarré mais n'a pas pu charger le système ; reflashez la carte ou vérifiez les fichiers de démarrage."}
+{"id": "d12fca8ac9c7", "tip": "Un voyant rouge fixe sans clignotement vert signifie que l'appareil est alimenté mais ne démarre pas ; vérifiez la carte SD et le firmware."}
+{"id": "d2c203e0b935", "tip": "L'activité du voyant vert indique que la carte est lue ; un clignotement lent et irrégulier au démarrage peut signaler une erreur spécifique."}
+{"id": "a89f77c9b6d1", "tip": "Utilisez fsck sur la carte depuis un autre ordinateur lorsque le système de fichiers est endommagé, et faites une sauvegarde au préalable."}
+{"id": "cf2d7915ae1f", "tip": "Utilisez sudo shutdown -h now avant de couper l'alimentation, et attendez que le voyant vert cesse de clignoter."}
+{"id": "ae1e3dc95b82", "tip": "Utilisez les paramètres de mise en veille de l'écran dans raspi-config ou les paramètres du bureau pour éviter qu'un écran de borne ne s'éteigne."}
+{"id": "3f6c39632b1d", "tip": "Utilisez unclutter pour masquer le pointeur de la souris sur les bornes et les écrans tactiles."}
+{"id": "89476d4ed040", "tip": "Utilisez une résolution d'écran fixe dans les paramètres de démarrage si le moniteur indique des tailles incorrectes."}
+{"id": "cb8bf56c0793", "tip": "Les écrans tactiles peuvent être pivotés via le paramètre de rotation de l'affichage et la matrice tactile correspondante ; les deux doivent être modifiés ensemble."}
+{"id": "9a7403f71c2d", "tip": "Sur Bookworm, le bureau utilise Wayland par défaut sur les modèles récents ; les outils conçus pour X11 tels que xdotool peuvent ne pas contrôler les fenêtres Wayland natives."}
+{"id": "8ccf460071ed", "tip": "Utilisez raspi-config pour basculer entre X11 et Wayland lorsque les outils d'automatisation nécessitent X11."}
+{"id": "fdf0da7b45b1", "tip": "Utilisez echo $XDG_SESSION_TYPE pour voir si la session actuelle est X11 ou Wayland."}
+{"id": "b8c165785a55", "tip": "Utilisez DISPLAY=:0 pour les commandes qui lancent des programmes graphiques depuis ssh lorsque le bureau est actif sur le Pi."}
+{"id": "b03d645dd89f", "tip": "Utilisez scrot, grim ou l'outil de capture d'écran du bureau pour faire des captures, selon que la session utilise X11 ou Wayland."}
+{"id": "db8ae889b190", "tip": "Utilisez wlr-randr sur Wayland ou xrandr sur X11 pour voir et modifier les paramètres d'affichage."}
+{"id": "e959d5e5b6dd", "tip": "Lancez automatiquement les programmes graphiques depuis le dossier autostart du bureau ou la configuration du gestionnaire de fenêtres, et non depuis les services de démarrage système."}
+{"id": "be8bb8bb9202", "tip": "Utilisez vncserver-virtual ou l'option VNC intégrée dans raspi-config pour contrôler le bureau à distance ; définissez une résolution d'écran pour une utilisation sans écran."}
+{"id": "6a65a1daa3bb", "tip": "Un Pi sans écran peut ne pas avoir de résolution de bureau définie ; ajoutez un affichage virtuel ou une prise HDMI factice pour donner à VNC un écran à afficher."}
+{"id": "52eedb084985", "tip": "Comparez la température du processeur avec la charge ; une température élevée au repos indique une ventilation obstruée ou un processus d'arrière-plan lourd."}
+{"id": "72872d2f9a2b", "tip": "Utilisez cpufreq-info ou cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq pour voir la vitesse d'horloge actuelle."}
+{"id": "1e7424f84b63", "tip": "N'overclockez pas un appareil qui doit être fiable ; la chaleur supplémentaire et une tension instable provoquent des plantages aléatoires difficiles à diagnostiquer."}
+{"id": "3838350af05a", "tip": "Utilisez le correctif de la bulle de restauration des pages : définissez exit_type sur Normal et exited_cleanly sur true dans le fichier Preferences du profil avant le lancement, afin que Chromium ne demande rien après un plantage."}
+{"id": "d7b71bb9cbb8", "tip": "Fermez Chromium proprement ou laissez l'agent l'arrêter avec un signal normal ; le tuer avec SIGKILL déclenche la bulle de restauration des pages au démarrage suivant."}
+{"id": "8a64f625f721", "tip": "Utilisez un répertoire de données utilisateur dédié avec --user-data-dir pour l'automatisation, afin que les sessions de test ne touchent pas à votre profil normal."}
+{"id": "effadc29800d", "tip": "Utilisez --remote-debugging-port pour permettre à des outils tels que Playwright de se connecter à un Chromium déjà en cours d'exécution."}
+{"id": "bc736bb44f77", "tip": "Liez le port de débogage distant à l'adresse de bouclage uniquement ; quiconque y accède peut contrôler tout le navigateur."}
+{"id": "5b90eebddfd2", "tip": "Chromium refuse une seconde instance sur le même répertoire de profil ; un fichier SingletonLock obsolète après un plantage peut bloquer le démarrage et peut être supprimé lorsqu'aucun navigateur n'est en cours d'exécution."}
+{"id": "af4395ea738a", "tip": "Utilisez --no-first-run et --no-default-browser-check pour ignorer les boîtes de dialogue de premier démarrage dans les bornes et l'automatisation."}
+{"id": "6996d4dc3fae", "tip": "Utilisez --kiosk pour un affichage plein écran sans contrôles de navigateur, et --app=URL pour une fenêtre à page unique."}
+{"id": "b975db5dcacd", "tip": "Utilisez --disable-infobars et --noerrdialogs pour masquer les barres de notification sur les écrans dédiés."}
+{"id": "3d4aae2aabef", "tip": "Utilisez --password-store=basic pour éviter les invites de trousseau sur Raspberry Pi OS lors du lancement de Chromium depuis des scripts."}
+{"id": "82fdc0391a70", "tip": "Une invite de déverrouillage de trousseau au démarrage provient du stockage des mots de passe ; l'option basic store l'évite."}
+{"id": "d78fccc50914", "tip": "Utilisez --disable-gpu ou réduisez les paramètres GPU lorsque Chromium affiche des pages noires ou scintillantes sur un Raspberry Pi."}
+{"id": "3e9cc463a9bb", "tip": "Utilisez --window-size et --window-position pour placer la fenêtre de manière prévisible avant d'automatiser les clics."}
+{"id": "84965f63634b", "tip": "Utilisez --incognito pour des sessions propres sans cookies enregistrés, mais attendez-vous à devoir vous reconnecter à chaque fois."}
+{"id": "60107f6768f1", "tip": "Utilisez le mode headless pour le scraping ou les tests sans affichage ; les pages qui détectent les navigateurs headless peuvent se comporter différemment."}
+{"id": "2360e6a15b3c", "tip": "Utilisez --lang=tr-TR ou le paramètre de langue acceptée lorsqu'un site affiche la mauvaise langue."}
+{"id": "2a1fb6fc0e66", "tip": "Les niveaux de zoom sont enregistrés par site ; utilisez ctrl+0 pour réinitialiser lorsqu'une page semble trop grande ou trop petite et que les coordonnées d'automatisation sont décalées."}
+{"id": "85a5176420b6", "tip": "Les bloqueurs de fenêtres contextuelles arrêtent les fenêtres ouvertes sans clic utilisateur ; autorisez les fenêtres contextuelles pour un site dans ses paramètres si une fenêtre de téléchargement ou de connexion ne s'ouvre jamais."}
+{"id": "c2a157189772", "tip": "Utilisez chrome://settings/content pour examiner les autorisations telles que les fenêtres contextuelles, les notifications et la caméra pour les sites."}
+{"id": "4d8337854422", "tip": "Les bannières de cookies peuvent recouvrir les boutons ; acceptez-les ou fermez-les avant de chercher les contrôles réels de la page."}
+{"id": "1da4a668a19d", "tip": "Autorisez rapidement les demandes de presse-papiers, de notifications ou de localisation, ou désactivez-les par politique ; elles peuvent bloquer les clics sur la page située derrière."}
+{"id": "53fdbfdbc7bb", "tip": "Une demande de permission appartient à la fenêtre du navigateur, pas à la page ; les outils DOM ne peuvent pas cliquer dessus, donc accordez les permissions au préalable dans le profil ou via des flags."}
+{"id": "0519356faa66", "tip": "Appuyez sur F12 ou utilisez ctrl+shift+i pour ouvrir les outils de développement ; la console affiche les erreurs de script et l'onglet réseau montre les requêtes échouées."}
+{"id": "a682942fcedd", "tip": "Utilisez l'onglet réseau pour trouver la requête réelle derrière une page ; de nombreuses pages chargent leurs données depuis une adresse JSON plus facile à lire que la page elle-même."}
+{"id": "31466c30556b", "tip": "Utilisez ctrl+shift+r pour un rechargement complet qui ignore le cache lorsqu'une page affiche un ancien contenu."}
+{"id": "d16a5f2954e1", "tip": "Utilisez ctrl+l pour cibler la barre d'adresse, ctrl+t pour un nouvel onglet, ctrl+w pour fermer un onglet et ctrl+shift+t pour rouvrir un onglet fermé."}
+{"id": "d409eea550f6", "tip": "Utilisez alt+left pour revenir en arrière et alt+right pour avancer ; les flux automatisés peuvent utiliser ces raccourcis lorsqu'aucun bouton n'existe."}
+{"id": "d7d2d5aee86f", "tip": "Utilisez ctrl+f pour rechercher dans une page et ctrl+g pour passer à la correspondance suivante."}
+{"id": "8f82480218f3", "tip": "Utilisez ctrl+shift+delete pour ouvrir la boîte de dialogue d'effacement des données de navigation lorsqu'un site fonctionne mal à cause d'anciens cookies."}
+{"id": "2e647b3677dc", "tip": "Utilisez chrome://version pour voir la version exacte et le chemin du profil utilisé."}
+{"id": "57941af2ea44", "tip": "Utilisez chrome://crashes ou le dossier de crash du profil pour voir si le navigateur a planté ; des plantages fréquents sur un Pi signifient souvent un manque de mémoire."}
+{"id": "8edb868201ca", "tip": "Fermez les onglets inutilisés sur les petits appareils ; chaque onglet peut utiliser des centaines de mégaoctets."}
+{"id": "0a0bae56f5f9", "tip": "Une page qui charge indéfiniment peut attendre un tracker ou un script bloqué ; rechargez ou désactivez le bloqueur pour ce site."}
+{"id": "4976bc8b03f4", "tip": "Les téléchargements vont dans le dossier downloads par défaut ; définissez le dossier et désactivez l'option demandant où enregistrer pour les exécutions sans surveillance."}
+{"id": "0bdee2b2ec01", "tip": "Utilisez les flags --enable-features et --disable-features avec précaution ; les flags changent entre les versions et les noms inconnus sont ignorés silencieusement."}
+{"id": "66454e46cd26", "tip": "Les extensions Chromium peuvent être chargées avec --load-extension pour les tests, mais elles s'exécutent avec les permissions du profil."}
+{"id": "a56afadee69b", "tip": "Un site qui fonctionne sur une mise en page mobile mais pas sur ordinateur peut détecter l'agent utilisateur ; essayez une taille de fenêtre ou un agent utilisateur différent."}
+{"id": "6867b40db288", "tip": "Utilisez des sélecteurs CSS stables, tels que les ids, names, aria labels ou data attributes, et évitez les longs chemins basés sur la position qui se cassent lors des changements de page."}
+{"id": "4f52f6a99fc1", "tip": "Préférez sélectionner un champ de formulaire par son texte d'étiquette ou son attribut name plutôt que par sa position à l'écran ; les positions changent avec la taille de la fenêtre."}
+{"id": "44278c268add", "tip": "Attendez qu'un élément soit visible et activé avant de cliquer ; cliquer trop tôt est l'échec d'automatisation le plus courant."}
+{"id": "886c01a213d7", "tip": "Attendez un élément spécifique ou que le réseau soit inactif après la navigation au lieu d'un sleep fixe ; les délais fixes sont soit trop lents, soit trop courts."}
+{"id": "9209fd9627fc", "tip": "Les applications monopage changent de contenu sans rechargement de page ; attendez le nouvel élément, pas un événement de navigation."}
+{"id": "e31e7c1b363d", "tip": "Faites défiler un élément dans la vue avant de cliquer ; les éléments cachés ou hors écran peuvent ne pas accepter les clics."}
+{"id": "4266373abf12", "tip": "Un élément recouvert par une modale ou une bannière reçoit le clic à la place de la cible ; fermez d'abord la superposition."}
+{"id": "f1b1d918b9af", "tip": "Les éléments à l'intérieur d'un iframe nécessitent que le cadre soit sélectionné en premier ; les sélecteurs sur la page principale ne peuvent pas voir à l'intérieur."}
+{"id": "56c8bdb68d18", "tip": "Les éléments à l'intérieur d'un shadow root nécessitent des outils qui percent le shadow DOM ; les sélecteurs simples ne les correspondent pas."}
+{"id": "12a6e50a045f", "tip": "Certains sites ouvrent les liens dans un nouvel onglet ; basculez vers le nouvel onglet après le clic et attendez qu'il se charge avant de le lire."}
+{"id": "236b2e3ff528", "tip": "Utilisez le titre de la page et l'adresse pour vérifier que vous êtes sur la page attendue avant de poursuivre un flux de travail."}
+{"id": "f3b7f563250e", "tip": "Lisez le texte visible d'une page ou l'arbre d'accessibilité au lieu de captures d'écran lorsque vous devez trouver des contrôles ; c'est plus rapide et plus exact."}
+{"id": "a7c4164dcb7d", "tip": "Utilisez des captures d'écran lorsque la mise en page, les couleurs ou les images importent, et pour confirmer un résultat après une action importante."}
+{"id": "caff0e49d066", "tip": "Après avoir soumis un formulaire, vérifiez la présence d'un message de succès ou d'une page modifiée ; ne supposez pas que le clic a fonctionné."}
+{"id": "126b2b7ddac0", "tip": "Recherchez les erreurs de validation près des champs après une soumission échouée ; les champs obligatoires et les règles de format sont souvent affichés en petit texte rouge."}
+{"id": "4574b868b651", "tip": "Les champs de date nécessitent souvent un format spécifique tel que jour mois année ou une date ISO ; vérifiez le texte indicatif du champ."}
+{"id": "b346a744c769", "tip": "Les sélecteurs de date peuvent ignorer le texte saisi ; ouvrez le sélecteur et choisissez le jour, ou définissez la valeur via les propres événements de l'input."}
+{"id": "b690851eec4b", "tip": "Les menus déroulants créés à partir de divs simples ne sont pas de vrais éléments select ; cliquez pour les ouvrir puis cliquez sur le texte de l'option."}
+{"id": "e16a5a5eb181", "tip": "Pour les vrais éléments select, choisissez l'option par son étiquette visible ou sa valeur au lieu de cliquer sur la liste."}
+{"id": "915f1abd447e", "tip": "Les cases à cocher et les boutons radio doivent être vérifiés en lisant d'abord leur état actuel, afin qu'un clic ne les désactive pas par accident."}
+{"id": "0a81c299caa6", "tip": "Les champs avec des masques de saisie, tels que les numéros de téléphone et les champs de type carte, peuvent nécessiter une saisie caractère par caractère plutôt qu'un copier-coller."}
+{"id": "10045899804b", "tip": "Saisir dans un champ déclenche des événements clavier dont certains sites ont besoin pour activer le bouton de soumission ; définir la valeur uniquement via un script peut laisser le bouton désactivé."}
