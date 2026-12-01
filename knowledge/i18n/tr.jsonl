@@ -903,6 +903,7 @@
 {"id": "6c2ecb5a9261", "tip": "Bir arka plan işlemini başlattıktan sonra gerçekten başladığını ve hala çalıştığını kontrol edin."}
 {"id": "2991fe940135", "tip": "Boşluk içerebilecek kabuk değişkenlerini, değişken adının etrafında çift tırnak olacak şekilde tırnak içine alın."}
 {"id": "76068f2f9725", "tip": "Betiklerde ve servislerde mutlak yollar kullanın; göreceli yollar, çalıştırmalar arasında farklılık gösteren mevcut dizine bağlıdır."}
+{"id": "0cd746f67069", "tip": "Değişken adının etrafında çift tırnak bulunan biçimde olduğu gibi, boşluk içerebilecek kabuk değişkenlerini tırnak içine alın."}
 {"id": "620d48412e41", "tip": "Boşluklu veya özel karakterli dosya adları, tırnak içine alınmamış kabuk komutlarını bozar; her zaman tırnak içine alın veya diziler kullanın."}
 {"id": "30449cf1c052", "tip": "Zaman dilimleri ve gün ışığından yararlanma hatalara neden olur; zamanları UTC olarak saklayın ve yalnızca görüntülerken dönüştürün."}
 {"id": "1cc186934f79", "tip": "Metin kodlamaları garip karakterlere neden olur; her yerde UTF-8 kullanın ve dosya okuyup yazarken bunu açıkça belirtin."}
@@ -1151,3 +1152,363 @@
 {"id": "a81e453aea0f", "tip": "unzip -l archive.zip bir zip dosyasının içeriğini listeler ve unzip -d folder archive.zip onu seçilen bir klasöre çıkarır."}
 {"id": "136f46c0c76b", "tip": "md5sum ve sha256sum sağlama toplamlarını yazdırır; birçok dosyayı bir listeye göre doğrulamak için sha256sum -c file kullanın."}
 {"id": "7349b2d11811", "tip": "file name uzantısı ne derse desin dosyanın gerçekte ne olduğunu söyler; file -i MIME türünü yazdırır."}
+{"id": "457961144729", "tip": "head -c 100 file ilk 100 baytı, tail -c 100 ise son 100 baytı yazdırır; tail -n +2 ikinci satırdan itibaren yazdırır."}
+{"id": "5a37a06ee831", "tip": "wc -l satırları, wc -w kelimeleri ve wc -c baytları sayar; wc -L en uzun satırın uzunluğunu verir."}
+{"id": "1d335b9ff0c8", "tip": "cat -A gizli karakterleri gösterir: $ satır sonlarını, ^M ise Windows satır başlarını işaretler; bir betik görünmez karakterler nedeniyle başarısız olduğunda kullanışlıdır."}
+{"id": "439a9bd2e278", "tip": "iconv -f ISO-8859-9 -t UTF-8 file, bir Türkçe metin dosyasını eski bir kodlamadan UTF-8'e dönüştürür."}
+{"id": "d2df7b206c9e", "tip": "dos2unix eksik olabilir; sed -i 's/\\r$//' file aynı işi yapar ve Windows satır sonlarını kaldırır."}
+{"id": "38e2e3eb2c9d", "tip": "sed -i.bak 's/old/new/g' file yerinde düzenleme yapar ve file.bak adında bir yedek kopya tutar."}
+{"id": "135bc8b135d6", "tip": "sed -n '5,10p' file sadece 5 ile 10 arasındaki satırları, sed -n '$p' ise sadece son satırı yazdırır."}
+{"id": "4483522dabb6", "tip": "sed '/pattern/d' file bir desen içeren satırları kaldırır, sed '/^$/d' ise boş satırları kaldırır."}
+{"id": "b3d2b1847117", "tip": "sed içinde metin eğik çizgiler içeriyorsa başka bir ayırıcı kullanın: sed 's|/usr/bin|/opt/bin|g' her eğik çizgiyi kaçırmaktan kaçınır."}
+{"id": "626015788cb9", "tip": "sed -E genişletilmiş düzenli ifadeleri etkinleştirir, böylece (a|b)+ gibi gruplar ters eğik çizgi olmadan çalışır."}
+{"id": "ab373323499f", "tip": "grep -rn \"text\" folder bir klasörün altındaki tüm dosyalarda arama yapar ve dosya adlarını ve satır numaralarını yazdırır; ikili dosyaları atlamak için -I ekleyin."}
+{"id": "8a0c39b8644e", "tip": "grep -l sadece eşleşen dosyaların adlarını listeler, grep -L ise eşleşmeyenleri listeler."}
+{"id": "e16b397aad11", "tip": "grep -c dosya başına eşleşen satırları sayar; grep -o her satırın sadece eşleşen kısmını yazdırır."}
+{"id": "53245ed6a4b5", "tip": "grep -w sadece tam kelimeleri eşleştirir, bu yüzden grep -w cat, category ile eşleşmez."}
+{"id": "8530917cce57", "tip": "grep -E 'a|b' her iki deseni de eşleştirir, grep -v eşleşmeyi tersine çevirir ve grep -i büyük/küçük harf duyarlılığını yoksayar."}
+{"id": "e6e7b9d2d084", "tip": "grep -A2 -B1 pattern her eşleşmeden sonra iki satırı ve önce bir satırı gösterir; -C3 her iki tarafta üç satır gösterir."}
+{"id": "67da83d14e2b", "tip": "grep -P, \\d ve lookahead gibi Perl düzenli ifadelerini etkinleştirir; her yapı desteklemez, bu yüzden betiklerde güvenmeden önce test edin."}
+{"id": "314bda8de57c", "tip": "awk '{print $NF}' her satırın son alanını, awk '{print $(NF-1)}' ise sondan bir öncekini yazdırır."}
+{"id": "b8a3df91ef1f", "tip": "awk '{sum+=$1} END {print sum}' bir dosyanın ilk sütununu toplar."}
+{"id": "a57e3eadf564", "tip": "awk -F: '{print $1}' birçok sistem dosyasında olduğu gibi alan ayırıcı olarak iki nokta üst üste kullanır."}
+{"id": "ef62a8938367", "tip": "awk 'NR>1' file ilk satırı (örneğin başlık) atlar; awk 'NR==5' sadece 5. satırı yazdırır."}
+{"id": "29f8eea1d237", "tip": "awk '!seen[$0]++' sıralama yapmadan yinelenen satırları kaldırır ve orijinal sırayı korur."}
+{"id": "31b8535cca1f", "tip": "awk '$3 > 100' file sadece üçüncü sütunu 100'den büyük olan satırları yazdırır."}
+{"id": "ee32980da297", "tip": "jq . file JSON'ı okunaklı yazdırır ve jq -r '.name' tırnak işaretleri olmadan bir alanı yazdırır; hızlı betikler için apt ile kurun."}
+{"id": "70620835cc9a", "tip": "jq -c . her JSON değerini tek bir satıra yazdırır, bu da günlük dosyaları ve satır satır işleme için uygundur."}
+{"id": "462c073f88f3", "tip": "jq '.items[] | select(.ok)' dizi girişlerini bir koşula göre filtreler; jq 'length' bunları sayar."}
+{"id": "b51a4819523d", "tip": "jq -n --arg v \"$value\" '{name: $v}' bir kabuk değişkeninden doğru tırnak işaretleriyle güvenli bir şekilde JSON oluşturur."}
+{"id": "1fb02f80f50d", "tip": "Python 3.8 ve sonrasında f\"{x=}\" hem adı hem de değeri yazdırır, hata ayıklama için hızlı bir yoldur."}
+{"id": "e58df6cc5b44", "tip": "pathlib kullanın: Path(\"a\") / \"b.txt\" yolları oluşturur, .read_text() ve .write_text() dosyaları tek satırda okur ve yazar."}
+{"id": "946ad657e070", "tip": "Path.mkdir(parents=True, exist_ok=True) bir klasör ağacı oluşturur ve zaten mevcutsa hata vermez."}
+{"id": "0d4031906fa5", "tip": "Path.glob(\"*.txt\") ve Path.rglob(\"*.txt\") tek bir klasörde veya tüm ağaçta dosyaları bulur ve Path nesneleri döndürür."}
+{"id": "8b86c88230ce", "tip": "open() fonksiyonuna her zaman encoding=\"utf-8\" parametresini geçin; varsayılan değer sisteme bağlıdır ve bazı bilgisayarlarda Türkçe karakterleri bozar."}
+{"id": "11cba33766d8", "tip": "Dosyayı atomik olarak yazın: aynı klasörde geçici bir isme yazın, sonra os.replace(tmp, final) kullanın; çökme durumunda yarım yazılmış dosya kalmaz."}
+{"id": "f859f82c3420", "tip": "collections.Counter(items).most_common(3) öğeleri sayar ve en sık kullanılan üç tanesini döndürür."}
+{"id": "ac1e2866249c", "tip": "collections.defaultdict(list) eksik anahtar için otomatik olarak liste oluşturur, böylece d[k].append(x) kontrol etmeden çalışır."}
+{"id": "7b32e1105a05", "tip": "dict.get(key, default) KeyError hatasını önler ve dict.setdefault(key, []) değeri döndürür, eksikse varsayılanı ekler."}
+{"id": "9b291dcdb1c8", "tip": "Python 3.9 ve sonrasında sözlükleri a | b ile veya {**a, **b} ile birleştirin; aynı anahtarlarda sağ taraf baskındır."}
+{"id": "d2705919c651", "tip": "sorted(items, key=lambda x: x[1], reverse=True) ikinci öğeye göre büyükten küçüğe sıralar; bir liste üzerinde sort() yerinde değişiklik yapar."}
+{"id": "e630cb573cc8", "tip": "enumerate(items, start=1) döngüde numaralandırılmış öğeler verir ve zip(a, b) iki listeyi birlikte yürütür."}
+{"id": "83cbc1d5696f", "tip": "Liste üreteçleri (list comprehensions) append döngülerinden daha kısa ve hızlıdır: [x * 2 for x in items if x > 0]."}
+{"id": "624406401590", "tip": "any(...) ve all(...) bir üreteç ifadesiyle ilk belirleyici öğede durur ve listeye ihtiyaç duymaz."}
+{"id": "a2433a159073", "tip": "argparse, yardım metniyle birlikte komut satırı arayüzlerini ücretsiz oluşturur: parser.add_argument(\"--count\", type=int, default=1)."}
+{"id": "9c0e5dfc8db8", "tip": "python3 -m venv .venv yalıtılmış bir ortam oluşturur; source .venv/bin/activate ile etkinleştirin, böylece pip kurulumları sistem paketlerine dokunmaz."}
+{"id": "56ab96fbc584", "tip": "python3 -m http.server 8000 mevcut klasörü HTTP üzerinden sunar, bilgisayarlar arasında dosya taşımanın hızlı bir yoludur."}
+{"id": "9cfb84104c3f", "tip": "python3 -m json.tool file komut satırından bir JSON dosyasını doğrular ve okunaklı yazdırır."}
+{"id": "2a2ad2f78f4c", "tip": "python3 -m timeit \"code\" küçük bir kod parçacığının ne kadar sürdüğünü ölçer, tekrarlar otomatik seçilir."}
+{"id": "13896cae509f", "tip": "datetime.now(timezone.utc) farkında (aware) bir zaman verir; saf (naive) datetime'lar yaz saati veya farklı bölgelerdeki sunucularda hatalara yol açar."}
+{"id": "5c10b1dc1fce", "tip": "Python 3.9 ve sonrasında saat dilimleri için zoneinfo.ZoneInfo(\"Europe/Istanbul\") kullanın; ekstra paket gerekmez."}
+{"id": "5caadf09f256", "tip": "datetime.strptime(text, \"%Y-%m-%d\") bir tarihi ayrıştırır ve strftime(\"%d.%m.%Y\") biçimlendirir; fromisoformat ISO tarihlerini daha hızlı ayrıştırır."}
+{"id": "dbc5bf020979", "tip": "random.choice bir öğe seçer ve random.sample(items, k) k farklı öğe seçer; şifreler ve belirteçler için secrets modülünü kullanın."}
+{"id": "edcc9b6e975e", "tip": "hashlib.sha256(data).hexdigest() baytları özetler; metni önce .encode(\"utf-8\") ile kodlayın."}
+{"id": "d979f5af3695", "tip": "Küçük yerel veritabanları için standart kütüphaneden sqlite3 kullanın: connect(\"file.db\"), ? yer tutucularıyla execute edin, commit yapın."}
+{"id": "97554cac9461", "tip": "PRAGMA journal_mode=WAL ile sqlite3, bir yazar yazarken okuyucuların çalışmasına izin verir, bu küçük web uygulamalarına yardımcı olur."}
+{"id": "87fc1fca058d", "tip": "csv.DictReader, başlık satırını kullanarak satırları sözlük olarak okur; csv modülü gerektirdiği için dosyayı newline=\"\" ile açın."}
+{"id": "100cf19f120c", "tip": "Çok kez kullanılan desenler için re.compile kullanın ve ters eğik çizgilerin regex motoruna değişmeden ulaşması için ham dizeleri r\"\\d+\" şeklinde kullanın."}
+{"id": "b49c601cbf43", "tip": "re.sub(pattern, repl, text) eşleşmeleri değiştirir ve repl bir fonksiyon olabilir; re.fullmatch tüm dizenin eşleşmesini gerektirir."}
+{"id": "7e32be14855f", "tip": "itertools.islice herhangi bir yineleyicinin ilk n öğesini alır ve itertools.chain kopyalama yapmadan birkaç yinelenebilir öğeyi birleştirir."}
+{"id": "6667f0b7e8d7", "tip": "threading ağ veya disk beklemek için uygundur; yoğun hesaplamalar için multiprocessing kullanın, çünkü global interpreter lock paralel Python kodunu engeller."}
+{"id": "b858801a5f2a", "tip": "concurrent.futures.ThreadPoolExecutor(max_workers=8).map(func, items) girdi/çıktı yoğun çağrıları çok az kodla paralel olarak çalıştırır."}
+{"id": "179f3c9d2e28", "tip": "İşleri iş parçacıkları arasında güvenli bir şekilde aktarmak için queue.Queue kullanın; ekstra kilit gerektirmez."}
+{"id": "234b84b13790", "tip": "signal.signal(signal.SIGTERM, handler), systemd programı durdurduğunda temizlik yapmasını sağlar; bu olmadan süreç sadece sona erer."}
+{"id": "a0f5d46f0591", "tip": "atexit.register(func), yorumlayıcı normal şekilde çıktığında bir fonksiyon çalıştırır, dosyaları kapatmak ve durumu kaydetmek için basit bir yerdir."}
+{"id": "85ae3d1998dd", "tip": "Dosyayı başlattığınızda çalışan kod ile başkaları tarafından içe aktarılan kodu ayırmak için __name__ == \"__main__\" kullanın."}
+{"id": "746620a50f75", "tip": "python3 -X dev script.py ekstra uyarıları ve kontrolleri açar, python3 -W error ise test sırasında uyarıları hataya dönüştürür."}
+{"id": "d97f82c1b9c2", "tip": "python3 -c \"import this\" Zen of Python'ı yazdırır; python3 -c \"import sys; print(sys.version)\" kullanımda olan tam sürümü gösterir."}
+{"id": "6f1a7432a77a", "tip": "Python 3.9 ve sonrasında str.removeprefix ve str.removesuffix, karakterleri kaldıran strip'in aksine metni sadece gerçekten oradaysa kaldırır."}
+{"id": "739802b590c8", "tip": "str.split(maxsplit=1) sadece ilk ayırıcıda böler; str.partition(\"=\") öncesini, ayırıcıyı ve sonrasını içeren üç parçayı döndürür."}
+{"id": "beb5e02cecf0", "tip": "Uzun dizeler oluşturmak için \"\".join(parts) kullanın; bir döngüde dizeleri eklemek metni her seferinde tekrar kopyalar."}
+{"id": "e6d8b5d844f0", "tip": "int(text, 16) onaltılık sayıları ayrıştırır ve format(n, \"x\") veya f\"{n:08b}\" onaltılık veya ikili sayıları dolgu ile yazdırır."}
+{"id": "4543de85d3a7", "tip": "bytes.fromhex(\"ff00\") ve data.hex(), seri ve USB protokolleri için yararlı olan baytlar ile onaltılık metin arasında dönüşüm yapar."}
+{"id": "46063c3cb39e", "tip": "struct.pack(\">HB\", 1, 2) sabit düzenli ikili mesajlar oluşturur ve struct.unpack bunları geri okur."}
+{"id": "61cd1e7a1828", "tip": "İstemci bağlantıları için socket.create_connection((host, port), timeout=5) kullanın; bir ana bilgisayarın her adresini dener ve zaman aşımını uygular."}
+{"id": "a69e507fb38f", "tip": "Ağ çağrılarında varsayılan bir zaman aşımı ayarlayın: urllib.request.urlopen(url, timeout=10); aksi takdirde duraksayan bir sunucu programı sonsuza kadar asılı bırakır."}
+{"id": "4980b76118e6", "tip": "pip install --user ve pip list --outdated tek bir kullanıcı için paketleri yönetir; pip freeze > requirements.txt bir projenin tam sürümlerini kaydeder."}
+{"id": "9b87c0f07156", "tip": "pytest test_*.py adlı dosyaları ve basit assert ifadelerini bulur; pytest -x ilk hatada durur ve -k name eşleşen testleri çalıştırır."}
+{"id": "c797d468d068", "tip": "Programı çalıştırmadan sözdizimini kontrol etmek için python3 -m py_compile file.py kullanın."}
+{"id": "dc0303794163", "tip": "Standart hatada bir mesajla durmak ve 1 çıkış kodu vermek için sys.exit(\"message\") kullanın; sys.exit(0) başarı anlamına gelir."}
+{"id": "21d304630c9f", "tip": "print(..., file=sys.stderr), tanı mesajlarını diğer programların bir boru (pipe) aracılığıyla okuduğu çıktıdan uzak tutar."}
+{"id": "813788d2a298", "tip": "print(..., flush=True) veya python3 -u çıktıyı hemen zorlar, bu da bir betiğin çıktısı bir boru veya günlük üzerinden canlı okunduğunda önemlidir."}
+{"id": "03c87826a906", "tip": "shutil.which(\"tool\") PATH üzerinde bir program bulur, shutil.disk_usage(path) boş alanı verir ve shutil.copytree bir klasör ağacını kopyalar."}
+{"id": "1d1be9243b84", "tip": "Dosya türlerine veya boyutlarına da ihtiyacınız olduğunda os.listdir yerine os.scandir kullanın; giriş başına fazladan bir sistem çağrısından kaçınır."}
+{"id": "8247989c80fc", "tip": "Harici programları çağırmadan Python'dan arşivler oluşturmak için zipfile.ZipFile ve shutil.make_archive kullanın."}
+{"id": "98c0be11ff1e", "tip": "urllib.parse.quote ve urlencode adreslerde kullanım için metni kaçırır; kullanıcı metnini asla elle bir URL'ye birleştirmeyin."}
+{"id": "8c38179929ad", "tip": "Float sayıları math.isclose(a, b) ile karşılaştırın; 0.1 + 0.2 == 0.3 ikili yuvarlama nedeniyle False'tur."}
+{"id": "7654a56ddd7f", "tip": "Para işlemleri için decimal.Decimal kullanın; float'lar çoğu ondalık kesri tam olarak temsil edemez."}
+{"id": "99d7522d8977", "tip": "statistics.mean, median ve stdev, hiçbir şey yüklemeden bir sayı listesi için hızlı özet değerler verir."}
+{"id": "a75319f66bf6", "tip": "Bir kabuk komut dizesi oluşturmanız gerektiğinde shlex.quote(text) kullanın; shlex.split(line) bir komut satırını kabuğun yaptığı gibi böler."}
+{"id": "74b3b2772baa", "tip": "Elle yazılmış düzenli ifadeler yerine ağ adreslerini doğrulamak ve karşılaştırmak için ipaddress.ip_address(text) kullanın."}
+{"id": "2d60e300474e", "tip": "Raspberry Pi donanımını algılamak için platform.machine() ve platform.system() kullanın, örneğin 64-bit Pi OS üzerinde aarch64."}
+{"id": "47d06432acf3", "tip": "İşçi havuzlarını boyutlandırmak için os.cpu_count() ve Linux'ta yük ortalaması için os.getloadavg() kullanın."}
+{"id": "8ee2c4129ad0", "tip": "weakref ve gc'yi sadece gerçekten bellek sorunlarınız olduğunda kullanın; önce tracemalloc.start() ve tracemalloc.take_snapshot() ile ölçüm yapın."}
+{"id": "c07c9a809362", "tip": "systemd-analyze calendar hourly, hourly'nin her saatin sıfırıncı dakikası anlamına geldiğini gösterir; her on beş dakika için *:0/15 kullanın."}
+{"id": "b89c89a506e6", "tip": "systemd-analyze timespan 1h30min bir süreyi mikrosaniyeye ve okunabilir bir biçime dönüştürür, TimeoutSec ve RestartSec değerleri için kullanışlıdır."}
+{"id": "2599fad98aab", "tip": "systemd-escape --path /mnt/my disk bir yolu mnt-my\\x20disk gibi geçerli bir birim adı parçasına dönüştürür; bir bağlama noktası için birim dosya adı yoluyla eşleşmelidir."}
+{"id": "a2eb109e502e", "tip": "systemd-escape -u kaçış karakterli bir birim adını orijinal metne dönüştürür."}
+{"id": "699c94ab2a04", "tip": "systemd-analyze verify file.service bir birim dosyasını yüklemeden yazım hataları ve bilinmeyen ayarlar için kontrol eder."}
+{"id": "f39c37d6d7b7", "tip": "Bir servis, yalnızca ön planda kalan programlar için Type=simple değerine ihtiyaç duyar; çatallanan daemon'lar için Type=forking ve çıkan görevler için Type=oneshot kullanın."}
+{"id": "561cd297f5b5", "tip": "Çöken bir servisin sıkı bir döngüde yeniden başlamaması için RestartSec=5 ekleyin; ayrıca durduğunda StartLimitIntervalSec ve StartLimitBurst değerlerini kontrol edin."}
+{"id": "81dbfc0f2978", "tip": "After=network-online.target ile birlikte Wants=network-online.target kullanımı, servisin ağ yapılandırılana kadar beklemesini sağlar; sadece After=network.target bunu yapmaz."}
+{"id": "133fb097efe6", "tip": "systemctl enable --now name bir servisi açılışta etkinleştirir ve tek komutla hemen başlatır."}
+{"id": "1168598c56de", "tip": "systemctl status name -l --no-pager tam durumu bir sayfalayıcı açmadan yazdırır, bu da betikler için uygundur."}
+{"id": "33cb175abe5a", "tip": "journalctl -u name -f tek bir servisin günlüğünü canlı takip eder; -n 50 son 50 satırı gösterir ve --since \"10 min ago\" zamanı sınırlar."}
+{"id": "419450538ea4", "tip": "journalctl -b sadece mevcut önyüklemeyi, journalctl -b -1 ise bir önceki önyüklemeyi gösterir; çökme veya güç kaybından sonra bakılacak ilk yerdir."}
+{"id": "b9221aa88326", "tip": "journalctl -p err -b mevcut önyüklemedeki sadece hataları ve daha kötülerini listeler."}
+{"id": "5321a2b77c5a", "tip": "journalctl --disk-usage günlüklerin ne kadar yer kapladığını gösterir ve journalctl --vacuum-size=200M bunları budar; Raspberry Pi'de SD kartı korumak için journald.conf içinde SystemMaxUse değerini ayarlayın."}
+{"id": "7e6f6280a6a6", "tip": "/var/log/journal dizinini oluşturup systemd-journald'yi yeniden başlatarak günlükleri yeniden başlatmalar arasında kalıcı hale getirin; aksi takdirde günlükler bellekte yaşar ve yeniden başlatmada kaybolur."}
+{"id": "b21a96711575", "tip": "systemctl --failed başarısız olan birimleri listeler; systemctl reset-failed nedeni düzelttikten sonra başarısız durumunu temizler."}
+{"id": "3dfc9274cddc", "tip": "systemctl list-timers --all her zamanlayıcıyı son ve sonraki çalışma zamanıyla gösterir, zamanlanmış bir işin gerçekten çalışıp çalışmadığını görmenin en hızlı yoludur."}
+{"id": "a8b89dbc46da", "tip": "Bir EnvironmentFile satırı yalnızca KEY=value çiftleri içermelidir; export, komut ikamesi veya satır içi yorumlar gibi kabuk sözdizimi orada çalışmaz."}
+{"id": "33edee4199af", "tip": "Environment=\"NAME=value with spaces\" değişkenleri satır içi ayarlar; değer boşluk içeriyorsa tüm atamayı tırnak içine alın."}
+{"id": "b734f9bcc341", "tip": "ExecStart içinde programa mutlak bir yol vermelisiniz ve pipe veya && gibi kabuk özellikleri çalışmaz; bunlara ihtiyaç duyduğunuzda /bin/bash -c '...' çalıştırın."}
+{"id": "590f4ad7b520", "tip": "Birim dosyalarında yüzde işareti özeldir; örneğin bir tarih formatı içinde, gerçek bir yüzde işareti için %% yazın."}
+{"id": "23b23fbeaeb4", "tip": "Bir servisin başladığı klasörü ayarlamak için WorkingDirectory=/path kullanın; programınızdaki göreli yollar böylece tahmin edilebilir olur."}
+{"id": "06b21bda54ef", "tip": "User=name ve Group=name bir servisi root olmadan çalıştırır; donanım erişimi gerekiyorsa SupplementaryGroups=gpio veya video ekleyin."}
+{"id": "9acfe38da270", "tip": "PrivateTmp=true bir servise kendi /tmp dizinini verir, böylece geçici dosyaları izole edilir ve durduğunda silinir."}
+{"id": "374d1dd65743", "tip": "NoNewPrivileges=true bir servisin ve çocuklarının setuid programları aracılığıyla ekstra haklar kazanmasını engeller, ucuz bir sıkılaştırma adımıdır."}
+{"id": "ccbea83660d5", "tip": "MemoryMax=300M bir servisin kullanabileceği belleği sınırlar; bunu aştığında çekirdek onu öldürür, bu da küçük bir Raspberry Pi'yi korur."}
+{"id": "c907abb03665", "tip": "CPUQuota=50% bir servisi bir CPU çekirdeğinin yarısı ile sınırlar, ana programı yavaşlatmaması gereken arka plan işleri için kullanışlıdır."}
+{"id": "5ad085529af8", "tip": "Nice=10 bir servisin CPU önceliğini düşürür ve IOSchedulingClass=idle diski sadece başka hiçbir şey kullanmadığında kullanmasını sağlar."}
+{"id": "d0028a0fc96a", "tip": "TimeoutStopSec=20 systemd'nin bir servisi öldürmeden önce durması için ne kadar bekleyeceğini sınırlar; varsayılan 90 saniyedir."}
+{"id": "6ea9ac664a03", "tip": "KillMode=mixed durdurma sinyalini önce ana işleme gönderir ve zaman aşımından sonra kalanları öldürür, çocuk programlar başlatan servisler için iyidir."}
+{"id": "b06bdb12c51d", "tip": "ExecStartPre=/bin/sleep 5 bir başlatmayı geciktirir; ExecStartPre=-/path içindeki gibi baştaki eksi işareti o adımın hatalarını görmezden gelir."}
+{"id": "fdd77c8f5c59", "tip": "systemd-run --user --scope command bir komutu kendi geçici biriminde başlatır, böylece onu -p MemoryMax=200M ile sınırlayabilirsiniz."}
+{"id": "d267ed584511", "tip": "loginctl enable-linger username kullanıcı servislerinin giriş oturumu olmadan çalışmaya devam etmesini sağlar, başsız bir bilgisayarda systemctl --user servisleri için gereklidir."}
+{"id": "8b31d2ee3a57", "tip": "systemctl --user status sadece bir giriş oturumu içinde çalışır; SSH üzerinden kullanıcı kimliğiniz için XDG_RUNTIME_DIR değerinin /run/user/1000 olarak ayarlandığından emin olun."}
+{"id": "c57b46e27d1e", "tip": "systemctl is-active name active veya inactive ve bir çıkış kodu döndürür, systemctl is-enabled name ise açılışta başlayıp başlamadığını söyler; her ikisi de betikler için uygundur."}
+{"id": "c5683a575a21", "tip": "systemctl mask name bir servisi bağımlılık olarak bile başlatılamaz hale getirir, systemctl unmask name ise bunu geri alır."}
+{"id": "d1a0c3b2db85", "tip": "systemctl list-dependencies name bir servisin neye ihtiyaç duyduğunu ve kendisinden önce neyin başladığını gösterir, sıralama sorunları için faydalıdır."}
+{"id": "cd157e86bfc1", "tip": "systemd-analyze blame servisleri başlangıç sürelerine göre listeler ve systemd-analyze critical-chain önyüklemeyi en çok neyin geciktirdiğini gösterir."}
+{"id": "a6eb3a925410", "tip": "systemd-analyze security name bir servisin ne kadar iyi izole edildiğini (sandboxed) puanlar ve hala sıkılaştırılabilecek ayarları listeler."}
+{"id": "ee877eb43b41", "tip": "Bir timer ünitesi aynı isimde eşleşen bir service ünitesine ihtiyaç duyar; timer servisi başlatır, bu yüzden .service değil .timer dosyasını etkinleştirin."}
+{"id": "a6294917b264", "tip": "Bir timer içindeki RandomizedDelaySec=5min başlangıç zamanlarını yayar ve AccuracySec=1s timer'ları varsayılan bir dakikadan daha hassas hale getirir."}
+{"id": "574211e54eeb", "tip": "Install bölümündeki WantedBy=multi-user.target bir servisi masaüstü olmadan normal önyüklemede başlatır; servis masaüstüne ihtiyaç duyduğunda graphical.target kullanın."}
+{"id": "49a8bac0bbb7", "tip": "PathChanged=/file içeren bir path ünitesi, bir dosya değiştiğinde servisi başlatır; bu, döngüsel sorgulamaya (polling) temiz bir alternatiftir."}
+{"id": "2f5c35f86221", "tip": "systemctl set-default multi-user.target bilgisayarın masaüstü olmadan metin konsoluna açılmasını sağlar, bu Raspberry Pi'de bellek tasarrufu yapar; graphical.target bunu geri çevirir."}
+{"id": "ceb3f4757a74", "tip": "systemctl reboot ve systemctl poweroff bilgisayarı temiz bir şekilde kapatır ve systemd sistemlerinde reboot ve poweroff ile aynıdır."}
+{"id": "d56ba48b3d0c", "tip": "hostnamectl set-hostname name ana makine adını kalıcı olarak değiştirir; ayrıca sudo'nun unable to resolve host hatası vermemesi için /etc/hosts dosyasını kontrol edin."}
+{"id": "3dd460e4955d", "tip": "timedatectl set-timezone Europe/Istanbul saat dilimini ayarlar, timedatectl list-timezones isimleri listeler ve timedatectl status saatin senkronize olup olmadığını gösterir."}
+{"id": "a2abf6ced977", "tip": "timedatectl set-ntp true, systemd-timesyncd aracılığıyla otomatik saat senkronizasyonunu açar."}
+{"id": "fe974291a4f6", "tip": "Raspberry Pi'de pil destekli saat yoktur; ağ zaman senkronizasyonu olmadan önyüklemeden sonra saati yanlış olabilir, bu da sertifikaları ve günlükleri bozar."}
+{"id": "63a12d82ef64", "tip": "coredumpctl, systemd tarafından kaydedilen çökmeleri listeler ve coredumpctl info sonuncusunun detaylarını gösterir."}
+{"id": "564693f706da", "tip": "systemctl status, bir servisin tüm süreçlerini içeren CGroup'u gösterir; takılmış bir alt programı orada kolayca fark edebilirsiniz."}
+{"id": "b7429cd971d1", "tip": "systemctl kill -s SIGHUP name bir servisin süreçlerine sinyal gönderir, örneğin bir daemon'ın yapılandırmasını yeniden yüklemesini sağlamak için."}
+{"id": "ae86d7b79fc0", "tip": "systemctl reload name bir servisten durdurmadan yapılandırmasını yeniden yüklemesini ister; sadece ünite ExecReload tanımladığında çalışır."}
+{"id": "01ec77d61ae4", "tip": "systemctl restart name durdurup başlatır, systemctl try-restart name sadece çalışıyorsa yeniden başlatır, bu yükseltme betikleri için uygundur."}
+{"id": "13c770dd122c", "tip": "Sadece mesaj metnini yazdırmak için journalctl -o cat, betikler için journalctl -o json ve çekirdek mesajları için journalctl -k kullanın."}
+{"id": "c199de8f55ed", "tip": "journalctl -g \"pattern\", günlük satırlarını düzenli bir ifadeyle filtreler, güncel systemd sürümlerinde mevcuttur."}
+{"id": "724bf2785a15", "tip": "logger -t mytag \"message\" herhangi bir betikten günlüğe bir satır yazar; bunu journalctl -t mytag ile okuyun."}
+{"id": "86851cfef547", "tip": "Önyüklemede başlatılan bir servis minimal bir PATH'e sahiptir; programlara tam yollar verin veya Environment=PATH=/usr/local/bin:/usr/bin:/bin ayarlayın."}
+{"id": "a78fbc9b8f43", "tip": "Servisler kabuk profilinizi okumaz, bu yüzden .bashrc'deki değişkenler orada eksiktir; bunları Environment= veya EnvironmentFile= ile ayarlayın."}
+{"id": "f8757cee47f0", "tip": "Raspberry Pi'deki masaüstü programları için bir servis yerine, autostart girişi veya graphical-session.target'a bağlı bir systemd kullanıcı servisini tercih edin."}
+{"id": "a7f91f82c909", "tip": "apt update paket listelerini indirir ve apt upgrade daha yeni sürümleri kurar; önce update çalıştırın yoksa eski listelerden yükseltme yaparsınız."}
+{"id": "ffbefc236f32", "tip": "apt full-upgrade bağımlılık değişikliklerini çözmek için paketleri kaldırabilir veya ekleyebilir, düz upgrade bunu yapmaz; dağıtım güncellemeleri için bunu kullanın."}
+{"id": "7d99b8021189", "tip": "apt install -y name betikler için istemlere evet yanıtı verir ve DEBIAN_FRONTEND=noninteractive yapılandırma diyaloglarının girdi beklemesini durdurur."}
+{"id": "0bf01233b990", "tip": "apt install --no-install-recommends name isteğe bağlı ekstraları atlar ve küçük sistemlerde çok yer kazandırır."}
+{"id": "90fd52affe31", "tip": "apt search word isimlerde ve açıklamalarda arama yapar, apt show name ise bağımlılıkları ve boyutu dahil bir paketin detaylarını yazdırır."}
+{"id": "3651f0c7e3ba", "tip": "apt-cache policy name kurulu sürümü, aday sürümü ve hangi depodan geldiğini gösterir."}
+{"id": "9528f807c448", "tip": "apt list --installed kurulu paketleri listeler ve apt list --upgradable nelerin güncellenebileceğini gösterir."}
+{"id": "df355cd6e6f1", "tip": "dpkg-query -W -f='${Version}\\n' name sadece bir paketin kurulu sürümünü yazdırır, betiklerde kullanımı kolaydır."}
+{"id": "dfb9810207df", "tip": "dpkg --compare-versions 1.10 gt 1.9 paket sürümlerini doğru şekilde karşılaştırır ve doğru olduğunda 0 çıkış kodu döndürür."}
+{"id": "80c53c7fd6c7", "tip": "dpkg --print-architecture sistemin mimarisini gösterir, örneğin Raspberry Pi'de arm64 veya armhf, PC'de amd64 gibi."}
+{"id": "acfb69207c48", "tip": "apt autoremove bağımlılık olarak kurulan ve artık ihtiyaç duyulmayan paketleri kaldırır; onaylamadan önce listeyi okuyun."}
+{"id": "beca737a6cbe", "tip": "apt clean, /var/cache/apt/archives içindeki indirilen paket önbelleğini boşaltır ve küçük bir SD kartta yer açar."}
+{"id": "5252434b37cc", "tip": "apt-mark showmanual kendi kurduğunuz paketleri listeler, bir sistemi yeniden oluşturmak için iyi bir başlangıçtır."}
+{"id": "13d9cb72846f", "tip": "apt install ./file.deb yerel bir paketi kurar ve bağımlılıklarını çözer, dpkg -i bunu tek başına yapmaz."}
+{"id": "278c164b1c39", "tip": "Eğer dpkg kesintiye uğradıysa, dpkg --configure -a bekleyen yapılandırmayı bitirir ve apt --fix-broken install eksik bağımlılıkları onarır."}
+{"id": "4b2fd10307db", "tip": "apt download name komutu .deb dosyasını kurmadan indirir, apt-get source name ise kaynak kodunu indirir."}
+{"id": "ecb306069482", "tip": "Paket kaynakları /etc/apt/sources.list ve /etc/apt/sources.list.d dizinlerindedir; Debian 12 ve sonrası ayrıca deb822 formatındaki .sources dosyalarını kullanır."}
+{"id": "7c6bb0b9a6b0", "tip": "Eğer apt kilitli olduğunu söylüyorsa, başka bir apt, otomatik güncelleme veya yazılım güncelleyici çalışıyordur; kilit dosyalarını silmek yerine bekleyin veya ps ile kontrol edin."}
+{"id": "29d878e86681", "tip": "unattended-upgrades güvenlik güncellemelerini otomatik olarak kurar; apt'nin neden gece meşgul olduğunu merak ediyorsanız /var/log/unattended-upgrades içindeki günlüğünü kontrol edin."}
+{"id": "f4fe19182422", "tip": "apt-file search /usr/bin/command komutu, yüklü olmayan bir dosyanın hangi pakette olduğunu bulur; önce apt-file kurun ve apt-file update çalıştırın."}
+{"id": "4ce6d9bc3206", "tip": "needrestart, güncelleme sonrası eski kütüphaneleri kullanan servisleri listeler, böylece tam bir yeniden başlatma yapmadan neleri yeniden başlatmanız gerektiğini bilirsiniz."}
+{"id": "e6892e90b87d", "tip": "Raspberry Pi OS üzerinde python3-flask ve python3-numpy gibi apt paketleri sistem Python'u ile test edilmiştir; sistem genelinde kullanım için bunları pip'e tercih edin."}
+{"id": "acc86c3d7899", "tip": "apt install build-essential komutu, Raspberry Pi üzerinde programları ve birçok pip paketini derlemek için gereken gcc, make ve başlık dosyalarını sağlar."}
+{"id": "0e1adecf5a72", "tip": "Python eklentilerini derlemek için apt install python3-dev gereklidir; pip'te eksik Python.h hatası, bunun kurulu olmadığı anlamına gelir."}
+{"id": "4063c6ba540b", "tip": "Kaldırmak istediğiniz bir pakete hangi paketlerin bağımlı olduğunu görmek için aptitude why name veya apt-cache rdepends --installed name kullanın."}
+{"id": "300a79e1be6a", "tip": "apt remove yapılandırma dosyalarını tutar, apt purge ise onları da siler; temiz bir yeniden kurulum istediğinizde purge kullanın."}
+{"id": "28b11af2487d", "tip": "dpkg-reconfigure name komutu, tzdata veya locales gibi kurulu bir paketin yapılandırma sorularını tekrar çalıştırır."}
+{"id": "bc1614722dc9", "tip": "Yeni bir sürüm cihazı bozduğunda bir çekirdek veya aygıt yazılımı paketini apt-mark hold ile tutun; Raspberry Pi aygıt yazılımı raspberrypi-bootloader ve raspi-firmware içindedir."}
+{"id": "919c740ef81f", "tip": "sudo apt install -f bozuk bağımlılıkları onarır, sudo apt --purge autoremove ise kullanılmayan paketleri yapılandırmalarıyla birlikte temizler."}
+{"id": "1af815764edb", "tip": "apt update sırasında çıkan GPG hatası NO_PUBKEY, depo anahtarının eksik olduğu anlamına gelir; uyarıyı görmezden gelmek yerine anahtarı /etc/apt/keyrings dizinine ekleyin."}
+{"id": "4da22df262d6", "tip": "apt-get changelog name bir paketin değişiklik günlüğünü gösterir, bir güncellemenin sorununuzu çözüp çözmediğini görmek için kullanışlıdır."}
+{"id": "d1fddeabad52", "tip": "Yüklü paketleri saymak için apt list --installed 2>/dev/null | wc -l kullanın; apt komutunun kararlı bir arayüzü olmadığına dair uyarı standart hataya gider."}
+{"id": "5541c08c2893", "tip": "ss -tulpn dinlenen TCP ve UDP portlarını onları kullanan programla birlikte listeler; tüm süreç isimlerini görmek için sudo ile çalıştırın."}
+{"id": "ae2ab5687819", "tip": "ss -s bağlantıların özetini yazdırır, ss -tn state established ise isim çözümlemesi yapmadan mevcut TCP bağlantılarını listeler."}
+{"id": "49f407ebdb1f", "tip": "ip -br addr her arayüz için durumu ve adresleri içeren kısa bir satır gösterir, ifconfig çıktısından daha kolay okunur."}
+{"id": "255b67e08d88", "tip": "ip route show yönlendirme tablosunu yazdırır; default ile başlayan satır trafiğinizin çıktığı ağ geçidini gösterir."}
+{"id": "b8f1a1988fa5", "tip": "ip link set wlan0 up ve ip link set wlan0 down bir arayüzü açar veya kapatır; rfkill list Wi-Fi'nin yazılımsal veya donanımsal olarak engellenip engellenmediğini gösterir."}
+{"id": "af800a765653", "tip": "rfkill unblock wifi, Wi-Fi üzerindeki yazılımsal engeli kaldırır; bu, yeni yüklenmiş bir Raspberry Pi'de ülke ayarlanana kadar kablosuz ağın olmamasının yaygın bir nedenidir."}
+{"id": "76ca622d152c", "tip": "Raspberry Pi OS'te Wi-Fi, ülke kodu ayarlanana kadar engelli kalır; raspi-config çalıştırıp Localisation Options, WLAN Country seçeneğine gidin veya wpa_supplicant içinde ülke ayarlayın."}
+{"id": "737d9b342285", "tip": "Bookworm tabanlı Raspberry Pi OS, NetworkManager kullanır: nmcli device wifi list ağları tarar ve nmcli device wifi connect NAME password PASS birine bağlanır."}
+{"id": "ca3ac6ec4a22", "tip": "nmcli connection show kayıtlı bağlantıları listeler, nmcli connection up NAME birini etkinleştirir ve nmcli connection delete NAME onu siler."}
+{"id": "a7979da6bebe", "tip": "nmcli -f SSID,SIGNAL,SECURITY device wifi list ağların sinyal gücü ve güvenlik türüyle birlikte kompakt bir listesini yazdırır."}
+{"id": "0fff45bd0027", "tip": "nmcli connection modify NAME ipv4.method manual ipv4.addresses ADDRESS/24 ipv4.gateway GATEWAY komutu NetworkManager sistemlerinde statik adres ayarlar."}
+{"id": "10d281995a5c", "tip": "nmcli radio wifi off ve nmcli radio wifi on Wi-Fi radyosunu açıp kapatır, nmcli general status ise ağ durumuna genel bir bakış sunar."}
+{"id": "a5fbd6a4b765", "tip": "iwconfig wlan0 eski sistemlerde sinyal kalitesini ve bit hızını gösterir, iw dev wlan0 link ise bağlı ağı, frekansı ve sinyal gücünü gösterir."}
+{"id": "3e368458698a", "tip": "iw dev wlan0 set power_save off Wi-Fi güç tasarrufunu kapatır, bu birçok Raspberry Pi kartında gecikmeyi ve kopan bağlantıları düzeltir."}
+{"id": "900bfd647ee9", "tip": "dhcpcd.conf içinde statik adres Raspberry Pi OS'te eski yöntemdi; Bookworm'dan beri NetworkManager ayarlarını veya yönlendiricide DHCP rezervasyonunu kullanın."}
+{"id": "89355a60f631", "tip": "Yönlendiricideki DHCP rezervasyonu, Pi üzerinde hiçbir ayar yapmadan Raspberry Pi'ye her seferinde aynı adresi verir ve SSH adreslerini sabit tutmanın en kolay yoludur."}
+{"id": "090a13f3f28a", "tip": "ping -c 4 host dört paket gönderip durur; ping -c 1 -W 2 host cevap için en fazla iki saniye bekler, betiklerde iyi bir bağlantı testidir."}
+{"id": "1d59b22109ff", "tip": "traceroute host veya tracepath host hedefe giden her adımı ve paketlerin nerede durduğunu gösterir."}
+{"id": "04dab982738e", "tip": "mtr host ping ve traceroute'u tek bir canlı görünümde birleştirir, mtr -rwc 20 host ise yirmi turdan sonra bir rapor yazdırır."}
+{"id": "67904e821309", "tip": "dig +short name sadece DNS sorgusunun cevabını yazdırır, dig @server name ise belirli bir DNS sunucusuna sorar."}
+{"id": "97110ec22eaa", "tip": "resolvectl status systemd-resolved olan sistemlerde her arayüzün hangi DNS sunucularını kullandığını gösterir, resolvectl query name ise bir ismi onun üzerinden çözer."}
+{"id": "686802800d8c", "tip": "/etc/resolv.conf dosyasını sadece yönetilmediği durumlarda elle düzenleyin; çoğu sistemde NetworkManager veya systemd-resolved bunu açılışta yeniden yazar."}
+{"id": "800bd1c2d2d2", "tip": "curl -I url sadece yanıt başlıklarını gösterir, curl -L yönlendirmeleri takip eder ve curl -sS ilerlemeyi gizler ancak hataları yine de gösterir."}
+{"id": "adaeba2c7c21", "tip": "curl -o file url indirmeyi bir dosyaya kaydeder, curl -O uzak dosya adını korur ve curl -C - kesintiye uğrayan bir indirmeyi devam ettirir."}
+{"id": "0075646f4fa4", "tip": "curl -sS -m 10 url on saniye sonra durur, böylece betikler ölü bir sunucuda takılı kalmaz; --retry 3 geçici hatalarda tekrar dener."}
+{"id": "dfec20f00923", "tip": "curl -w '%{http_code}' -o /dev/null -s url sadece HTTP durum kodunu yazdırır, betiklerdeki sağlık kontrolleri için idealdir."}
+{"id": "cf7de5bf7164", "tip": "curl -H 'Content-Type: application/json' -d '{\"a\":1}' url bir JSON POST gönderir; --data-binary @file bir dosyayı olduğu gibi gönderir."}
+{"id": "d7bb671699ab", "tip": "curl --resolve name:443:ADDRESS url doğru ana bilgisayar adını kullanırken bir sunucuyu adrese göre test eder, DNS henüz hazır olmadığında yararlıdır."}
+{"id": "c04f425d91f2", "tip": "wget -c url kısmi bir indirmeyi devam ettirir ve wget -q -O - url bir sayfayı standart çıktıya yazdırır."}
+{"id": "6619e899ed13", "tip": "nc -zv host 22 bir TCP portunun açık olup olmadığını test eder ve nc -l 9000 makineler arasındaki bağlantıları test etmek için bir portu dinler."}
+{"id": "4fd5526b467a", "tip": "ssh -L 8080:localhost:80 user@host yerel 8080 portunuzu uzak taraftaki 80 portuna yönlendirir, ağa kapalı bir web arayüzüne ulaşmanın hızlı bir yoludur."}
+{"id": "53185a5a4da6", "tip": "ssh -N -f -L 5000:localhost:5000 user@host tüneli bir kabuk olmadan arka planda çalıştırır."}
+{"id": "a1bc1be3e95a", "tip": "ssh -D 1080 user@host bilgisayarınızda tarayıcı trafiğini uzak makine üzerinden gönderen bir SOCKS proxy açar."}
+{"id": "4115c6b8d0fe", "tip": "ssh -J jumphost user@target tek bir komutla bir atlama sunucusu üzerinden bağlanır; kalıcı hale getirmek için SSH yapılandırmasındaki bir Host girişine ProxyJump ekleyin."}
+{"id": "fb40ff168a1b", "tip": "ssh-keygen -t ed25519 modern bir anahtar çifti oluşturur ve ssh-copy-id user@host genel anahtarı yükler, böylece parola ile giriş yapmaya gerek kalmaz."}
+{"id": "b59af0695733", "tip": "ssh -o ServerAliveInterval=30 boşta kalan oturumları düşüren yönlendiriciler üzerinden boş bir bağlantıyı canlı tutar; tüm ana bilgisayarlar için SSH yapılandırmasında ayarlayın."}
+{"id": "0e7c92e86405", "tip": "Bir Pi'yi yeniden yükledikten sonra SSH REMOTE HOST IDENTIFICATION HAS CHANGED hatası gösterirse, eski girişi ssh-keygen -R hostname ile kaldırın."}
+{"id": "5e2f9f99e299", "tip": "scp -r folder user@host:/path bir klasörü başka bir makineye kopyalar; rsync -avz --progress büyük veya tekrarlanan kopyalar için daha iyidir çünkü sadece değişiklikleri gönderir."}
+{"id": "e70fc1b2f0b2", "tip": "sshfs user@host:/path /mountpoint uzak bir klasörü yerel bir klasör gibi bağlar; fusermount -u /mountpoint ile bağlantısını kesin."}
+{"id": "d5ebb9990d48", "tip": "SSH parola girişini yalnızca anahtar girişini test ettikten sonra devre dışı bırakın: /etc/ssh/sshd_config içinde PasswordAuthentication no ayarını yapın ve ssh'ı yeniden başlatın."}
+{"id": "0362d7799e82", "tip": "sshd -t SSH sunucusu yapılandırmasını hatalar için kontrol eder; kendinizi dışarıda bırakmamak için herhangi bir değişiklikten sonra ssh'ı yeniden başlatmadan önce çalıştırın."}
+{"id": "c50733a275fc", "tip": "Raspberry Pi OS'in ssh hizmetinin etkinleştirilmesi gerekir: raspi-config arayüz seçenekleri veya ilk başlatmadan önce önyükleme bölümünde ssh adlı boş bir dosya."}
+{"id": "487b528fdcf1", "tip": "tcpdump -i wlan0 -nn port 80 isim çözümlemesi yapmadan bir porttaki paketleri gösterir; daha sonra analiz etmek üzere kaydetmek için -w file.pcap ekleyin."}
+{"id": "58d460f23494", "tip": "arp -a veya ip neigh bilgisayarınızın yakın zamanda konuştuğu cihazları MAC adresleriyle birlikte gösterir."}
+{"id": "7a49730789b3", "tip": "Bir bilgisayarda iperf3 -s ve diğerinde iperf3 -c address aralarındaki gerçek ağ hızını ölçer."}
+{"id": "8b7ec539e583", "tip": "vnstat küçük bir veritabanından günlük ve aylık trafiği gösterir, Pi üzerindeki veri kullanımını izlemenin hafif bir yoludur."}
+{"id": "cbe1f9428c92", "tip": "iftop -i wlan0 bağlantı başına canlı trafiği gösterir ve nethogs program başına gösterir; her ikisi de root yetkisi gerektirir."}
+{"id": "f7d4fa5c8385", "tip": "ufw allow 22/tcp SSH'ı açar ve ufw enable güvenlik duvarını açar; uzak bir makinede etkinleştirmeden önce her zaman SSH'a izin verin."}
+{"id": "24e3606828a2", "tip": "ufw status verbose kuralları ve varsayılan politikayı gösterir, ufw limit 22/tcp ise tekrarlanan giriş denemelerini yavaşlatır."}
+{"id": "989ad666a9a5", "tip": "fail2ban çok sayıda başarısız giriş yapan adresleri yasaklar; fail2ban-client status sshd şu anda kimin yasaklı olduğunu gösterir."}
+{"id": "aaf0bfca2af4", "tip": "1024'ün altındaki port numaraları, programın yeteneği yoksa root gerektirir: setcap cap_net_bind_service=+ep programı root olmadan 80 portunu dinlemesini sağlar."}
+{"id": "730b83a6aba9", "tip": "Bir hizmet localhost ile çalışıyor ancak başka bir bilgisayardan çalışmıyorsa, dinleme adresini, güvenlik duvarını ve her iki bilgisayarın da aynı alt ağda olduğunu kontrol edin."}
+{"id": "e3be0068f0a0", "tip": "HTTPS, sıkıştırma ve yavaş istemcileri yönetmek için Flask veya diğer uygulamaların önünde nginx veya caddy gibi bir ters vekil sunucu kullanın."}
+{"id": "ced2143707d5", "tip": "Let's Encrypt sertifikaları genel bir alan adı ve açık bir 80 veya 443 portu gerektirir; bunun olmadığı ev ağları için bir tünel veya özel bir sertifika kullanın."}
+{"id": "74e68c4f1602", "tip": "Wake-on-LAN, hedefin bunu desteklemesini ve MAC adresine bir sihirli paket gönderilmesini gerektirir; çoğu Wi-Fi bağlantısı üzerinden çalışmaz."}
+{"id": "3f377ac529f9", "tip": "Yönlendirici yeniden başlatması genel adresi değiştirebilir; Pi'ye dışarıdan ulaşmanız gerekiyorsa dinamik bir DNS adı veya giden bir tünel kullanın."}
+{"id": "db6db6e75f58", "tip": "Port yönlendirme bir hizmeti tüm internete açar; VPN veya giden bir röle bağlantısını tercih edin ve güçlü bir kimlik doğrulama olmadan asla bir yönetici arayüzünü açığa çıkarmayın."}
+{"id": "ff1dffe18b84", "tip": "WireGuard, Raspberry Pi üzerinde iyi çalışan hızlı ve basit bir VPN'dir; wg-quick up wg0 bir yapılandırma dosyasından bir arayüz başlatır."}
+{"id": "a50c0cc261f3", "tip": "Tailscale, yönlendirici portlarını açmadan cihazlarınızı özel bir ağa dahil eder; tailscale status onları listeler ve tailscale up bağlantı kurar."}
+{"id": "a786f0bafc06", "tip": "MTU sorunları, başlayan ve sonra takılan bağlantılar olarak görünür; geçen en büyük paketi bulmak için ping -M do -s 1400 host deneyin."}
+{"id": "9cc52707110f", "tip": "Tarayıcıda çalışan ancak bir betikte çalışmayan bir DNS adı tarayıcıda önbelleğe alınmış olabilir; dig veya getent hosts name ile test edin."}
+{"id": "95477c224564", "tip": "getent hosts name, /etc/hosts dahil olmak üzere programların yaptığı gibi bir ismi çözerken, dig doğrudan DNS sunucularına sorar."}
+{"id": "9b2b8618f2ec", "tip": "ss -ltnp 'sport = :5000' veya lsof -i :5000 ile hangi programın bir portu kullandığını kontrol edin, ardından onu durdurmaya veya başka bir port seçmeye karar verin."}
+{"id": "7c24341e62ee", "tip": "time curl -o /dev/null -s url toplam yanıt süresini ölçer ve time_connect ile time_starttransfer içeren curl -w bunu adımlara böler."}
+{"id": "a7ab36fbfadb", "tip": "Programlardaki her ağ çağrısında zaman aşımı (timeout) kullanın; eksik bir zaman aşımı, Wi-Fi koptuğunda bir betiğin sonsuza kadar takılı kalmasının en yaygın nedenidir."}
+{"id": "ffb96d672514", "tip": "Ağa bağımlı bir betik, ilk hatada başarısız olmak yerine 1, 2, 4, 8 saniye gibi artan beklemelerle yeniden denemeli ve bir sınırdan sonra vazgeçmelidir."}
+{"id": "85875ae5e2a9", "tip": "iw dev wlan0 link ile Wi-Fi sinyalini kontrol edin; eksi 75 dBm'nin altındaki değerler zayıftır ve bağlantı kopmalarına ve düşük hızlara neden olur."}
+{"id": "a7c0a9eba324", "tip": "2.4 GHz bandı duvarların arkasına daha iyi ulaşır ancak kalabalıktır; 5 GHz kısa mesafede daha hızlıdır. Raspberry Pi 3 ve sonrası her ikisini de destekler, Pi Zero W sadece 2.4 GHz destekler."}
+{"id": "522a68507fb7", "tip": "vcgencmd measure_temp bir Raspberry Pi'nin CPU sıcaklığını yazdırır ve vcgencmd get_throttled düşük voltaj veya aşırı ısınma bayraklarını gösterir; 0x0 her şeyin yolunda olduğu anlamına gelir."}
+{"id": "51b2d3fe1b38", "tip": "vcgencmd get_throttled bit 0 şu anda düşük voltaj olduğu, bit 16 ise önyüklemeden beri düşük voltaj yaşandığı anlamına gelir; her ikisi de ayarlandığında daha iyi bir güç kaynağı ve kablo kullanın."}
+{"id": "a67f022cb562", "tip": "Bir Raspberry Pi 4, 5 V 3 A USB-C güç kaynağına ihtiyaç duyar; zayıf kaynaklar ve ince kablolar rastgele donmalara, SD kart bozulmasına ve şimşek simgesine neden olur."}
+{"id": "f064e0a6f628", "tip": "Bir Raspberry Pi 5, tam USB gücü için 5 V 5 A güç kaynağı ister; daha zayıf bir kaynakla USB akımını 600 mA ile sınırlar."}
+{"id": "199a1ba6a9ae", "tip": "Bir Pi 4'ün CPU'su 80 santigrat derecede yavaşlamaya başlar; vcgencmd measure_temp yük altında 70'in üzerinde kalıyorsa bir soğutucu veya fan ekleyin."}
+{"id": "b62c94407c82", "tip": "vcgencmd measure_clock arm mevcut CPU frekansını gösterir ve vcgencmd get_mem arm ile vcgencmd get_mem gpu bellek paylaşımını gösterir."}
+{"id": "2639dd75e16b", "tip": "cat /proc/cpuinfo | grep Model tam kart modelini gösterir ve cat /proc/device-tree/model bunu tek bir dize olarak yazdırır."}
+{"id": "e842dffd331e", "tip": "cat /sys/class/thermal/thermal_zone0/temp CPU sıcaklığını derecenin binde biri cinsinden yazdırır, bu vcgencmd aracı olmadan çalışır."}
+{"id": "767f46d073cd", "tip": "raspi-config SSH, Wi-Fi ülkesi, arayüz seçenekleri ve önyükleme davranışı için yapılandırma menüsünü açar; sudo raspi-config nonint do_ssh 0 betiklerde SSH'yi etkinleştirir."}
+{"id": "41c27afc71aa", "tip": "raspi-config nonint do_wifi_country TR betiklerde Wi-Fi ülkesini ayarlar; ülke kodu cihazın kullanıldığı yerle eşleşmelidir."}
+{"id": "7346c90975cd", "tip": "Raspberry Pi Imager, gelişmiş seçenekler aracılığıyla ilk başlatmadan önce ana bilgisayar adını, kullanıcıyı, Wi-Fi ve SSH'yi ayarlamanıza olanak tanır, böylece monitöre gerek kalmaz."}
+{"id": "082870486c36", "tip": "En az 16 GB kapasiteli, A1 veya A2 sınıfı, bilinen bir markadan iyi bir SD kart kullanın; ucuz kartlar bozulmaya ve yavaş sistemlere neden olur."}
+{"id": "0805155bb471", "tip": "Bir SD kart sürekli yazma işlemleriyle aşınır; günlük kaydını azaltın, yoğun yazma işlemlerini bir USB SSD'ye taşıyın ve uzun ömür için log2ram'i düşünün."}
+{"id": "6fccba55bdda", "tip": "Bir USB SSD, SD karttan çok daha hızlı ve güvenilirdir; Raspberry Pi 4 ve 5 USB'den önyükleme yapabilir ve raspi-config önyükleme sırasını ayarlar."}
+{"id": "51eed2ec2492", "tip": "Gücü kesmeden önce Pi'yi sudo shutdown -h now veya sudo poweroff ile kapatın; yazma işlemi sırasında fişi çekmek kartı bozabilir."}
+{"id": "c11099a5307c", "tip": "Önyükleme bölümü Bookworm'da /boot/firmware, eski sürümlerde /boot'tur; config.txt ve cmdline.txt orada bulunur."}
+{"id": "818ffeade0a2", "tip": "[pi4] veya [cm5] gibi bir bölüm başlığından sonra config.txt içindeki ayarlar yalnızca o kart için geçerlidir; paylaşılan ayarları sonunda [all] altına koyun."}
+{"id": "e942fb34243e", "tip": "config.txt içindeki dtoverlay=dwc2,dr_mode=peripheral, USB-C portunun bir cihaz gibi davranmasını sağlar, örneğin bir bilgisayarda seri port olarak görünmesi için; Pi 4 için [all] altında olmalıdır."}
+{"id": "0fbc19d5ffab", "tip": "Bir Pi 4'ün USB-C portu, yalnızca bir bilgisayara bağlıyken ve ondan güç alırken USB cihazı olabilir; o portta ayrı bir güç kaynağı varken veri bağlantısı olmaz."}
+{"id": "926261c78607", "tip": "config.txt içindeki enable_uart=1, 14 ve 15 numaralı GPIO pinlerinde seri konsolu açar ve Pi 5'in ayrıca özel bir hata ayıklama konektörü vardır."}
+{"id": "7f129a818578", "tip": "gpu_mem=16, ekransız bir Pi'de sistem için çoğu belleği verir; Bookworm'da Pi 4 ve sonrası için varsayılan zaten düşüktür."}
+{"id": "e9502b5f881d", "tip": "hdmi_force_hotplug=1, önyüklemede ekran algılanmasa bile Pi'nin HDMI çıkışını başlatmasını sağlar, başsız (headless) bir Pi'de VNC için kullanışlıdır."}
+{"id": "542db3546009", "tip": "VNC'li başsız bir Pi sanal bir ekrana ihtiyaç duyar: raspi-config Display Options içinde bir çözünürlük ayarlayın veya sahte bir HDMI fişi ekleyin."}
+{"id": "9dfe955ea059", "tip": "config.txt içindeki arm_boost=1, Pi 4'ün daha yüksek CPU saatini etkinleştirir; over_voltage ve arm_freq daha fazla hız aşırtma yapar ve iyi soğutma gerektirir."}
+{"id": "b2e1325a91f3", "tip": "dtparam=audio=on ses çıkışını etkinleştirir ve dtparam=i2c_arm=on, dtparam=spi=on I2C ve SPI veriyollarını etkinleştirir."}
+{"id": "38021323f3e8", "tip": "i2cdetect -y 1, 1 numaralı veriyolundaki I2C cihazlarını listeler ve adreslerini gösterir; önce i2c-tools paketini yükleyin ve raspi-config içinde I2C'yi etkinleştirin."}
+{"id": "e772c1d941c7", "tip": "GPIO pinleri 3.3 V'ta çalışır ve 5 V toleranslı değildir; bir pindeki 5 V sinyali bir Raspberry Pi'ye zarar verebilir."}
+{"id": "d39963e734b1", "tip": "Her GPIO pini sadece birkaç miliamper (en fazla yaklaşık 16 mA) sağlamalıdır; LED'leri en az 330 ohm'luk bir dirençle ve motorları bir sürücü aracılığıyla sürün."}
+{"id": "d507068defd2", "tip": "Raspberry Pi OS üzerinde Python'da GPIO için gpiozero kütüphanesini kullanın: LED(17).on() ve Button(2).wait_for_press() ekstra kurulum gerektirmez."}
+{"id": "abb94955a239", "tip": "Raspberry Pi OS Bookworm'da eski RPi.GPIO kütüphanesi Pi 5'te çalışmayabilir; bunun yerine lgpio veya rpi-lgpio ile gpiozero kullanın."}
+{"id": "2c845512ba53", "tip": "gpiod paketinden gpioinfo ve gpioget, Python olmadan komut satırından pin durumlarını okur."}
+{"id": "4e53d2e7729b", "tip": "pinctrl get 17, Bookworm'da bir GPIO pininin işlevini ve seviyesini gösterir ve pinctrl set 17 op dh onu yüksek seviyeye sürer; raspi-gpio daha eski bir araçtır."}
+{"id": "c79abf8561d4", "tip": "GPIO 18 üzerindeki donanımsal PWM, kararlı servo ve motor sinyalleri sağlar; yazılımsal PWM, CPU meşgul olduğunda titreme yapar ve servoların sarsılmasına neden olur."}
+{"id": "4579e0d674d2", "tip": "Bir hobi servosu, motoru için kendi 5 V güç kaynağına ve Pi ile ortak bir toprağa ihtiyaç duyar; 5 V pininden beslemek Pi'nin yeniden başlamasına neden olabilir."}
+{"id": "4b1f6c5eacdc", "tip": "libcamera-hello ve libcamera-still, raspistill'in yerini almıştır; Bookworm üzerinde komutlar rpicam-hello ve rpicam-still şeklindedir."}
+{"id": "dc990cae40f0", "tip": "rpicam-still -o photo.jpg bir fotoğraf çeker ve rpicam-vid -t 10000 -o video.h264, Raspberry Pi kamerası ile on saniyelik video kaydeder."}
+{"id": "43373fdb71c4", "tip": "rpicam-hello --list-cameras hangi kameraların algılandığını ve modlarını gösterir; boş bir liste, hatalı bir kablo, yanlış bir bağlantı veya devre dışı bırakılmış bir kamera anlamına gelir."}
+{"id": "f16525d6b786", "tip": "Kamera şerit kablosu tam olarak oturmalı ve kontaklar doğru yöne bakmalıdır; gevşek bir kablo, kameranın bulunamamasının en yaygın nedenidir."}
+{"id": "67726aab3c7b", "tip": "Picamera2, Bookworm üzerindeki Raspberry Pi kameraları için kullanılan Python kütüphanesidir; pip ile değil, apt (python3-picamera2) ile kurun."}
+{"id": "0545013e2e51", "tip": "Bir USB web kamerası, ffmpeg -f v4l2 -i /dev/video0 veya OpenCV ile çalışır; v4l2-ctl --list-devices hangi video cihazının hangi kameraya ait olduğunu gösterir."}
+{"id": "1a07714f186c", "tip": "v4l2-ctl --list-formats-ext, bir kameranın desteklediği çözünürlükleri ve kare hızlarını gösterir, böylece USB bant genişliğine uygun modları seçebilirsiniz."}
+{"id": "7122a37aef90", "tip": "arecord -l ses yakalama cihazlarını, aplay -l ise oynatma cihazlarını listeler; bir USB ses kartı seçmek için plughw:1,0 tarzı isimleri kullanın."}
+{"id": "f5430c547e98", "tip": "alsamixer terminalde ses ve kayıt seviyesini ayarlar, F6 tuşu ise farklı bir ses kartı seçmenizi sağlar."}
+{"id": "3eadd8a5dd74", "tip": "Pi üzerindeki Bluetooth, bluetoothctl ile kontrol edilir: power on, scan on, pair ADDRESS, connect ADDRESS; açılışta otomatik bağlanması için trust ADDRESS kullanın."}
+{"id": "57a77e23bf13", "tip": "dmesg | tail, USB takma olayları ve güç uyarıları gibi en son çekirdek mesajlarını gösterir; yenilerini canlı izlemek için dmesg -w çalıştırın."}
+{"id": "65d0154d296b", "tip": "lsusb USB cihazlarını listeler, lsblk ise diskleri ve bölümleri gösterir; bir cihazı taktıktan sonra dmesg hangi ismi aldığını söyler."}
+{"id": "1ad660544cd5", "tip": "Bir USB cihazı Pi üzerinde rastgele bağlantıyı kesiyorsa, önce güç kaynağını, sonra kendi gücü olmayan bir hub'ı, ardından kabloyu kontrol edin."}
+{"id": "9df79b48dca6", "tip": "2.4 GHz antene yakın bir USB 3 cihazı ve kablosu, Raspberry Pi 4 üzerindeki Wi-Fi ve Bluetooth'u bozabilir; uzaklaştırmak için bir uzatma kablosu kullanın."}
+{"id": "1014687c89a2", "tip": "rpi-eeprom-update, Pi 4 ve 5'in önyükleyici sürümünü gösterir ve sudo rpi-eeprom-update -a mevcut bir güncellemeyi yükler."}
+{"id": "bb6ceee92138", "tip": "Raspberry Pi OS'in aygıt yazılımını ve çekirdeğini birlikte güncellemek için sudo apt full-upgrade kullanın ve ardından yeniden başlatın; güvendiğiniz bir sistemde rpi-update kullanmayın."}
+{"id": "dde8527f05e2", "tip": "free -h bellek kullanımını ve takas alanını gösterir; belleği biten bir Pi programları sonlandırır, bu yüzden büyük görevler çalıştırırken zram veya bir takas dosyası ekleyin."}
+{"id": "6d4a3eb68456", "tip": "Raspberry Pi OS'teki varsayılan takas alanı, dphys-swapfile tarafından yönetilen küçük bir dosyadır; /etc/dphys-swapfile içindeki CONF_SWAPSIZE değerini değiştirin ve servisi yeniden başlatın."}
+{"id": "4fe0f47d3909", "tip": "zram takas alanı, SD karta yazmak yerine belleği sıkıştırır ve 2 GB veya daha az belleğe sahip bir Pi için iyi bir seçimdir; paket adı zram-tools'tur."}
+{"id": "7989fcfbf2e6", "tip": "top ve htop, işlem başına CPU ve bellek kullanımını gösterir; htop içinde sıralamak için F6'ya, bir işlemi durdurmak için F9'a basın."}
+{"id": "d124d98dc82d", "tip": "sysstat paketinden iostat -x 1 disk yükünü gösterir; bir SD karttaki yüksek await değeri, darboğazın o olduğunu gösterir."}
+{"id": "87ce94a324f4", "tip": "Diski neyin doldurduğunu bulmak için df -h ve du -sh /var/log/* kullanın; dolu bir SD kart, birçok programın garip şekillerde hata vermesine neden olur."}
+{"id": "ca27a4d36bba", "tip": "sudo fsck -f /dev/mmcblk0p2 komutunu sadece bağlı olmayan bir kartta çalıştırın; kök bölümünü kontrol etmek için touch /forcefsck veya cmdline.txt içinde fsck.mode=force kullanıp yeniden başlatın."}
+{"id": "ea564f94a9c3", "tip": "SD kartın tamamının yedeğini başka bir bilgisayarda dd ile veya Windows'ta Win32 Disk Imager ile alın; yer kazanmak için görüntüyü PiShrink ile küçültün."}
+{"id": "16e9c73ce34b", "tip": "Raspberry Pi OS Lite masaüstü içermez ve çok daha az bellek kullanır; sunucular ve ajanlar için bunu kullanın ve masaüstünü sadece ihtiyacınız olduğunda kurun."}
+{"id": "11ce60922121", "tip": "Bookworm'da varsayılan masaüstü Wayland kullanır (Pi 4 ve 5'te labwc); xdotool gibi programlar X11 gerektirir, bu yüzden raspi-config Advanced Options, Wayland üzerinden geçiş yapın."}
+{"id": "8fcebaec8999", "tip": "Masaüstüne otomatik giriş, raspi-config System Options, Boot / Auto Login kısmından ayarlanır; kiosk ve otomasyon kurulumları bunu gerektirir."}
+{"id": "f98c79718455", "tip": "Başlayan ancak sadece gökkuşağı ekranı gösteren bir Pi, eksik veya bozuk bir önyükleme dosyasına sahiptir; SD kartı yeniden yazdırın ve güç kaynağını kontrol edin."}
+{"id": "8e64715721bc", "tip": "Yeşil etkinlik LED'inin desenlerle yanıp sönmesi önyükleme hatalarını gösterir: örneğin 4 yanıp sönme start.elf dosyasının bulunamadığı anlamına gelir."}
+{"id": "ce35f1a3429d", "tip": "Pi 4 ve 5 donanımsal bir bekçi köpeğine (watchdog) sahiptir; /etc/systemd/system.conf içindeki RuntimeWatchdogSec=15, systemd'nin donmuş bir Pi'yi otomatik olarak yeniden başlatmasını sağlar."}
+{"id": "a71fee5a0381", "tip": "Eski modellerde Pi'nin güç düğmesi yoktur; başlatmak ve kapatmak için GPIO 3 ile toprak arasına dtoverlay=gpio-shutdown ile bir düğme ekleyin."}
+{"id": "0bf9cf2f811e", "tip": "vcgencmd display_power 0 bir HDMI ekranı kapatır ve vcgencmd display_power 1 açar, böylece başsız (headless) kurulumda güç tasarrufu sağlar."}
+{"id": "8460767abb70", "tip": "vcgencmd measure_volts core ve vcgencmd get_config int, voltajları ve config.txt dosyasından uygulanan ayarları gösterir."}
+{"id": "a8203ab185d4", "tip": "Pi OS günlüklerini /var/log altında tutar; varsa /var/log/syslog dosyasına bakın ve Bookworm'da her zaman önce journalctl kontrol edin çünkü sadece journal kullanır."}
+{"id": "af4776e9b6b8", "tip": "Varsayılan pi kullanıcısı Raspberry Pi OS görüntülerinden kaldırılmıştır; kullanıcınızı Imager ile veya ilk başlatmadan önce önyükleme bölümündeki userconf ile oluşturun."}
+{"id": "df4ce3b9e115", "tip": "Parola değiştirmek için passwd ve Pi'yi yeniden adlandırmak için sudo raspi-config nonint do_hostname name kullanın; sonrasında tekrar giriş yapın."}
+{"id": "5a9b4b37e06a", "tip": "exFAT veya NTFS içeren bir USB sürücü, exfatprogs veya ntfs-3g paketlerine ihtiyaç duyar; sadece Pi'nin kullandığı bir sürücü için ext4 en iyi seçimdir."}
+{"id": "16b6e49b2fac", "tip": "Bir USB sürücüyü açılışta bağlamak için /etc/fstab dosyasında UUID=... ve nofail seçeneğini kullanan bir satır ekleyin, böylece eksik bir sürücü açılışı engellemez."}
+{"id": "0c723362bca0", "tip": "blkid, her disk ve bölümün UUID ve türünü yazdırır; fstab satırı için doğru değerlerdir."}
+{"id": "1d0dcf69d6be", "tip": "mount -a tüm fstab satırlarını test eder; fstab'ı düzenledikten sonra çalıştırın, çünkü hatalı bir satır bir sonraki önyüklemeyi durdurabilir."}
+{"id": "56d5b83d2842", "tip": "Bölümlerin, dosya sistemlerinin ve bağlama noktalarının tek bir tabloda genel görünümü için lsblk -f kullanın."}
+{"id": "179722b84bae", "tip": "Pi, Docker çalıştırabilir ancak bellek kısıtlıdır; kullanımı görmek için docker stats kullanın ve konteynerleri --memory ile sınırlayın."}
+{"id": "30a8948ff8ea", "tip": "Saat için timedatectl ve çalışan bir ağ kullanın; yanlış tarihle açılan bir Pi, tarayıcılarda sertifika hataları gösterir ve apt update başarısız olur."}
+{"id": "26f33ce073fd", "tip": "DS3231 gerçek zamanlı saat modülü için config.txt dosyasına dtoverlay=i2c-rtc,ds3231 ekleyin, böylece Pi ağ olmadan zamanı tutar."}
+{"id": "37eea66d3899", "tip": "Ne kuracağınıza karar vermeden önce cat /proc/device-tree/model ve grep MemTotal /proc/meminfo ile Pi modelini ve belleğini kontrol edin."}
+{"id": "78c5f4f27ade", "tip": "Pi'yi serin ve beslenmiş tutun: Raspberry Pi'nin çoğu gizemli çöküşü güç sorunlarıdır, bu yüzden yazılımda hata ayıklamadan önce get_throttled komutunu kontrol edin."}
+{"id": "02f743259ed4", "tip": "Alüminyum gövdeli bir kasa ısı emici görevi görebilir ancak Wi-Fi'yi de engeller; harici bir anten veya Ethernet kablosu kullanın."}
+{"id": "e8f6af7cd37e", "tip": "SSH üzerinden screen veya tmux kullanın, böylece bağlantı koptuğunda uzun bir iş hayatta kalır; tmux attach ile ona yeniden bağlanabilirsiniz."}
+{"id": "8968ecb0e078", "tip": "Hata mesajını tamamen ve ilk satırdan itibaren okuyun; ilk hata genellikle sonraki tüm hatalara neden olur."}
+{"id": "dbed306b6dcb", "tip": "Hata ayıklarken her seferinde bir şeyi değiştirin ve her değişiklikten sonra test edin; aksi takdirde neyin düzeltildiğini veya bozulduğunu anlayamazsınız."}
+{"id": "d6a8d14c00f4", "tip": "Düzenlemeden önce herhangi bir yapılandırma dosyasının bir kopyasını alın, örneğin cp file file.bak, böylece çalışan bir duruma geri dönebilirsiniz."}
+{"id": "9aa63941ef85", "tip": "Bir komut permission denied ile başarısız olduğunda, sudo kullanmadan önce ls -l ile sahibi ve modu, id ile kullanıcıyı kontrol edin."}
+{"id": "fe0f3d1e516e", "tip": "Tam hata metnini tırnak içinde arayın; program adını ve sürümünü eklemek sonuçları ilgili yanıtlara daraltır."}
+{"id": "9a5258207085", "tip": "İnternette aramadan önce --help veya man komutunu kullanın; sistemdeki kılavuz sayfaları yüklü sürümle eşleşir."}
+{"id": "8a35ec7e6e44", "tip": "Komut adını bilmediğinizde man -k word veya apropos word kılavuz sayfası başlıklarını arar."}
+{"id": "7d7337133fa4", "tip": "Yaygın komutlar için tldr veya cheat tarzı özetleri kullanın ve bulmanızın zaman aldığı komutların kendi notlarını tutun."}
+{"id": "b1bbcd0d2fd2", "tip": "Sistemde neyi değiştirdiğinizin bir günlüğünü tutun: tarih, dosya ve neden; haftalar sonra bir şey bozulduğunda saatlerce zaman kazandırır."}
+{"id": "6bfc6b46f885", "tip": "Yıkıcı komutları önce sadece ne olacağını yazdıran bir seçenekle test edin, örneğin rsync -n, -delete olmadan find veya git clean -n."}
+{"id": "8cd583b36329", "tip": "Her komut ve betikte boşluklu dosya adlarını tırnak içine alın ve kendi oluşturduğunuz adlarda boşluklardan kaçının."}
+{"id": "f3791fec40ac", "tip": "UTF-8 tüm metin dosyaları için doğru seçimdir; LANG=en_US.UTF-8 veya tr_TR.UTF-8 ayarlayın ve nelerin yüklü olduğunu görmek için locale -a kullanın."}
+{"id": "125917185c6c", "tip": "API anahtarı gibi bir sır, sürüm kontrolünde olmayan ve 600 moduna sahip bir ortam dosyasında bulunmalıdır; dosya adını .gitignore dosyasına ekleyin."}
+{"id": "888120940290", "tip": "Sırları asla sohbet araçlarına, sorunlara veya ekran görüntülerine yapıştırmayın; eğer biri sızdıysa, hemen iptal edin ve yenisini oluşturun."}
+{"id": "61d76940177c", "tip": "Bir cihaz kaybolduğunda veya satıldığında API anahtarlarını ve şifreleri döndürün; eski bir SD kart görüntüsündeki anahtar hala geçerlidir."}
+{"id": "2ab4f4785fad", "tip": "Yükseltmeden önce yedekleyin: /etc içindeki yapılandırma, ev klasörünüz ve veritabanları; yedeğin geri yüklenebildiğini test edin."}
+{"id": "e95121cd93e9", "tip": "Yedeklemeler için 3-2-1 kuralı: üç kopya, iki tür depolama üzerinde, biri başka bir yerde."}
+{"id": "6eae39f4cc48", "tip": "Kurulum adımlarını yaparken bir README dosyasında belgeleyin; buna daha sonra ihtiyaç duyacak kişi genellikle sizsiniz."}
+{"id": "c606da876254", "tip": "Tek betikler ve yapılandırma klasörleri için bile sürüm kontrolü kullanın; git init bir saniye sürer ve size geri alma imkanı verir."}
+{"id": "8af828ef7986", "tip": "İdempotent betikler zarar görmeden iki kez çalışabilir: oluşturmadan önce bir şeyin var olup olmadığını kontrol edin ve mkdir -p ve ln -sfn kullanın."}
+{"id": "521cf3cd3b87", "tip": "Uzun süreli çalışan programlarda zaman damgaları ve seviyelerle günlük tutun; zamansız bir mesaj diğer olaylarla eşleştirilemez."}
+{"id": "15f3876fe201", "tip": "Gerçek işlevi test eden bir sağlık kontrolü, örneğin gerçek bir istek, sadece sürecin var olduğunu kontrol edenden daha fazla sorun bulur."}
+{"id": "3d3b39a598ac", "tip": "Büyüyen her şeye sınırlar koyun: günlük boyutu, önbellek boyutu, kuyruk uzunluğu ve yeniden deneme sayıları; sınırsız büyüme küçük bir diski er ya da geç doldurur."}
+{"id": "28f12a761bab", "tip": "Ağın, diskin veya başka bir hizmetin orada olmadığı durumu ele alın; gömülü ve ev sistemleri düzenli olarak güç ve Wi-Fi kaybeder."}
+{"id": "4136bbf1468e", "tip": "Zaman dilimlerini bilinçli kullanın: zamanları UTC olarak saklayın ve sadece görüntüleme için dönüştürün; yerel ve UTC zamanlarını karıştırmak yılda iki kez hataya neden olur."}
+{"id": "8df00d4a6dba", "tip": "Büyük görevlerden önce mevcut disk alanını ve belleği kontrol edin; df -h ve free -h iki saniye sürer."}
+{"id": "b05d189c878b", "tip": "Cron işlerinde, hizmetlerde ve diğer programların başlattığı betiklerde mutlak yollar kullanın; çalışma dizini ve PATH orada farklıdır."}

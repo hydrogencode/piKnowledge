@@ -1002,6 +1002,40 @@
 {"id": "b856f26e243a", "tip": "関数が何を期待しているかを文書化するために型ヒントを使用します。mypyなどのツールが実行前に間違いを見つけてくれます。"}
 {"id": "6b3a0a15b01b", "tip": "隠しファイルを表示するにはls -laを使用します。ドットで始まる名前は隠しファイルであり、設定が保存されていることがよくあります。"}
 {"id": "3e957eb447bc", "tip": "権限と時刻を保持してフォルダをコピーするにはcp -aを、既存のファイルを上書きしないようにするにはcp -nを使用します。"}
+{"id": "b716eb1c9dca", "tip": "名前の変更や移動には mv を使用します。同じディスク内での移動は即座に行われますが、ディスク間では先にコピーが行われます。"}
+{"id": "93f255553b80", "tip": "mkdir -p を使用すると、フォルダが既に存在していてもエラーにならず、親フォルダも含めて作成できます。"}
+{"id": "4a041f19ccac", "tip": "空のファイルを作成したり、更新日時を変更したりするには touch を使用します。"}
+{"id": "33e3e33f5529", "tip": "find . -name を使用して引用符で囲んだパターンを指定し、-mtime -1 で過去1日以内に変更されたファイルを検索します。"}
+{"id": "59148a76e943", "tip": "ディスクを圧迫している大きなファイルを見つけるには find -size +100M を使用します。"}
+{"id": "9a1a3f196392", "tip": "フォルダのサイズを確認するには du -sh folder を使用し、人間が読みやすいサイズ順に並べるには sort -h を使用します。"}
+{"id": "965d1e7d9128", "tip": "拡張子に関係なく、ファイルが実際にどのような種類かを確認するには file name を使用します。"}
+{"id": "f553baa9e360", "tip": "プライベートファイルには chmod 600 を、他人が実行する可能性のあるプログラムには 755 を使用します。chmod 777 はほとんどの場合、適切な修正ではありません。"}
+{"id": "b1be219e44ef", "tip": "新しいファイルのデフォルト権限を制御するには umask を使用します。022 は他人に読み取り権限を与え、077 はファイルを非公開に保ちます。"}
+{"id": "5e0294c1f35b", "tip": "ドライブをアンマウントできない、または削除できない場合に、どのプログラムがファイルを開いているかを確認するには lsof file を使用します。"}
+{"id": "68a48bd67851", "tip": "ドライブには mount と umount を使用します。損傷を防ぐため、USBドライブを抜く前にアンマウントしてください。"}
+{"id": "8e6b968bc264", "tip": "リンクをたどってファイルの実際の場所を見つけるには readlink -f を使用します。"}
+{"id": "f97a5b9c2b7b", "tip": "何を保存しようとしているのか正確に確認するために、すべての commit の前に git status と git diff を使用します。"}
+{"id": "b45f1d18d5ad", "tip": "シークレット、キャッシュ、仮想環境など、追跡すべきでないファイルには .gitignore を使用します。"}
+{"id": "829c7be5ef5f", "tip": "未完了の変更を一時的に退避させるには git stash を使用し、元に戻すには git stash pop を使用します。"}
+{"id": "d95cbca0d2c7", "tip": "コンパクトな履歴を表示するには git log --oneline --graph を使用し、誰が行を変更したかを確認するには git blame を使用します。"}
+{"id": "cbacd1cf07c1", "tip": "1つのファイルの変更を破棄するには git restore file を使用し、ブランチを切り替えるには git switch を使用します。"}
+{"id": "a96478ff3c77", "tip": "リセットや不適切なリベースの後に失われたと思われる commit を見つけるには git reflog を使用します。"}
+{"id": "9f76d64f901a", "tip": "トークンやパスワードを絶対に commit しないでください。もし commit してしまった場合は、commit を削除しても古い値が安全になるわけではないため、直ちにパスワード等を変更してください。"}
+{"id": "3dd08ccce2ad", "tip": "なぜその変更が行われたのかを明確に記述した、小さな単位の commit を心がけてください。"}
+{"id": "9d5aacb2f980", "tip": "競合を減らすために push の前に pull を行い、どちらを残すかを選択する前に競合マーカーを注意深く読んでください。"}
+{"id": "d298656f9ba9", "tip": "GitHub への push には個人アクセストークンまたは ssh key を使用してください。HTTPS 経由でのアカウントパスワードは受け付けられなくなりました。"}
+{"id": "405dca33b077", "tip": "変数が未設定または空の場合にデフォルト値に戻すには、if ブロックを書く代わりに ${var:-default} を使用します。"}
+{"id": "35e019228d24", "tip": "${var:=default} は、変数が未設定または空の場合にデフォルト値を返し、かつその変数に代入するため、後続の行でその値を使用できます。"}
+{"id": "44e214374f0d", "tip": "${var:?message} は、変数が未設定または空の場合にエラーメッセージを表示してスクリプトを停止します。必須設定の検証に先頭で使用してください。"}
+{"id": "687bcc0abf6a", "tip": "ファイル拡張子を取り除くには ${name%.*} を、拡張子のみを残すには ${name##*.} を使用します。basename や sed は不要です。"}
+{"id": "6787175aebbe", "tip": "${#var} は文字列変数の長さを返し、${#array[@]} は配列の要素数を返します。"}
+{"id": "803e0bda7484", "tip": "変数内のテキストを置換するには ${var//old/new} (すべての一致) または ${var/old/new} (最初の一致) を使用します。"}
+{"id": "21d0e244aa9e", "tip": "${var:offset:length} で部分文字列を取得します。負のオフセットには ${var: -3} のようにスペースまたは括弧が必要です。"}
+{"id": "d5b97f0d2a65", "tip": "ブレース展開でリストや範囲を生成します。mkdir -p proj/{src,docs,tests} や echo {1..5} は入力を大幅に減らせます。"}
+{"id": "17fdbdda48b0", "tip": "プロセス置換 <(command) を使うと、ファイルが必要なコマンドで別のコマンドの出力を読み込めます。例: diff <(sort a) <(sort b)"}
+{"id": "f4fd52a7b32b", "tip": "$? には直前のコマンドの終了コードが保持されます。次のコマンドで上書きされるため、すぐに保存 (rc=$?) してください。"}
+{"id": "7dd7d2d760e4", "tip": "PIPESTATUS はパイプライン内の各コマンドの終了コードを持つ配列です。${PIPESTATUS[0]} を使って最初のコマンドが失敗したか確認できます。"}
+{"id": "ecbba08c8fd9", "tip": "set -o pipefail を設定すると、パイプラインの最後だけでなく、途中のコマンドが失敗しただけでもパイプライン全体が失敗になります。"}
 {"id": "610fec1c471a", "tip": "trap 'cleanup' EXIT を使用すると、スクリプトが正常終了、失敗、または Ctrl+C で中断されたかどうかにかかわらず、終了時にクリーンアップ関数を実行できます。"}
 {"id": "fba384164d66", "tip": "mktemp -d はプライベートな一時ディレクトリを作成し、その名前を出力します。EXIT の trap と組み合わせることで、終了後に削除できます。"}
 {"id": "cd97d71078f3", "tip": "bash スクリプトでは [ ] の代わりに [[ ]] を使用してください。変数のクォートが不要で、内部で && や || をサポートし、パターンマッチングや正規表現マッチングも可能です。"}
@@ -1078,6 +1112,7 @@
 {"id": "70a7f425a0bf", "tip": "git config user.emailとuser.nameは--globalなしで実行するとリポジトリごとに設定され、仕事と個人のプロジェクトを同じコンピュータで扱う場合に便利です。"}
 {"id": "db6d7067de04", "tip": "グローバルな無視ファイルを設定すると、エディタやシステムの不要なファイルをすべてのリポジトリから除外できます: git config --global core.excludesfile path。"}
 {"id": "66be8a3bd5ce", "tip": "git show hash:pathは、チェックアウトすることなく、過去のコミット時点でのファイル内容を表示します。"}
+{"id": "b661776ceb0e", "tip": "git diff branch1..branch2 は2つのブランチを比較し、git diff branch1...branch2 は分岐後に branch2 で変更された内容のみを表示します。"}
 {"id": "b8f15b6bfafe", "tip": "git commit -vは、コミットメッセージエディタに完全なdiffを表示するため、何をコミットするか正確に確認できます。"}
 {"id": "105bd5096cb4", "tip": "git log --format=\"%h %an %s\"はコミットごとにカスタム行を表示します。%hは短いハッシュ、%anは作成者、%sは件名です。"}
 {"id": "c7c5fb95eff0", "tip": "git config --get-regexp aliasは定義したすべてのエイリアスを一覧表示し、git help -aはすべてのコマンドを一覧表示します。"}
@@ -1113,3 +1148,325 @@
 {"id": "a81e453aea0f", "tip": "unzip -l archive.zipはzipファイルの中身を一覧表示し、unzip -d folder archive.zipは指定したフォルダに展開します。"}
 {"id": "136f46c0c76b", "tip": "md5sumとsha256sumはチェックサムを表示します。sha256sum -c fileを使うと、リストに対して多くのファイルを検証できます。"}
 {"id": "7349b2d11811", "tip": "file nameは拡張子に関係なくファイルの種類を判別します。file -iはMIMEタイプを表示します。"}
+{"id": "457961144729", "tip": "head -c 100 file は最初の100バイト、tail -c 100 は最後の100バイトを表示します。tail -n +2 は2行目以降を表示します。"}
+{"id": "5a37a06ee831", "tip": "wc -l は行数、wc -w は単語数、wc -c はバイト数をカウントします。wc -L は最長行の長さを返します。"}
+{"id": "1d335b9ff0c8", "tip": "cat -A は隠し文字を表示します。$ は行末、^M はWindowsの復帰改行を表します。スクリプトが不可視文字で失敗する場合に便利です。"}
+{"id": "439a9bd2e278", "tip": "iconv -f ISO-8859-9 -t UTF-8 file は、トルコ語のテキストファイルを古いエンコーディングから UTF-8 に変換します。"}
+{"id": "d2df7b206c9e", "tip": "dos2unix がない場合、sed -i 's/\\r$//' file で同じ作業を行い、Windowsの改行コードを削除できます。"}
+{"id": "38e2e3eb2c9d", "tip": "sed -i.bak 's/old/new/g' file はファイルを直接編集し、file.bak という名前でバックアップを保持します。"}
+{"id": "135bc8b135d6", "tip": "sed -n '5,10p' file は5行目から10行目のみを表示し、sed -n '$p' は最後の行のみを表示します。"}
+{"id": "4483522dabb6", "tip": "sed '/pattern/d' file はパターンを含む行を削除し、sed '/^$/d' は空行を削除します。"}
+{"id": "b3d2b1847117", "tip": "sed でテキストにスラッシュが含まれる場合は別の区切り文字を使います。sed 's|/usr/bin|/opt/bin|g' とすればすべてのスラッシュをエスケープする必要がありません。"}
+{"id": "626015788cb9", "tip": "sed -E は拡張正規表現を有効にするため、(a|b)+ のようなグループがバックスラッシュなしで機能します。"}
+{"id": "ab373323499f", "tip": "grep -rn \"text\" folder はフォルダ以下のすべてのファイルを検索し、ファイル名と行番号を表示します。バイナリファイルをスキップするには -I を追加します。"}
+{"id": "8a0c39b8644e", "tip": "grep -l は一致したファイル名のみをリストし、grep -L は一致しなかったファイルをリストします。"}
+{"id": "e16b397aad11", "tip": "grep -c はファイルごとに一致した行数をカウントし、grep -o は各行の一致した部分のみを表示します。"}
+{"id": "53245ed6a4b5", "tip": "grep -w は単語全体のみに一致するため、grep -w cat は category には一致しません。"}
+{"id": "8530917cce57", "tip": "grep -E 'a|b' はどちらかのパターンに一致し、grep -v は一致を反転させ、grep -i は大文字小文字を無視します。"}
+{"id": "e6e7b9d2d084", "tip": "grep -A2 -B1 pattern は各一致の前後2行と1行を表示します。-C3 は両側3行を表示します。"}
+{"id": "67da83d14e2b", "tip": "grep -P は \\d や先読みなどのPerl正規表現を有効にします。すべてのビルドでサポートされているわけではないため、スクリプトで使用する前にテストしてください。"}
+{"id": "314bda8de57c", "tip": "awk '{print $NF}' は各行の最後のフィールドを表示し、awk '{print $(NF-1)}' は最後から2番目のフィールドを表示します。"}
+{"id": "b8a3df91ef1f", "tip": "awk '{sum+=$1} END {print sum}' はファイルの最初の列を合計します。"}
+{"id": "a57e3eadf564", "tip": "awk -F: '{print $1}' は、多くのシステムファイルと同様に、コロンをフィールド区切り文字として使用します。"}
+{"id": "ef62a8938367", "tip": "awk 'NR>1' file は最初の行（ヘッダーなど）をスキップし、awk 'NR==5' は5行目のみを出力します。"}
+{"id": "29f8eea1d237", "tip": "awk '!seen[$0]++' はソートせずに重複行を削除し、元の順序を保持します。"}
+{"id": "31b8535cca1f", "tip": "awk '$3 > 100' file は、3番目の列が100より大きい行のみを出力します。"}
+{"id": "ee32980da297", "tip": "jq . file はJSONを整形して表示し、jq -r '.name' は引用符なしでフィールドを出力します。aptでインストールしてスクリプトに活用しましょう。"}
+{"id": "70620835cc9a", "tip": "jq -c . は各JSON値を1行で出力するため、ログファイルや行単位の処理に適しています。"}
+{"id": "462c073f88f3", "tip": "jq '.items[] | select(.ok)' は条件に基づいて配列エントリをフィルタリングし、jq 'length' はその数をカウントします。"}
+{"id": "b51a4819523d", "tip": "jq -n --arg v \"$value\" '{name: $v}' は、シェル変数から適切な引用符付きで安全にJSONを構築します。"}
+{"id": "1fb02f80f50d", "tip": "Python 3.8以降では、f\"{x=}\"で変数名と値の両方を出力でき、デバッグに便利です。"}
+{"id": "e58df6cc5b44", "tip": "pathlibの使用：Path(\"a\") / \"b.txt\"でパスを構築し、.read_text()や.write_text()でファイルを1行で読み書きできます。"}
+{"id": "946ad657e070", "tip": "Path.mkdir(parents=True, exist_ok=True) はフォルダツリーを作成し、既に存在していてもエラーになりません。"}
+{"id": "0d4031906fa5", "tip": "Path.glob(\"*.txt\") および Path.rglob(\"*.txt\") は、単一フォルダまたはツリー全体からファイルを検索し、Pathオブジェクトを返します。"}
+{"id": "8b86c88230ce", "tip": "open()には常にencoding=\"utf-8\"を渡してください。デフォルトはシステムに依存し、一部のコンピュータではトルコ語の文字などが破損します。"}
+{"id": "11cba33766d8", "tip": "ファイルをアトミックに書き込むには、同じフォルダ内の一時ファイルに書き込んでから os.replace(tmp, final) を使用します。クラッシュしてもファイルが中途半端に書き込まれることはありません。"}
+{"id": "f859f82c3420", "tip": "collections.Counter(items).most_common(3) はアイテムをカウントし、頻度の高い上位3つを返します。"}
+{"id": "ac1e2866249c", "tip": "collections.defaultdict(list) は存在しないキーのリストを自動作成するため、チェックなしで d[k].append(x) が使えます。"}
+{"id": "7b32e1105a05", "tip": "dict.get(key, default) はKeyErrorを回避し、dict.setdefault(key, []) は値を取得し、存在しない場合はデフォルト値を挿入します。"}
+{"id": "9b291dcdb1c8", "tip": "Python 3.9以降では辞書の結合に a | b を使用するか、{**a, **b} を使用します。キーが重複する場合は右側が優先されます。"}
+{"id": "d2705919c651", "tip": "sorted(items, key=lambda x: x[1], reverse=True) は2番目の要素で降順ソートします。リストの sort() はその場でリストを変更します。"}
+{"id": "e630cb573cc8", "tip": "enumerate(items, start=1) はループ内で番号付きアイテムを取得し、zip(a, b) は2つのリストを同時に走査します。"}
+{"id": "83cbc1d5696f", "tip": "リスト内包表記は、appendループよりも短く高速です：[x * 2 for x in items if x > 0]。"}
+{"id": "624406401590", "tip": "any(...) や all(...) をジェネレータ式と共に使うと、決定的な要素が見つかった時点で停止するため、リストを作成する必要はありません。"}
+{"id": "a2433a159073", "tip": "argparse はコマンドラインインターフェースを構築し、ヘルプテキストも自動生成します：parser.add_argument(\"--count\", type=int, default=1)。"}
+{"id": "9c0e5dfc8db8", "tip": "python3 -m venv .venv で隔離された環境を作成し、source .venv/bin/activate で有効化すれば、pipインストールがシステムパッケージに影響しません。"}
+{"id": "56ab96fbc584", "tip": "python3 -m http.server 8000 は現在のフォルダをHTTPで公開し、ネットワーク上のコンピュータ間でファイルを素早く移動できます。"}
+{"id": "9cfb84104c3f", "tip": "python3 -m json.tool file はコマンドラインからJSONファイルを検証および整形表示します。"}
+{"id": "2a2ad2f78f4c", "tip": "python3 -m timeit \"code\" は小さなコードスニペットの実行時間を測定し、繰り返し回数を自動的に選択します。"}
+{"id": "13896cae509f", "tip": "datetime.now(timezone.utc) はタイムゾーンを認識した時刻を返します。ナイーブなdatetimeは夏時間や他地域のサーバーでバグの原因となります。"}
+{"id": "5c10b1dc1fce", "tip": "Python 3.9以降ではタイムゾーンに zoneinfo.ZoneInfo(\"Europe/Istanbul\") を使用します。追加パッケージは不要です。"}
+{"id": "5caadf09f256", "tip": "datetime.strptime(text, \"%Y-%m-%d\") は日付を解析し、strftime(\"%d.%m.%Y\") はフォーマットします。fromisoformat はISO日付をより高速に解析します。"}
+{"id": "dbc5bf020979", "tip": "random.choice は1つを選択し、random.sample(items, k) はk個の異なるアイテムを選択します。パスワードやトークンには secrets モジュールを使用してください。"}
+{"id": "edcc9b6e975e", "tip": "hashlib.sha256(data).hexdigest() はバイト列をハッシュ化します。テキストは先に .encode(\"utf-8\") で変換してください。"}
+{"id": "d979f5af3695", "tip": "小規模なローカルデータベースには標準ライブラリの sqlite3 を使用します：connect(\"file.db\")、? プレースホルダーで execute、commit。"}
+{"id": "97554cac9461", "tip": "sqlite3 で PRAGMA journal_mode=WAL を使用すると、書き込み中でも読み取りが可能になり、小規模なWebアプリに役立ちます。"}
+{"id": "87fc1fca058d", "tip": "csv.DictReader はヘッダー行を使用して行を辞書として読み取ります。csvモジュールの要件に従い、ファイルは newline=\"\" で開いてください。"}
+{"id": "100cf19f120c", "tip": "re.compile は繰り返し使用するパターンに対して一度だけ実行し、バックスラッシュをそのまま正規表現エンジンに渡すために raw 文字列 r\"\\d+\" を使用してください。"}
+{"id": "b49c601cbf43", "tip": "re.sub(pattern, repl, text)は一致箇所を置換し、replには関数も指定可能です。re.fullmatchは文字列全体が一致する必要があります。"}
+{"id": "7e32be14855f", "tip": "itertools.isliceは任意のイテレータの最初のn個を取得し、itertools.chainは複数のイテラブルをコピーせずに連結します。"}
+{"id": "6667f0b7e8d7", "tip": "threadingはネットワークやディスクの待機に適していますが、計算負荷が高い場合はmultiprocessingを使用してください。グローバルインタプリタロックがPythonコードの並列実行を阻害するためです。"}
+{"id": "b858801a5f2a", "tip": "concurrent.futures.ThreadPoolExecutor(max_workers=8).map(func, items)を使うと、入出力負荷の高い処理を少ないコードで並列実行できます。"}
+{"id": "179f3c9d2e28", "tip": "スレッド間で安全に作業を渡すにはqueue.Queueを使用してください。追加のロックは不要です。"}
+{"id": "234b84b13790", "tip": "signal.signal(signal.SIGTERM, handler)を使うと、systemdがプログラムを停止する際にクリーンアップ処理を行えます。これがないとプロセスは即座に終了します。"}
+{"id": "a0f5d46f0591", "tip": "atexit.register(func)はインタプリタが正常終了する際に実行される関数を登録します。ファイルのクローズや状態の保存に便利です。"}
+{"id": "85ae3d1998dd", "tip": "__name__ == \"__main__\"を使用して、ファイル実行時のみ実行されるコードと、インポート時にのみ読み込まれるコードを分離してください。"}
+{"id": "746620a50f75", "tip": "python3 -X dev script.pyは追加の警告とチェックを有効にし、python3 -W errorはテスト中に警告をエラーとして扱います。"}
+{"id": "d97f82c1b9c2", "tip": "python3 -c \"import this\"はPythonの禅を表示し、python3 -c \"import sys; print(sys.version)\"は使用中の正確なバージョンを表示します。"}
+{"id": "739802b590c8", "tip": "str.split(maxsplit=1)は最初の区切り文字でのみ分割し、str.partition(\"=\")は区切り文字の前、区切り文字、後の3つの部分を返します。"}
+{"id": "beb5e02cecf0", "tip": "長い文字列を構築するには\"\".join(parts)を使用してください。ループ内で文字列を連結すると、そのたびにテキストがコピーされてしまいます。"}
+{"id": "e6d8b5d844f0", "tip": "int(text, 16)は16進数を解析し、format(n, \"x\")やf\"{n:08b}\"は16進数や2進数をパディング付きで出力します。"}
+{"id": "4543de85d3a7", "tip": "bytes.fromhex(\"ff00\")とdata.hex()はバイト列と16進数テキストを相互変換します。シリアル通信やUSBプロトコルで役立ちます。"}
+{"id": "46063c3cb39e", "tip": "struct.pack(\">HB\", 1, 2)は固定レイアウトのバイナリメッセージを構築し、struct.unpackで読み戻します。"}
+{"id": "61cd1e7a1828", "tip": "クライアント接続にはsocket.create_connection((host, port), timeout=5)を使用してください。ホストの全アドレスを試行し、タイムアウトを適用します。"}
+{"id": "a69e507fb38f", "tip": "ネットワーク呼び出しにはデフォルトのタイムアウトを設定してください：urllib.request.urlopen(url, timeout=10)。これがないと、サーバーの応答停止でプログラムが永久にハングします。"}
+{"id": "4980b76118e6", "tip": "pip install --userとpip list --outdatedはユーザーごとのパッケージ管理を行い、pip freeze > requirements.txtはプロジェクトの正確なバージョンを記録します。"}
+{"id": "9b87c0f07156", "tip": "pytestはtest_*.pyという名前のファイルと通常のassert文を検索します。pytest -xは最初の失敗で停止し、-k nameは一致するテストを実行します。"}
+{"id": "c797d468d068", "tip": "プログラムを実行せずに構文チェックを行うにはpython3 -m py_compile file.pyを使用してください。"}
+{"id": "dc0303794163", "tip": "標準エラー出力にメッセージを表示して終了コード1で停止するにはsys.exit(\"message\")を使用してください。sys.exit(0)は成功を意味します。"}
+{"id": "21d304630c9f", "tip": "print(..., file=sys.stderr)を使うと、他のプログラムがパイプ経由で読み取る出力に診断メッセージが混入するのを防げます。"}
+{"id": "813788d2a298", "tip": "print(..., flush=True)またはpython3 -uは出力を即座に強制排出します。スクリプトの出力をパイプやログでリアルタイムに読み取る場合に重要です。"}
+{"id": "03c87826a906", "tip": "shutil.which(\"tool\")はPATH上のプログラムを検索し、shutil.disk_usage(path)は空き容量を返し、shutil.copytreeはフォルダツリーをコピーします。"}
+{"id": "1d1be9243b84", "tip": "ファイルの種類やサイズも必要な場合はos.listdirの代わりにos.scandirを使用してください。エントリごとのシステムコールを1回減らせます。"}
+{"id": "8247989c80fc", "tip": "外部プログラムを呼び出さずにPythonからアーカイブを作成するにはzipfile.ZipFileとshutil.make_archiveを使用してください。"}
+{"id": "98c0be11ff1e", "tip": "urllib.parse.quoteとurlencodeはアドレス内で使用するテキストをエスケープします。ユーザー入力を手動でURLに結合してはいけません。"}
+{"id": "8c38179929ad", "tip": "浮動小数点の比較にはmath.isclose(a, b)を使用してください。バイナリの丸め誤差により0.1 + 0.2 == 0.3はFalseになります。"}
+{"id": "7654a56ddd7f", "tip": "金額計算にはdecimal.Decimalを使用してください。浮動小数点数ではほとんどの小数を正確に表現できません。"}
+{"id": "99d7522d8977", "tip": "statistics.mean、median、stdevは、ライブラリをインストールすることなく数値リストの要約値を素早く取得できます。"}
+{"id": "a75319f66bf6", "tip": "シェルコマンド文字列を構築する必要がある場合はshlex.quote(text)を使用してください。shlex.split(line)はシェルと同じ方法でコマンドラインを分割します。"}
+{"id": "74b3b2772baa", "tip": "ネットワークアドレスの検証と比較には、手書きの正規表現ではなくipaddress.ip_address(text)を使用してください。"}
+{"id": "47d06432acf3", "tip": "ワーカープールのサイズ決定にはos.cpu_count()を、Linuxの負荷平均にはos.getloadavg()を使用してください。"}
+{"id": "8ee2c4129ad0", "tip": "weakrefとgcはメモリ問題が確実な場合のみ使用してください。まずはtracemalloc.start()とtracemalloc.take_snapshot()で測定してください。"}
+{"id": "c07c9a809362", "tip": "systemd-analyze calendar hourlyは、毎時0分を意味します。15分ごとには*:0/15を使用してください。"}
+{"id": "b89c89a506e6", "tip": "systemd-analyze timespan 1h30minは期間をマイクロ秒と読みやすい形式に変換します。TimeoutSecやRestartSecの値に便利です。"}
+{"id": "2599fad98aab", "tip": "systemd-escape --path /mnt/my diskはパスをmnt-my\\x20diskのような有効なユニット名の一部に変換します。マウントのユニットファイル名はパスと一致させる必要があります。"}
+{"id": "a2eb109e502e", "tip": "systemd-escape -u は、エスケープされたユニット名を元のテキストに戻します。"}
+{"id": "699c94ab2a04", "tip": "systemd-analyze verify file.service は、ユニットファイルをインストールせずに、タイプミスや不明な設定がないか確認します。"}
+{"id": "f39c37d6d7b7", "tip": "Type=simple はフォアグラウンドで動作し続けるプログラムにのみ必要です。フォークするデーモンには Type=forking を、終了するタスクには Type=oneshot を使用してください。"}
+{"id": "561cd297f5b5", "tip": "RestartSec=5 を追加して、クラッシュしたサービスが短期間に何度も再起動するのを防ぎます。再試行が停止する場合は StartLimitIntervalSec と StartLimitBurst も確認してください。"}
+{"id": "81dbfc0f2978", "tip": "After=network-online.target と Wants=network-online.target を併用すると、ネットワークが設定されるまでサービスを待機させることができます。After=network.target 単体では待機しません。"}
+{"id": "133fb097efe6", "tip": "systemctl enable --now name は、サービスの起動時有効化と即時起動を1つのコマンドで行います。"}
+{"id": "1168598c56de", "tip": "systemctl status name -l --no-pager は、ページャーを開かずにステータス全体を表示するため、スクリプトに適しています。"}
+{"id": "33cb175abe5a", "tip": "journalctl -u name -f は特定のサービスのログをリアルタイムで追跡します。-n 50 は最後の50行を表示し、--since \"10 min ago\" は時間を制限します。"}
+{"id": "419450538ea4", "tip": "journalctl -b は現在の起動時のログのみを表示し、journalctl -b -1 は前回の起動時のログを表示します。クラッシュや電源喪失後に最初に確認すべき場所です。"}
+{"id": "b9221aa88326", "tip": "journalctl -p err -b は、現在の起動におけるエラー以上のログのみを一覧表示します。"}
+{"id": "5321a2b77c5a", "tip": "journalctl --disk-usage はログの使用量を表示し、journalctl --vacuum-size=200M はログを削減します。Raspberry PiではSDカードを保護するため journald.conf で SystemMaxUse を設定してください。"}
+{"id": "7e6f6280a6a6", "tip": "/var/log/journal ディレクトリを作成して systemd-journald を再起動すると、再起動後もログが保持されます。そうしないとログはメモリ上にのみ存在し、再起動時に消滅します。"}
+{"id": "b21a96711575", "tip": "systemctl --failed は失敗したユニットを一覧表示します。原因を修正した後は systemctl reset-failed で失敗状態をクリアします。"}
+{"id": "3dfc9274cddc", "tip": "systemctl list-timers --all はすべてのタイマーの前回と次回の実行時間を表示します。スケジュールされたジョブが実際に実行されているか確認する最も早い方法です。"}
+{"id": "a8b89dbc46da", "tip": "EnvironmentFile 行には KEY=value のペアのみを含める必要があります。export、コマンド置換、インラインコメントなどのシェル構文は使用できません。"}
+{"id": "33edee4199af", "tip": "Environment=\"NAME=value with spaces\" は変数をインラインで設定します。値にスペースが含まれる場合は、代入全体を引用符で囲んでください。"}
+{"id": "b734f9bcc341", "tip": "ExecStart ではプログラムへの絶対パスを指定する必要があります。パイプや && などのシェル機能は動作しません。必要な場合は /bin/bash -c '...' を実行してください。"}
+{"id": "590f4ad7b520", "tip": "ユニットファイルではパーセント記号は特殊文字です。日付フォーマット内などでリテラルのパーセント記号が必要な場合は %% と記述してください。"}
+{"id": "23b23fbeaeb4", "tip": "WorkingDirectory=/path を使用してサービスが開始されるフォルダを設定すると、プログラム内の相対パスが予測可能になります。"}
+{"id": "06b21bda54ef", "tip": "User=name と Group=name を使用してサービスをroot以外で実行します。ハードウェアアクセスが必要な場合は SupplementaryGroups=gpio や video を追加してください。"}
+{"id": "9acfe38da270", "tip": "PrivateTmp=true はサービスに独自の /tmp を与えるため、一時ファイルが分離され、停止時に削除されます。"}
+{"id": "374d1dd65743", "tip": "NoNewPrivileges=true は、サービスとその子プロセスが setuid プログラムを通じて権限を昇格させることを防ぐ、手軽な強化策です。"}
+{"id": "ccbea83660d5", "tip": "MemoryMax=300M はサービスが使用できるメモリを制限します。これを超えるとカーネルがプロセスを終了させるため、小規模な Raspberry Pi を保護できます。"}
+{"id": "c907abb03665", "tip": "CPUQuota=50% はサービスをCPUコアの半分までに制限します。メインプログラムの速度を低下させたくないバックグラウンドジョブに便利です。"}
+{"id": "5ad085529af8", "tip": "Nice=10 はサービスのCPU優先度を下げ、IOSchedulingClass=idle は他の処理がない時のみディスクを使用するようにします。"}
+{"id": "d0028a0fc96a", "tip": "TimeoutStopSec=20 は、systemd がサービスを強制終了するまでに待機する時間を制限します。デフォルトは90秒です。"}
+{"id": "6ea9ac664a03", "tip": "KillMode=mixed は停止シグナルをまずメインプロセスに送り、タイムアウト後に残りのプロセスを終了させます。子プロセスを開始するサービスに適しています。"}
+{"id": "b06bdb12c51d", "tip": "ExecStartPre=/bin/sleep 5 は開始を遅延させます。ExecStartPre=-/path のように先頭にマイナスを付けると、そのステップの失敗を無視します。"}
+{"id": "fdd77c8f5c59", "tip": "systemd-run --user --scope command はコマンドを独自のテンポラリユニットで開始するため、-p MemoryMax=200M で制限をかけることができます。"}
+{"id": "d267ed584511", "tip": "loginctl enable-linger username は、ログインセッションがなくてもユーザーサービスを実行し続けられるようにします。ヘッドレスコンピュータで systemctl --user サービスを使用する際に必要です。"}
+{"id": "8b31d2ee3a57", "tip": "systemctl --user status はログインセッション内でのみ動作します。SSH経由の場合は、XDG_RUNTIME_DIR がユーザーIDに対して /run/user/1000 に設定されていることを確認してください。"}
+{"id": "c57b46e27d1e", "tip": "systemctl is-active name は active または inactive と終了コードを返し、systemctl is-enabled name は起動時に開始されるかを返します。どちらもスクリプトに適しています。"}
+{"id": "c5683a575a21", "tip": "systemctl mask name は依存関係としてさえもサービスを開始不可能にし、systemctl unmask name でそれを解除します。"}
+{"id": "d1a0c3b2db85", "tip": "systemctl list-dependencies name は、サービスが必要とするものと、その前に開始されるものを表示します。順序の問題を解決するのに役立ちます。"}
+{"id": "cd157e86bfc1", "tip": "systemd-analyze blame はサービスを起動時間順にリスト表示し、systemd-analyze critical-chain は起動を最も遅延させている要因を表示します。"}
+{"id": "a6eb3a925410", "tip": "systemd-analyze security name はサービスのサンドボックス化の程度を評価し、強化可能な設定をリスト表示します。"}
+{"id": "ee877eb43b41", "tip": "タイマーユニットには同じ名前の対応するサービスユニットが必要です。タイマーがサービスを開始するため、.service ではなく .timer を有効化してください。"}
+{"id": "a6294917b264", "tip": "タイマー内の RandomizedDelaySec=5min は開始時間を分散させ、AccuracySec=1s はデフォルトの1分よりもタイマーの精度を高めます。"}
+{"id": "574211e54eeb", "tip": "Install セクションの WantedBy=multi-user.target はデスクトップなしの通常起動時にサービスを開始します。デスクトップが必要な場合は graphical.target を使用してください。"}
+{"id": "49a8bac0bbb7", "tip": "PathChanged=/file を指定したパスユニットは、ファイルが変更されたときにサービスを開始します。これはポーリングループに代わるクリーンな手法です。"}
+{"id": "ceb3f4757a74", "tip": "systemctl reboot および systemctl poweroff はコンピュータをクリーンに終了させます。systemd システムでは reboot や poweroff と同じです。"}
+{"id": "d56ba48b3d0c", "tip": "hostnamectl set-hostname name はホスト名を永続的に変更します。sudo が unable to resolve host を出力しないよう /etc/hosts も確認してください。"}
+{"id": "3dd460e4955d", "tip": "timedatectl set-timezone Europe/Istanbul はタイムゾーンを設定し、timedatectl list-timezones は名前をリスト表示し、timedatectl status は時計が同期されているかを表示します。"}
+{"id": "a2abf6ced977", "tip": "timedatectl set-ntp true は systemd-timesyncd を介した自動時刻同期を有効にします。"}
+{"id": "fe974291a4f6", "tip": "Raspberry Pi にはバッテリー駆動の時計がないため、ネットワーク時刻同期がないと起動後に時刻がずれ、証明書やログに問題が発生します。"}
+{"id": "63a12d82ef64", "tip": "coredumpctl は systemd が記録したクラッシュをリスト表示し、coredumpctl info は最後のクラッシュの詳細を表示します。"}
+{"id": "564693f706da", "tip": "systemctl status はサービスの全プロセスを含む CGroup を表示します。停止した子プログラムをそこで簡単に見つけることができます。"}
+{"id": "b7429cd971d1", "tip": "systemctl kill -s SIGHUP name はサービスのプロセスにシグナルを送信します。例えば、デーモンに設定を再読み込みさせる場合などに使用します。"}
+{"id": "ae86d7b79fc0", "tip": "systemctl reload name はサービスを停止せずに設定の再読み込みを要求します。これはユニットが ExecReload を定義している場合にのみ機能します。"}
+{"id": "01ec77d61ae4", "tip": "systemctl restart name は停止と開始を行い、systemctl try-restart name は実行中の場合のみ再起動します。これはアップグレードスクリプトに適しています。"}
+{"id": "13c770dd122c", "tip": "journalctl -o cat を使用してメッセージテキストのみを表示し、スクリプト用に journalctl -o json を、カーネルメッセージ用に journalctl -k を使用します。"}
+{"id": "c199de8f55ed", "tip": "journalctl -g \"pattern\" は正規表現でジャーナル行をフィルタリングします。最近の systemd バージョンで使用可能です。"}
+{"id": "724bf2785a15", "tip": "logger -t mytag \"message\" は任意のスクリプトからジャーナルに一行書き込みます。journalctl -t mytag で読み取れます。"}
+{"id": "86851cfef547", "tip": "起動時に開始されるサービスは最小限の PATH しか持ちません。プログラムへのフルパスを指定するか、Environment=PATH=/usr/local/bin:/usr/bin:/bin を設定してください。"}
+{"id": "a78fbc9b8f43", "tip": "サービスはシェルプロファイルを読み込まないため、.bashrc の変数は存在しません。Environment= または EnvironmentFile= で設定してください。"}
+{"id": "f8757cee47f0", "tip": "Raspberry Pi のデスクトッププログラムには、システムサービスよりも、自動起動エントリや graphical-session.target に紐付いた systemd ユーザーサービスを推奨します。"}
+{"id": "a7f91f82c909", "tip": "apt update はパッケージリストをダウンロードし、apt upgrade は新しいバージョンをインストールします。古いリストからアップグレードしないよう、先に update を実行してください。"}
+{"id": "ffbefc236f32", "tip": "apt full-upgrade は依存関係の変化を解決するためにパッケージの削除や追加を行うことができます。通常の upgrade では行われないため、ディストリビューションの更新に使用してください。"}
+{"id": "7d99b8021189", "tip": "apt install -y name はスクリプト用にプロンプトへ自動で yes と答え、DEBIAN_FRONTEND=noninteractive は設定ダイアログの入力を待機させないようにします。"}
+{"id": "0bf01233b990", "tip": "apt install --no-install-recommends name はオプションの追加パッケージをスキップし、小規模なシステムで多くの容量を節約します。"}
+{"id": "90fd52affe31", "tip": "apt search word は名前と説明を検索し、apt show name は依存関係やサイズを含むパッケージの詳細を表示します。"}
+{"id": "3651f0c7e3ba", "tip": "apt-cache policy name はインストール済みバージョン、候補バージョン、およびどのリポジトリ由来かを表示します。"}
+{"id": "9528f807c448", "tip": "apt list --installed はインストール済みパッケージをリストし、apt list --upgradable は更新可能なものを表示します。"}
+{"id": "df355cd6e6f1", "tip": "dpkg-query -W -f='${Version}\\n' name はパッケージのインストール済みバージョンのみを表示し、スクリプトで使いやすいです。"}
+{"id": "dfb9810207df", "tip": "dpkg --compare-versions 1.10 gt 1.9 はパッケージバージョンを正しく比較し、真であれば終了コード 0 を返します。"}
+{"id": "80c53c7fd6c7", "tip": "dpkg --print-architecture はシステムのアーキテクチャを表示します（Raspberry Pi では arm64 や armhf、PC では amd64 など）。"}
+{"id": "acfb69207c48", "tip": "apt autoremove は依存関係としてインストールされ、不要になったパッケージを削除します。確認前にリストを読んでください。"}
+{"id": "beca737a6cbe", "tip": "apt clean は /var/cache/apt/archives 内のダウンロード済みパッケージキャッシュを空にし、小さな SD カードの容量を解放します。"}
+{"id": "5252434b37cc", "tip": "apt-mark showmanual は手動でインストールしたパッケージをリスト表示します。システムの再構築時に役立ちます。"}
+{"id": "13d9cb72846f", "tip": "apt install ./file.deb はローカルパッケージをインストールし、依存関係を解決します。dpkg -i 単体ではこれを行いません。"}
+{"id": "278c164b1c39", "tip": "dpkg が中断された場合、dpkg --configure -a で保留中の設定を完了し、apt --fix-broken install で不足している依存関係を修復します。"}
+{"id": "4b2fd10307db", "tip": "apt download name はインストールせずに .deb ファイルを取得し、apt-get source name はソースコードをダウンロードします。"}
+{"id": "ecb306069482", "tip": "パッケージソースは /etc/apt/sources.list および /etc/apt/sources.list.d にあります。Debian 12 以降では deb822 形式の .sources ファイルも使用されます。"}
+{"id": "7c6bb0b9a6b0", "tip": "apt がロックされていると表示される場合、別の apt、自動アップグレード、またはソフトウェアアップデータが実行中です。ロックファイルを削除するのではなく、待機するか ps で確認してください。"}
+{"id": "29d878e86681", "tip": "unattended-upgrades はセキュリティアップデートを自動的にインストールします。夜間に apt が忙しい理由が不明な場合は、/var/log/unattended-upgrades のログを確認してください。"}
+{"id": "f4fe19182422", "tip": "apt-file search /usr/bin/command は、インストールされていないファイルがどのパッケージに含まれているかを検索します。先に apt-file をインストールし、apt-file update を実行してください。"}
+{"id": "4ce6d9bc3206", "tip": "needrestart はアップグレード後に古いライブラリを使用しているサービスを一覧表示するため、完全な再起動なしで何を再起動すべきかがわかります。"}
+{"id": "e6892e90b87d", "tip": "Raspberry Pi OS では、python3-flask や python3-numpy などの apt 由来の Python パッケージはシステム Python でテストされています。システム全体で使用する場合は pip よりもこれらを優先してください。"}
+{"id": "acc86c3d7899", "tip": "apt install build-essential を実行すると、Raspberry Pi でプログラムや多くの pip パッケージをコンパイルするために必要な gcc、make、ヘッダーがインストールされます。"}
+{"id": "0e1adecf5a72", "tip": "Python 拡張機能をビルドするには apt install python3-dev が必要です。pip で Python.h が見つからないというエラーが出る場合は、これがインストールされていません。"}
+{"id": "4063c6ba540b", "tip": "aptitude why name または apt-cache rdepends --installed name を使用して、削除したいパッケージに依存しているパッケージを確認します。"}
+{"id": "300a79e1be6a", "tip": "apt remove は設定ファイルを保持しますが、apt purge はそれらも削除します。クリーンな再インストールを行いたい場合は purge を使用してください。"}
+{"id": "28b11af2487d", "tip": "dpkg-reconfigure name は、インストール済みパッケージの設定質問（tzdata や locales など）を再実行します。"}
+{"id": "bc1614722dc9", "tip": "新しいバージョンでデバイスが動作しなくなった場合は、apt-mark hold でカーネルやファームウェアパッケージを固定します。Raspberry Pi のファームウェアは raspberrypi-bootloader と raspi-firmware にあります。"}
+{"id": "919c740ef81f", "tip": "sudo apt install -f は壊れた依存関係を修復し、sudo apt --purge autoremove は未使用のパッケージとそれらの設定をクリーンアップします。"}
+{"id": "1af815764edb", "tip": "apt update で GPG エラー NO_PUBKEY が出る場合はリポジトリキーが不足しています。警告を無視せず、そのキーを /etc/apt/keyrings に追加してください。"}
+{"id": "4da22df262d6", "tip": "apt-get changelog name はパッケージの変更履歴を表示します。アップデートで問題が解決するかどうかを確認するのに便利です。"}
+{"id": "d1fddeabad52", "tip": "apt list --installed 2>/dev/null | wc -l を使用してインストール済みパッケージ数をカウントします。apt コマンドに安定したインターフェースがないという警告は標準エラーに出力されます。"}
+{"id": "5541c08c2893", "tip": "ss -tulpn はリッスン中の TCP および UDP ポートとそれを所有するプログラムを一覧表示します。sudo を付けて実行するとすべてのプロセス名が表示されます。"}
+{"id": "ae2ab5687819", "tip": "ss -s は接続の概要を表示し、ss -tn state established は名前解決を行わずに現在の TCP 接続を表示します。"}
+{"id": "49f407ebdb1f", "tip": "ip -br addr はインターフェースごとに状態とアドレスを1行で表示し、ifconfig の出力よりも読みやすくなっています。"}
+{"id": "255b67e08d88", "tip": "ip route show はルーティングテーブルを表示します。default で始まる行は、トラフィックが通過するゲートウェイを示します。"}
+{"id": "b8f1a1988fa5", "tip": "ip link set wlan0 up および ip link set wlan0 down でインターフェースのオン/オフを切り替えます。rfkill list は Wi-Fi がソフトウェアまたはハードウェアでブロックされているかを表示します。"}
+{"id": "af800a765653", "tip": "rfkill unblock wifi は Wi-Fi のソフトウェアブロックを解除します。これは、新しくインストールした Raspberry Pi で国設定が完了するまで無線ネットワークが使えない一般的な理由です。"}
+{"id": "76ca622d152c", "tip": "Raspberry Pi OS の Wi-Fi は国コードが設定されるまでブロックされたままです。raspi-config を実行して Localisation Options、WLAN Country を選択するか、wpa_supplicant で国を設定してください。"}
+{"id": "737d9b342285", "tip": "Bookworm ベースの Raspberry Pi OS は NetworkManager を使用します。nmcli device wifi list でネットワークをスキャンし、nmcli device wifi connect NAME password PASS で接続します。"}
+{"id": "ca3ac6ec4a22", "tip": "nmcli connection show は保存された接続を一覧表示し、nmcli connection up NAME で有効化、nmcli connection delete NAME で削除します。"}
+{"id": "a7979da6bebe", "tip": "nmcli -f SSID,SIGNAL,SECURITY device wifi list は、ネットワークの強度とセキュリティタイプを含むコンパクトなリストを表示します。"}
+{"id": "0fff45bd0027", "tip": "nmcli connection modify NAME ipv4.method manual ipv4.addresses ADDRESS/24 ipv4.gateway GATEWAY は、NetworkManager システムで静的アドレスを設定します。"}
+{"id": "10d281995a5c", "tip": "nmcli radio wifi off および nmcli radio wifi on で Wi-Fi 無線を切り替え、nmcli general status でネットワーク状態の概要を確認します。"}
+{"id": "a5fbd6a4b765", "tip": "iwconfig wlan0 は古いシステムで信号品質とビットレートを表示し、iw dev wlan0 link は接続中のネットワーク、周波数、信号強度を表示します。"}
+{"id": "3e368458698a", "tip": "iw dev wlan0 set power_save off は Wi-Fi の省電力機能をオフにします。これにより、多くの Raspberry Pi ボードで発生する遅延や接続切断が修正されます。"}
+{"id": "900bfd647ee9", "tip": "dhcpcd.conf での静的アドレス設定は Raspberry Pi OS の古い方法です。Bookworm 以降は NetworkManager の設定を使用するか、ルーター側で DHCP 予約を行ってください。"}
+{"id": "89355a60f631", "tip": "ルーターでの DHCP 予約は、Pi 側で設定することなく毎回同じアドレスを Raspberry Pi に割り当てます。SSH アドレスを安定させる最も簡単な方法です。"}
+{"id": "090a13f3f28a", "tip": "ping -c 4 host は4つのパケットを送信して停止します。ping -c 1 -W 2 host は応答を最大2秒待ちます。これはスクリプトでの接続テストに適しています。"}
+{"id": "1d59b22109ff", "tip": "traceroute host または tracepath host は宛先までの各ホップとパケットがどこで停止するかを表示します。"}
+{"id": "04dab982738e", "tip": "mtr host は ping と traceroute をライブビューで組み合わせたもので、mtr -rwc 20 host は20回実行後にレポートを出力します。"}
+{"id": "67904e821309", "tip": "dig +short name は DNS 検索の回答のみを表示し、dig @server name は特定の DNS サーバーに問い合わせます。"}
+{"id": "97110ec22eaa", "tip": "resolvectl status は systemd-resolved を使用するシステムで各インターフェースがどの DNS サーバーを使用しているかを表示し、resolvectl query name は名前を解決します。"}
+{"id": "686802800d8c", "tip": "/etc/resolv.conf は管理されていない場合のみ手動で編集してください。ほとんどのシステムでは、NetworkManager や systemd-resolved が起動時に書き換えます。"}
+{"id": "800bd1c2d2d2", "tip": "curl -I url はレスポンスヘッダーのみを表示し、curl -L はリダイレクトを追跡し、curl -sS は進捗を非表示にしつつエラーを表示します。"}
+{"id": "adaeba2c7c21", "tip": "curl -o file url はダウンロードをファイルに保存し、curl -O はリモートのファイル名を保持し、curl -C - は中断されたダウンロードを再開します。"}
+{"id": "0075646f4fa4", "tip": "curl -sS -m 10 url は10秒後に停止するため、スクリプトが応答のないサーバーでハングアップしません。--retry 3 は一時的なエラー時に再試行します。"}
+{"id": "dfec20f00923", "tip": "curl -w '%{http_code}' -o /dev/null -s url はHTTPステータスコードのみを表示し、スクリプトでのヘルスチェックに最適です。"}
+{"id": "cf7de5bf7164", "tip": "curl -H 'Content-Type: application/json' -d '{\"a\":1}' url はJSON POSTを送信します。--data-binary @file はファイルをそのまま送信します。"}
+{"id": "d7bb671699ab", "tip": "curl --resolve name:443:ADDRESS url はDNSが準備できていない場合に、正しいホスト名を使用しつつアドレスを指定してサーバーをテストできます。"}
+{"id": "c04f425d91f2", "tip": "wget -c url は中断されたダウンロードを再開し、wget -q -O - url はページを標準出力に表示します。"}
+{"id": "6619e899ed13", "tip": "nc -zv host 22 はTCPポートが開いているかテストし、nc -l 9000 はポートをリッスンしてマシン間の接続をテストします。"}
+{"id": "4fd5526b467a", "tip": "ssh -L 8080:localhost:80 user@host はローカルの8080ポートをリモートの80ポートに転送し、ネットワークから遮断されたWebインターフェースに素早くアクセスできます。"}
+{"id": "53185a5a4da6", "tip": "ssh -N -f -L 5000:localhost:5000 user@host はシェルなしでトンネルをバックグラウンドで実行します。"}
+{"id": "a1bc1be3e95a", "tip": "ssh -D 1080 user@host はコンピューター上でSOCKSプロキシを開き、ブラウザのトラフィックをリモートマシン経由で送信します。"}
+{"id": "4115c6b8d0fe", "tip": "ssh -J jumphost user@target はジャンプホスト経由で一度に接続します。SSH設定のHostエントリにProxyJumpを追加すると永続化できます。"}
+{"id": "fb40ff168a1b", "tip": "ssh-keygen -t ed25519 は最新のキーペアを作成し、ssh-copy-id user@host は公開鍵をインストールしてパスワードログインを不要にします。"}
+{"id": "b59af0695733", "tip": "ssh -o ServerAliveInterval=30 はアイドル状態の接続を維持し、静かなセッションを切断するルーターを回避します。SSH設定で全ホストに適用可能です。"}
+{"id": "0e7c92e86405", "tip": "Piの再インストール後にSSHで REMOTE HOST IDENTIFICATION HAS CHANGED と表示されたら、ssh-keygen -R hostname で古いエントリを削除します。"}
+{"id": "5e2f9f99e299", "tip": "scp -r folder user@host:/path はフォルダをコピーします。rsync -avz --progress は変更点のみを送信するため、大規模または繰り返しのコピーに適しています。"}
+{"id": "e70fc1b2f0b2", "tip": "sshfs user@host:/path /mountpoint はリモートフォルダをローカルのようにマウントし、fusermount -u /mountpoint でアンマウントします。"}
+{"id": "d5ebb9990d48", "tip": "鍵認証をテストした後にSSHパスワードログインを無効にします。/etc/ssh/sshd_config で PasswordAuthentication no を設定し、sshを再起動します。"}
+{"id": "0362d7799e82", "tip": "sshd -t はSSHサーバー設定のエラーをチェックします。設定変更後にsshを再起動する前に実行し、締め出されるのを防ぎます。"}
+{"id": "c50733a275fc", "tip": "Raspberry Pi OSではsshサービスを有効にする必要があります。raspi-configのインターフェースオプションを使うか、初回起動前にブートパーティションにsshという空ファイルを作成します。"}
+{"id": "487b528fdcf1", "tip": "tcpdump -i wlan0 -nn port 80 は名前解決なしでポート上のパケットを表示します。-w file.pcap を追加すると後で分析するために保存できます。"}
+{"id": "58d460f23494", "tip": "arp -a または ip neigh は、コンピューターが最近通信したデバイスとMACアドレスを表示します。"}
+{"id": "7a49730789b3", "tip": "一方のコンピューターで iperf3 -s を、もう一方で iperf3 -c address を実行し、実際のネットワーク速度を測定します。"}
+{"id": "8b7ec539e583", "tip": "vnstat は小さなデータベースから日次および月次のトラフィックを表示し、Piのデータ使用量を監視する軽量な方法です。"}
+{"id": "cbe1f9428c92", "tip": "iftop -i wlan0 は接続ごとのライブトラフィックを表示し、nethogs はプログラムごとのトラフィックを表示します。両方ともroot権限が必要です。"}
+{"id": "f7d4fa5c8385", "tip": "ufw allow 22/tcp はSSHを開き、ufw enable はファイアウォールを有効にします。リモートマシンで有効にする前に必ずSSHを許可してください。"}
+{"id": "24e3606828a2", "tip": "ufw status verbose はルールとデフォルトポリシーを表示し、ufw limit 22/tcp は繰り返されるログイン試行を制限します。"}
+{"id": "989ad666a9a5", "tip": "fail2ban はログイン失敗が多いアドレスを禁止します。fail2ban-client status sshd で現在禁止されているユーザーを確認できます。"}
+{"id": "aaf0bfca2af4", "tip": "1024未満のポートにはroot権限が必要です。setcap cap_net_bind_service=+ep program を実行すると、rootなしでポート80をリッスンできます。"}
+{"id": "730b83a6aba9", "tip": "サービスがlocalhostでは動くが他から動かない場合、リッスンアドレス、ファイアウォール、両方のコンピューターが同じサブネットにあるかを確認してください。"}
+{"id": "e3be0068f0a0", "tip": "Flaskなどのアプリの前段にnginxやcaddyなどのリバースプロキシを置き、HTTPS、圧縮、低速クライアントの処理を任せます。"}
+{"id": "ced2143707d5", "tip": "Let's Encrypt証明書には公開ドメイン名とポート80または443の開放が必要です。それがない家庭内ネットワークではトンネルやプライベート証明書を使用してください。"}
+{"id": "74e68c4f1602", "tip": "Wake-on-LANにはターゲットのサポートとMACアドレスへのマジックパケットが必要です。ほとんどのWi-Fi接続では機能しません。"}
+{"id": "3f377ac529f9", "tip": "ルーターの再起動でパブリックアドレスが変わる可能性があります。外部からPiにアクセスする必要がある場合は、ダイナミックDNS名やアウトバウンドトンネルを使用してください。"}
+{"id": "db6db6e75f58", "tip": "ポートフォワーディングはサービスをインターネット全体に公開します。VPNやアウトバウンドリレー接続を優先し、強力な認証なしで管理インターフェースを公開しないでください。"}
+{"id": "ff1dffe18b84", "tip": "WireGuardはRaspberry Piで高速かつシンプルに動作するVPNです。wg-quick up wg0 で設定ファイルからインターフェースを開始します。"}
+{"id": "a50c0cc261f3", "tip": "Tailscaleはルーターのポートを開かずにデバイスをプライベートネットワークに接続します。tailscale status で一覧表示し、tailscale up で接続します。"}
+{"id": "a786f0bafc06", "tip": "MTUの問題は接続が開始後にハングすることで現れます。ping -M do -s 1400 host を試して通過する最大のパケットサイズを見つけてください。"}
+{"id": "9cc52707110f", "tip": "ブラウザでは動くがスクリプトで動かないDNS名はブラウザにキャッシュされている可能性があります。dig または getent hosts name でテストしてください。"}
+{"id": "95477c224564", "tip": "getent hosts name は /etc/hosts を含めプログラムと同じ方法で名前解決し、dig はDNSサーバーに直接問い合わせます。"}
+{"id": "9b2b8618f2ec", "tip": "ss -ltnp 'sport = :5000' または lsof -i :5000 でポートを使用しているプログラムを確認し、停止するか別のポートを選択するかを決定します。"}
+{"id": "7c24341e62ee", "tip": "time curl -o /dev/null -s url は合計応答時間を測定し、curl -w で time_connect や time_starttransfer を使うとステップごとに分割できます。"}
+{"id": "a7ab36fbfadb", "tip": "プログラム内のすべてのネットワーク呼び出しにタイムアウトを設定してください。タイムアウトがないと、Wi-Fiが切断された際にスクリプトが永久にハングアップする最も一般的な原因となります。"}
+{"id": "ffb96d672514", "tip": "ネットワークに依存するスクリプトは、最初のエラーで失敗するのではなく、1、2、4、8秒と待機時間を増やしながら再試行し、制限に達した後に終了するようにしてください。"}
+{"id": "85875ae5e2a9", "tip": "iw dev wlan0 linkでWi-Fi信号を確認してください。マイナス75 dBm未満の値は弱く、切断や速度低下の原因となります。"}
+{"id": "a7c0a9eba324", "tip": "2.4 GHz帯は壁を通り抜けて遠くまで届きますが混雑しており、5 GHz帯は近距離で高速です。Raspberry Pi 3以降は両方をサポートしていますが、Pi Zero Wは2.4 GHzのみです。"}
+{"id": "522a68507fb7", "tip": "vcgencmd measure_tempはRaspberry PiのCPU温度を表示し、vcgencmd get_throttledは低電圧や過熱のフラグを表示します。0x0であればすべて正常です。"}
+{"id": "51b2d3fe1b38", "tip": "vcgencmd get_throttledのビット0は現在低電圧であることを、ビット16は起動後に低電圧が発生したことを意味します。いずれかが設定されている場合は、より良い電源とケーブルを使用してください。"}
+{"id": "a67f022cb562", "tip": "Raspberry Pi 4には5 V 3 AのUSB-C電源が必要です。弱い電源や細いケーブルは、ランダムなフリーズ、SDカードの破損、稲妻アイコンの原因となります。"}
+{"id": "f064e0a6f628", "tip": "Raspberry Pi 5はフルUSB電力のために5 V 5 Aの電源を必要とします。それより弱い電源では、USB電流が600 mAに制限されます。"}
+{"id": "199a1ba6a9ae", "tip": "Pi 4のCPUは摂氏80度で速度が低下し始めます。負荷時にvcgencmd measure_tempが70度を超える場合は、ヒートシンクやファンを追加してください。"}
+{"id": "b62c94407c82", "tip": "vcgencmd measure_clock armは現在のCPU周波数を表示し、vcgencmd get_mem armとvcgencmd get_mem gpuはメモリの割り当てを表示します。"}
+{"id": "2639dd75e16b", "tip": "cat /proc/cpuinfo | grep Modelは正確なボードモデルを表示し、cat /proc/device-tree/modelはそれを1つの文字列として出力します。"}
+{"id": "e842dffd331e", "tip": "cat /sys/class/thermal/thermal_zone0/tempはCPU温度を1000分の1度単位で出力し、vcgencmdツールなしで動作します。"}
+{"id": "767f46d073cd", "tip": "raspi-configはSSH、Wi-Fiの国設定、インターフェースオプション、起動動作の設定メニューを開きます。sudo raspi-config nonint do_ssh 0はスクリプト内でSSHを有効にします。"}
+{"id": "41c27afc71aa", "tip": "raspi-config nonint do_wifi_country TRはスクリプト内でWi-Fiの国をTRに設定します。国コードはデバイスを使用する場所と一致している必要があります。"}
+{"id": "7346c90975cd", "tip": "Raspberry Pi Imagerを使用すると、初回起動前に詳細オプションからホスト名、ユーザー、Wi-Fi、SSHを設定できるため、モニターは不要です。"}
+{"id": "082870486c36", "tip": "16 GB以上の既知のブランドのクラスA1またはA2の優れたSDカードを使用してください。安価なカードは破損やシステムの低速化の原因となります。"}
+{"id": "0805155bb471", "tip": "SDカードは絶え間ない書き込みで消耗します。ログ出力を減らし、頻繁な書き込みをUSB SSDに移動し、長寿命化のためにlog2ramを検討してください。"}
+{"id": "6fccba55bdda", "tip": "USB SSDはSDカードよりもはるかに高速で信頼性が高いです。Raspberry Pi 4と5はUSBから起動でき、raspi-configで起動順序を設定できます。"}
+{"id": "51eed2ec2492", "tip": "電源を切る前にsudo shutdown -h nowまたはsudo poweroffでPiをシャットダウンしてください。書き込み中にプラグを抜くとカードが破損する可能性があります。"}
+{"id": "c11099a5307c", "tip": "ブートパーティションはBookwormでは/boot/firmware、古いリリースでは/bootです。config.txtとcmdline.txtはそこにあります。"}
+{"id": "818ffeade0a2", "tip": "[pi4]や[cm5]などのセクションヘッダーの後のconfig.txtの設定はそのボードにのみ適用されます。共有設定は最後に[all]の下に置いてください。"}
+{"id": "e942fb34243e", "tip": "config.txtのdtoverlay=dwc2,dr_mode=peripheralはUSB-Cポートをデバイスとして機能させ、例えばコンピューター上でシリアルポートとして認識させます。Pi 4では[all]の下にある必要があります。"}
+{"id": "0fbc19d5ffab", "tip": "Pi 4のUSB-Cポートは、コンピューターに接続され、そこから給電されている場合にのみUSBデバイスとして機能します。そのポートに別の電源を接続するとデータ接続は行われません。"}
+{"id": "926261c78607", "tip": "config.txtのenable_uart=1はGPIOピン14と15でシリアルコンソールをオンにします。Pi 5には専用のデバッグコネクタもあります。"}
+{"id": "7f129a818578", "tip": "gpu_mem=16はディスプレイのないPiでシステムにほとんどのメモリを割り当てます。BookwormではPi 4以降ですでにデフォルトで低く設定されています。"}
+{"id": "e9502b5f881d", "tip": "hdmi_force_hotplug=1は起動時に画面が検出されなくてもPiにHDMI出力を開始させます。これはヘッドレスPiでのVNCに便利です。"}
+{"id": "542db3546009", "tip": "VNCを使用するヘッドレスPiには仮想画面が必要です。raspi-configのDisplay Optionsで解像度を設定するか、ダミーのHDMIプラグを追加してください。"}
+{"id": "9dfe955ea059", "tip": "config.txtのarm_boost=1はPi 4の高いCPUクロックを有効にします。over_voltageとarm_freqはさらにオーバークロックしますが、適切な冷却が必要です。"}
+{"id": "b2e1325a91f3", "tip": "dtparam=audio=onは音声出力を有効にし、dtparam=i2c_arm=onとdtparam=spi=onはI2CおよびSPIバスを有効にします。"}
+{"id": "38021323f3e8", "tip": "i2cdetect -y 1はバス1上のI2Cデバイスとそのアドレスを一覧表示します。最初にi2c-toolsパッケージをインストールし、raspi-configでI2Cを有効にしてください。"}
+{"id": "e772c1d941c7", "tip": "GPIOピンは3.3 Vで動作し、5 Vには対応していません。ピンに5 Vの信号を入力するとRaspberry Piが損傷する可能性があります。"}
+{"id": "d39963e734b1", "tip": "各GPIOピンは数ミリアンペア（最大約16 mA）のみ供給すべきです。LEDは少なくとも330オームの抵抗器で駆動し、モーターはドライバーを介して駆動してください。"}
+{"id": "d507068defd2", "tip": "Raspberry Pi OSのPythonでGPIOを使用するにはgpiozeroライブラリを使用してください。LED(17).on()やButton(2).wait_for_press()は追加の設定が不要です。"}
+{"id": "abb94955a239", "tip": "Raspberry Pi OS Bookwormでは、古いRPi.GPIOライブラリがPi 5で動作しない場合があります。代わりにlgpioまたはrpi-lgpioを使用したgpiozeroを使用してください。"}
+{"id": "2c845512ba53", "tip": "gpiodパッケージのgpioinfoとgpiogetは、Pythonなしでコマンドラインからピンの状態を読み取ります。"}
+{"id": "4e53d2e7729b", "tip": "Bookwormではpinctrl get 17でGPIOピンの機能とレベルを表示し、pinctrl set 17 op dhでハイに駆動します。raspi-gpioは古いツールです。"}
+{"id": "c79abf8561d4", "tip": "GPIO 18のハードウェアPWMは安定したサーボおよびモーター信号を提供します。ソフトウェアPWMはCPUが忙しいとジッターが発生し、サーボが震えます。"}
+{"id": "4579e0d674d2", "tip": "ホビー用サーボにはモーター用の独自の5 V電源とPiとの共通グラウンドが必要です。5 Vピンから電源を供給するとPiがリセットされる可能性があります。"}
+{"id": "4b1f6c5eacdc", "tip": "libcamera-helloとlibcamera-stillはraspistillに代わるものです。Bookwormではコマンドはrpicam-helloとrpicam-stillになります。"}
+{"id": "dc990cae40f0", "tip": "rpicam-still -o photo.jpgで写真を撮影し、rpicam-vid -t 10000 -o video.h264でRaspberry Piカメラを使って10秒間のビデオを録画します。"}
+{"id": "43373fdb71c4", "tip": "rpicam-hello --list-camerasで検出されたカメラとそのモードを表示します。リストが空の場合は、ケーブルの不良、コネクタの誤接続、またはカメラが無効になっていることを意味します。"}
+{"id": "f16525d6b786", "tip": "カメラのリボンケーブルは奥までしっかり差し込み、接点が正しい向きである必要があります。ケーブルの緩みはカメラが認識されない最も一般的な原因です。"}
+{"id": "67726aab3c7b", "tip": "Picamera2はBookwormにおけるRaspberry Piカメラ用のPythonライブラリです。pipではなくapt (python3-picamera2) でインストールしてください。"}
+{"id": "0545013e2e51", "tip": "USBウェブカメラはffmpeg -f v4l2 -i /dev/video0またはOpenCVで動作します。v4l2-ctl --list-devicesでどのビデオデバイスがどのカメラに対応しているかを確認できます。"}
+{"id": "1a07714f186c", "tip": "v4l2-ctl --list-formats-extでカメラがサポートする解像度とフレームレートを表示し、USB帯域幅に合ったモードを選択できます。"}
+{"id": "7122a37aef90", "tip": "arecord -lで録音デバイスを、aplay -lで再生デバイスを一覧表示します。USBサウンドカードを選択するにはplughw:1,0形式の名前を使用します。"}
+{"id": "f5430c547e98", "tip": "alsamixerはターミナルで音量と録音レベルを調整します。F6キーで別のサウンドカードを選択できます。"}
+{"id": "3eadd8a5dd74", "tip": "PiのBluetoothはbluetoothctlで制御します。power on、scan on、pair ADDRESS、connect ADDRESSを実行し、trust ADDRESSを使用して起動時に再接続するようにします。"}
+{"id": "57a77e23bf13", "tip": "dmesg | tailでUSB接続イベントや電力警告などの最新のカーネルメッセージを表示します。dmesg -wを実行すると新しいメッセージをリアルタイムで監視できます。"}
+{"id": "65d0154d296b", "tip": "lsusbでUSBデバイスを、lsblkでディスクとパーティションを一覧表示します。デバイスを接続した後、dmesgでどの名前が割り当てられたかを確認できます。"}
+{"id": "1ad660544cd5", "tip": "PiでUSBデバイスがランダムに切断される場合は、まず電源、次にセルフパワーではないハブ、最後にケーブルを疑ってください。"}
+{"id": "9df79b48dca6", "tip": "USB 3デバイスとケーブルを2.4 GHzアンテナの近くに置くと、Raspberry Pi 4のWi-FiやBluetoothに干渉する可能性があります。延長ケーブルを使用して離してください。"}
+{"id": "1014687c89a2", "tip": "rpi-eeprom-updateでPi 4および5のブートローダーバージョンを表示し、sudo rpi-eeprom-update -aで利用可能なアップデートをインストールします。"}
+{"id": "bb6ceee92138", "tip": "sudo apt full-upgradeを使用してRaspberry Pi OSのファームウェアとカーネルをまとめて更新し、再起動してください。信頼性の必要なシステムでrpi-updateは使用しないでください。"}
+{"id": "dde8527f05e2", "tip": "free -hでメモリ使用量とスワップを表示します。メモリ不足になるとPiはプログラムを強制終了させるため、大きなタスクを実行する場合はzramまたはスワップファイルを追加してください。"}
+{"id": "6d4a3eb68456", "tip": "Raspberry Pi OSのデフォルトスワップはdphys-swapfileによって管理される小さなファイルです。/etc/dphys-swapfile内のCONF_SWAPSIZEを変更し、サービスを再起動してください。"}
+{"id": "4fe0f47d3909", "tip": "zramスワップはSDカードに書き込む代わりにメモリを圧縮します。2 GB以下のPiに適しており、パッケージ名はzram-toolsです。"}
+{"id": "7989fcfbf2e6", "tip": "topとhtopでプロセスごとのCPUとメモリ使用量を表示します。htopではF6で並べ替え、F9でプロセスを停止できます。"}
+{"id": "d124d98dc82d", "tip": "sysstatパッケージのiostat -x 1でディスク負荷を表示します。SDカードのawait値が高い場合は、それがボトルネックであることを意味します。"}
+{"id": "87ce94a324f4", "tip": "df -hとdu -sh /var/log/*を使用してディスクを圧迫している原因を特定します。SDカードが満杯になると、多くのプログラムが奇妙な方法で失敗します。"}
+{"id": "ca27a4d36bba", "tip": "sudo fsck -f /dev/mmcblk0p2はアンマウントされたカードに対してのみ実行してください。ルートパーティションをチェックするにはtouch /forcefsckまたはcmdline.txtにfsck.mode=forceを追加して再起動します。"}
+{"id": "ea564f94a9c3", "tip": "別のコンピュータでddを使用するか、WindowsでWin32 Disk Imagerを使用してSDカード全体のバックアップを作成します。PiShrinkでイメージを縮小して容量を節約できます。"}
+{"id": "16e9c73ce34b", "tip": "Raspberry Pi OS Liteはデスクトップがなくメモリ消費が非常に少ないです。サーバーやエージェント用に使用し、必要な場合のみデスクトップをインストールしてください。"}
+{"id": "11ce60922121", "tip": "BookwormのデフォルトデスクトップはWayland (Pi 4/5ではlabwc) を使用します。xdotoolなどのプログラムはX11を必要とするため、raspi-configのAdvanced OptionsからWaylandを切り替えてください。"}
+{"id": "8fcebaec8999", "tip": "デスクトップへの自動ログインはraspi-configのSystem Options、Boot / Auto Loginで設定します。キオスクや自動化のセットアップに必要です。"}
+{"id": "f98c79718455", "tip": "起動しても虹色の画面しか表示されない場合は、ブートファイルが欠落または破損しています。SDカードを再書き込みし、電源を確認してください。"}
+{"id": "8e64715721bc", "tip": "緑色のアクセスLEDの点滅パターンは起動エラーを示します。例えば4回の点滅はstart.elfが見つからないことを意味します。"}
+{"id": "ce35f1a3429d", "tip": "Pi 4と5にはハードウェアウォッチドッグがあります。/etc/systemd/system.confにRuntimeWatchdogSec=15を設定すると、フリーズしたPiをsystemdが自動的に再起動します。"}
+{"id": "a71fee5a0381", "tip": "古いモデルのPiには電源ボタンがありません。GPIO 3とグランドの間にボタンを追加し、dtoverlay=gpio-shutdownを設定すると起動とシャットダウンが可能になります。"}
+{"id": "0bf9cf2f811e", "tip": "vcgencmd display_power 0でHDMIディスプレイをオフにし、vcgencmd display_power 1でオンにします。ヘッドレス運用で電力を節約できます。"}
+{"id": "8460767abb70", "tip": "vcgencmd measure_volts coreとvcgencmd get_config intで電圧とconfig.txtから適用された設定を表示します。"}
+{"id": "a8203ab185d4", "tip": "Pi OSのログは/var/logにあります。存在する場合は/var/log/syslogを確認し、Bookwormではジャーナルのみを使用するため常にjournalctlを最初に確認してください。"}
+{"id": "af4776e9b6b8", "tip": "デフォルトユーザーpiはRaspberry Pi OSイメージから削除されました。初回起動前にImagerまたはブートパーティションのuserconfでユーザーを作成してください。"}
+{"id": "df4ce3b9e115", "tip": "passwdでパスワードを変更し、sudo raspi-config nonint do_hostname nameでPiのホスト名を変更します。その後再ログインしてください。"}
+{"id": "5a9b4b37e06a", "tip": "exFATまたはNTFSのUSBドライブにはexfatprogsまたはntfs-3gパッケージが必要です。Pi専用のドライブにはext4が最適です。"}
+{"id": "16b6e49b2fac", "tip": "USBドライブを起動時にマウントするには、/etc/fstabにUUID=...とnofailオプションを指定した行を追加します。これによりドライブがなくても起動が止まりません。"}
+{"id": "0c723362bca0", "tip": "blkidは各ディスクとパーティションのUUIDとタイプを表示します。これはfstab行に必要な値です。"}
+{"id": "1d0dcf69d6be", "tip": "mount -aはすべてのfstab行をテストします。fstabを編集した後に実行してください。誤った行があると次回の起動ができなくなる可能性があります。"}

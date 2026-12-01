@@ -1156,3 +1156,362 @@
 {"id": "5a37a06ee831", "tip": "wc -l compte les lignes, wc -w les mots et wc -c les octets ; wc -L donne la longueur de la ligne la plus longue."}
 {"id": "1d335b9ff0c8", "tip": "cat -A montre les caractères cachés : $ marque les fins de ligne et ^M marque les retours chariot Windows, utile quand un script échoue à cause de caractères invisibles."}
 {"id": "439a9bd2e278", "tip": "iconv -f ISO-8859-9 -t UTF-8 file convertit un fichier texte turc d'un ancien encodage vers UTF-8."}
+{"id": "d2df7b206c9e", "tip": "dos2unix peut être manquant ; sed -i 's/\\r$//' file fait le même travail et supprime les fins de ligne Windows."}
+{"id": "38e2e3eb2c9d", "tip": "sed -i.bak 's/old/new/g' file modifie sur place et conserve une copie de sauvegarde nommée file.bak."}
+{"id": "135bc8b135d6", "tip": "sed -n '5,10p' file imprime uniquement les lignes 5 à 10, et sed -n '$p' imprime uniquement la dernière ligne."}
+{"id": "4483522dabb6", "tip": "sed '/pattern/d' file supprime les lignes qui contiennent un motif, et sed '/^$/d' supprime les lignes vides."}
+{"id": "b3d2b1847117", "tip": "Dans sed, utilisez un autre délimiteur lorsque le texte contient des barres obliques : sed 's|/usr/bin|/opt/bin|g' évite d'échapper chaque barre oblique."}
+{"id": "626015788cb9", "tip": "sed -E active les expressions régulières étendues, donc les groupes comme (a|b)+ fonctionnent sans barres obliques inverses."}
+{"id": "ab373323499f", "tip": "grep -rn \"text\" folder recherche tous les fichiers sous un dossier et imprime les noms de fichiers et les numéros de ligne ; ajoutez -I pour ignorer les fichiers binaires."}
+{"id": "8a0c39b8644e", "tip": "grep -l liste uniquement les noms des fichiers qui correspondent et grep -L liste ceux qui ne correspondent pas."}
+{"id": "e16b397aad11", "tip": "grep -c compte les lignes correspondantes par fichier ; grep -o imprime uniquement la partie correspondante de chaque ligne."}
+{"id": "53245ed6a4b5", "tip": "grep -w correspond uniquement aux mots entiers, donc grep -w cat ne correspond pas à category."}
+{"id": "8530917cce57", "tip": "grep -E 'a|b' correspond à l'un ou l'autre motif, grep -v inverse la correspondance et grep -i ignore la casse."}
+{"id": "e6e7b9d2d084", "tip": "grep -A2 -B1 pattern affiche deux lignes après et une avant chaque correspondance ; -C3 en affiche trois des deux côtés."}
+{"id": "67da83d14e2b", "tip": "grep -P active les expressions régulières Perl telles que \\d et lookahead ; toutes les versions ne le prennent pas en charge, alors testez-le avant de vous y fier dans des scripts."}
+{"id": "314bda8de57c", "tip": "awk '{print $NF}' imprime le dernier champ de chaque ligne et awk '{print $(NF-1)}' celui qui le précède."}
+{"id": "b8a3df91ef1f", "tip": "awk '{sum+=$1} END {print sum}' additionne la première colonne d'un fichier."}
+{"id": "a57e3eadf564", "tip": "awk -F: '{print $1}' utilise deux-points comme séparateur de champ, comme dans de nombreux fichiers système."}
+{"id": "ef62a8938367", "tip": "awk 'NR>1' file saute la première ligne, par exemple un en-tête ; awk 'NR==5' imprime uniquement la ligne 5."}
+{"id": "29f8eea1d237", "tip": "awk '!seen[$0]++' supprime les lignes en double sans trier et conserve l'ordre original."}
+{"id": "31b8535cca1f", "tip": "awk '$3 > 100' file affiche uniquement les lignes dont la troisième colonne est supérieure à 100."}
+{"id": "ee32980da297", "tip": "jq . file affiche du JSON formaté et jq -r '.name' affiche un champ sans guillemets ; installez-le avec apt pour des scripts rapides."}
+{"id": "70620835cc9a", "tip": "jq -c . affiche chaque valeur JSON sur une seule ligne, ce qui convient aux fichiers de log et au traitement ligne par ligne."}
+{"id": "462c073f88f3", "tip": "jq '.items[] | select(.ok)' filtre les entrées d'un tableau selon une condition ; jq 'length' les compte."}
+{"id": "b51a4819523d", "tip": "jq -n --arg v \"$value\" '{name: $v}' construit du JSON en toute sécurité à partir d'une variable shell, avec un échappement correct."}
+{"id": "daf393e827ac", "tip": "Utilisez les f-strings pour le formatage : f\"{value:.2f}\" donne deux décimales, f\"{n:05d}\" complète avec des zéros et f\"{x!r}\" affiche le repr."}
+{"id": "1fb02f80f50d", "tip": "Dans Python 3.8 et versions ultérieures, f\"{x=}\" affiche le nom et la valeur, un moyen rapide de déboguer."}
+{"id": "e58df6cc5b44", "tip": "Utilisez pathlib : Path(\"a\") / \"b.txt\" construit des chemins, .read_text() et .write_text() lisent et écrivent des fichiers en une ligne."}
+{"id": "946ad657e070", "tip": "Path.mkdir(parents=True, exist_ok=True) crée une arborescence de dossiers et ne génère pas d'erreur si elle existe déjà."}
+{"id": "0d4031906fa5", "tip": "Path.glob(\"*.txt\") et Path.rglob(\"*.txt\") trouvent des fichiers dans un dossier ou dans toute une arborescence et retournent des objets Path."}
+{"id": "8b86c88230ce", "tip": "Passez toujours encoding=\"utf-8\" à open() ; la valeur par défaut dépend du système et corrompt les caractères turcs sur certains ordinateurs."}
+{"id": "11cba33766d8", "tip": "Écrivez un fichier de manière atomique : écrivez vers un nom temporaire dans le même dossier, puis os.replace(tmp, final) ; un crash ne laissera jamais un fichier partiellement écrit."}
+{"id": "f859f82c3420", "tip": "collections.Counter(items).most_common(3) compte les éléments et retourne les trois plus fréquents."}
+{"id": "ac1e2866249c", "tip": "collections.defaultdict(list) crée automatiquement une liste pour une clé manquante, donc d[k].append(x) fonctionne sans vérification."}
+{"id": "7b32e1105a05", "tip": "dict.get(key, default) évite KeyError, et dict.setdefault(key, []) retourne la valeur et insère la valeur par défaut si elle est manquante."}
+{"id": "9b291dcdb1c8", "tip": "Fusionnez des dictionnaires avec a | b dans Python 3.9 et versions ultérieures, ou {**a, **b} ; le côté droit l'emporte en cas de clés identiques."}
+{"id": "d2705919c651", "tip": "sorted(items, key=lambda x: x[1], reverse=True) trie par le deuxième élément, du plus grand au plus petit ; sort() sur une liste la modifie sur place."}
+{"id": "e630cb573cc8", "tip": "enumerate(items, start=1) donne des éléments numérotés dans une boucle, et zip(a, b) parcourt deux listes simultanément."}
+{"id": "83cbc1d5696f", "tip": "Les compréhensions de liste sont plus courtes et plus rapides que les boucles append : [x * 2 for x in items if x > 0]."}
+{"id": "624406401590", "tip": "any(...) et all(...) avec une expression génératrice s'arrêtent au premier élément décisif et ne nécessitent pas de liste."}
+{"id": "a2433a159073", "tip": "argparse construit des interfaces en ligne de commande avec une aide intégrée : parser.add_argument(\"--count\", type=int, default=1)."}
+{"id": "9c0e5dfc8db8", "tip": "python3 -m venv .venv crée un environnement isolé ; activez-le avec source .venv/bin/activate pour que les installations pip ne touchent pas aux paquets système."}
+{"id": "56ab96fbc584", "tip": "python3 -m http.server 8000 sert le dossier actuel via HTTP, un moyen rapide de transférer des fichiers entre ordinateurs sur un réseau."}
+{"id": "9cfb84104c3f", "tip": "python3 -m json.tool file valide et affiche joliment un fichier JSON depuis la ligne de commande."}
+{"id": "2a2ad2f78f4c", "tip": "python3 -m timeit \"code\" mesure le temps d'exécution d'un petit extrait, avec des répétitions choisies automatiquement."}
+{"id": "13896cae509f", "tip": "datetime.now(timezone.utc) donne une heure consciente ; les datetimes naïfs causent des bugs lors du passage à l'heure d'été ou avec des serveurs dans d'autres fuseaux horaires."}
+{"id": "5c10b1dc1fce", "tip": "Utilisez zoneinfo.ZoneInfo(\"Europe/Istanbul\") pour les fuseaux horaires dans Python 3.9 et versions ultérieures ; aucun paquet supplémentaire n'est nécessaire."}
+{"id": "5caadf09f256", "tip": "datetime.strptime(text, \"%Y-%m-%d\") analyse une date et strftime(\"%d.%m.%Y\") la formate ; fromisoformat analyse les dates ISO plus rapidement."}
+{"id": "dbc5bf020979", "tip": "random.choice choisit un élément et random.sample(items, k) choisit k éléments différents ; utilisez le module secrets pour les mots de passe et jetons."}
+{"id": "edcc9b6e975e", "tip": "hashlib.sha256(data).hexdigest() hache des octets ; encodez d'abord le texte avec .encode(\"utf-8\")."}
+{"id": "d979f5af3695", "tip": "Utilisez sqlite3 de la bibliothèque standard pour les petites bases de données locales : connect(\"file.db\"), exécutez avec des espaces réservés ?, puis commit."}
+{"id": "78d436085d22", "tip": "Ne construisez jamais de SQL avec des f-strings ou des jointures de chaînes ; passez les valeurs comme paramètres ? pour que les guillemets ne puissent pas casser ou détourner la requête."}
+{"id": "97554cac9461", "tip": "sqlite3 avec PRAGMA journal_mode=WAL permet aux lecteurs de travailler pendant qu'un écrivain écrit, ce qui aide les petites applications web."}
+{"id": "87fc1fca058d", "tip": "csv.DictReader lit les lignes comme des dictionnaires en utilisant la ligne d'en-tête ; ouvrez le fichier avec newline=\"\" comme requis par le module csv."}
+{"id": "100cf19f120c", "tip": "Utilisez re.compile une fois pour les motifs utilisés plusieurs fois, et des chaînes brutes r\"\\d+\" pour que les antislashs atteignent le moteur regex inchangés."}
+{"id": "b49c601cbf43", "tip": "re.sub(pattern, repl, text) remplace les correspondances et repl peut être une fonction ; re.fullmatch exige que toute la chaîne corresponde."}
+{"id": "7e32be14855f", "tip": "itertools.islice prend les n premiers éléments de n'importe quel itérateur et itertools.chain joint plusieurs itérables sans les copier."}
+{"id": "6667f0b7e8d7", "tip": "threading est adapté pour attendre le réseau ou le disque ; pour les calculs lourds, utilisez multiprocessing, car le verrou global de l'interpréteur bloque le code Python parallèle."}
+{"id": "b858801a5f2a", "tip": "concurrent.futures.ThreadPoolExecutor(max_workers=8).map(func, items) exécute des appels intensifs en entrées/sorties en parallèle avec très peu de code."}
+{"id": "179f3c9d2e28", "tip": "Utilisez queue.Queue pour transmettre du travail en toute sécurité entre les threads ; cela ne nécessite aucun verrou supplémentaire."}
+{"id": "234b84b13790", "tip": "signal.signal(signal.SIGTERM, handler) permet à un programme de se nettoyer lorsque systemd l'arrête ; sans cela, le processus se termine brutalement."}
+{"id": "a0f5d46f0591", "tip": "atexit.register(func) exécute une fonction lorsque l'interpréteur se termine normalement, un moyen simple de fermer des fichiers et d'enregistrer l'état."}
+{"id": "85ae3d1998dd", "tip": "Utilisez __name__ == \"__main__\" pour séparer le code qui ne s'exécute que lorsque vous lancez le fichier du code importé par d'autres."}
+{"id": "746620a50f75", "tip": "python3 -X dev script.py active des avertissements et vérifications supplémentaires, et python3 -W error transforme les avertissements en erreurs lors des tests."}
+{"id": "d97f82c1b9c2", "tip": "python3 -c \"import this\" affiche le Zen de Python ; python3 -c \"import sys; print(sys.version)\" montre la version exacte utilisée."}
+{"id": "6f1a7432a77a", "tip": "str.removeprefix et str.removesuffix dans Python 3.9 et versions ultérieures suppriment le texte uniquement s'il est réellement présent, contrairement à strip qui supprime des caractères."}
+{"id": "739802b590c8", "tip": "str.split(maxsplit=1) divise uniquement au premier séparateur ; str.partition(\"=\") renvoie les trois parties : avant, le séparateur et après."}
+{"id": "beb5e02cecf0", "tip": "Utilisez \"\".join(parts) pour construire de longues chaînes ; ajouter des chaînes dans une boucle copie le texte à chaque fois."}
+{"id": "e6d8b5d844f0", "tip": "int(text, 16) analyse l'hexadécimal et format(n, \"x\") ou f\"{n:08b}\" affiche l'hexadécimal ou le binaire avec un remplissage."}
+{"id": "4543de85d3a7", "tip": "bytes.fromhex(\"ff00\") et data.hex() convertissent entre octets et texte hexadécimal, utile pour les protocoles série et USB."}
+{"id": "46063c3cb39e", "tip": "struct.pack(\">HB\", 1, 2) construit des messages binaires avec des mises en page fixes et struct.unpack les lit en retour."}
+{"id": "61cd1e7a1828", "tip": "Utilisez socket.create_connection((host, port), timeout=5) pour les connexions client ; il essaie chaque adresse d'un hôte et applique le délai d'attente."}
+{"id": "a69e507fb38f", "tip": "Définissez un délai d'attente par défaut sur les appels réseau : urllib.request.urlopen(url, timeout=10) ; sans cela, un serveur bloqué suspend le programme indéfiniment."}
+{"id": "4980b76118e6", "tip": "pip install --user et pip list --outdated gèrent les paquets pour un utilisateur ; pip freeze > requirements.txt enregistre les versions exactes d'un projet."}
+{"id": "9b87c0f07156", "tip": "pytest trouve les fichiers nommés test_*.py et les instructions assert simples ; pytest -x s'arrête au premier échec et -k name exécute les tests correspondants."}
+{"id": "c797d468d068", "tip": "Utilisez python3 -m py_compile file.py pour vérifier la syntaxe sans exécuter le programme."}
+{"id": "dc0303794163", "tip": "Utilisez sys.exit(\"message\") pour arrêter avec un message sur l'erreur standard et un code de sortie 1 ; sys.exit(0) signifie succès."}
+{"id": "21d304630c9f", "tip": "print(..., file=sys.stderr) garde les messages de diagnostic hors de la sortie que d'autres programmes lisent via un tube (pipe)."}
+{"id": "813788d2a298", "tip": "print(..., flush=True) ou python3 -u force la sortie immédiatement, ce qui est important lorsque la sortie d'un script est lue en direct via un tube ou un journal."}
+{"id": "03c87826a906", "tip": "shutil.which(\"tool\") trouve un programme sur le PATH, shutil.disk_usage(path) donne l'espace libre et shutil.copytree copie une arborescence de dossiers."}
+{"id": "1d1be9243b84", "tip": "Utilisez os.scandir au lieu de os.listdir lorsque vous avez également besoin des types ou tailles de fichiers ; cela évite un appel système supplémentaire par entrée."}
+{"id": "8247989c80fc", "tip": "Utilisez zipfile.ZipFile et shutil.make_archive pour créer des archives depuis Python sans appeler de programmes externes."}
+{"id": "98c0be11ff1e", "tip": "urllib.parse.quote et urlencode échappent le texte pour une utilisation dans des adresses ; ne joignez jamais manuellement du texte utilisateur dans une URL."}
+{"id": "8c38179929ad", "tip": "Comparez les flottants avec math.isclose(a, b) ; 0.1 + 0.2 == 0.3 est False à cause de l'arrondi binaire."}
+{"id": "7654a56ddd7f", "tip": "Utilisez decimal.Decimal pour l'argent ; les flottants ne peuvent pas représenter la plupart des fractions décimales exactement."}
+{"id": "99d7522d8977", "tip": "statistics.mean, median et stdev donnent des valeurs récapitulatives rapides pour une liste de nombres sans rien installer."}
+{"id": "a75319f66bf6", "tip": "Utilisez shlex.quote(text) lorsque vous devez construire une chaîne de commande shell ; shlex.split(line) divise une ligne de commande comme le fait un shell."}
+{"id": "74b3b2772baa", "tip": "Utilisez ipaddress.ip_address(text) pour valider et comparer des adresses réseau au lieu d'expressions régulières écrites à la main."}
+{"id": "47d06432acf3", "tip": "Utilisez os.cpu_count() pour dimensionner les pools de travailleurs et os.getloadavg() pour la charge moyenne sur Linux."}
+{"id": "8ee2c4129ad0", "tip": "Utilisez weakref et gc uniquement si vous avez vraiment des problèmes de mémoire ; mesurez d'abord avec tracemalloc.start() et tracemalloc.take_snapshot()."}
+{"id": "c07c9a809362", "tip": "systemd-analyze calendar hourly montre que hourly signifie la minute zéro de chaque heure ; utilisez *:0/15 pour toutes les quinze minutes."}
+{"id": "b89c89a506e6", "tip": "systemd-analyze timespan 1h30min convertit une durée en microsecondes et sous une forme lisible, pratique pour les valeurs TimeoutSec et RestartSec."}
+{"id": "2599fad98aab", "tip": "systemd-escape --path /mnt/my disk transforme un chemin en une partie de nom d'unité valide telle que mnt-my\\x20disk ; le nom du fichier d'unité pour un montage doit correspondre à son chemin."}
+{"id": "a2eb109e502e", "tip": "systemd-escape -u convertit un nom d'unité échappé en texte original."}
+{"id": "699c94ab2a04", "tip": "systemd-analyze verify file.service vérifie un fichier d'unité pour les fautes de frappe et les paramètres inconnus sans l'installer."}
+{"id": "f39c37d6d7b7", "tip": "Un service a besoin de Type=simple uniquement pour les programmes qui restent au premier plan ; utilisez Type=forking uniquement pour les démons qui se dupliquent, et Type=oneshot pour les tâches qui se terminent."}
+{"id": "561cd297f5b5", "tip": "Ajoutez RestartSec=5 pour qu'un service qui plante ne redémarre pas en boucle rapide ; vérifiez aussi StartLimitIntervalSec et StartLimitBurst lorsqu'il cesse de réessayer."}
+{"id": "81dbfc0f2978", "tip": "After=network-online.target associé à Wants=network-online.target fait attendre un service jusqu'à ce que le réseau soit configuré ; After=network.target seul ne le fait pas."}
+{"id": "133fb097efe6", "tip": "systemctl enable --now name active un service au démarrage et le lance immédiatement en une seule commande."}
+{"id": "1168598c56de", "tip": "systemctl status name -l --no-pager affiche le statut complet sans ouvrir de pager, ce qui convient aussi aux scripts."}
+{"id": "33cb175abe5a", "tip": "journalctl -u name -f suit le journal d'un service en direct ; -n 50 affiche les 50 dernières lignes et --since \"10 min ago\" limite la période."}
+{"id": "419450538ea4", "tip": "journalctl -b affiche uniquement le démarrage actuel et journalctl -b -1 le démarrage précédent, le premier endroit où regarder après un plantage ou une coupure de courant."}
+{"id": "b9221aa88326", "tip": "journalctl -p err -b liste uniquement les erreurs et les niveaux supérieurs du démarrage actuel."}
+{"id": "5321a2b77c5a", "tip": "journalctl --disk-usage montre l'espace utilisé par les journaux, et journalctl --vacuum-size=200M les réduit ; sur un Raspberry Pi, définissez SystemMaxUse dans journald.conf pour protéger la carte SD."}
+{"id": "7e6f6280a6a6", "tip": "Rendez le journal persistant après redémarrage en créant le répertoire /var/log/journal et en redémarrant systemd-journald ; sinon, les journaux restent en mémoire et disparaissent au redémarrage."}
+{"id": "b21a96711575", "tip": "systemctl --failed liste les unités en échec ; systemctl reset-failed efface l'état d'échec après avoir corrigé la cause."}
+{"id": "3dfc9274cddc", "tip": "systemctl list-timers --all affiche chaque minuteur avec sa dernière et prochaine exécution, le moyen le plus rapide de voir si une tâche planifiée s'exécute vraiment."}
+{"id": "a8b89dbc46da", "tip": "Une ligne EnvironmentFile doit contenir uniquement des paires KEY=value ; la syntaxe shell comme export, la substitution de commande ou les commentaires en ligne n'y fonctionnent pas."}
+{"id": "33edee4199af", "tip": "Environment=\"NAME=value with spaces\" définit des variables en ligne ; mettez toute l'affectation entre guillemets si la valeur contient des espaces."}
+{"id": "b734f9bcc341", "tip": "Dans ExecStart, vous devez donner un chemin absolu vers le programme, et les fonctionnalités shell comme les pipes et && ne fonctionnent pas ; lancez /bin/bash -c '...' si vous en avez besoin."}
+{"id": "590f4ad7b520", "tip": "Dans les fichiers d'unité, le signe pourcentage est spécial ; écrivez %% pour un pourcentage littéral, par exemple dans un format de date."}
+{"id": "23b23fbeaeb4", "tip": "Utilisez WorkingDirectory=/path pour définir le dossier dans lequel un service démarre ; les chemins relatifs dans votre programme deviennent alors prévisibles."}
+{"id": "06b21bda54ef", "tip": "User=name et Group=name exécutent un service sans droits root ; ajoutez SupplementaryGroups=gpio ou video s'il a besoin d'accéder au matériel."}
+{"id": "9acfe38da270", "tip": "PrivateTmp=true donne à un service son propre /tmp, ainsi ses fichiers temporaires sont isolés et supprimés lorsqu'il s'arrête."}
+{"id": "374d1dd65743", "tip": "NoNewPrivileges=true empêche un service et ses enfants d'obtenir des droits supplémentaires via des programmes setuid, une étape de sécurisation simple."}
+{"id": "ccbea83660d5", "tip": "MemoryMax=300M limite la mémoire qu'un service peut utiliser ; lorsqu'il dépasse cette limite, le noyau le tue, ce qui protège un petit Raspberry Pi."}
+{"id": "c907abb03665", "tip": "CPUQuota=50% limite un service à la moitié d'un cœur CPU, utile pour les tâches de fond qui ne doivent pas ralentir le programme principal."}
+{"id": "5ad085529af8", "tip": "Nice=10 abaisse la priorité CPU d'un service, et IOSchedulingClass=idle lui permet d'utiliser le disque uniquement quand rien d'autre ne le fait."}
+{"id": "d0028a0fc96a", "tip": "TimeoutStopSec=20 limite le temps que systemd attend pour qu'un service s'arrête avant de le tuer ; la valeur par défaut est 90 secondes."}
+{"id": "6ea9ac664a03", "tip": "KillMode=mixed envoie le signal d'arrêt au processus principal d'abord et tue les restes après le délai, idéal pour les services qui lancent des programmes enfants."}
+{"id": "b06bdb12c51d", "tip": "ExecStartPre=/bin/sleep 5 retarde un démarrage ; un signe moins au début comme dans ExecStartPre=-/path ignore les échecs de cette étape."}
+{"id": "fdd77c8f5c59", "tip": "systemd-run --user --scope command lance une commande dans sa propre unité transitoire, vous permettant de la limiter avec -p MemoryMax=200M."}
+{"id": "d267ed584511", "tip": "loginctl enable-linger username permet aux services utilisateur de continuer à tourner sans session de connexion, nécessaire pour les services systemctl --user sur une machine sans écran."}
+{"id": "8b31d2ee3a57", "tip": "systemctl --user status ne fonctionne que dans une session de connexion ; via SSH, assurez-vous que XDG_RUNTIME_DIR est défini sur /run/user/1000 pour votre identifiant utilisateur."}
+{"id": "c57b46e27d1e", "tip": "systemctl is-active name renvoie active ou inactive et un code de sortie, et systemctl is-enabled name indique s'il démarre au boot ; les deux conviennent aux scripts."}
+{"id": "c5683a575a21", "tip": "systemctl mask name rend un service impossible à démarrer même en tant que dépendance, et systemctl unmask name annule cette action."}
+{"id": "d1a0c3b2db85", "tip": "systemctl list-dependencies name montre ce dont un service a besoin et ce qui démarre avant lui, utile pour les problèmes d'ordre."}
+{"id": "cd157e86bfc1", "tip": "systemd-analyze blame liste les services par temps de démarrage et systemd-analyze critical-chain montre ce qui a le plus retardé le démarrage."}
+{"id": "a6eb3a925410", "tip": "systemd-analyze security name évalue le niveau de bac à sable d'un service et liste les paramètres qui pourraient être renforcés."}
+{"id": "ee877eb43b41", "tip": "Une unité de type timer nécessite une unité de service correspondante avec le même nom ; le timer lance le service, donc activez le .timer, pas le .service."}
+{"id": "a6294917b264", "tip": "RandomizedDelaySec=5min dans un timer permet d'étaler les heures de démarrage, et AccuracySec=1s rend les timers plus précis que la valeur par défaut d'une minute."}
+{"id": "574211e54eeb", "tip": "WantedBy=multi-user.target dans la section Install démarre un service au démarrage normal sans bureau ; utilisez graphical.target lorsque le service nécessite le bureau."}
+{"id": "49a8bac0bbb7", "tip": "Une unité de chemin avec PathChanged=/file démarre un service lorsqu'un fichier est modifié, une alternative propre aux boucles de scrutation."}
+{"id": "2f5c35f86221", "tip": "systemctl set-default multi-user.target fait démarrer l'ordinateur sur la console texte sans bureau, ce qui économise de la mémoire sur un Raspberry Pi ; graphical.target permet de revenir en arrière."}
+{"id": "ceb3f4757a74", "tip": "systemctl reboot et systemctl poweroff éteignent l'ordinateur proprement et sont identiques à reboot et poweroff sur les systèmes systemd."}
+{"id": "d56ba48b3d0c", "tip": "hostnamectl set-hostname name change le nom d'hôte de manière permanente ; vérifiez aussi /etc/hosts pour que sudo n'affiche pas unable to resolve host."}
+{"id": "3dd460e4955d", "tip": "timedatectl set-timezone Europe/Istanbul définit le fuseau horaire, timedatectl list-timezones liste les noms et timedatectl status indique si l'horloge est synchronisée."}
+{"id": "a2abf6ced977", "tip": "timedatectl set-ntp true active la synchronisation automatique de l'heure via systemd-timesyncd."}
+{"id": "fe974291a4f6", "tip": "Un Raspberry Pi n'a pas d'horloge à batterie ; sans synchronisation réseau, l'heure peut être erronée après le démarrage, ce qui corrompt les certificats et les journaux."}
+{"id": "63a12d82ef64", "tip": "coredumpctl liste les plantages enregistrés par systemd, et coredumpctl info affiche les détails du dernier."}
+{"id": "564693f706da", "tip": "systemctl status affiche le CGroup avec tous les processus d'un service ; un programme enfant bloqué y est facile à repérer."}
+{"id": "b7429cd971d1", "tip": "systemctl kill -s SIGHUP name envoie un signal aux processus d'un service, par exemple pour demander à un démon de recharger sa configuration."}
+{"id": "ae86d7b79fc0", "tip": "systemctl reload name demande à un service de recharger sa configuration sans s'arrêter ; cela ne fonctionne que si l'unité définit ExecReload."}
+{"id": "01ec77d61ae4", "tip": "systemctl restart name arrête et démarre, systemctl try-restart name redémarre uniquement s'il est en cours d'exécution, ce qui convient aux scripts de mise à jour."}
+{"id": "13c770dd122c", "tip": "Utilisez journalctl -o cat pour n'afficher que le texte du message, journalctl -o json pour les scripts et journalctl -k pour les messages du noyau."}
+{"id": "c199de8f55ed", "tip": "journalctl -g \"pattern\" filtre les lignes du journal par une expression régulière, disponible dans les versions récentes de systemd."}
+{"id": "724bf2785a15", "tip": "logger -t mytag \"message\" écrit une ligne dans le journal depuis n'importe quel script ; lisez-la avec journalctl -t mytag."}
+{"id": "86851cfef547", "tip": "Un service démarré au boot a un PATH minimal ; donnez les chemins complets aux programmes ou définissez Environment=PATH=/usr/local/bin:/usr/bin:/bin."}
+{"id": "a78fbc9b8f43", "tip": "Les services ne lisent pas votre profil shell, donc les variables de .bashrc y sont absentes ; définissez-les avec Environment= ou EnvironmentFile=."}
+{"id": "f8757cee47f0", "tip": "Pour les programmes de bureau sur un Raspberry Pi, préférez une entrée de démarrage automatique ou un service utilisateur systemd lié à graphical-session.target plutôt qu'un service système."}
+{"id": "a7f91f82c909", "tip": "apt update télécharge les listes de paquets et apt upgrade installe les versions plus récentes ; exécutez update d'abord sinon vous mettrez à jour à partir de vieilles listes."}
+{"id": "ffbefc236f32", "tip": "apt full-upgrade peut aussi supprimer ou ajouter des paquets pour résoudre les changements de dépendances, ce qu'un upgrade simple ne fera pas ; utilisez-le pour les mises à jour de distribution."}
+{"id": "7d99b8021189", "tip": "apt install -y name répond oui aux invites pour les scripts, et DEBIAN_FRONTEND=noninteractive empêche les boîtes de dialogue de configuration d'attendre une saisie."}
+{"id": "0bf01233b990", "tip": "apt install --no-install-recommends name ignore les extras optionnels et économise beaucoup d'espace sur les petits systèmes."}
+{"id": "90fd52affe31", "tip": "apt search word cherche dans les noms et descriptions et apt show name affiche les détails d'un paquet, y compris ses dépendances et sa taille."}
+{"id": "3651f0c7e3ba", "tip": "apt-cache policy name affiche la version installée, la version candidate et le dépôt d'origine."}
+{"id": "9528f807c448", "tip": "apt list --installed liste les paquets installés et apt list --upgradable montre ce qui peut être mis à jour."}
+{"id": "df355cd6e6f1", "tip": "dpkg-query -W -f='${Version}\\n' name affiche uniquement la version installée d'un paquet, facile à utiliser dans les scripts."}
+{"id": "dfb9810207df", "tip": "dpkg --compare-versions 1.10 gt 1.9 compare correctement les versions de paquets et renvoie le code de sortie 0 si vrai."}
+{"id": "80c53c7fd6c7", "tip": "dpkg --print-architecture affiche l'architecture du système, comme arm64 ou armhf sur un Raspberry Pi et amd64 sur un PC."}
+{"id": "acfb69207c48", "tip": "apt autoremove supprime les paquets installés comme dépendances qui ne sont plus nécessaires ; lisez la liste avant de confirmer."}
+{"id": "beca737a6cbe", "tip": "apt clean vide le cache des paquets téléchargés dans /var/cache/apt/archives et libère de l'espace sur une petite carte SD."}
+{"id": "5252434b37cc", "tip": "apt-mark showmanual liste les paquets que vous avez installés vous-même, un bon point de départ pour reconstruire un système."}
+{"id": "13d9cb72846f", "tip": "apt install ./file.deb installe un paquet local et résout ses dépendances, ce que dpkg -i seul ne fait pas."}
+{"id": "278c164b1c39", "tip": "Si dpkg a été interrompu, dpkg --configure -a termine la configuration en attente et apt --fix-broken install répare les dépendances manquantes."}
+{"id": "4b2fd10307db", "tip": "apt download name récupère le fichier .deb sans l'installer et apt-get source name télécharge le code source."}
+{"id": "ecb306069482", "tip": "Les sources de paquets sont dans /etc/apt/sources.list et /etc/apt/sources.list.d ; Debian 12 et versions ultérieures utilisent aussi des fichiers .sources au format deb822."}
+{"id": "7c6bb0b9a6b0", "tip": "Si apt indique que le verrou est détenu, un autre apt, une mise à jour automatique ou le gestionnaire de logiciels est en cours ; attendez ou vérifiez avec ps au lieu de supprimer les fichiers de verrouillage."}
+{"id": "29d878e86681", "tip": "unattended-upgrades installe les mises à jour de sécurité automatiquement ; vérifiez son journal dans /var/log/unattended-upgrades avant de vous demander pourquoi apt est occupé la nuit."}
+{"id": "f4fe19182422", "tip": "apt-file search /usr/bin/command permet de trouver quel paquet contient un fichier non installé ; installez apt-file et exécutez apt-file update d'abord."}
+{"id": "4ce6d9bc3206", "tip": "needrestart liste les services utilisant encore d'anciennes bibliothèques après une mise à jour, pour savoir quoi redémarrer sans redémarrage complet."}
+{"id": "e6892e90b87d", "tip": "Sur Raspberry Pi OS, les paquets Python d'apt comme python3-flask et python3-numpy sont testés avec le Python système ; préférez-les à pip pour un usage global."}
+{"id": "acc86c3d7899", "tip": "apt install build-essential fournit gcc, make et les headers nécessaires pour compiler des programmes et de nombreux paquets pip sur un Raspberry Pi."}
+{"id": "0e1adecf5a72", "tip": "apt install python3-dev est nécessaire pour compiler des extensions Python ; une erreur Python.h manquante dans pip signifie qu'il n'est pas installé."}
+{"id": "4063c6ba540b", "tip": "Utilisez aptitude why name ou apt-cache rdepends --installed name pour voir quels paquets dépendent de celui que vous souhaitez supprimer."}
+{"id": "300a79e1be6a", "tip": "apt remove conserve les fichiers de configuration et apt purge les supprime aussi ; utilisez purge pour une réinstallation propre."}
+{"id": "28b11af2487d", "tip": "dpkg-reconfigure name relance les questions de configuration d'un paquet installé, par exemple tzdata ou locales."}
+{"id": "bc1614722dc9", "tip": "Bloquez un paquet noyau ou firmware avec apt-mark hold lorsqu'une nouvelle version casse un périphérique ; le firmware Raspberry Pi est dans raspberrypi-bootloader et raspi-firmware."}
+{"id": "919c740ef81f", "tip": "sudo apt install -f répare les dépendances cassées, et sudo apt --purge autoremove nettoie les paquets inutilisés avec leur configuration."}
+{"id": "1af815764edb", "tip": "Les avertissements apt update sur une erreur GPG NO_PUBKEY signifient que la clé du dépôt est manquante ; ajoutez sa clé dans /etc/apt/keyrings au lieu d'ignorer l'avertissement."}
+{"id": "4da22df262d6", "tip": "apt-get changelog name affiche le journal des modifications d'un paquet, utile pour voir si une mise à jour corrige votre problème."}
+{"id": "d1fddeabad52", "tip": "Utilisez apt list --installed 2>/dev/null | wc -l pour compter les paquets installés ; l'avertissement sur l'interface instable de la commande apt est envoyé vers l'erreur standard."}
+{"id": "5541c08c2893", "tip": "ss -tulpn liste les ports TCP et UDP en écoute avec le programme propriétaire ; exécutez-le avec sudo pour voir tous les noms de processus."}
+{"id": "ae2ab5687819", "tip": "ss -s affiche un résumé des connexions, et ss -tn state established liste les connexions TCP actuelles sans résolution de nom."}
+{"id": "49f407ebdb1f", "tip": "ip -br addr affiche une ligne courte par interface avec son état et ses adresses, plus lisible que la sortie de ifconfig."}
+{"id": "255b67e08d88", "tip": "ip route show affiche la table de routage ; la ligne commençant par default indique la passerelle par laquelle votre trafic transite."}
+{"id": "b8f1a1988fa5", "tip": "ip link set wlan0 up et ip link set wlan0 down activent ou désactivent une interface ; rfkill list montre si le Wi-Fi est bloqué par logiciel ou matériel."}
+{"id": "af800a765653", "tip": "rfkill unblock wifi supprime un blocage logiciel du Wi-Fi, raison fréquente pour laquelle un Raspberry Pi fraîchement flashé n'a pas de réseau sans fil tant que le pays n'est pas défini."}
+{"id": "76ca622d152c", "tip": "Le Wi-Fi sur Raspberry Pi OS reste bloqué tant qu'un code pays n'est pas défini ; lancez raspi-config et choisissez Localisation Options, WLAN Country, ou définissez le pays dans wpa_supplicant."}
+{"id": "737d9b342285", "tip": "Le Raspberry Pi OS basé sur Bookworm utilise NetworkManager : nmcli device wifi list scanne les réseaux et nmcli device wifi connect NAME password PASS s'y connecte."}
+{"id": "ca3ac6ec4a22", "tip": "nmcli connection show liste les connexions enregistrées, nmcli connection up NAME en active une et nmcli connection delete NAME la supprime."}
+{"id": "a7979da6bebe", "tip": "nmcli -f SSID,SIGNAL,SECURITY device wifi list affiche une liste compacte des réseaux avec leur force et type de sécurité."}
+{"id": "0fff45bd0027", "tip": "nmcli connection modify NAME ipv4.method manual ipv4.addresses ADDRESS/24 ipv4.gateway GATEWAY définit une adresse statique sur les systèmes NetworkManager."}
+{"id": "10d281995a5c", "tip": "nmcli radio wifi off et nmcli radio wifi on commutent la radio Wi-Fi, et nmcli general status donne un aperçu de l'état du réseau."}
+{"id": "a5fbd6a4b765", "tip": "iwconfig wlan0 affiche la qualité du signal et le débit sur les anciens systèmes, et iw dev wlan0 link montre le réseau connecté, la fréquence et la force du signal."}
+{"id": "3e368458698a", "tip": "iw dev wlan0 set power_save off désactive l'économie d'énergie Wi-Fi, ce qui corrige les latences et les déconnexions sur de nombreuses cartes Raspberry Pi."}
+{"id": "900bfd647ee9", "tip": "Une adresse statique dans dhcpcd.conf était l'ancienne méthode sur Raspberry Pi OS ; depuis Bookworm, utilisez les paramètres NetworkManager ou une réservation DHCP dans le routeur."}
+{"id": "89355a60f631", "tip": "Une réservation DHCP dans le routeur donne au Raspberry Pi la même adresse à chaque fois sans réglage sur le Pi, et est le moyen le plus simple de garder des adresses SSH stables."}
+{"id": "090a13f3f28a", "tip": "ping -c 4 host envoie quatre paquets et s'arrête ; ping -c 1 -W 2 host attend au plus deux secondes pour la réponse, un bon test de connectivité dans les scripts."}
+{"id": "1d59b22109ff", "tip": "traceroute host ou tracepath host montre chaque saut vers une destination et où les paquets s'arrêtent."}
+{"id": "04dab982738e", "tip": "mtr host combine ping et traceroute dans une vue en direct, et mtr -rwc 20 host affiche un rapport après vingt cycles."}
+{"id": "67904e821309", "tip": "dig +short name affiche uniquement la réponse d'une recherche DNS, et dig @server name interroge un serveur DNS spécifique."}
+{"id": "97110ec22eaa", "tip": "resolvectl status montre quels serveurs DNS chaque interface utilise sur les systèmes avec systemd-resolved, et resolvectl query name résout un nom via celui-ci."}
+{"id": "686802800d8c", "tip": "Modifiez /etc/resolv.conf manuellement uniquement lorsqu'il n'est pas géré ; sur la plupart des systèmes, NetworkManager ou systemd-resolved le réécrit au démarrage."}
+{"id": "800bd1c2d2d2", "tip": "curl -I url affiche uniquement les en-têtes de réponse, curl -L suit les redirections et curl -sS masque la progression mais affiche les erreurs."}
+{"id": "adaeba2c7c21", "tip": "curl -o file url enregistre un téléchargement dans un fichier, curl -O conserve le nom du fichier distant et curl -C - reprend un téléchargement interrompu."}
+{"id": "0075646f4fa4", "tip": "curl -sS -m 10 url s'arrête après dix secondes, pour que les scripts ne restent pas bloqués sur un serveur mort ; --retry 3 réessaie en cas d'erreurs temporaires."}
+{"id": "dfec20f00923", "tip": "curl -w '%{http_code}' -o /dev/null -s url affiche uniquement le code d'état HTTP, idéal pour les vérifications de santé dans les scripts."}
+{"id": "cf7de5bf7164", "tip": "curl -H 'Content-Type: application/json' -d '{\"a\":1}' url envoie un POST JSON ; --data-binary @file envoie un fichier tel quel."}
+{"id": "d7bb671699ab", "tip": "curl --resolve name:443:ADDRESS url teste un serveur par adresse tout en utilisant le bon nom d'hôte, utile quand le DNS n'est pas encore prêt."}
+{"id": "c04f425d91f2", "tip": "wget -c url reprend un téléchargement partiel et wget -q -O - url affiche une page sur la sortie standard."}
+{"id": "6619e899ed13", "tip": "nc -zv host 22 teste si un port TCP est ouvert, et nc -l 9000 écoute sur un port pour tester les connexions entre machines."}
+{"id": "4fd5526b467a", "tip": "ssh -L 8080:localhost:80 user@host redirige votre port local 8080 vers le port 80 distant, un moyen rapide d'atteindre une interface web fermée au réseau."}
+{"id": "53185a5a4da6", "tip": "ssh -N -f -L 5000:localhost:5000 user@host exécute le tunnel en arrière-plan sans shell."}
+{"id": "a1bc1be3e95a", "tip": "ssh -D 1080 user@host ouvre un proxy SOCKS sur votre ordinateur qui envoie le trafic du navigateur via la machine distante."}
+{"id": "4115c6b8d0fe", "tip": "ssh -J jumphost user@target se connecte via un hôte rebond en une commande ; ajoutez ProxyJump à une entrée Host dans la configuration SSH pour le rendre permanent."}
+{"id": "fb40ff168a1b", "tip": "ssh-keygen -t ed25519 crée une paire de clés moderne, et ssh-copy-id user@host installe la clé publique pour ne plus avoir besoin de mot de passe."}
+{"id": "b59af0695733", "tip": "ssh -o ServerAliveInterval=30 maintient une connexion inactive via les routeurs qui coupent les sessions silencieuses ; définissez-le dans la configuration SSH pour tous les hôtes."}
+{"id": "0e7c92e86405", "tip": "Si SSH affiche REMOTE HOST IDENTIFICATION HAS CHANGED après avoir réinstallé un Pi, supprimez l'ancienne entrée avec ssh-keygen -R hostname."}
+{"id": "5e2f9f99e299", "tip": "scp -r folder user@host:/path copie un dossier vers une autre machine ; rsync -avz --progress est préférable pour les copies volumineuses ou répétées car il n'envoie que les changements."}
+{"id": "e70fc1b2f0b2", "tip": "sshfs user@host:/path /mountpoint monte un dossier distant comme un dossier local ; démontez-le avec fusermount -u /mountpoint."}
+{"id": "d5ebb9990d48", "tip": "Désactivez la connexion par mot de passe SSH seulement après avoir testé la connexion par clé : définissez PasswordAuthentication no dans /etc/ssh/sshd_config et redémarrez ssh."}
+{"id": "0362d7799e82", "tip": "sshd -t vérifie la configuration du serveur SSH pour détecter les erreurs ; exécutez-le avant de redémarrer ssh après toute modification pour éviter de vous bloquer."}
+{"id": "c50733a275fc", "tip": "Raspberry Pi OS nécessite l'activation du service ssh : raspi-config interface options, ou un fichier vide nommé ssh dans la partition de boot avant le premier démarrage."}
+{"id": "487b528fdcf1", "tip": "tcpdump -i wlan0 -nn port 80 affiche les paquets sur un port sans résolution de nom ; ajoutez -w file.pcap pour les enregistrer pour une analyse ultérieure."}
+{"id": "58d460f23494", "tip": "arp -a ou ip neigh affiche les appareils avec lesquels votre ordinateur a récemment communiqué, avec leurs adresses MAC."}
+{"id": "7a49730789b3", "tip": "iperf3 -s sur un ordinateur et iperf3 -c address sur un autre mesurent la vitesse réseau réelle entre eux."}
+{"id": "8b7ec539e583", "tip": "vnstat affiche le trafic par jour et par mois à partir d'une petite base de données, un moyen léger de surveiller l'utilisation des données sur un Pi."}
+{"id": "cbe1f9428c92", "tip": "iftop -i wlan0 affiche le trafic en direct par connexion et nethogs l'affiche par programme ; les deux nécessitent les droits root."}
+{"id": "f7d4fa5c8385", "tip": "ufw allow 22/tcp ouvre SSH et ufw enable active le pare-feu ; autorisez toujours SSH avant de l'activer sur une machine distante."}
+{"id": "24e3606828a2", "tip": "ufw status verbose affiche les règles et la politique par défaut, et ufw limit 22/tcp ralentit les tentatives de connexion répétées."}
+{"id": "989ad666a9a5", "tip": "fail2ban bannit les adresses avec trop d'échecs de connexion ; fail2ban-client status sshd affiche qui est banni actuellement."}
+{"id": "aaf0bfca2af4", "tip": "Les numéros de port inférieurs à 1024 nécessitent les droits root sauf si le programme a la capacité : setcap cap_net_bind_service=+ep program lui permet d'écouter sur le port 80 sans root."}
+{"id": "730b83a6aba9", "tip": "Si un service fonctionne avec localhost mais pas depuis un autre ordinateur, vérifiez l'adresse d'écoute, le pare-feu et que les deux ordinateurs sont sur le même sous-réseau."}
+{"id": "e3be0068f0a0", "tip": "Utilisez un proxy inverse comme nginx ou caddy devant Flask ou d'autres applications pour gérer HTTPS, la compression et les clients lents."}
+{"id": "ced2143707d5", "tip": "Les certificats Let's Encrypt nécessitent un nom de domaine public et un port 80 ou 443 ouvert ; pour les réseaux domestiques sans cela, utilisez un tunnel ou un certificat privé."}
+{"id": "74e68c4f1602", "tip": "Wake-on-LAN nécessite que la cible le supporte et un paquet magique vers son adresse MAC ; cela ne fonctionne pas sur la plupart des connexions Wi-Fi."}
+{"id": "3f377ac529f9", "tip": "Un redémarrage du routeur peut changer l'adresse publique ; utilisez un nom DNS dynamique ou un tunnel sortant si vous devez atteindre un Pi depuis l'extérieur."}
+{"id": "db6db6e75f58", "tip": "La redirection de port expose un service à tout internet ; préférez un VPN ou une connexion relais sortante, et n'exposez jamais une interface d'administration sans authentification forte."}
+{"id": "ff1dffe18b84", "tip": "WireGuard est un VPN rapide et simple qui fonctionne bien sur un Raspberry Pi ; wg-quick up wg0 démarre une interface à partir d'un fichier de configuration."}
+{"id": "a50c0cc261f3", "tip": "Tailscale réunit vos appareils dans un réseau privé sans ouvrir de ports sur le routeur ; tailscale status les liste et tailscale up connecte."}
+{"id": "a786f0bafc06", "tip": "Les problèmes de MTU se manifestent par des connexions qui démarrent puis se figent ; essayez ping -M do -s 1400 host pour trouver le plus gros paquet qui passe."}
+{"id": "9cc52707110f", "tip": "Un nom DNS qui fonctionne dans un navigateur mais pas dans un script peut être mis en cache dans le navigateur ; testez avec dig ou getent hosts name."}
+{"id": "95477c224564", "tip": "getent hosts name résout un nom de la même manière que les programmes, y compris /etc/hosts, tandis que dig interroge directement les serveurs DNS."}
+{"id": "9b2b8618f2ec", "tip": "Vérifiez quel programme utilise un port avec ss -ltnp 'sport = :5000' ou lsof -i :5000, puis décidez de l'arrêter ou de choisir un autre port."}
+{"id": "7c24341e62ee", "tip": "time curl -o /dev/null -s url mesure le temps de réponse total, et curl -w avec time_connect et time_starttransfer le divise en étapes."}
+{"id": "a7ab36fbfadb", "tip": "Utilisez des timeouts sur chaque appel réseau dans les programmes ; un timeout manquant est la raison la plus courante pour laquelle un script se fige indéfiniment quand le Wi-Fi coupe."}
+{"id": "ffb96d672514", "tip": "Un script qui dépend du réseau devrait réessayer avec des attentes croissantes : 1, 2, 4, 8 secondes, et abandonner après une limite, au lieu d'échouer à la première erreur."}
+{"id": "85875ae5e2a9", "tip": "Vérifiez le signal Wi-Fi avec iw dev wlan0 link ; les valeurs inférieures à moins 75 dBm sont faibles et causent des coupures et des vitesses lentes."}
+{"id": "a7c0a9eba324", "tip": "La bande 2,4 GHz porte plus loin à travers les murs mais est encombrée ; le 5 GHz est plus rapide à courte portée. Un Raspberry Pi 3 et versions ultérieures supportent les deux, le Pi Zero W seulement le 2,4 GHz."}
+{"id": "522a68507fb7", "tip": "vcgencmd measure_temp affiche la température du CPU d'un Raspberry Pi, et vcgencmd get_throttled montre les indicateurs de sous-tension ou de surchauffe ; 0x0 signifie que tout va bien."}
+{"id": "51b2d3fe1b38", "tip": "Le bit 0 de vcgencmd get_throttled signifie une sous-tension actuelle et le bit 16 signifie qu'une sous-tension s'est produite depuis le démarrage ; utilisez une meilleure alimentation et un meilleur câble lorsque l'un des deux est activé."}
+{"id": "a67f022cb562", "tip": "Un Raspberry Pi 4 nécessite une alimentation USB-C 5 V 3 A ; les alimentations faibles et les câbles fins provoquent des gels aléatoires, la corruption de la carte SD et une icône d'éclair."}
+{"id": "f064e0a6f628", "tip": "Un Raspberry Pi 5 nécessite une alimentation 5 V 5 A pour une pleine puissance USB ; avec une alimentation plus faible, il limite le courant USB à 600 mA."}
+{"id": "199a1ba6a9ae", "tip": "Le CPU d'un Pi 4 commence à ralentir à 80 degrés Celsius ; ajoutez un dissipateur thermique ou un ventilateur si vcgencmd measure_temp reste au-dessus de 70 en charge."}
+{"id": "b62c94407c82", "tip": "vcgencmd measure_clock arm affiche la fréquence actuelle du CPU, et vcgencmd get_mem arm et vcgencmd get_mem gpu montrent le partage de la mémoire."}
+{"id": "2639dd75e16b", "tip": "cat /proc/cpuinfo | grep Model affiche le modèle exact de la carte, et cat /proc/device-tree/model l'imprime sous forme de chaîne unique."}
+{"id": "e842dffd331e", "tip": "cat /sys/class/thermal/thermal_zone0/temp affiche la température du CPU en millièmes de degré, ce qui fonctionne sans l'outil vcgencmd."}
+{"id": "767f46d073cd", "tip": "raspi-config ouvre le menu de configuration pour SSH, le pays Wi-Fi, les options d'interface et le comportement de démarrage ; sudo raspi-config nonint do_ssh 0 active SSH dans les scripts."}
+{"id": "41c27afc71aa", "tip": "raspi-config nonint do_wifi_country TR définit le pays Wi-Fi dans les scripts ; le code pays doit correspondre à l'endroit où l'appareil est utilisé."}
+{"id": "7346c90975cd", "tip": "Le Raspberry Pi Imager vous permet de définir le nom d'hôte, l'utilisateur, le Wi-Fi et SSH avant le premier démarrage via les options avancées, donc aucun écran n'est nécessaire."}
+{"id": "082870486c36", "tip": "Utilisez une bonne carte SD d'une marque connue, classe A1 ou A2, avec au moins 16 Go ; les cartes bon marché provoquent des corruptions et ralentissent les systèmes."}
+{"id": "0805155bb471", "tip": "Une carte SD s'use avec des écritures constantes ; réduisez la journalisation, déplacez les écritures intensives vers un SSD USB et envisagez log2ram pour une longue durée de vie."}
+{"id": "6fccba55bdda", "tip": "Un SSD USB est beaucoup plus rapide et fiable qu'une carte SD ; un Raspberry Pi 4 et 5 peut démarrer depuis l'USB, et raspi-config définit l'ordre de démarrage."}
+{"id": "51eed2ec2492", "tip": "Éteignez le Pi avec sudo shutdown -h now ou sudo poweroff avant de débrancher l'alimentation ; retirer la prise pendant qu'il écrit peut corrompre la carte."}
+{"id": "c11099a5307c", "tip": "La partition de démarrage est /boot/firmware sur Bookworm et /boot sur les anciennes versions ; config.txt et cmdline.txt s'y trouvent."}
+{"id": "818ffeade0a2", "tip": "Les paramètres dans config.txt après un en-tête de section tel que [pi4] ou [cm5] ne s'appliquent qu'à cette carte ; placez les paramètres partagés sous [all] à la fin."}
+{"id": "e942fb34243e", "tip": "dtoverlay=dwc2,dr_mode=peripheral dans config.txt fait agir le port USB-C comme un périphérique, par exemple pour apparaître comme un port série sur un ordinateur ; il doit être sous [all] pour un Pi 4."}
+{"id": "0fbc19d5ffab", "tip": "Le port USB-C d'un Pi 4 ne peut être un périphérique USB que lorsqu'il est connecté à un ordinateur et alimenté par celui-ci ; avec une alimentation séparée sur ce port, il n'y a pas de connexion de données."}
+{"id": "926261c78607", "tip": "enable_uart=1 dans config.txt active la console série sur les broches GPIO 14 et 15, et le Pi 5 dispose également d'un connecteur de débogage dédié."}
+{"id": "7f129a818578", "tip": "gpu_mem=16 donne la majeure partie de la mémoire au système sur un Pi sans écran ; la valeur par défaut est déjà basse sur Bookworm pour le Pi 4 et versions ultérieures."}
+{"id": "e9502b5f881d", "tip": "hdmi_force_hotplug=1 fait démarrer le Pi avec sa sortie HDMI même lorsqu'aucun écran n'est détecté au démarrage, utile pour VNC sur un Pi sans écran."}
+{"id": "542db3546009", "tip": "Un Pi sans écran avec VNC a besoin d'un écran virtuel : définissez une résolution dans raspi-config Display Options ou ajoutez une prise HDMI factice."}
+{"id": "9dfe955ea059", "tip": "arm_boost=1 dans config.txt active l'horloge CPU plus élevée du Pi 4 ; over_voltage et arm_freq permettent un overclocking supplémentaire et nécessitent un bon refroidissement."}
+{"id": "b2e1325a91f3", "tip": "dtparam=audio=on active la sortie audio et dtparam=i2c_arm=on, dtparam=spi=on activent les bus I2C et SPI."}
+{"id": "38021323f3e8", "tip": "i2cdetect -y 1 liste les périphériques I2C sur le bus 1 et affiche leurs adresses ; installez le paquet i2c-tools et activez I2C dans raspi-config d'abord."}
+{"id": "e772c1d941c7", "tip": "Les broches GPIO fonctionnent à 3,3 V et ne sont pas tolérantes au 5 V ; un signal 5 V sur une broche peut endommager un Raspberry Pi."}
+{"id": "d39963e734b1", "tip": "Chaque broche GPIO ne devrait fournir que quelques milliampères (environ 16 mA au maximum) ; pilotez les LED avec une résistance d'au moins 330 ohm et les moteurs via un pilote."}
+{"id": "d507068defd2", "tip": "Utilisez la bibliothèque gpiozero pour le GPIO en Python sur Raspberry Pi OS : LED(17).on() et Button(2).wait_for_press() ne nécessitent aucune configuration supplémentaire."}
+{"id": "abb94955a239", "tip": "Sur Raspberry Pi OS Bookworm, l'ancienne bibliothèque RPi.GPIO peut ne pas fonctionner sur un Pi 5 ; utilisez gpiozero avec lgpio ou rpi-lgpio à la place."}
+{"id": "2c845512ba53", "tip": "gpioinfo et gpioget du paquet gpiod lisent les états des broches depuis la ligne de commande sans Python."}
+{"id": "4e53d2e7729b", "tip": "pinctrl get 17 affiche la fonction et le niveau d'une broche GPIO sur Bookworm, et pinctrl set 17 op dh la force à l'état haut ; raspi-gpio est l'ancien outil."}
+{"id": "c79abf8561d4", "tip": "Le PWM matériel sur la broche GPIO 18 donne des signaux stables pour les servos et moteurs ; le PWM logiciel tremble lorsque le CPU est occupé, ce qui fait saccader les servos."}
+{"id": "4579e0d674d2", "tip": "Un servo de loisir a besoin de sa propre alimentation 5 V pour le moteur et d'une masse commune avec le Pi ; l'alimenter depuis la broche 5 V peut réinitialiser le Pi."}
+{"id": "4b1f6c5eacdc", "tip": "libcamera-hello et libcamera-still ont remplacé raspistill ; sur Bookworm, les commandes sont rpicam-hello et rpicam-still."}
+{"id": "dc990cae40f0", "tip": "rpicam-still -o photo.jpg prend une photo et rpicam-vid -t 10000 -o video.h264 enregistre dix secondes de vidéo avec une caméra Raspberry Pi."}
+{"id": "43373fdb71c4", "tip": "rpicam-hello --list-cameras montre quelles caméras sont détectées et leurs modes ; une liste vide signifie un câble défectueux, un mauvais connecteur ou une caméra désactivée."}
+{"id": "f16525d6b786", "tip": "Le câble ruban de la caméra doit être parfaitement inséré et les contacts orientés dans le bon sens ; un câble mal branché est la cause la plus fréquente lorsqu'une caméra n'est pas détectée."}
+{"id": "67726aab3c7b", "tip": "Picamera2 est la bibliothèque Python pour les caméras Raspberry Pi sur Bookworm ; installez-la avec apt (python3-picamera2) et non avec pip."}
+{"id": "0545013e2e51", "tip": "Une webcam USB fonctionne avec ffmpeg -f v4l2 -i /dev/video0 ou avec OpenCV ; v4l2-ctl --list-devices indique quel périphérique vidéo correspond à quelle caméra."}
+{"id": "1a07714f186c", "tip": "v4l2-ctl --list-formats-ext affiche les résolutions et fréquences d'images supportées par une caméra, afin de choisir des modes adaptés à la bande passante USB."}
+{"id": "7122a37aef90", "tip": "arecord -l liste les périphériques de capture audio et aplay -l liste les périphériques de lecture ; utilisez des noms de type plughw:1,0 pour sélectionner une carte son USB."}
+{"id": "f5430c547e98", "tip": "alsamixer ajuste le volume et le niveau de capture dans le terminal, et la touche F6 permet de sélectionner une carte son différente."}
+{"id": "3eadd8a5dd74", "tip": "Le Bluetooth sur le Pi se contrôle avec bluetoothctl : power on, scan on, pair ADDRESS, connect ADDRESS ; utilisez trust ADDRESS pour qu'il se reconnecte au démarrage."}
+{"id": "57a77e23bf13", "tip": "dmesg | tail affiche les derniers messages du noyau tels que les événements de branchement USB et les alertes d'alimentation ; exécutez dmesg -w pour surveiller les nouveaux messages en direct."}
+{"id": "65d0154d296b", "tip": "lsusb liste les périphériques USB et lsblk affiche les disques et partitions ; après avoir branché un périphérique, dmesg indique le nom qui lui a été attribué."}
+{"id": "1ad660544cd5", "tip": "Si un périphérique USB se déconnecte de manière aléatoire sur un Pi, suspectez d'abord l'alimentation, puis un hub sans alimentation propre, puis le câble."}
+{"id": "9df79b48dca6", "tip": "Un périphérique et un câble USB 3 proches d'une antenne 2,4 GHz peuvent perturber le Wi-Fi et le Bluetooth sur un Raspberry Pi 4 ; utilisez une rallonge pour les éloigner."}
+{"id": "1014687c89a2", "tip": "rpi-eeprom-update affiche la version du chargeur de démarrage d'un Pi 4 et 5 et sudo rpi-eeprom-update -a installe une mise à jour disponible."}
+{"id": "bb6ceee92138", "tip": "Utilisez sudo apt full-upgrade pour mettre à jour le firmware et le noyau de Raspberry Pi OS simultanément, puis redémarrez ; n'utilisez pas rpi-update sur un système critique."}
+{"id": "dde8527f05e2", "tip": "free -h affiche l'utilisation de la mémoire et du swap ; un Pi à court de mémoire tue les processus, donc ajoutez du zram ou un fichier swap pour les tâches lourdes."}
+{"id": "6d4a3eb68456", "tip": "Le swap par défaut sur Raspberry Pi OS est un petit fichier géré par dphys-swapfile ; modifiez CONF_SWAPSIZE dans /etc/dphys-swapfile et redémarrez le service."}
+{"id": "4fe0f47d3909", "tip": "Le swap zram compresse la mémoire au lieu d'écrire sur la carte SD et est un bon choix pour un Pi avec 2 Go ou moins ; le paquet s'appelle zram-tools."}
+{"id": "7989fcfbf2e6", "tip": "top et htop affichent le CPU et la mémoire par processus ; dans htop, appuyez sur F6 pour trier et F9 pour arrêter un processus."}
+{"id": "d124d98dc82d", "tip": "iostat -x 1 du paquet sysstat affiche la charge disque ; une valeur await élevée sur une carte SD signifie qu'elle est le goulot d'étranglement."}
+{"id": "87ce94a324f4", "tip": "Utilisez df -h et du -sh /var/log/* pour trouver ce qui a rempli le disque ; une carte SD pleine provoque des erreurs étranges dans de nombreux programmes."}
+{"id": "ca27a4d36bba", "tip": "Exécutez sudo fsck -f /dev/mmcblk0p2 uniquement sur une carte non montée ; pour vérifier la partition racine, utilisez touch /forcefsck ou fsck.mode=force dans cmdline.txt puis redémarrez."}
+{"id": "ea564f94a9c3", "tip": "Faites une sauvegarde complète de la carte SD avec dd sur un autre ordinateur ou Win32 Disk Imager sous Windows ; réduisez l'image avec PiShrink pour gagner de l'espace."}
+{"id": "16e9c73ce34b", "tip": "Raspberry Pi OS Lite n'a pas d'interface graphique et consomme beaucoup moins de mémoire ; utilisez-le pour les serveurs et agents, et installez un bureau uniquement si nécessaire."}
+{"id": "11ce60922121", "tip": "Sur Bookworm, le bureau par défaut utilise Wayland (labwc sur Pi 4 et 5) ; les programmes comme xdotool nécessitent X11, donc basculez via raspi-config Advanced Options, Wayland."}
+{"id": "8fcebaec8999", "tip": "La connexion automatique au bureau se règle dans raspi-config System Options, Boot / Auto Login ; nécessaire pour les configurations kiosque et automatisation."}
+{"id": "f98c79718455", "tip": "Un Pi qui démarre mais n'affiche qu'un écran arc-en-ciel a un fichier de démarrage manquant ou corrompu ; reflashez la carte SD et vérifiez l'alimentation."}
+{"id": "8e64715721bc", "tip": "La LED d'activité verte clignotant selon des motifs indique des erreurs de démarrage : par exemple, 4 clignotements signifient que start.elf est introuvable."}
+{"id": "ce35f1a3429d", "tip": "Les Pi 4 et 5 possèdent un watchdog matériel ; RuntimeWatchdogSec=15 dans /etc/systemd/system.conf permet à systemd de redémarrer automatiquement un Pi figé."}
+{"id": "a71fee5a0381", "tip": "Le Pi n'a pas de bouton d'alimentation sur les anciens modèles ; ajoutez un bouton entre le GPIO 3 et la masse avec dtoverlay=gpio-shutdown pour démarrer et éteindre."}
+{"id": "0bf9cf2f811e", "tip": "vcgencmd display_power 0 éteint un écran HDMI et vcgencmd display_power 1 l'allume, économisant de l'énergie sur une configuration sans écran."}
+{"id": "8460767abb70", "tip": "vcgencmd measure_volts core et vcgencmd get_config int affichent les tensions et les paramètres appliqués depuis config.txt."}
+{"id": "a8203ab185d4", "tip": "Pi OS conserve ses journaux dans /var/log ; consultez /var/log/syslog s'il existe, et vérifiez toujours journalctl en premier sur Bookworm car il utilise uniquement le journal."}
+{"id": "af4776e9b6b8", "tip": "L'utilisateur par défaut pi a été supprimé des images Raspberry Pi OS ; créez votre utilisateur dans l'Imager ou avec userconf dans la partition de boot avant le premier démarrage."}
+{"id": "df4ce3b9e115", "tip": "Utilisez passwd pour changer un mot de passe et sudo raspi-config nonint do_hostname name pour renommer le Pi ; reconnectez-vous ensuite."}
+{"id": "5a9b4b37e06a", "tip": "Un disque USB en exFAT ou NTFS nécessite les paquets exfatprogs ou ntfs-3g ; ext4 est le meilleur choix pour un disque utilisé uniquement par le Pi."}
+{"id": "16b6e49b2fac", "tip": "Montez un disque USB au démarrage avec une ligne dans /etc/fstab utilisant UUID=... et l'option nofail, pour qu'un disque manquant ne bloque pas le démarrage."}
+{"id": "0c723362bca0", "tip": "blkid affiche l'UUID et le type de chaque disque et partition, les bonnes valeurs pour une ligne fstab."}
+{"id": "1d0dcf69d6be", "tip": "mount -a teste toutes les lignes fstab ; exécutez-le après avoir modifié fstab, car une ligne erronée peut empêcher le prochain démarrage."}
+{"id": "56d5b83d2842", "tip": "Utilisez lsblk -f pour une vue d'ensemble des partitions, systèmes de fichiers et points de montage dans un tableau."}
+{"id": "179722b84bae", "tip": "Un Pi peut exécuter Docker, mais la mémoire est limitée ; utilisez docker stats pour voir l'utilisation et limitez les conteneurs avec --memory."}
+{"id": "30a8948ff8ea", "tip": "Utilisez timedatectl et un réseau fonctionnel pour l'horloge ; un Pi qui démarre avec une date erronée affiche des erreurs de certificat dans les navigateurs et fait échouer apt update."}
+{"id": "26f33ce073fd", "tip": "Pour un module d'horloge temps réel DS3231, ajoutez dtoverlay=i2c-rtc,ds3231 dans config.txt afin que le Pi garde l'heure sans réseau."}
+{"id": "37eea66d3899", "tip": "Vérifiez le modèle et la mémoire du Pi dans vos scripts avec cat /proc/device-tree/model et grep MemTotal /proc/meminfo avant de décider quoi installer."}
+{"id": "78c5f4f27ade", "tip": "Gardez le Pi au frais et bien alimenté : la plupart des plantages mystérieux d'un Raspberry Pi sont dus à des problèmes d'alimentation, vérifiez donc get_throttled avant de déboguer le logiciel."}
+{"id": "02f743259ed4", "tip": "Un boîtier en aluminium peut agir comme un dissipateur thermique, mais bloque aussi le Wi-Fi ; utilisez une antenne externe ou un câble Ethernet."}
+{"id": "e8f6af7cd37e", "tip": "Utilisez screen ou tmux via SSH pour qu'une tâche longue survive à une coupure de connexion ; tmux attach permet de s'y reconnecter."}
+{"id": "8968ecb0e078", "tip": "Lisez le message d'erreur en entier et dès la première ligne ; la première erreur cause souvent toutes les suivantes."}
+{"id": "dbed306b6dcb", "tip": "Ne changez qu'une chose à la fois lors du débogage et testez après chaque modification ; sinon, vous ne pourrez pas savoir ce qui a corrigé ou cassé le système."}
+{"id": "d6a8d14c00f4", "tip": "Faites une copie de tout fichier de configuration avant de le modifier, par exemple cp file file.bak, afin de pouvoir revenir à un état fonctionnel."}
+{"id": "9aa63941ef85", "tip": "Lorsqu'une commande échoue avec permission denied, vérifiez le propriétaire et les droits avec ls -l et l'utilisateur avec id avant d'utiliser sudo."}
+{"id": "fe0f3d1e516e", "tip": "Recherchez le texte exact de l'erreur entre guillemets ; ajouter le nom du programme et la version permet d'obtenir des réponses plus pertinentes."}
+{"id": "9a5258207085", "tip": "Utilisez --help ou man command avant de chercher sur le web ; les pages de manuel du système correspondent à la version installée."}
+{"id": "8a35ec7e6e44", "tip": "man -k word ou apropos word recherche dans les titres des pages de manuel lorsque vous ne connaissez pas le nom de la commande."}
+{"id": "7d7337133fa4", "tip": "Utilisez tldr ou des résumés de type cheat pour les commandes courantes, et gardez vos propres notes sur les commandes qui vous ont pris du temps à trouver."}
+{"id": "b1bbcd0d2fd2", "tip": "Tenez un journal de ce que vous avez modifié sur un système : date, fichier et raison ; cela permet d'économiser des heures quand quelque chose casse des semaines plus tard."}
+{"id": "6bfc6b46f885", "tip": "Testez les commandes destructrices d'abord avec une option qui affiche seulement ce qui se passerait, comme rsync -n, find sans -delete, ou git clean -n."}
+{"id": "8cd583b36329", "tip": "Mettez les noms de fichiers contenant des espaces entre guillemets dans chaque commande et script, et évitez les espaces dans les noms que vous créez vous-même."}
+{"id": "f3791fec40ac", "tip": "UTF-8 est le bon choix pour tous les fichiers texte ; définissez LANG=en_US.UTF-8 ou tr_TR.UTF-8 et utilisez locale -a pour voir ce qui est installé."}
+{"id": "125917185c6c", "tip": "Un secret comme une clé API doit résider dans un fichier d'environnement avec le mode 600 qui n'est pas dans le contrôle de version ; ajoutez le nom du fichier à .gitignore."}
+{"id": "888120940290", "tip": "Ne collez jamais de secrets dans des outils de chat, des tickets ou des captures d'écran ; si l'un d'eux a fuité, révoquez-le et créez-en un nouveau immédiatement."}
+{"id": "61d76940177c", "tip": "Renouvelez les clés API et les mots de passe lorsqu'un appareil est perdu ou vendu ; une clé dans une ancienne image de carte SD reste valide."}
+{"id": "2ab4f4785fad", "tip": "Sauvegardez avant de mettre à jour : configuration dans /etc, votre dossier personnel et vos bases de données ; testez que la sauvegarde peut être restaurée."}
+{"id": "e95121cd93e9", "tip": "La règle 3-2-1 pour les sauvegardes : trois copies, sur deux types de stockage, dont une dans un autre lieu."}
+{"id": "6eae39f4cc48", "tip": "Documentez les étapes d'installation dans un README au fur et à mesure ; la personne qui en aura besoin plus tard, c'est généralement vous."}
+{"id": "c606da876254", "tip": "Utilisez le contrôle de version même pour des scripts uniques et des dossiers de configuration ; git init prend une seconde et vous permet d'annuler vos actions."}
+{"id": "8af828ef7986", "tip": "Les scripts idempotents peuvent être exécutés deux fois sans dommage : vérifiez si quelque chose existe avant de le créer, et utilisez mkdir -p et ln -sfn."}
+{"id": "521cf3cd3b87", "tip": "Journalisez avec des horodatages et des niveaux dans les programmes longue durée ; un message sans heure ne peut pas être corrélé avec d'autres événements."}
+{"id": "15f3876fe201", "tip": "Un test de santé qui vérifie la fonction réelle, comme une requête effective, trouve plus de problèmes qu'un test qui vérifie seulement que le processus existe."}
+{"id": "3d3b39a598ac", "tip": "Fixez des limites sur tout ce qui croît : taille des logs, taille du cache, longueur de file d'attente et nombre de tentatives ; une croissance illimitée finit toujours par remplir un petit disque."}
+{"id": "28f12a761bab", "tip": "Gérez le cas où le réseau, le disque ou un autre service est absent ; les systèmes embarqués et domestiques perdent régulièrement l'alimentation et le Wi-Fi."}
+{"id": "4136bbf1468e", "tip": "Utilisez les fuseaux horaires à bon escient : stockez les heures en UTC et convertissez-les uniquement pour l'affichage ; mélanger les heures locales et UTC cause des erreurs deux fois par an."}
+{"id": "8df00d4a6dba", "tip": "Vérifiez l'espace disque et la mémoire disponibles avant les tâches lourdes ; df -h et free -h prennent deux secondes."}
+{"id": "b05d189c878b", "tip": "Utilisez des chemins absolus dans les tâches cron, les services et les scripts lancés par d'autres programmes ; le répertoire de travail et le PATH y sont différents."}
+{"id": "a5703ef94ad2", "tip": "Les grands modèles de langage peuvent se tromper avec assurance ; vérifiez les commandes issues des réponses de l'IA sur un système de test, et lisez-les avant de les exécuter en tant que root."}
+{"id": "932b2cf3ca55", "tip": "Préférez les longues phrases de passe aux mots de passe courts et complexes, et utilisez un gestionnaire de mots de passe pour que chaque service ait le sien."}
