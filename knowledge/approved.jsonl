@@ -7234,3 +7234,48 @@
 {"id": "b80fa58ef55c", "cat": "shell", "tip": "ffmpeg 'height not divisible by 2' with libx264 needs even sizes; add scale=trunc(iw/2)*2:trunc(ih/2)*2 to the filter.", "n": 0, "a": "seed-verified"}
 {"id": "71346d0721cd", "cat": "shell", "tip": "ffmpeg 'Unknown encoder libx264' means this ffmpeg build lacks it; install the distribution's ffmpeg package (apt) or use -c:v mpeg4 as a fallback.", "n": 0, "a": "seed"}
 {"id": "8eeb82751c07", "cat": "shell", "tip": "ffmpeg 'Output file is empty, nothing was encoded' usually means the input or filters produced no frames; check the input with ffprobe and the filter syntax.", "n": 0, "a": "seed"}
+{"id": "272366da56c5", "cat": "raspberry-pi", "tip": "On current Raspberry Pi OS the camera commands are rpicam-still, rpicam-vid and rpicam-hello; older releases call them libcamera-still and so on, and raspistill is gone.", "n": 0, "a": "seed"}
+{"id": "d40306f042f4", "cat": "raspberry-pi", "tip": "List cameras with rpicam-hello --list-cameras; 'No cameras available' means the cable, the connector direction or the camera setting is wrong.", "n": 0, "a": "seed"}
+{"id": "d99c8f34afee", "cat": "raspberry-pi", "tip": "rpicam-vid writes raw H.264; wrap it into MP4 with ffmpeg -framerate 30 -i clip.h264 -c copy clip.mp4 so players show the right length.", "n": 0, "a": "seed"}
+{"id": "48055a6cb7cf", "cat": "raspberry-pi", "tip": "A USB webcam appears as /dev/video0; take one frame with ffmpeg -f v4l2 -i /dev/video0 -frames:v 1 photo.jpg and look at the picture.", "n": 0, "a": "seed"}
+{"id": "efdbc0be1403", "cat": "raspberry-pi", "tip": "The first frames from a camera are often dark while exposure adjusts; wait a second (-t 1000 with rpicam-still) before taking the photo.", "n": 0, "a": "seed"}
+{"id": "c1b74f5de454", "cat": "raspberry-pi", "tip": "gpiozero uses BCM GPIO numbers: LED(17) means GPIO17, which is physical pin 11; check the pin map before wiring.", "n": 0, "a": "seed"}
+{"id": "2603e50c94f7", "cat": "raspberry-pi", "tip": "Raspberry Pi GPIO pins work at 3.3 V; 5 V on a GPIO pin can destroy it, and motors or relays need a driver board.", "n": 0, "a": "seed"}
+{"id": "2c57610e84e7", "cat": "raspberry-pi", "tip": "Turn on I2C with sudo raspi-config nonint do_i2c 0 and find connected devices with i2cdetect -y 1 (package i2c-tools).", "n": 0, "a": "seed"}
+{"id": "0dbc8789f29f", "cat": "raspberry-pi", "tip": "A gpiozero script ends and releases its pins when it exits; for a button handler keep it running with signal.pause().", "n": 0, "a": "seed"}
+{"id": "3cf2b8642e07", "cat": "raspberry-pi", "tip": "Servos jitter with software PWM; use gpiozero with the pigpio pin factory or a hardware PWM pin (GPIO12, GPIO13, GPIO18, GPIO19).", "n": 0, "a": "seed"}
+{"id": "4c668f664d23", "cat": "raspberry-pi", "tip": "New Raspberry Pi OS uses PipeWire: wpctl status lists outputs and wpctl set-default ID chooses one; run these as the desktop user, not root.", "n": 0, "a": "seed"}
+{"id": "2e8fbcc6658d", "cat": "raspberry-pi", "tip": "Set the volume with wpctl set-volume @DEFAULT_AUDIO_SINK@ 70% (PipeWire) or amixer set Master 70% on older systems.", "n": 0, "a": "seed"}
+{"id": "c210ece0ca93", "cat": "raspberry-pi", "tip": "Record five seconds from a microphone with arecord -d 5 -f cd test.wav and play it back with aplay test.wav to check the input works.", "n": 0, "a": "seed"}
+{"id": "110eb17f32fb", "cat": "raspberry-pi", "tip": "If there is no sound, check where it goes: HDMI and the headphone jack are separate outputs and the default may be the wrong one.", "n": 0, "a": "seed"}
+{"id": "9457d5f874a0", "cat": "network", "tip": "nmcli device wifi list shows nearby networks; nmcli device wifi connect \"NAME\" password \"PASS\" joins one and saves it for later.", "n": 0, "a": "seed"}
+{"id": "e72ea0e5f86f", "cat": "network", "tip": "rfkill list shows whether Wi-Fi is blocked; rfkill unblock wifi turns it back on, and the Wi-Fi country must be set on Raspberry Pi OS.", "n": 0, "a": "seed"}
+{"id": "42b3b82aca04", "cat": "network", "tip": "To tell DNS problems from no internet, ping a public numeric address first and then a host name; only the name failing means DNS.", "n": 0, "a": "seed"}
+{"id": "7e1c8714335e", "cat": "network", "tip": "hostname -I prints the Pi's addresses on the local network; give the first one to the user for SSH or a local web page.", "n": 0, "a": "seed-verified"}
+{"id": "fcc359e7cb0c", "cat": "network", "tip": "A hotel or school Wi-Fi that needs a login page (captive portal) must be opened in a browser by the user; the agent cannot finish it alone.", "n": 0, "a": "seed"}
+{"id": "47a13d80a70d", "cat": "network", "tip": "Turn on SSH with sudo systemctl enable --now ssh; new Raspberry Pi OS images have it off by default.", "n": 0, "a": "seed"}
+{"id": "c79b81fb01b1", "cat": "network", "tip": "Copy a file to the Pi from another computer with scp FILE USER@ADDRESS:~/ and back with scp USER@ADDRESS:~/FILE .", "n": 0, "a": "seed"}
+{"id": "369b42803596", "cat": "network", "tip": "Do not forward SSH or VNC ports on the router for access from outside; use a VPN or a tunnel so the Pi is not exposed to the internet.", "n": 0, "a": "seed"}
+{"id": "892f678ffd48", "cat": "files", "tip": "rsync -a SRC/ DEST/ copies the contents of SRC; without the trailing slash it creates DEST/SRC instead.", "n": 0, "a": "seed"}
+{"id": "087f0315fa86", "cat": "files", "tip": "Name archives with the date, tar czf backup-$(date +%F).tar.gz FOLDER, so old ones can be found and removed by age.", "n": 0, "a": "seed-verified"}
+{"id": "94ee1f11d1a1", "cat": "files", "tip": "List what an age-based cleanup would remove with find DIR -name 'backup-*' -mtime +7 -print before adding -delete.", "n": 0, "a": "seed-verified"}
+{"id": "6fb962fc0fbb", "cat": "files", "tip": "Check an archive is readable after making it: tar tzf FILE > /dev/null and test the exit code.", "n": 0, "a": "seed-verified"}
+{"id": "557388ae1219", "cat": "python", "tip": "Without a screen, select matplotlib's Agg backend (matplotlib.use('Agg')) before importing pyplot and save charts with plt.savefig.", "n": 0, "a": "seed-verified"}
+{"id": "ebff77ab2ab6", "cat": "python", "tip": "Write CSV with the csv module and a header row; it quotes commas inside values correctly, unlike joining strings by hand.", "n": 0, "a": "seed-verified"}
+{"id": "b557fab13a0b", "cat": "python", "tip": "Read a CSV into dictionaries with csv.DictReader so columns are found by name, not position.", "n": 0, "a": "seed-verified"}
+{"id": "389e0403bad7", "cat": "shell", "tip": "Add a timestamp to log lines with date -Iseconds, for example echo \"$(date -Iseconds),$VALUE\" >> log.csv.", "n": 0, "a": "seed-verified"}
+{"id": "8b24058b2107", "cat": "python", "tip": "A pygame loop needs clock.tick(60) each frame; without it the game runs as fast as the CPU allows and uses 100 percent of a core.", "n": 0, "a": "seed"}
+{"id": "62e969182d34", "cat": "python", "tip": "pygame can run without a screen for tests with SDL_VIDEODRIVER=dummy; a real game must still be started on the desktop for the user to play.", "n": 0, "a": "seed-verified"}
+{"id": "73873c0950a1", "cat": "python", "tip": "Show the controls and the score on screen in a game, and give a clear game over screen with a key to restart.", "n": 0, "a": "seed"}
+{"id": "be969d978683", "cat": "files", "tip": "Move files without overwriting existing ones with mv -n; the file stays in place if the target name exists.", "n": 0, "a": "seed-verified"}
+{"id": "fed97820ab35", "cat": "files", "tip": "Find duplicate files by content with sha256sum * | sort | uniq -w64 -d, not by name.", "n": 0, "a": "seed-verified"}
+{"id": "09f26068eed8", "cat": "files", "tip": "Before bulk renaming or moving, print the planned commands (dry run) and check them, then run them.", "n": 0, "a": "seed"}
+{"id": "16e217b24380", "cat": "network", "tip": "Fetch a page as text for reading with curl -fsSL --max-time 20 URL and strip tags in Python, instead of opening a browser when no JavaScript is needed.", "n": 0, "a": "seed"}
+{"id": "06e6af271fff", "cat": "network", "tip": "For current facts (weather, prices, versions, news), read a live source and give the time the data refers to; never answer from memory.", "n": 0, "a": "seed"}
+{"id": "01ffa435c63c", "cat": "raspberry-pi", "tip": "raspi-config nonint lets scripts change settings without the menu, for example do_i2c 0, do_ssh 0, do_vnc 0 (0 means on).", "n": 0, "a": "seed"}
+{"id": "9646c5c66340", "cat": "raspberry-pi", "tip": "Check the Raspberry Pi model with cat /proc/device-tree/model; features such as PCIe or the camera port differ between models.", "n": 0, "a": "seed"}
+{"id": "855ddfebc060", "cat": "gui", "tip": "On Wayland (labwc) use wlr-randr for screen settings and grim for screenshots; xrandr and scrot only work on X11 sessions.", "n": 0, "a": "seed"}
+{"id": "87eed1b5d130", "cat": "gui", "tip": "Desktop programs that should start at login go into the user's ~/.config/autostart as .desktop files, not into a root service.", "n": 0, "a": "seed"}
+{"id": "736d7b6c9f0e", "cat": "gui", "tip": "Close a window politely with wmctrl -c NAME or the program's quit command before using pkill, so it can save its data.", "n": 0, "a": "seed"}
+{"id": "9427b047caee", "cat": "general", "tip": "When the user names a pin, file, folder or network, use exactly that; ask instead of guessing when an important detail is missing and cannot be found.", "n": 0, "a": "seed"}
+{"id": "c96db14cb129", "cat": "general", "tip": "Report what was really checked: say which commands or screenshots confirmed the result, and say plainly what could not be confirmed.", "n": 0, "a": "seed"}

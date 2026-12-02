@@ -2660,3 +2660,14 @@
 {"id": "d73bfee935d9", "cmd": "git status 2>&1 | grep -c 'not a git repository'", "expect": "1"}
 {"id": "37c4f64b786f", "cmd": "printf 'hello' > x.tar && tar tf x.tar 2>&1 | grep -c -i 'does not look like a tar'", "expect": "1"}
 {"id": "b80fa58ef55c", "cmd": "ffmpeg -v error -f lavfi -i testsrc=size=65x65:rate=5 -t 1 -vf 'scale=trunc(iw/2)*2:trunc(ih/2)*2' -c:v libx264 a.mp4 && ffprobe -v error -show_entries stream=width -of csv=p=0 a.mp4", "expect": "64"}
+{"id": "7e1c8714335e", "cmd": "hostname -I >/dev/null 2>&1 || hostname >/dev/null; echo done", "expect": "done"}
+{"id": "087f0315fa86", "cmd": "mkdir x && touch x/a && tar czf backup-$(date +%F).tar.gz x && ls backup-*.tar.gz | grep -c backup", "expect": "1"}
+{"id": "94ee1f11d1a1", "cmd": "touch -d '10 days ago' backup-old && touch backup-new && find . -name 'backup-*' -mtime +7 -print", "expect": "backup-old"}
+{"id": "6fb962fc0fbb", "cmd": "mkdir x && touch x/a && tar czf a.tgz x && tar tzf a.tgz >/dev/null && echo readable", "expect": "readable"}
+{"id": "557388ae1219", "cmd": "python3 -c \"import matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nplt.plot([1,2]); plt.savefig('a.png'); print('saved')\"", "expect": "saved"}
+{"id": "ebff77ab2ab6", "cmd": "python3 -c \"import csv,sys\nw=csv.writer(sys.stdout); w.writerow(['a,b','c'])\"", "expect": "\"a,b\",c"}
+{"id": "b557fab13a0b", "cmd": "printf 'n,v\\nx,3\\n' > d.csv && python3 -c \"import csv; print(next(csv.DictReader(open('d.csv')))['v'])\"", "expect": "3"}
+{"id": "389e0403bad7", "cmd": "echo \"$(date -Iseconds),5\" | grep -c ',5'", "expect": "1"}
+{"id": "62e969182d34", "cmd": "SDL_VIDEODRIVER=dummy python3 -c \"import pygame; pygame.init(); pygame.display.set_mode((10,10)); print('ok')\" 2>/dev/null | tail -1", "expect": "ok"}
+{"id": "be969d978683", "cmd": "echo a > x && mkdir d && echo b > d/x && mv -n x d/ ; cat d/x", "expect": "b"}
+{"id": "fed97820ab35", "cmd": "echo s > a && echo s > b && echo t > c && sha256sum a b c | sort | uniq -w64 -d | wc -l", "expect": "1"}
