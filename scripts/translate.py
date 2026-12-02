@@ -13,6 +13,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -20,8 +21,13 @@ from scrub import check_tip as check  # noqa: E402
 
 LANGS = {"tr": "Turkish", "de": "German", "fr": "French", "es": "Spanish", "ru": "Russian",
          "zh": "Simplified Chinese", "ja": "Japanese"}
-MODEL = os.environ.get("TRANSLATE_MODEL", "gemini-3.1-flash-lite")
-MAX_PER_RUN = int(os.environ.get("MAX_PER_RUN", "400"))
+# Tried in order; a model that is overloaded (503) or missing (404) is skipped for the next try, so one busy model does not
+# lose the batch. Free-tier models only.
+MODELS = [m for m in os.environ.get("TRANSLATE_MODELS",
+          "gemini-3.1-flash-lite,gemini-3.5-flash-lite,gemini-2.5-flash-lite,gemini-3.5-flash,gemini-2.5-flash").split(",") if m]
+START = time.time()
+BUDGET = float(os.environ.get("MAX_MINUTES", "50")) * 60   # whole run; each language gets an equal share, then saves
+MAX_PER_RUN = int(os.environ.get("MAX_PER_RUN", "800"))
 BATCH = 40
 ROOT = os.path.join(os.path.dirname(__file__), "..", "knowledge")
 
@@ -34,19 +40,29 @@ TIPS:
 {tips}"""
 
 
+DEAD = set()
+
+
 def gemini(prompt, key):
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
     body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
                        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1}}).encode()
-    for attempt in range(5):
+    for attempt in range(8):
+        live = [m for m in MODELS if m not in DEAD] or MODELS
+        model = live[attempt % len(live)]           # next model on every retry
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json", "x-goog-api-key": key})
         try:
-            with urllib.request.urlopen(req, timeout=120) as r:
+            with urllib.request.urlopen(req, timeout=90) as r:
                 d = json.loads(r.read())
             return json.loads(d["candidates"][0]["content"]["parts"][0]["text"])
-        except Exception as e:  # 429/503: wait and retry
-            print("api error:", str(e)[:200])
-            time.sleep(10 * (attempt + 1))
+        except urllib.error.HTTPError as e:
+            print(f"api error ({model}): {e.code}")
+            if e.code == 404:
+                DEAD.add(model)
+            time.sleep(3 if e.code == 503 else 15)
+        except Exception as e:
+            print(f"api error ({model}):", str(e)[:120])
+            time.sleep(3)
     return {}
 
 
@@ -78,7 +94,8 @@ def main():
         except Exception:
             continue
     os.makedirs(os.path.join(ROOT, "i18n"), exist_ok=True)
-    for code, name in LANGS.items():
+    for k, (code, name) in enumerate(LANGS.items()):
+        lang_deadline = START + BUDGET * (k + 1) / len(LANGS)
         path = os.path.join(ROOT, "i18n", code + ".jsonl")
         have = {i: t for i, t in load(path).items() if i in src}      # drop translations of removed tips
         todo = [i for i in src if i not in have][:MAX_PER_RUN]
@@ -86,6 +103,9 @@ def main():
             print("GEMINI_API_KEY is not set; nothing translated")
             todo = []
         for b in range(0, len(todo), BATCH):
+            if time.time() > lang_deadline:
+                print("time is up; saving")
+                break
             part = todo[b:b + BATCH]
             res = gemini(PROMPT.format(lang=name, tips=json.dumps({i: src[i]["tip"] for i in part}, ensure_ascii=False)), key)
             for i in part:
@@ -96,7 +116,7 @@ def main():
                 ok, why = check(src[i]["cat"], t)
                 if ok and commands_kept(src[i]["tip"], t):
                     have[i] = t
-            time.sleep(4)   # stay under the free tier's requests per minute
+            time.sleep(2)   # stay under the free tier's requests per minute
         if not have and not os.path.exists(path):
             continue
         with open(path, "w", encoding="utf-8") as f:
