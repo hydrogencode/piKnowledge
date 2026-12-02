@@ -2647,3 +2647,16 @@
 {"id": "804a31634fc4", "cmd": "echo x > a && tar czf a.tgz a && file a.tgz | grep -o -i gzip | head -1", "expect": "gzip"}
 {"id": "170648b151bb", "cmd": "echo old > f && cp f f.bak && echo new > f && cat f.bak", "expect": "old"}
 {"id": "ee7934494251", "cmd": "python3 -c \"from flask import Flask\napp=Flask('a')\n@app.route('/')\ndef i(): return 'ok'\nprint(app.test_client().get('/').status_code)\"", "expect": "200"}
+{"id": "8c0e1574084d", "cmd": "nosuchcmd_zz 2>&1 | grep -c 'not found'", "expect": "1"}
+{"id": "10e3c857df70", "cmd": "printf 'echo hi\\n' > s.sh && (./s.sh 2>&1 | grep -c 'Permission denied'); chmod +x s.sh && ./s.sh", "expect": "hi"}
+{"id": "1b90cc9b3233", "cmd": "printf '#!/bin/bash\\r\\necho ok\\r\\n' > s.sh && chmod +x s.sh && sed -i 's/\\r$//' s.sh && ./s.sh", "expect": "ok"}
+{"id": "7b2128b3996c", "cmd": "df -i / | head -1 | grep -c Inodes", "expect": "1"}
+{"id": "f34be2c3701b", "cmd": "timeout 1 sleep 2; echo $?", "expect": "124"}
+{"id": "762a9970545d", "cmd": "bash -c 'nosuch_cmd_q' 2>/dev/null; echo $?", "expect": "127"}
+{"id": "dbc46731f21c", "cmd": "python3 -c \"import socket\ns=socket.socket()\ntry:\n s.connect(('localhost',1))\nexcept ConnectionRefusedError:\n print('refused')\"", "expect": "refused"}
+{"id": "a71f39e3a3da", "cmd": "python3 -c 'import nosuchmod_zz' 2>&1 | grep -c ModuleNotFoundError", "expect": "1"}
+{"id": "f66ea357ad9b", "cmd": "printf 'if True:\\n    a=1\\n      b=2\\n' > t.py && python3 t.py 2>&1 | grep -c IndentationError", "expect": "1"}
+{"id": "aa1dbdc6464c", "cmd": "python3 -c \"import json\ntry:\n json.loads('<html>')\nexcept json.JSONDecodeError as e:\n print('Expecting value' in str(e))\"", "expect": "True"}
+{"id": "d73bfee935d9", "cmd": "git status 2>&1 | grep -c 'not a git repository'", "expect": "1"}
+{"id": "37c4f64b786f", "cmd": "printf 'hello' > x.tar && tar tf x.tar 2>&1 | grep -c -i 'does not look like a tar'", "expect": "1"}
+{"id": "b80fa58ef55c", "cmd": "ffmpeg -v error -f lavfi -i testsrc=size=65x65:rate=5 -t 1 -vf 'scale=trunc(iw/2)*2:trunc(ih/2)*2' -c:v libx264 a.mp4 && ffprobe -v error -show_entries stream=width -of csv=p=0 a.mp4", "expect": "64"}
