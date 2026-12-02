@@ -74,3 +74,14 @@ the WHand app speaks, one file per language: `knowledge/i18n/<lang>.jsonl` (`tr`
 
 `knowledge/version.json` holds the version of the whole book (tips + translations): a short hash of the content, written by every
 workflow that changes it. Agents check this ~100 byte file at most every 10 minutes and download the book only when the version is new.
+
+## Playbooks
+
+`knowledge/playbooks/<slug>.md` are short, step-by-step guides for common kinds of tasks (making a video, playing and recording a game,
+Minetest, Minecraft on a Pi, a Minecraft server, a Flask app, a web page, desktop programs, downloads, diagnosing the Pi, Python, music
+and voice, documents, images, scheduled jobs). Each starts with a `title:` and a `keywords:` line (keywords in several languages).
+
+- An agent reads `knowledge/playbooks/index.json`, picks at most two playbooks whose keywords match the task, and gives them to the model
+  before it starts. A small model then works with a proven method instead of trial and error.
+- Every line passes the same `scrub.py` rules as tips. Only the repository owner adds playbooks (never from issues).
+- Translations: `knowledge/i18n/playbooks/<lang>/<slug>.md`, made by the `translate-tips` workflow and redone when the English file changes.

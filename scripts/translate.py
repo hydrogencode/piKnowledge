@@ -72,6 +72,58 @@ def commands_kept(en, tr):
     return all(k in tr for k in keep)
 
 
+PB_PROMPT = """Translate this step-by-step guide for an AI agent on a Raspberry Pi from English into {lang}.
+Rules: translate line by line and return exactly {n} lines in the same order (one output line per input line, no blank lines
+added or removed); keep every command, file path, package name, option, key name, program name and number exactly as it is;
+the line starting with "keywords:" must be returned unchanged; plain text only. Return ONLY a JSON object {{"lines": [...]}}.
+
+GUIDE:
+{text}"""
+
+
+def translate_playbooks(key):
+    """knowledge/playbooks/<slug>.md -> knowledge/i18n/playbooks/<lang>/<slug>.md, redone when the English file changes."""
+    import glob
+    import hashlib
+    src_dir = os.path.join(ROOT, "playbooks")
+    for f in sorted(glob.glob(os.path.join(src_dir, "*.md"))):
+        en = open(f, encoding="utf-8").read().strip("\n")
+        tag = "source: " + hashlib.sha256(en.encode()).hexdigest()[:12]
+        lines = en.split("\n")
+        for code, name in LANGS.items():
+            out = os.path.join(ROOT, "i18n", "playbooks", code, os.path.basename(f))
+            if os.path.exists(out) and open(out, encoding="utf-8").read().startswith(tag):
+                continue                                   # up to date
+            if not key or time.time() > START + BUDGET:
+                continue
+            res = gemini(PB_PROMPT.format(lang=name, n=len(lines), text=en), key)
+            got = res.get("lines") if isinstance(res, dict) else None
+            if not isinstance(got, list) or len(got) != len(lines):
+                print(f"playbook {code}/{os.path.basename(f)}: bad answer, skipped")
+                continue
+            got = [" ".join(str(x).split()) for x in got]
+            bad = False
+            for a, b in zip(lines, got):
+                if a.startswith("keywords:"):
+                    continue
+                if a.strip() and (not b or not commands_kept(a, b) or not check("general", b)[0]):
+                    bad = True
+                    break
+            if bad:
+                print(f"playbook {code}/{os.path.basename(f)}: failed checks, skipped")
+                continue
+            got = [a if a.startswith("keywords:") else b for a, b in zip(lines, got)]
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            with open(out, "w", encoding="utf-8") as fh:
+                fh.write(tag + "\n" + "\n".join(got) + "\n")
+            print(f"playbook {code}/{os.path.basename(f)}: translated")
+            time.sleep(2)
+        for code in LANGS:   # drop translations of removed playbooks
+            for t in glob.glob(os.path.join(ROOT, "i18n", "playbooks", code, "*.md")):
+                if not os.path.exists(os.path.join(src_dir, os.path.basename(t))):
+                    os.remove(t)
+
+
 def load(path):
     out = {}
     if os.path.exists(path):
@@ -127,4 +179,5 @@ def main():
 
 
 if __name__ == "__main__":
+    translate_playbooks(os.environ.get("GEMINI_API_KEY", ""))   # few and small: first, so they are never starved by tips
     main()
