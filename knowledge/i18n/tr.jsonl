@@ -1512,3 +1512,278 @@
 {"id": "4136bbf1468e", "tip": "Zaman dilimlerini bilinçli kullanın: zamanları UTC olarak saklayın ve sadece görüntüleme için dönüştürün; yerel ve UTC zamanlarını karıştırmak yılda iki kez hataya neden olur."}
 {"id": "8df00d4a6dba", "tip": "Büyük görevlerden önce mevcut disk alanını ve belleği kontrol edin; df -h ve free -h iki saniye sürer."}
 {"id": "b05d189c878b", "tip": "Cron işlerinde, hizmetlerde ve diğer programların başlattığı betiklerde mutlak yollar kullanın; çalışma dizini ve PATH orada farklıdır."}
+{"id": "a5703ef94ad2", "tip": "Büyük dil modelleri kendinden emin bir şekilde yanlış olabilir; AI yanıtlarından gelen komutları bir test sisteminde doğrulayın ve root olarak çalıştırmadan önce okuyun."}
+{"id": "9ede093049a4", "tip": "Python 3.9 ve sonrasında | operatörü ile dict birleştirme çalışır: {**a, **b} eski sürümlerde aynı işi yapar ve sağ taraftaki değer baskın gelir."}
+{"id": "a9dd0d8bdbfc", "tip": "Dictionary comprehension tek satırda eşleme oluşturur: {k: v for k, v in pairs if v}."}
+{"id": "e9c2c54ad8d6", "tip": "def f(x: int) -> str gibi tip ipuçları çalışma zamanında zorunlu tutulmaz, ancak mypy gibi düzenleyiciler ve araçlar hataları bulmak için bunları kullanır."}
+{"id": "3b2ca443ff38", "tip": "Belirli istisnaları yakalayın; çıplak bir except: KeyboardInterrupt'ı da yakalar ve hataları gizler. En fazla except Exception kullanın."}
+{"id": "565e9059d54f", "tip": "shutil.disk_usage('/') toplam, kullanılan ve boş baytları döndürür, büyük dosyalar yazmadan önce alanı kontrol etmek için kullanışlıdır."}
+{"id": "2ee623a5df16", "tip": "shutil.which('ffmpeg') bir programın tam yolunu veya None döndürür, bir aracın yüklü olup olmadığını test etmenin doğru yolu budur."}
+{"id": "eee3aa264712", "tip": "secrets.token_urlsafe(32) güçlü bir rastgele belirteç oluşturur; parolalar veya anahtarlar için asla random modülünü kullanmayın."}
+{"id": "45bf95436671", "tip": "hmac.compare_digest(a, b) gizli bilgileri sabit sürede karşılaştırır ve zamanlama saldırılarını önler; belirteçler için == kullanmayın."}
+{"id": "3d2e7cf998e4", "tip": "hashlib.sha256(data).hexdigest() bir dosya veya metin parmak izi verir; büyük dosyaları parçalar halinde okuyun ve her parça için update çağırın."}
+{"id": "cfaaae02e7b4", "tip": "hashlib.pbkdf2_hmac('sha256', password, salt, 600000) bir paroladan anahtar türetir; rastgele bir salt ve yüksek bir yineleme sayısı kullanın."}
+{"id": "41e49704ed3d", "tip": "uuid.uuid4().hex, dosya adı veya anahtar olarak kullanılması güvenli olan rastgele 32 karakterlik bir tanımlayıcı verir."}
+{"id": "16388e8dbee5", "tip": "struct.pack('>I', 5) bir sayıyı ağ düzeninde dört bayt olarak yazar ve struct.unpack geri okur, ikili protokoller için araçtır."}
+{"id": "d61fdb8c561b", "tip": "int.to_bytes(4, 'big') ve int.from_bytes(b, 'big') struct modülü olmadan sayıları ve baytları dönüştürür."}
+{"id": "696593e3b6aa", "tip": "str.encode('utf-8') bayt oluşturur ve bytes.decode('utf-8', errors='replace') hatalı girdilerde asla başarısız olmaz, cihazlardan gelen günlükler için kullanışlıdır."}
+{"id": "2de26d3f1f74", "tip": "unicodedata.normalize('NFC', text) benzer görünen Türkçe ve aksanlı metinlerin eşit karşılanmasını sağlar; büyük/küçük harf duyarsız karşılaştırmalar için lower() yerine casefold() kullanın."}
+{"id": "77da8e5a6987", "tip": "Türkçe harfler dikkat gerektirir: Python'da 'I'.lower() ı değil i verir. Türkçe metin işlerken açıkça değiştirin: text.replace('I','ı').lower()."}
+{"id": "2e3e3e7cfa5a", "tip": "re.sub(pattern, lambda m: ..., text) her değiştirmenin bir fonksiyon tarafından hesaplanmasına izin verir."}
+{"id": "f1d5c62256dd", "tip": "Ters eğik çizgilerin kaçış karakteri olarak işlem görmemesi için düzenli ifadelerde ham dizeleri r'\\d+' kullanın."}
+{"id": "a021f2c84788", "tip": "textwrap.dedent ve textwrap.shorten çok satırlı dizeleri temizler ve metni elips ile belirli bir genişliğe kısaltır."}
+{"id": "5bcbcf02d4fc", "tip": "asyncio.create_task ile oluşturulan görevlere referansları tutun; referansı olmayan bir görev bitmeden çöp toplayıcı tarafından silinebilir."}
+{"id": "df2a0a3378e6", "tip": "sys.exit('message') mesajı standart hataya yazdırır ve 1 koduyla çıkar, bir hatadan sonra betiği bitirmenin kısa yoludur."}
+{"id": "e4d5ca8f99bb", "tip": "Python'un venv'i paketleri proje bazında yalıtır: python3 -m venv .venv, ardından .venv/bin/pip install name. systemd servislerinde venv python'unun tam yolunu kullanın."}
+{"id": "433e29b566a1", "tip": "Yeni Debian tabanlı sistemlerde venv dışında pip install --break-system-packages gereklidir; bir venv veya pipx bu bayrağı tamamen ortadan kaldırır."}
+{"id": "ad0e109826a4", "tip": "pip freeze > requirements.txt yüklü sürümleri kaydeder ve pip install -r requirements.txt bunları geri yükler; gözetimsiz çalışan programların sürümlerini sabitleyin."}
+{"id": "e4567190cfbf", "tip": "pip list --outdated daha yeni sürümleri olan paketleri gösterir; her şeyi bir kerede yükseltmek yerine tek tek güncelleyin ve test edin."}
+{"id": "94f57d0dcc73", "tip": "python3 -m py_compile file.py programı çalıştırmadan sözdizimini kontrol eder, bir servisi yeniden başlatmadan önce hızlı bir testtir."}
+{"id": "80d23766f9a1", "tip": "python3 -m timeit 'sum(range(100))' küçük kod parçacıklarını ölçer ve döngü sayısını sizin için seçer."}
+{"id": "ddb1147d272e", "tip": "python3 -m cProfile -s cumtime script.py programın nerede zaman harcadığını listeler; hız için kod değiştirmeden önce oradan başlayın."}
+{"id": "4624fe19f797", "tip": "python3 -m pdb script.py hata ayıklayıcıyı başlatır; kod içindeki breakpoint() orada durur, n bir sonraki satıra gider ve c devam eder."}
+{"id": "585aa10c0431", "tip": "python3 -m venv --system-site-packages .venv, Raspberry Pi OS üzerinde picamera2 ve gpiozero gibi apt paketlerini kullanabilen bir venv oluşturur."}
+{"id": "e59c37220de7", "tip": "unittest Python ile gelir: python3 -m unittest discover test_*.py adlı dosyaları çalıştırır ve self.assertEqual(a, b) hata durumunda her iki değeri de gösterir."}
+{"id": "932ea511baff", "tip": "assert'ü sadece testlerde kullanın; Python -O seçeneğiyle assert ifadelerini kaldırır, bu yüzden kullanıcı girdisini doğrulamak için asla kullanmayın."}
+{"id": "ab5945460292", "tip": "Oluşturmadığınız verilerde asla pickle.load kullanmayın; kod çalıştırabilir. Veri değişimi için JSON kullanın."}
+{"id": "860708c27918", "tip": "YAML dosyalarını okurken yaml.safe_load kullanın, yükleyici olmadan asla yaml.load kullanmayın."}
+{"id": "dbfd07551258", "tip": "Dosyaları Windows'ta da encoding='utf-8' ile açın; varsayılan kod sayfası Türkçe karakterleri bozabilir."}
+{"id": "7ee025eb4201", "tip": "print(..., flush=True) veya python3 -u çıktının günlüklerde hemen görünmesini sağlar; aksi takdirde terminale bağlı olmadığında çıktı arabelleğe alınır, bu yüzden systemd günlükleri boş görünebilir."}
+{"id": "367c584d0d85", "tip": "Günlük satırlarını journal'da hemen almak için servis dosyasında PYTHONUNBUFFERED=1 ayarlayın."}
+{"id": "c0ccee5f27e2", "tip": "random.py veya json.py gibi standart bir modül gibi adlandırılmış bir betik, gerçek modülün içe aktarılmasını bozar; yeniden adlandırın."}
+{"id": "ac59e227e03a", "tip": "if __name__ == '__main__': dosya içe aktarıldığında kodun çalışmasını engeller; program başlangıcını oraya koyun."}
+{"id": "283d2bb2093b", "tip": "sys.path ve python3 -c 'import x; print(x.__file__)' bir modülün nereden yüklendiğini gösterir, hangi kopyanın kullanıldığını bulmanın en hızlı yoludur."}
+{"id": "ccba8c4ab627", "tip": "Koşullu liste üreteçleri (list comprehension), döngü içinde append kullanmaktan daha hızlı ve nettir: [x*2 for x in items if x > 0]."}
+{"id": "5ce0a6d2bf25", "tip": "sum(x*x for x in data) gibi üreteç ifadeleri (generator expressions) liste oluşturmaz ve neredeyse hiç bellek kullanmaz."}
+{"id": "3262e32aa6e1", "tip": "Uzun dizgiler oluşturmak için ''.join(parts) kullanın; döngü içinde += ile dizgi eklemek büyük sayılar için yavaştır."}
+{"id": "c445cc695397", "tip": "str.startswith bir demet (tuple) kabul eder: name.endswith(('.jpg', '.png')) birden fazla uzantıyı aynı anda kontrol eder."}
+{"id": "e01fce9ff748", "tip": "round(x, 2) sadece görüntüleme içindir; kayan noktalı sayılar tam değildir, bu yüzden karşılaştırma için math.isclose kullanın ve para birimleri için decimal.Decimal tercih edin."}
+{"id": "a11f7c3d4a90", "tip": "divmod(a, b) bölüm ve kalanı birlikte döndürür, örneğin saniye cinsinden bir değerden dakika ve saniyeyi almak için."}
+{"id": "3b5001cee144", "tip": "min(items, key=...) ve max(items, key=...) en küçük veya en büyük anahtara sahip öğenin tamamını döndürür; boş listeler için default=None ekleyin."}
+{"id": "1d626d343f2a", "tip": "Dilimleme (Slicing): items[::-1] listeyi tersine çevirir, items[-3:] son üç öğeyi verir ve items[::2] her ikinci öğeyi seçer."}
+{"id": "3a9cd544515e", "tip": "sys.getsizeof sadece nesnenin yüzeysel boyutunu gösterir; gerçek bellek kullanımı için tracemalloc veya top komutundaki memory sütununu kullanın."}
+{"id": "0fff496379ac", "tip": "urllib.parse.urlparse bir URL'yi parçalara ayırır ve parse_qs sorguyu okur; urlencode ise doğru kaçış karakterleriyle bir sorgu oluşturur."}
+{"id": "8c5c688a73ad", "tip": "urllib.parse.quote metni bir yolda kullanılmak üzere kaçış karakterleriyle düzenler, unquote ise bunu geri alır."}
+{"id": "b7058fd722a0", "tip": "requests kütüphanesi ile her zaman timeout=10 kullanın; aksi takdirde çağrı sonsuza kadar asılı kalabilir. HTTP hatalarını istisnaya dönüştürmek için raise_for_status() kullanın."}
+{"id": "2e37b17d04ae", "tip": "requests.Session bağlantıları ve paylaşılan başlıkları yeniden kullanır, bu da aynı sunucuya yapılan çok sayıda istek için çok daha hızlıdır."}
+{"id": "33d854e225e7", "tip": "Ağ çağrılarını bir döngü ve artan bekleme süresi ile yeniden deneyin ve sadece zaman aşımı veya 503 gibi geçebilecek hataları yeniden deneyin, 400 veya 401 hatalarını asla denemeyin."}
+{"id": "c56b4e110c38", "tip": "Büyük dosyaları indirirken Content-Length değerini kontrol edin veya iter_content ile akış sağlayın; dosyaları bellekte tutmayın."}
+{"id": "8b151bb2a691", "tip": "http.server sadece testler içindir; gerçek kullanım için aiohttp, üretim sunuculu Flask veya başka uygun bir sunucu seçin."}
+{"id": "fa2d5fa4e743", "tip": "platform.machine() Raspberry Pi üzerinde aarch64 veya armv7l döndürür, platform.system() ise işletim sistemi adını verir."}
+{"id": "55d708985e77", "tip": "os.cpu_count() çekirdek sayısını verir, os.getloadavg() ise Linux'ta son bir, beş ve on beş dakikalık yük ortalamasını verir."}
+{"id": "c01404597fc8", "tip": "os.stat(path).st_mtime değiştirilme zamanını verir; eski dosyaları bulmak için bunu time.time() ile karşılaştırın."}
+{"id": "754037c3b565", "tip": "Standart kütüphanedeki zipfile ve tarfile kullanın; sadece güvenilir arşivleri açın veya üye isimlerini kontrol edin, çünkü isimlerdeki ../ hedef klasörün dışına yazabilir."}
+{"id": "ab55b0624776", "tip": "gzip.open(path, 'rt') sıkıştırılmış metin dosyalarını normal dosyalar gibi okur, gzip.compress(bytes) ise bellekte çalışır."}
+{"id": "f7c5f27b56a5", "tip": "zlib.compress ve zlib.decompress verileri bellekte küçültür; seviye 1 hızlıdır, seviye 9 ise en küçük boyutu sağlar."}
+{"id": "dc125b56a9b2", "tip": "Alt sınıflarda super().__init__() kullanın ki temel sınıf başlatılsın; bunu unutmak eksik özniteliklerin yaygın bir nedenidir."}
+{"id": "767fd0f5767e", "tip": "Eksik olabilecek değerler için typing.Optional veya X | None sözdizimini kullanın ve kullanmadan önce None kontrolü yapın."}
+{"id": "bb96c6665a05", "tip": "None testleri için is None ve is not None, değerler için == tercih edin; sayılar ve dizgiler üzerinde is kullanımı güvenilmezdir."}
+{"id": "d0c75eba0692", "tip": "Fonksiyonları kısa tutun ve tek bir iş verin; isimde 've' (and) kullanmanız gerekiyorsa, onu iki fonksiyona bölün."}
+{"id": "36449f3f9845", "tip": "grep -rn \"text\" --include=\"*.py\" . sadece Python dosyalarında arama yapar ve satır numaralarını gösterir; -l sadece dosya isimlerini listeler, -c ise dosya başına eşleşmeleri sayar."}
+{"id": "430b913c1160", "tip": "grep -v \"text\" file eşleşen satırları kaldırır, grep -i büyük/küçük harf duyarlılığını yoksayar ve grep -w sadece tam kelimeleri eşleştirir."}
+{"id": "863d05b50eda", "tip": "grep -E 'a|b' genişletilmiş düzenli ifadeler kullanır, böylece alternatifler ve + karakteri ters eğik çizgi olmadan çalışır."}
+{"id": "376c61c8ae3b", "tip": "grep -F 'a.b' noktayı bir desen olarak görmeden sabit bir dizgi arar, özel karakterler içeren metinler için daha güvenlidir."}
+{"id": "d9e13e9a7283", "tip": "grep -o 'pattern' her satırın sadece eşleşen kısmını yazdırır, sayıları veya kelimeleri ayıklamak için kullanışlıdır."}
+{"id": "e2dfac68e412", "tip": "grep -A2 -B2 pattern her eşleşmeden sonraki ve önceki iki satırı gösterir; -C2 her ikisini de yapar."}
+{"id": "7ea0ec08051f", "tip": "grep -q sadece bir çıkış kodu döndürür ve hiçbir şey yazdırmaz, if ifadeleri için idealdir: if grep -q word file; then ..."}
+{"id": "376850b5ae49", "tip": "sed -i.bak 's/old/new/g' file dosyayı yerinde düzenler ve .bak uzantısıyla bir yedek tutar."}
+{"id": "ac7011bdb14d", "tip": "sed -n '5,10p' file sadece beşinci ve onuncu satırları yazdırır, sed -n '/start/,/end/p' ise iki desen arasındaki bloğu yazdırır."}
+{"id": "299cf6aeb809", "tip": "sed '/^#/d;/^$/d' yorum satırlarını ve boş satırları kaldırarak aktif yapılandırmayı bırakır."}
+{"id": "1c5dd8d30a37", "tip": "Farklı bir ayırıcıya sahip sed, yollardaki eğik çizgileri kaçırmaktan kaçınır: sed 's|/old/path|/new/path|'."}
+{"id": "3e6a09f3834a", "tip": "awk '{s+=$1} END {print s}' bir sayı sütununu toplar ve NR satır numarasını verir."}
+{"id": "52ba37d49760", "tip": "awk 'length > 80' file 80 karakterden uzun satırları yazdırır ve awk 'NR>1' başlık satırını atlar."}
+{"id": "cc407a625906", "tip": "awk '!seen[$0]++' yinelenen satırları kaldırır ve orijinal sırayı korur, sort -u bunu yapmaz."}
+{"id": "0fb6437fca6a", "tip": "cut -d, -f2 file.csv virgülle ayrılmış ikinci alanı alır; cut -c1-10 ilk on karakteri alır."}
+{"id": "ae558308d3af", "tip": "sort -n sayıları sıralar, -r tersine çevirir, -k2 ikinci sütuna göre sıralar ve -u tekrarları kaldırır; 10K ve 2M gibi boyutlar için sort -h kullanın."}
+{"id": "854af70ba70e", "tip": "sort | uniq -c | sort -rn her satırın kaç kez göründüğünü sayar ve en sık olanı ilk sırada gösterir."}
+{"id": "48279296536d", "tip": "tr -d '\\r' Windows satır sonlarını kaldırır; CRLF satır sonlarına sahip bir betik, bad interpreter hatalarıyla başarısız olur."}
+{"id": "80ba50fa6a38", "tip": "tr 'a-z' 'A-Z' büyük/küçük harf değiştirir, tr -s ' ' tekrarlanan boşlukları sıkıştırır ve tr -cd '0-9' sadece rakamları tutar."}
+{"id": "d18cb9768c73", "tip": "wc -l satırları, wc -w kelimeleri ve wc -c baytları sayar; wc -l < file dosya adı olmadan sayıyı yazdırır."}
+{"id": "10c9f7c13dc4", "tip": "head -n 5 ve tail -n 5 başlangıcı ve sonu gösterir; tail -n +2 ilk satırı atlar ve tail -f büyüyen bir dosyayı takip eder."}
+{"id": "8d4e7282aeb5", "tip": "tee file çıktıyı aynı anda hem ekrana hem de bir dosyaya yazar; tee -a ekleme yapar; bir boru hattından root sahipli bir dosyaya yazmak için sudo tee kullanın."}
+{"id": "49929d8ddb3a", "tip": "xargs her girdi öğesi için bir komut çalıştırır: find . -name '*.tmp' -print0 | xargs -0 ls, tuhaf dosya adlarını işlemek için -0 ile."}
+{"id": "0829c3934e0a", "tip": "find . -name '*.log' -mtime +7 yedi günden eski dosyaları listeler; -mmin -10 son on dakika içinde değiştirilenler anlamına gelir."}
+{"id": "1b8dbc9ca4eb", "tip": "find . -type f -size +100M 100 MB üzerindeki dosyaları listeler, diski neyin doldurduğunu bulmanın hızlı yolu."}
+{"id": "d594148d9441", "tip": "find ... -exec cmd {} + birçok dosyayı tek bir komut çağrısına iletir ve -exec cmd {} ; komutundan daha hızlıdır."}
+{"id": "0a434ff40659", "tip": "find . -type d -empty boş klasörleri listeler; -delete seçeneğini sadece listeyi kontrol ettikten sonra ekleyin."}
+{"id": "0c029cebe686", "tip": "find . -newer file başka bir dosyadan sonra değiştirilen dosyaları listeler, bir derleme veya kurulumun neye dokunduğunu görmek için kullanışlıdır."}
+{"id": "c2ad5b90dfc7", "tip": "ls -lhS boyuta göre insan tarafından okunabilir birimlerle sıralar, ls -lt zamana göre, ls -ltr en eskiden başlayarak ve ls -d */ sadece klasörleri listeler."}
+{"id": "787ce627c721", "tip": "du -sh * | sort -h klasör boyutlarını sırayla gösterir; du -h --max-depth=1 derinliği sınırlar."}
+{"id": "bec83f74138d", "tip": "df -h bağlama noktası başına boş alanı gösterir ve df -i boş inode'ları gösterir; alan boş olsa bile bir disk küçük dosyalarla dolu olabilir."}
+{"id": "e99ea34c07a6", "tip": "stat file boyut, sahip, mod ve zamanları gösterir; stat -c '%a %U %s' file seçilen alanları tek satırda yazdırır."}
+{"id": "4281ed99e7f8", "tip": "file name uzantısı ne olursa olsun bir dosyanın gerçek türünü söyler, indirmeler ve bilinmeyen veriler için hızlı bir kontroldür."}
+{"id": "1408660cd4b1", "tip": "ln -s target linkname sembolik bir bağlantı oluşturur ve ln -sfn target linkname mevcut bir bağlantıyı değiştirir; readlink -f nereyi işaret ettiğini gösterir."}
+{"id": "a0f75f379c64", "tip": "cp -a klasörleri kopyalarken izinleri, zamanları ve bağlantıları korur, cp -u ise sadece daha yeni dosyaları kopyalar."}
+{"id": "5e2a58098d25", "tip": "mv -n ve cp -n mevcut bir dosyanın üzerine asla yazmaz, mv -v ise ne olduğunu gösterir."}
+{"id": "083ee805a8db", "tip": "mkdir -p a/b/c tüm seviyeleri oluşturur ve klasör mevcut olduğunda hata vermez; mkdir -m 700 modu tek seferde ayarlar."}
+{"id": "b97cdc11a270", "tip": "touch -d '2026-01-01 10:00' file dosya zamanını ayarlar, touch -r other file ise başka bir dosyanın zamanını kopyalar."}
+{"id": "5b6db7095a6f", "tip": "basename path dosya adını verir, dirname ise klasörü; ${var##*/} ve ${var%/*} bir program başlatmadan aynı işlemi yapar."}
+{"id": "395ec5f5c996", "tip": "${var%.*} uzantıyı kaldırır ve ${var##*.} bir dosya adının sadece uzantısını verir."}
+{"id": "595e49a19ce8", "tip": "${var:-default} değişken boş olduğunda varsayılanı kullanır, ${var:=default} ayrıca atama yapar ve ${var:?message} bir hata ile durur."}
+{"id": "8d3cd76fc0db", "tip": "${#var} bir dizenin uzunluğunu verir ve ${var^^} büyük harfe, ${var,,} bash'te küçük harfe çevirir."}
+{"id": "13ac3e832317", "tip": "${var/old/new} bir değişkendeki ilk eşleşmeyi değiştirir ve ${var//old/new} sed kullanmadan tüm eşleşmeleri değiştirir."}
+{"id": "c3c64beb17fe", "tip": "Bash'te diziler: arr=(a b c), ${arr[@]} hepsini listeler, ${#arr[@]} sayar ve arr+=(d) ekleme yapar; her zaman \"${arr[@]}\" şeklinde tırnak içine alın."}
+{"id": "d5d27a07c1d5", "tip": "İlişkisel diziler declare -A map gerektirir; sonra map[key]=value ve ${!map[@]} anahtarları listeler."}
+{"id": "b2480d64a14c", "tip": "Bash testlerinde [[ ]] kullanın: boş değişkenleri ve desenleri güvenli bir şekilde işler, örneğin [[ $name == a* ]]."}
+{"id": "7d409b69cdf7", "tip": "Sayısal testler: (( a > b )) veya -gt, -lt ve -eq kullanın; [ ] içindeki > ve < operatörleri metin karşılaştırır ve dosyaları yönlendirir."}
+{"id": "17c1e58d283e", "tip": "$(( a + b )) kabukta tam sayı matematiği yapar ve $(( x % 2 )) kalanı verir; ondalık sayılar için awk veya bc kullanın."}
+{"id": "69657b8aa167", "tip": "bc -l ondalık matematik yapar: echo 'scale=2; 10/3' | bc 3.33 sonucunu verir."}
+{"id": "f3b571e7e4a8", "tip": "for f in *.txt; do ...; done \"$f\" şeklinde tırnak içine aldığınızda boşluklu dosyalar üzerinde güvenle döner; ls çıktısını asla ayrıştırmayın."}
+{"id": "d74f0a047ddc", "tip": "seq 1 5 ve parantez genişletme {1..5} sayı listeleri oluşturur; {a,b}.txt a.txt b.txt olarak genişler ve {01..10} baştaki sıfırları korur."}
+{"id": "91bce2b3a6eb", "tip": "case \"$x\" in a) ... ;; b|c) ... ;; *) ... ;; esac birden fazla değer için birçok if ifadesinden daha nettir."}
+{"id": "df833d1dc4f1", "tip": "Değişkenlerin sızmaması için kabuk fonksiyonları içinde local kullanın ve return n ile bir durum döndürün; çıktı stdout'a gider."}
+{"id": "9e498ca9499a", "tip": "trap 'cleanup' EXIT betik her bittiğinde, hatalardan sonra bile bir fonksiyon çalıştırır, geçici dosyaları silmek için doğru yerdir."}
+{"id": "f30eab2aec94", "tip": "Değişkenleri her zaman tırnak içine alın: \"$var\". Tırnak işareti olmazsa boşluklar değeri böler ve yıldız işareti dosya isimlerine genişleyebilir."}
+{"id": "a6dc272bfa37", "tip": "\"$@\" tüm argümanları boşluklar dahil değiştirmeden aktarır, $* ise onları birleştirir; argümanları iletirken \"$@\" kullanın."}
+{"id": "318044e0c490", "tip": "$? son komutun çıkış kodunu, $$ ise işlem numarasını tutar; daha sonra ihtiyacınız olacaksa $? değerini hemen kaydedin."}
+{"id": "77687e7962d7", "tip": "Çıkış kodları: 0 başarı, 1 genel hata, 2 yanlış kullanım, 126 çalıştırılamaz, 127 komut bulunamadı, 130 Ctrl+C ile durduruldu anlamına gelir."}
+{"id": "6d5a4efa0dc2", "tip": "command1 && command2 ikincisini sadece başarı durumunda, command1 || command2 ise sadece hata durumunda çalıştırır; a && b || c gerçek bir if-else değildir."}
+{"id": "147d17462f42", "tip": "2>&1 hata çıktısını normal çıktı ile aynı yere gönderir; &> file veya > file 2>&1 her ikisini de kaydeder; 2>/dev/null hataları gizler."}
+{"id": "a962115cf374", "tip": "Sıralama önemlidir: command > file 2>&1 çalışır, ancak command 2>&1 > file hataları sadece terminale gönderir."}
+{"id": "de9a35af60b7", "tip": "Here documents çok satırlı metin yazar: cat <<'EOF' > file, EOF etrafındaki tırnaklar sayesinde $ işaretlerini değiştirmeden tutar."}
+{"id": "bb89f01a768c", "tip": "İşlem ikamesi diff <(cmd1) <(cmd2), geçici dosyalar olmadan iki komutun çıktısını karşılaştırır."}
+{"id": "692948f2e44c", "tip": "paste -sd, file tüm satırları virgülle birleştirir, paste a b ise dosyaları yan yana koyar."}
+{"id": "6c3a50ab95da", "tip": "comm -12 sorted1 sorted2 her iki sıralı dosyada da olan satırları yazdırır, comm -23 ise sadece ilkinde olanları."}
+{"id": "2ad7f18b2c7d", "tip": "join, iki sıralı dosyayı veritabanı birleştirmesi gibi ortak bir alanda birleştirir."}
+{"id": "c1f561d4ff86", "tip": "column -t metni tablo şeklinde hizalar; eksikse, %-10s gibi genişliklerle printf aynı sonucu verir."}
+{"id": "6c30579199ba", "tip": "printf, kaçış karakterleri ve formatlar için echo'dan daha güvenlidir: printf '%s\\n' \"$var\" tire ile başlayan bir değeri asla yanlış okumaz."}
+{"id": "ee970ff2bbea", "tip": "printf '%05d' 42 sayıları sıfırla doldurur ve printf '%x' 255 onaltılık (hexadecimal) değer yazdırır."}
+{"id": "011a001bc36f", "tip": "date +%Y-%m-%d_%H-%M-%S dosya ismi dostu bir zaman damgası oluşturur; date -d '1 day ago' ve date -d @1700000000 zamanları dönüştürür."}
+{"id": "a9908d10395c", "tip": "date +%s 1970'ten beri geçen saniyeyi verir; iki değeri birbirinden çıkarmak bir şeyin ne kadar sürdüğünü ölçer."}
+{"id": "d9dc83185606", "tip": "sleep 0.5 Linux'ta ondalık sayıları kabul eder ve timeout 10 command bir komutu on saniye sonra 124 çıkış koduyla durdurur."}
+{"id": "aaa6ad467e7b", "tip": "timeout -s KILL 5 command, program normal durdurma sinyalini görmezden gelirse zorla kapatma (hard kill) gönderir."}
+{"id": "c525238dc64c", "tip": "watch -n 2 command bir komutu her iki saniyede bir tekrarlar ve çıktıyı yerinde gösterir; watch -d değişiklikleri vurgular."}
+{"id": "e335eb30c854", "tip": "nohup command & terminal kapandıktan sonra programın çalışmaya devam etmesini sağlar, ancak önemli işler için systemd servisleri veya tmux daha iyidir."}
+{"id": "56f3a1a2bc1b", "tip": "jobs, fg, bg ve Ctrl+Z bir programı duraklatıp arka planda devam ettirmenizi sağlar; disown bir işi kabuktan (shell) kaldırır."}
+{"id": "e01f44e10f49", "tip": "ps aux | grep name, grep'in kendisini de listeler; bunu önlemek için pgrep -af name veya grep [n]ame hilesini kullanın."}
+{"id": "57e84de62fdc", "tip": "pgrep -f pattern işlem numaralarını listeler ve pkill -f pattern onları sonlandırır; önce pgrep -af ile kontrol edin."}
+{"id": "2a9d51d399b0", "tip": "lsof -p PID bir programın açık tuttuğu dosyaları listeler ve lsof +D folder bir klasörü kimin kullandığını gösterir; disk çıkarılamadığında kullanışlıdır."}
+{"id": "bce73b99feb6", "tip": "strace -f -e trace=file program, bir programın hangi dosyaları açmaya çalıştığını gösterir; eksik bir yapılandırmayı veya izin sorununu bulmanın hızlı bir yoludur."}
+{"id": "8bd13dec3676", "tip": "ulimit -n kabuğun açık dosya limitini gösterir; çok sayıda bağlantısı olan sunucular daha yüksek bir değere ihtiyaç duyar, servis dosyasında LimitNOFILE ayarlayın."}
+{"id": "5abbbbcdbbfe", "tip": "nice -n 10 command bir programı daha düşük öncelikle başlatır ve renice çalışan birininkini değiştirir; ionice -c3 disk önceliğini sınırlar."}
+{"id": "8970bb0e21ba", "tip": "export VAR=value bir değişkeni alt programlar için görünür kılar; VAR=value command ise sadece tek bir komut için ayarlar."}
+{"id": "b219ebfd30a8", "tip": "env tüm değişkenleri gösterir, env -i bir programı boş bir ortamla başlatır ve printenv NAME tek bir değeri yazdırır."}
+{"id": "0a8ddb5cdc11", "tip": "alias ll='ls -lah' ~/.bashrc içinde kısayollar oluşturur; takma adlar (aliases) betiklerde çalışmaz, orada fonksiyon kullanın."}
+{"id": "3cb71bfab3c8", "tip": "Ctrl+R komut geçmişini arar, !! son komutu tekrarlar, sudo !! onu sudo ile tekrarlar ve Ctrl+L ekranı temizler."}
+{"id": "7816392d77ab", "tip": "history -c oturumun geçmişini temizler; boşlukla başlayan komutlar HISTCONTROL=ignorespace ayarlandığında kaydedilmez."}
+{"id": "2c4dca63825a", "tip": "cd - bir önceki klasöre geri döner, pushd ve popd klasör yığınını tutar, argümansız cd ise ana dizine gider."}
+{"id": "24c29243b31e", "tip": "~/.bashrc etkileşimli kabuklar için, ~/.profile veya ~/.bash_profile ise giriş kabukları için çalışır; ortam değişkenlerini ~/.profile içine koyun."}
+{"id": "8667e36bc4b3", "tip": "source file veya . file bir betiği mevcut kabukta çalıştırır, böylece değişkenleri ve fonksiyonları bittikten sonra da kalır."}
+{"id": "35972ffdb7c6", "tip": "bash -x script her komutu çalışırken yazdırır, set -x ve set +x ise betiğin bir kısmı için izlemeyi açıp kapatır."}
+{"id": "bc53a63fee71", "tip": "Her betikte shellcheck kullanın; tırnak hatalarını ve güvensiz kalıpları bulur, çoğu düzenleyici bunu sizin için çalıştırabilir."}
+{"id": "268af10f1f3a", "tip": "Shebang satırları: #!/usr/bin/env bash, bash'i yolda bulur, #!/bin/bash sabittir; dosyayı chmod +x ile çalıştırılabilir yapın."}
+{"id": "e3de7c924031", "tip": "Özel dosyalar için chmod 600, normal dosyalar için 644, programlar ve klasörler için 755 kullanın; chmod -R tüm ağacı değiştirir, bu yüzden dikkatli kullanın."}
+{"id": "93e0bb6f1f20", "tip": "umask 077 yeni dosyaları sadece sahibine özel yapar; mevcut değeri kontrol etmek için umask yazın."}
+{"id": "8dd9a5ab8dc7", "tip": "id kullanıcı ve gruplarınızı gösterir, groups name başka bir kullanıcının gruplarını listeler ve usermod -aG group user bir kullanıcıyı gruba ekler; uygulamak için tekrar giriş yapın."}
+{"id": "71c36a894304", "tip": "sudo -u user command bir komutu başka bir kullanıcı olarak çalıştırır ve sudo -i bir root kabuğu açar; visudo kaydetmeden önce sudoers dosyasının sözdizimini kontrol eder."}
+{"id": "ab63109717c7", "tip": "sudo ile yönlendirme: sudo echo x > /root/file başarısız olur çünkü yönlendirme sizin yetkinizle çalışır; bunun yerine echo x | sudo tee /root/file kullanın."}
+{"id": "231bbd1ece62", "tip": "Bir cron işi minimal bir ortama sahiptir: tam yolları kullanın, çıktıyı >> /path/log 2>&1 ile yönlendirin ve komutu önce env -i ile test edin."}
+{"id": "7b467f0d38bd", "tip": "flock -n /tmp/job.lock command, bir cron işinin son çalıştırma devam ederken tekrar başlamasını engeller."}
+{"id": "723ccdb5c99c", "tip": "rsync -a --delete source/ dest/ komutu dest klasörünü tam bir kopya yapar; kaynak dizindeki eğik çizgi önemlidir ve rsync -n nelerin değişeceğini önceden gösterir."}
+{"id": "b962b02f53b3", "tip": "tar czf archive.tar.gz folder sıkıştırılmış bir arşiv oluşturur, tar xzf çıkarır ve tar tf içeriği listeler; -C dir klasörü seçer."}
+{"id": "65efa6174cf6", "tip": "tar --exclude='*.log' dosyaları hariç tutar ve tar xf archive path sadece bir üyeyi çıkarır."}
+{"id": "9bc64c384654", "tip": "gzip -k orijinal dosyayı tutar, gunzip -c file.gz çıkarmadan yazdırır ve zcat sıkıştırılmış dosyaları doğrudan okur; xz daha küçük ama daha yavaş sıkıştırır."}
+{"id": "a04a0e3235b7", "tip": "zip -r archive.zip folder ve unzip -l archive.zip dosyaları listeler; unzip -d dir bir klasöre çıkarır."}
+{"id": "61e3760edcfc", "tip": "md5sum ve sha256sum sağlama toplamları oluşturur ve sha256sum -c file.sha256 indirilenleri doğrular; her zaman yayınlanan değerle karşılaştırın."}
+{"id": "d42f6f374d79", "tip": "split -b 10M file part_ büyük bir dosyayı parçalara böler ve cat part_* > file onları tekrar birleştirir."}
+{"id": "cd0f2df4355c", "tip": "diff -u old new değişiklikleri patch'in anladığı formatta gösterir; diff -r klasörleri karşılaştırır ve diff -q sadece dosyaların farklı olup olmadığını söyler."}
+{"id": "454bae214070", "tip": "cmp file1 file2 dosyaları bayt bayt karşılaştırır ve sadece eşit olduklarında 0 ile çıkar, ikili dosyalar için diff'ten daha hızlıdır."}
+{"id": "bb344e723648", "tip": "od -c file ve xxd file gerçek baytları gösterir, satır başı veya bayt sırası işaretleri gibi gizli karakterleri görmek için kullanışlıdır."}
+{"id": "37664acc5cb4", "tip": "iconv -f ISO-8859-9 -t UTF-8 file eski Türkçe metin dosyalarını UTF-8'e dönüştürür; file -i tahmin edilen kodlamayı gösterir."}
+{"id": "5cde888b99d4", "tip": "rev her satırı tersine çevirir ve tac bir dosyayı son satırdan ilk satıra doğru yazdırır."}
+{"id": "200d691f628f", "tip": "shuf -n 1 file rastgele bir satır seçer ve shuf -i 1-10 sayıları rastgele sırada verir."}
+{"id": "81114046277a", "tip": "yes | command her soruya y yanıtını verir ve yes text | head -n 5 bir satırı beş kez yazdırır, testler için kullanışlıdır."}
+{"id": "83dd5a02cb3a", "tip": "nl bir dosyanın satırlarını numaralandırır ve cat -n aynısını yapar; cat -A sekmeleri ^I ve satır sonlarını $ olarak göstererek gizli karakterleri bulur."}
+{"id": "95f9678fcc1a", "tip": "expand ve unexpand sekmeleri ve boşlukları dönüştürür; fold -w 60 uzun satırları belirli bir genişlikte kaydırır."}
+{"id": "5ed059388227", "tip": "jq '.name' file.json JSON'dan bir alanı okur, jq -r tırnakları kaldırır, jq -c kompakt satırlar yazdırır ve jq '.[] | select(.x > 1)' öğeleri filtreler."}
+{"id": "8f800ba25a73", "tip": "jq -n --arg v \"$value\" '{key: $v}' doğru kaçış karakterleriyle JSON oluşturur, bir betikte dizeleri birleştirerek asla JSON oluşturmayın."}
+{"id": "c5cc11478e56", "tip": "curl -s url | jq -r '.items[].name' dizi yanıtındaki her öğenin bir alanını listeler."}
+{"id": "c734ba4fe948", "tip": "envsubst bir şablondaki ${VAR} yer tutucularını ortamdan gelen değerlerle doldurur, yapılandırma dosyaları oluşturmanın basit bir yoludur."}
+{"id": "013261cb7100", "tip": "Betiklerde -v ve -f file gibi seçenekleri okumak için bash'te getopts kullanın; shift işlenmiş argümanları kaldırır."}
+{"id": "4cd40f738dbe", "tip": "read -p 'Question: ' -r answer kullanıcıya sorar, read -t 5 beş saniye sonra beklemeyi durdurur ve read -s şifreler için yazılan metni gizler."}
+{"id": "9ba4780b4b0f", "tip": "Bir dizinin öğelerini satır başına bir tane olacak şekilde sıralamak için printf '%s\\n' \"${array[@]}\" | sort kullanın."}
+{"id": "66b7350b2818", "tip": "mapfile -t lines < file bir dosyayı döngü olmadan, her satır bir öğe olacak şekilde bir diziye okur."}
+{"id": "02eb9bd428e9", "tip": "Sabitler için readonly ve betiklerde declare -r kullanın; bunları değiştirmeye çalışmak betiği durdurur ve yazım hatalarını bulmanızı sağlar."}
+{"id": "b22532ddde84", "tip": "$RANDOM bash'te 0 ile 32767 arasında rastgele bir sayı verir; jitter ve testler için uygundur, gizli veriler için değildir."}
+{"id": "87cb29878446", "tip": "Parantez genişletme toplu dosya oluşturur: touch file_{a,b,c}.txt ve mv file.{txt,bak} tek kısa komutla yeniden adlandırır."}
+{"id": "dc829614c487", "tip": "Globs: ** shopt -s globstar sonrası klasörleri özyinelemeli olarak eşleştirir ve shopt -s nullglob eşleşmeyen bir desenin kendisi yerine hiçbir şeye genişlemesini sağlar."}
+{"id": "6d8bf912b124", "tip": "Sistemin yanıt vermeye devam etmesi için uzun işleri ionice ve nice ile çalıştırın: nice -n 19 ionice -c3 command."}
+{"id": "8c34fca996e6", "tip": "screen -S name adlandırılmış bir oturum başlatır, Ctrl+A ardından D ayırır ve screen -r name geri döner; tmux aynı şeyi tmux new -s name ve tmux attach -t name ile yapar."}
+{"id": "9b440f896c68", "tip": "tmux new -d -s job 'command' ayrılmış bir oturumda komut başlatır; tmux ls oturumları listeler ve tmux kill-session -t job birini sonlandırır."}
+{"id": "e8c5caa9a68f", "tip": "tmux içinde Ctrl+B ardından % dikey, Ctrl+B ardından \" yatay böler, Ctrl+B ardından ok tuşları bölmeler arasında geçiş yapar ve Ctrl+B ardından [ geriye doğru kaydırır."}
+{"id": "7859bfdc9c90", "tip": "Terminal ipucu: Ctrl+C programı durdurur, Ctrl+D girişi sonlandırır, Ctrl+Z duraklatır, Ctrl+A ve Ctrl+E satır başına ve sonuna atlar, Ctrl+W bir kelimeyi siler."}
+{"id": "67ff6f4ad9d3", "tip": "return jsonify(data) JSON içerik türünü ayarlar; Flask 1.1 ve sonrasında doğrudan dict döndürmek de çalışır."}
+{"id": "b7fc49f4bc4d", "tip": "request.get_json(silent=True) hatalı JSON için hata fırlatmak yerine None döndürür, böylece net bir 400 mesajı ile yanıt verebilirsiniz."}
+{"id": "2af238870b26", "tip": "request.args.get('page', 1, type=int) bir sorgu parametresini varsayılan değerle okur ve dönüştürür, hatalı girişte çökmez."}
+{"id": "f552b6d851eb", "tip": "Bir view fonksiyonunun herhangi bir yerinden HTTP hatasıyla isteği durdurmak için abort(404) veya abort(400, 'message') kullanın."}
+{"id": "3d6eff318d8a", "tip": "app.run(debug=True) komutunu ağdan erişilebilir bir makinede asla çalıştırmayın; hata ayıklayıcı kod yürütülmesine izin verir. Bunun yerine bir üretim sunucusu kullanın."}
+{"id": "b5da5533e41a", "tip": "gunicorn -w 2 --threads 4 Raspberry Pi gibi küçük kartlar için uygundur; her işçi bellek kullanır, bu yüzden daha fazla işçi her zaman daha iyi değildir."}
+{"id": "f2411b8badf6", "tip": "SECRET_KEY uzun, rastgele olmalı ve kodun dışında tutulmalıdır: app.config['SECRET_KEY'] = os.environ['SECRET_KEY']; değiştirmek herkesin oturumunu kapatır."}
+{"id": "9a1586ea83fd", "tip": "Flask'taki oturum çerezleri imzalıdır, şifreli değildir; oturumda gizli bilgiler saklamayın ve SESSION_COOKIE_HTTPONLY ile SESSION_COOKIE_SAMESITE='Lax' ayarlarını yapın."}
+{"id": "91f5f9929c59", "tip": "Site HTTPS üzerinde çalıştığında SESSION_COOKIE_SECURE=True ayarını yapın, böylece çerez asla düz HTTP üzerinden iletilmez."}
+{"id": "c1644a092edf", "tip": "Büyük bir uygulamayı dosyalara bölmek için Blueprint kullanın ve bunları app.register_blueprint(bp, url_prefix='/api') ile kaydedin."}
+{"id": "72f2c5094b79", "tip": "@app.errorhandler(404) ve @app.errorhandler(500) hatalar için kendi sayfalarınızı veya JSON'ınızı döndürür, böylece kullanıcılar asla ham bir traceback görmez."}
+{"id": "a2ba3c4f8c38", "tip": "@app.before_request her istekten önce, @app.after_request ise sonra çalışır; bunları günlükleme, kimlik doğrulama kontrolleri ve güvenlik başlıkları için kullanın."}
+{"id": "928145c02d77", "tip": "after_request içinde güvenlik başlıkları ekleyin: X-Content-Type-Options nosniff, X-Frame-Options veya bir Content-Security-Policy frame-ancestors kuralı ve Referrer-Policy."}
+{"id": "283c9148b2f7", "tip": "send_from_directory('folder', filename) bir dosyayı güvenli bir şekilde sunar; kullanıcı girişini asla kendiniz bir yola birleştirmeyin, çünkü ../ klasörden dışarı çıkmaya izin verir."}
+{"id": "72fd45378430", "tip": "werkzeug.utils.secure_filename yüklenen dosya adını temizler; ayrıca app.config['MAX_CONTENT_LENGTH'] ile yükleme boyutunu sınırlayın."}
+{"id": "47a7bbe36d29", "tip": "Yüklemelerin dosya türünü tarayıcının gönderdiği isme göre değil içeriğine göre kontrol edin; yüklemeleri static klasörünün dışında saklayın."}
+{"id": "440290a2bcc3", "tip": "render_template Jinja2'deki değişkenleri otomatik olarak kaçırır; kullanıcı metni üzerinde safe filtresini ve Markup kullanımını engelleyin, bunlar script enjeksiyonuna izin verir."}
+{"id": "ecafcd0fc24f", "tip": "url_for('view_name') bağlantıları fonksiyon isimlerinden oluşturur, böylece bir rotayı değiştirdiğinizde doğru kalırlar; url_for('static', filename='a.css') statik dosyaları bağlar."}
+{"id": "0aef194cadf8", "tip": "jsonify ve mimetype='text/event-stream' içeren Response tarayıcıya olay akışı sağlayabilir; bir generator kullanın ve Cache-Control no-cache ayarlayın."}
+{"id": "7e7f34905477", "tip": "Flask'ın geliştirme sunucusu uzun akışlar için varsayılan olarak tek seferde bir isteği işler; akış için threaded=True veya gerçek bir sunucu kullanın."}
+{"id": "1172ffbf8985", "tip": "Yapılandırmayı ortam değişkenlerinde veya başlangıçta okunan bir yapılandırma dosyasında saklayın; test ve üretim için ayrı bir yapılandırma tutun."}
+{"id": "a4ac37570e92", "tip": "Giriş denemelerini ve API istismarını yavaşlatmak için Flask-Limiter veya bir ters vekil sunucu sınırı kullanın; düz bir Flask uygulaması sınırsız istek kabul eder."}
+{"id": "dcf07920102b", "tip": "CORS: Access-Control-Allow-Origin değerini sadece güvendiğiniz kaynaklar için ayarlayın; yıldız işareti çerezlerle birlikte tarayıcılar tarafından engellenir ve tek başına yıldız API'nizi her siteye açık hale getirir."}
+{"id": "d4e67a405d12", "tip": "Uygulamayı bir vekil sunucunun arkasına koyun ve request.remote_addr ile url_for'un gerçek adresi ve şemayı kullanması için werkzeug.middleware.proxy_fix içinden ProxyFix kullanın."}
+{"id": "4ae60ab7aa16", "tip": "Birden fazla gunicorn işçisi çalıştırdığınızda modül değişkenlerinde global durum tutmayın; her işçinin kendi kopyası vardır. Veritabanı veya dosya kullanın."}
+{"id": "a89cdea9dafd", "tip": "Küçük Flask uygulamaları için WAL modunda SQLite kullanın; her istek için bir bağlantı açın ve teardown_appcontext içinde kapatın."}
+{"id": "85d0a76f1c57", "tip": "Doğru durum kodlarını döndürün: bir şey oluşturduktan sonra 201, içerik yoksa 204, hatalı giriş için 400, giriş yapılmadıysa 401, yasaklıysa 403 ve eksikse 404."}
+{"id": "21fd6ed6ec33", "tip": "Girişi uç noktada doğrulayın: isteklerden gelen verileri kullanmadan önce türleri, uzunlukları ve izin verilen değerleri kontrol edin."}
+{"id": "463817a87bb6", "tip": "Parolaları werkzeug.security.generate_password_hash ile, daha iyisi scrypt veya argon2 ile hash'leyin ve check_password_hash ile kontrol edin; düz parolaları asla saklamayın."}
+{"id": "8223fc8ef0f2", "tip": "Veritabanına dokunduktan sonra ok döndüren küçük bir /health rotası yazın; izleyiciler ve yük dengeleyiciler bunu kullanabilir."}
+{"id": "7cdf34cca604", "tip": "Uygulama bağlamıyla bir Python kabuğu açmak için flask shell kullanın, bu veritabanı kodunu test etmenin en hızlı yoludur."}
+{"id": "9b012a6c6bda", "tip": "Şablon otomatik yeniden yüklemeyi ve yeniden yükleyiciyi sadece geliştirmede etkinleştirin; üretimde zaman kaybettirir ve işçileri beklenmedik şekilde yeniden başlatabilir."}
+{"id": "4a3ae2a0d2f3", "tip": "Chrome ve Edge F12 ile geliştirici araçlarını açar; Network sekmesi her isteği, zamanlamasını ve başlıklarını gösterir, Preserve log ise sayfa yüklemeleri boyunca girdileri tutar."}
+{"id": "97f94a6dcee9", "tip": "Network sekmesinde, Copy as cURL bir isteği terminalde tekrarlar, tarayıcı dışında bir sorunu yeniden üretmenin hızlı bir yoludur."}
+{"id": "c2f802967d84", "tip": "Console sekmesi dosya ve satır ile JavaScript hatalarını gösterir; koda atlamak ve orada bir kesme noktası koymak için bağlantıya tıklayın."}
+{"id": "3e7d45776c10", "tip": "Geliştirici araçlarındaki Application sekmesi çerezleri, yerel depolamayı ve servis çalışanlarını gösterir; Clear site data bir sayfayı testler için temiz bir duruma sıfırlar."}
+{"id": "d22a1e80a805", "tip": "Ctrl+Shift+R ile yapılan zorunlu yeniden yükleme önbelleği yok sayar; geliştirici araçlarında ayrıca açık olduğu sürece çalışan bir Disable cache seçeneği de vardır."}
+{"id": "85411f93fd10", "tip": "Service worker'lar sayfaları agresif bir şekilde önbelleğe alır; eski bir sürüm görünmeye devam ederse, Application sekmesinden kaydını silin veya yeniden yüklemede Update kullanın."}
+{"id": "894e6679e1e4", "tip": "Karma içerik: bir HTTPS sayfası HTTP script'lerini veya frame'lerini yükleyemez; tarayıcılar, güvenli kabul edilen localhost adresleri hariç bunları engeller."}
+{"id": "e4cabe6c579c", "tip": "Mikrofon ve kamera API'leri güvenli bir bağlam ve kullanıcı izni gerektirir; izin origin bazında saklanır, bu nedenle değişen bir adres tekrar izin ister."}
+{"id": "253c885f1748", "tip": "Bir iframe içindeki sayfanın bu cihazları kullanabilmesi için iframe etiketinde allow=\"microphone; camera\" bulunmalı ve ana sayfaya da izin verilmiş olmalıdır."}
+{"id": "81896941a223", "tip": "Content-Security-Policy, script'lerin, frame'lerin ve bağlantıların nereden gelebileceğini sınırlar; neyin engellendiğini görmek için konsol mesajını okuyun."}
+{"id": "f166ea185abc", "tip": "localStorage verileri origin bazında yaklaşık 5 MB alanla ve son kullanma tarihi olmadan saklar; sessionStorage sekme kapanana kadar sürer; ikisi de gizli veriler için güvenli değildir."}
+{"id": "07dbb7940245", "tip": "IndexedDB tarayıcıda büyük yapılandırılmış verileri saklar ve dosyalarla çalışır; birkaç megabayttan fazlasına ihtiyacınız olduğunda localStorage yerine bunu kullanın."}
+{"id": "f06b25328cf6", "tip": "fetch, 404 veya 500 gibi HTTP hatalarında reject etmez; response.ok değerini kendiniz kontrol edin ve ağ hatalarını catch içinde ele alın."}
+{"id": "a5926201429a", "tip": "Bir isteği iptal etmek veya zaman aşımı ayarlamak için fetch ile AbortController kullanın: setTimeout sonrasında controller.abort()."}
+{"id": "a38ad09db8e4", "tip": "WebSocket bağlantıları CORS kapsamında değildir; sunucudaki Origin başlığını kontrol edin, böylece diğer siteler soketinizi ziyaretçinin çerezleriyle kullanamaz."}
+{"id": "efd64da3efd0", "tip": "navigator.clipboard.writeText güvenli bir bağlam ve tıklama veya tuş basımı gerektirir; eski yedek yöntemler gizli bir textarea ve document.execCommand('copy') kullanır."}
+{"id": "e75176b6b563", "tip": "Web Speech API konuşma tanıma Chrome ve Edge'de çalışır ancak sesi bir satıcı sunucusuna gönderir ve ağ olmadan başarısız olur; Firefox'ta mevcut değildir."}
+{"id": "44b39c732a94", "tip": "navigator.mediaDevices.getUserMedia({audio:true}) mikrofon izni ister; hata durumunda err.name değerini okuyun: NotAllowedError reddedildi, NotFoundError cihaz yok demektir."}
+{"id": "d5bfd1089191", "tip": "Sesin otomatik oynatılması, kullanıcı sayfaya bir kez tıklayana veya dokunana kadar engellenir; sesi bir buton işleyicisi ile başlatın."}
+{"id": "d9467750e34b", "tip": "Sayfaların telefonlarda küçük masaüstü sayfaları gibi görünmemesi için meta viewport width=device-width, initial-scale=1 ayarını yapın."}
+{"id": "e1d1d7ea284f", "tip": "Telefonlarda tam ekran düzenleri için 100vh yerine 100dvh kullanın; 100vh hareketli adres çubuğunu görmezden gelir ve içeriği keser."}
+{"id": "ea55dfa6a2d3", "tip": "CSS'teki prefers-color-scheme: dark sistem temasını takip eder ve html öğesindeki bir data-theme özniteliği kullanıcıların bunu geçersiz kılmasına olanak tanır."}
+{"id": "9a49e3662e7c", "tip": ":root üzerinde tanımlanan --bg ve --fg gibi CSS özel değişkenleri, açık ve koyu temaları birkaç değeri değiştirmek kadar kolay hale getirir."}
+{"id": "b566653843d7", "tip": "Metnin kullanıcı ayarlarıyla ve ekran genişliğiyle medya sorguları olmadan ölçeklenmesi için rem birimlerini ve clamp() fonksiyonunu kullanın."}
+{"id": "a0204c1e8476", "tip": "Butonlar gerçek button öğeleri olmalıdır; bunlar klavye ve ekran okuyucularla çalışır, tıklanabilir bir div ise çalışmaz."}
+{"id": "917284f779c5", "tip": "Her görselin bir alt metne ve her form alanının bir label'a ihtiyacı vardır; bu iki düzeltme çoğu erişilebilirlik sorununu çözer."}
+{"id": "1a774457aa55", "tip": "Normal metin için en az 4.5'e 1 renk kontrastı okunabilirliği korur; geliştirici araçları renk seçicide oranı gösterir."}
+{"id": "67c32aa8d28a", "tip": "Bir web sayfası manifest ve service worker ile uygulama olarak yüklenebilir; Android Chrome'da Yükle seçeneği görünür ve standalone modu adres çubuğunu gizler."}
+{"id": "e7e21b55d1ae", "tip": "Web arayüzlü Windows uygulamaları için WebView2, Windows 11 ve çoğu Windows 10 sisteminin parçası olan gömülü bir Chromium tarayıcısı sağlar."}
+{"id": "0f5815074c61", "tip": "Android WebView'da JavaScript'i, DOM storage'ı açın ve karma içeriğe yalnızca gerekirse izin verin; service worker'lar güvenli bir origin gerektirir ve özel şemalar için çalışmayabilir."}
+{"id": "99b7eace0fc7", "tip": "chromium-browser --kiosk url, Raspberry Pi ekranında bir dashboard göstermenin olağan yolu olarak hiçbir çubuk olmadan tam ekran başlar."}
+{"id": "6fd77b9af307", "tip": "Hata balonlarını ve güncelleme bildirimlerini gizlemek için kiosk komutuna --noerrdialogs --disable-infobars --check-for-update-interval=31536000 ekleyin."}
+{"id": "ba202458626b", "tip": "--user-data-dir=/path, Chromium'u kendi profil klasörüyle başlatır, böylece kiosk ayarları ve oturumları diğer kullanımlarla karışmaz."}
+{"id": "b48faa1a2f0b", "tip": "--autoplay-policy=no-user-gesture-required, kiosk sayfalarının tıklama olmadan ses çalmasına izin verir."}
+{"id": "5d6ab586ef26", "tip": "--use-fake-ui-for-media-stream mikrofon iznini otomatik olarak kabul eder; bunu yalnızca kontrol ettiğiniz bir cihazda ve sabit bir adresle kullanın."}
+{"id": "7166f2d983da", "tip": "--remote-debugging-port=9222, otomasyon için localhost üzerinde bir hata ayıklama arayüzü açar; bu portu asla ağa açmayın."}
+{"id": "9f88edc24cd2", "tip": "--headless=new ve --screenshot=file.png url, pencere olmadan ekran görüntüsü alır, sunucudaki bir sayfayı test etmek için kullanışlıdır."}
+{"id": "9bf38a092c04", "tip": "Raspberry Pi 4 üzerindeki Chromium donanım hızlandırmanın etkinleştirilmesini ve yeterli bellek gerektirir; sorunsuz sonuçlar için diğer programları kapatın ve hafif bir sayfa kullanın."}
+{"id": "ec21642a510c", "tip": "Çeviri balonunu gizlemek için --disable-features=Translate ve kioskta anahtarlık istemini önlemek için --password-store=basic kullanın."}
+{"id": "54644618b93b", "tip": "Güç kaybından sonra çıkan \"Chromium didn't shut down correctly\" hata mesajı, bir sonraki başlatmadan önce profilin Preferences dosyasında exit_type değerini Normal yaparak kaldırılabilir."}
+{"id": "85cc96a62d0f", "tip": "Playwright, Chromium'u Python veya Node.js üzerinden kontrol edebilir: page.goto, page.click, page.screenshot; sunucuda headless çalıştırın."}
+{"id": "0b478960e2a2", "tip": "Playwright bir telefonu taklit edebilir: browser.new_context(**playwright.devices['Pixel 5']) boyut, kullanıcı aracısı ve dokunmayı ayarlar."}
+{"id": "cd2d19328882", "tip": "Playwright, context.grant_permissions(['microphone']) ile izin verir ve sahte medya akışı bayraklarıyla cihazları taklit edebilir."}

@@ -1333,11 +1333,16 @@
 {"id": "ae2ab5687819", "tip": "ss -s gibt eine Zusammenfassung der Verbindungen aus, und ss -tn state established listet aktuelle TCP-Verbindungen ohne Namensauflösung auf."}
 {"id": "49f407ebdb1f", "tip": "ip -br addr zeigt eine kurze Zeile pro Schnittstelle mit Status und Adressen, leichter zu lesen als die Ausgabe von ifconfig."}
 {"id": "255b67e08d88", "tip": "ip route show gibt die Routing-Tabelle aus; die Zeile, die mit default beginnt, zeigt das Gateway, über das Ihr Datenverkehr geleitet wird."}
+{"id": "b8f1a1988fa5", "tip": "ip link set wlan0 up und ip link set wlan0 down schalten eine Schnittstelle ein oder aus; rfkill list zeigt, ob Wi-Fi durch Software oder Hardware blockiert ist."}
+{"id": "af800a765653", "tip": "rfkill unblock wifi entfernt eine Softwaresperre für Wi-Fi, ein häufiger Grund, warum ein frisch geflashter Raspberry Pi kein drahtloses Netzwerk hat, bis das Land eingestellt ist."}
+{"id": "76ca622d152c", "tip": "Wi-Fi auf Raspberry Pi OS bleibt blockiert, bis ein Ländercode gesetzt ist; führen Sie raspi-config aus und wählen Sie Localisation Options, WLAN Country, oder setzen Sie das Land in wpa_supplicant."}
 {"id": "737d9b342285", "tip": "Das auf Bookworm basierende Raspberry Pi OS verwendet NetworkManager: nmcli device wifi list scannt Netzwerke und nmcli device wifi connect NAME password PASS verbindet sich mit einem."}
 {"id": "ca3ac6ec4a22", "tip": "nmcli connection show listet gespeicherte Verbindungen auf, nmcli connection up NAME aktiviert eine und nmcli connection delete NAME entfernt sie."}
 {"id": "a7979da6bebe", "tip": "nmcli -f SSID,SIGNAL,SECURITY device wifi list gibt eine kompakte Liste der Netzwerke mit Signalstärke und Sicherheitstyp aus."}
 {"id": "0fff45bd0027", "tip": "nmcli connection modify NAME ipv4.method manual ipv4.addresses ADDRESS/24 ipv4.gateway GATEWAY setzt eine statische Adresse auf NetworkManager-Systemen."}
+{"id": "10d281995a5c", "tip": "nmcli radio wifi off und nmcli radio wifi on schalten das Wi-Fi-Funkmodul um, und nmcli general status gibt einen Überblick über den Netzwerkstatus."}
 {"id": "a5fbd6a4b765", "tip": "iwconfig wlan0 zeigt Signalqualität und Bitrate auf älteren Systemen, und iw dev wlan0 link zeigt das verbundene Netzwerk, die Frequenz und die Signalstärke."}
+{"id": "3e368458698a", "tip": "iw dev wlan0 set power_save off schaltet den Wi-Fi-Energiesparmodus aus, was Verzögerungen und Verbindungsabbrüche auf vielen Raspberry Pi-Boards behebt."}
 {"id": "900bfd647ee9", "tip": "Eine statische Adresse in dhcpcd.conf war der alte Weg auf Raspberry Pi OS; seit Bookworm sollten NetworkManager-Einstellungen oder eine DHCP-Reservierung im Router verwendet werden."}
 {"id": "89355a60f631", "tip": "Eine DHCP-Reservierung im Router weist einem Raspberry Pi jedes Mal dieselbe Adresse zu, ohne Einstellungen auf dem Pi, und ist der einfachste Weg, SSH-Adressen stabil zu halten."}
 {"id": "090a13f3f28a", "tip": "ping -c 4 host sendet vier Pakete und stoppt; ping -c 1 -W 2 host wartet maximal zwei Sekunden auf die Antwort, ein guter Konnektivitätstest in Skripten."}
@@ -1439,6 +1444,7 @@
 {"id": "57a77e23bf13", "tip": "dmesg | tail zeigt die neuesten Kernel-Meldungen wie USB-Anschlussereignisse und Stromwarnungen; führen Sie dmesg -w aus, um neue Meldungen live zu verfolgen."}
 {"id": "65d0154d296b", "tip": "lsusb listet USB-Geräte auf und lsblk zeigt Festplatten und Partitionen; nach dem Anschließen eines Geräts zeigt dmesg an, welchen Namen es erhalten hat."}
 {"id": "1ad660544cd5", "tip": "Wenn ein USB-Gerät auf einem Pi zufällig die Verbindung trennt, prüfen Sie zuerst das Netzteil, dann einen Hub ohne eigene Stromversorgung und schließlich das Kabel."}
+{"id": "9df79b48dca6", "tip": "Ein USB 3-Gerät und -Kabel in der Nähe einer 2,4 GHz-Antenne können Wi-Fi und Bluetooth auf einem Raspberry Pi 4 stören; verwenden Sie ein Verlängerungskabel, um es zu entfernen."}
 {"id": "1014687c89a2", "tip": "rpi-eeprom-update zeigt die Bootloader-Version eines Pi 4 und 5 an und sudo rpi-eeprom-update -a installiert ein verfügbares Update."}
 {"id": "bb6ceee92138", "tip": "Verwenden Sie sudo apt full-upgrade, um Firmware und Kernel von Raspberry Pi OS gemeinsam zu aktualisieren, und starten Sie dann neu; verwenden Sie rpi-update nicht auf einem System, auf das Sie angewiesen sind."}
 {"id": "dde8527f05e2", "tip": "free -h zeigt die Speicherauslastung und den Swap an; ein Pi, dem der Speicher ausgeht, beendet Programme, fügen Sie also zram oder eine Swap-Datei hinzu, wenn Sie große Aufgaben ausführen."}
@@ -1471,6 +1477,7 @@
 {"id": "26f33ce073fd", "tip": "Für ein DS3231 Echtzeituhr-Modul fügen Sie dtoverlay=i2c-rtc,ds3231 zur config.txt hinzu, damit der Pi die Zeit ohne Netzwerk hält."}
 {"id": "37eea66d3899", "tip": "Überprüfen Sie das Pi-Modell und den Speicher in Skripten mit cat /proc/device-tree/model und grep MemTotal /proc/meminfo, bevor Sie entscheiden, was installiert werden soll."}
 {"id": "78c5f4f27ade", "tip": "Halten Sie den Pi kühl und versorgt: Die meisten mysteriösen Abstürze eines Raspberry Pi sind Stromprobleme, prüfen Sie also get_throttled, bevor Sie Software debuggen."}
+{"id": "02f743259ed4", "tip": "Ein Gehäuse mit Aluminiumkörper kann als Kühlkörper fungieren, blockiert aber auch Wi-Fi; verwenden Sie eine externe Antenne oder ein Ethernet-Kabel."}
 {"id": "e8f6af7cd37e", "tip": "Verwenden Sie screen oder tmux über SSH, damit ein langer Job überlebt, wenn die Verbindung abbricht; tmux attach verbindet sich wieder damit."}
 {"id": "8968ecb0e078", "tip": "Lesen Sie die Fehlermeldung vollständig und ab der ersten Zeile; der erste Fehler verursacht oft alle späteren."}
 {"id": "dbed306b6dcb", "tip": "Ändern Sie beim Debuggen immer nur eine Sache und testen Sie nach jeder Änderung; sonst können Sie nicht sagen, was es behoben oder kaputt gemacht hat."}
@@ -1489,3 +1496,186 @@
 {"id": "61d76940177c", "tip": "Rotieren Sie API-Schlüssel und Passwörter, wenn ein Gerät verloren geht oder verkauft wird; ein Schlüssel auf einem alten SD-Karten-Image ist immer noch gültig."}
 {"id": "2ab4f4785fad", "tip": "Sichern Sie vor dem Upgrade: Konfiguration in /etc, Ihren Home-Ordner und Datenbanken; testen Sie, ob das Backup wiederhergestellt werden kann."}
 {"id": "e95121cd93e9", "tip": "Die 3-2-1-Regel für Backups: drei Kopien, auf zwei Arten von Speicher, eine davon an einem anderen Ort."}
+{"id": "6eae39f4cc48", "tip": "Dokumentieren Sie die Einrichtungsschritte in einer README, während Sie sie ausführen; die Person, die sie später braucht, sind meistens Sie selbst."}
+{"id": "c606da876254", "tip": "Verwenden Sie Versionskontrolle selbst für einzelne Skripte und Konfigurationsordner; git init dauert eine Sekunde und gibt Ihnen eine Rückgängig-Funktion."}
+{"id": "8af828ef7986", "tip": "Idempotente Skripte können ohne Schaden zweimal ausgeführt werden: Prüfen Sie, ob etwas existiert, bevor Sie es erstellen, und verwenden Sie mkdir -p und ln -sfn."}
+{"id": "521cf3cd3b87", "tip": "Protokollieren Sie mit Zeitstempeln und Ebenen in lang laufenden Programmen; eine Nachricht ohne Zeit kann nicht mit anderen Ereignissen abgeglichen werden."}
+{"id": "15f3876fe201", "tip": "Eine Gesundheitsprüfung, die die echte Funktion testet, wie eine tatsächliche Anfrage, findet mehr Probleme als eine, die nur prüft, ob der Prozess existiert."}
+{"id": "3d3b39a598ac", "tip": "Setzen Sie Grenzen für alles, was wächst: Protokollgröße, Cache-Größe, Warteschlangenlänge und Wiederholungsversuche; unbegrenztes Wachstum füllt früher oder später eine kleine Festplatte."}
+{"id": "28f12a761bab", "tip": "Behandeln Sie den Fall, dass das Netzwerk, die Festplatte oder ein anderer Dienst nicht vorhanden ist; eingebettete und Heim-Systeme verlieren regelmäßig Strom und Wi-Fi."}
+{"id": "4136bbf1468e", "tip": "Verwenden Sie Zeitzonen bewusst: Speichern Sie Zeiten in UTC und konvertieren Sie nur für die Anzeige; das Mischen von lokalen und UTC-Zeiten verursacht zweimal im Jahr Fehler."}
+{"id": "8df00d4a6dba", "tip": "Prüfen Sie den verfügbaren Speicherplatz und Arbeitsspeicher vor großen Aufgaben; df -h und free -h dauern zwei Sekunden."}
+{"id": "b05d189c878b", "tip": "Verwenden Sie absolute Pfade in Cron-Jobs, Diensten und Skripten, die andere Programme starten; das Arbeitsverzeichnis und PATH sind dort anders."}
+{"id": "a5703ef94ad2", "tip": "Große Sprachmodelle können überzeugend falsch liegen; verifizieren Sie Befehle aus KI-Antworten auf einem Testsystem und lesen Sie sie, bevor Sie sie als root ausführen."}
+{"id": "932b2cf3ca55", "tip": "Wählen Sie lange Passphrasen statt kurzer komplexer Passwörter und verwenden Sie einen Passwort-Manager, damit jeder Dienst sein eigenes hat."}
+{"id": "c52ea013bb21", "tip": "Verwenden Sie ping, dann curl, dann das echte Programm beim Testen der Konnektivität; jeder Schritt entfernt eine Ebene möglicher Probleme."}
+{"id": "08f6e3e38ac6", "tip": "Ein Neustart behebt viele Symptome, verbirgt aber die Ursachen; schauen Sie sich die Protokolle von vor dem Neustart mit journalctl -b -1 an, bevor Sie ein fehlerhaftes System neu starten."}
+{"id": "6c78653bb515", "tip": "Messen Sie, bevor Sie optimieren: Verwenden Sie time, top oder einen Profiler, um den echten Engpass zu finden, anstatt zu raten."}
+{"id": "3ad87a3925b2", "tip": "Schreiben Sie kleine Skripte, die eine Sache tun, und kombinieren Sie sie; sie sind einfacher zu testen und zu ersetzen als ein großes Skript."}
+{"id": "265981e38ead", "tip": "Bewahren Sie einen Rettungsplan für entfernte Systeme auf: einen zweiten Zugangsweg, ein getestetes Backup und ein bekanntes gutes Image, bevor Sie Netzwerk- oder SSH-Einstellungen ändern."}
+{"id": "09de50a2d889", "tip": "Verwenden Sie eine Staging-Kopie für riskante Änderungen: Testen Sie auf einer zweiten SD-Karte oder einer virtuellen Maschine und wiederholen Sie dann die Schritte auf dem echten Gerät."}
+{"id": "e507f9443100", "tip": "Benennen Sie Dinge klar: Dateien, Dienste, Branches und Variablen mit aussagekräftigen Namen sparen mehr Zeit als Kommentare."}
+{"id": "a2f514872cc2", "tip": "Prüfen Sie das Datum von Anleitungen: Befehle und Paketnamen für Raspberry Pi OS haben sich mit Bullseye und Bookworm geändert, daher funktionieren alte Anleitungen möglicherweise nicht."}
+{"id": "c9332e227c9f", "tip": "enumerate(items, start=1) nummeriert Elemente ab eins statt null, sodass Sie keinen manuellen Zähler benötigen."}
+{"id": "76aa9f7bfe31", "tip": "dict.get(key, default) gibt den Standardwert zurück, wenn der Schlüssel fehlt, und löst niemals einen KeyError aus."}
+{"id": "b99591639fa5", "tip": "collections.defaultdict(list) erstellt beim ersten Zugriff eine fehlende Liste, sodass Sie anhängen können, ohne zu prüfen, ob der Schlüssel existiert."}
+{"id": "21c569615c50", "tip": "collections.deque(maxlen=100) behält nur die letzten 100 Elemente und verwirft die ältesten automatisch, ein guter Puffer mit fester Größe für Protokolle."}
+{"id": "754e88989dee", "tip": "str.partition('=') teilt nur am ersten Trennzeichen und gibt immer drei Teile zurück, sicher für key=value-Zeilen, bei denen der Wert ein Gleichheitszeichen enthält."}
+{"id": "f988f961ba02", "tip": "pathlib.Path('a') / 'b' verbindet Pfade auf jedem System, und Path.read_text() sowie write_text() ersetzen open durch read."}
+{"id": "d55a7ff60431", "tip": "Path.glob('*.txt') listet passende Dateien auf und rglob durchsucht auch Unterordner."}
+{"id": "363cf4b403e4", "tip": "json.dumps(obj, separators=(',', ':')) liefert das kleinste JSON ohne Leerzeichen."}
+{"id": "fd7114224235", "tip": "Lies eine JSON-Datei mit json.load(open(path, encoding='utf-8')) und gib immer das encoding an; der Standardwert hängt vom System ab."}
+{"id": "2640a8de0c4a", "tip": "datetime.now(timezone.utc) liefert eine zeitzonenbewusste Zeit; ein einfaches datetime.now() hat keine Zone und verursacht Fehler beim Zeitvergleich."}
+{"id": "7fb499bae86c", "tip": "zoneinfo.ZoneInfo('Europe/Istanbul') liefert eine echte Zeitzone aus der Standardbibliothek, kein zusätzliches Paket nötig ab Python 3.9."}
+{"id": "9cd6100602fd", "tip": "datetime.fromisoformat('2026-01-02T03:04:05') parst ISO-Daten ohne zusätzliche Pakete, und .isoformat() schreibt sie."}
+{"id": "edc478cbf45d", "tip": "timedelta(days=1) zu einem Datum addiert ergibt den nächsten Tag; die Subtraktion zweier datetimes ergibt ein timedelta mit total_seconds()."}
+{"id": "d5f03df368b9", "tip": "time.monotonic() ist die richtige Uhr zur Messung von Zeitspannen, da sie nie zurückspringt, wenn sich die Systemzeit ändert; time.time() kann das."}
+{"id": "cdd000661f37", "tip": "time.perf_counter() liefert den genauesten Timer für kurze Codeabschnitte."}
+{"id": "bcb6806dc161", "tip": "Verwende with open(path) as f:, damit die Datei auch bei Fehlern geschlossen wird; iteriere bei großen Dateien zeilenweise über f statt f.read()."}
+{"id": "ef3c97557cb9", "tip": "Lies Konfiguration aus Umgebungsvariablen mit os.environ.get('NAME', 'default'); verwende int() auf den Wert, da er immer Text ist."}
+{"id": "023b65dbc7a0", "tip": "Verwende logging.getLogger(__name__) in jedem Modul und konfiguriere logging einmal im Hauptprogramm; vermeide print für alles, was in ein Log soll."}
+{"id": "66339a82384e", "tip": "logging.exception('message') innerhalb eines except-Blocks protokolliert die Nachricht mit dem vollständigen Traceback."}
+{"id": "1e2866453a2e", "tip": "RotatingFileHandler('app.log', maxBytes=1000000, backupCount=3) begrenzt Logdateien auf insgesamt ca. 4 MB, wichtig auf einer SD-Karte."}
+{"id": "1027636cf3eb", "tip": "itertools.islice(iterable, 5) nimmt die ersten fünf Elemente eines Iterators, ohne alles zu laden."}
+{"id": "25ba595de48c", "tip": "itertools.chain.from_iterable(list_of_lists) flacht eine Verschachtelungsebene ohne verschachtelte Schleife ab."}
+{"id": "34f61c6a6715", "tip": "itertools.batched(items, 3) teilt in Dreiergruppen ab Python 3.12; davor verwende eine kleine Schleife mit Slicing."}
+{"id": "058632a779e5", "tip": "any() und all() stoppen beim ersten entscheidenden Element, daher ist any(x > 5 for x in big) mit einem Generator-Ausdruck schnell."}
+{"id": "72ca8732c8cf", "tip": "Verwende ein set für Mitgliedschaftstests bei vielen Elementen: x in my_set ist konstante Zeit, während x in my_list die ganze Liste durchsucht."}
+{"id": "9e8fb088978c", "tip": "Mengenoperationen: a & b ist die Schnittmenge, a | b die Vereinigung, a - b die Differenz und a ^ b Elemente, die nur in einer der Mengen sind."}
+{"id": "9ede093049a4", "tip": "dict-Merge mit dem | Operator funktioniert ab Python 3.9: {**a, **b} macht dasselbe in älteren Versionen, wobei die rechte Seite gewinnt."}
+{"id": "a9dd0d8bdbfc", "tip": "Dictionary Comprehension erstellt ein Mapping in einer Zeile: {k: v for k, v in pairs if v}."}
+{"id": "e9c2c54ad8d6", "tip": "Typ-Hinweise wie def f(x: int) -> str werden zur Laufzeit nicht erzwungen, aber Editoren und Tools wie mypy nutzen sie, um Fehler zu finden."}
+{"id": "3b2ca443ff38", "tip": "Fange spezifische Exceptions; ein bloßes except: fängt auch KeyboardInterrupt und versteckt Fehler. Verwende höchstens except Exception."}
+{"id": "565e9059d54f", "tip": "shutil.disk_usage('/') gibt die gesamten, belegten und freien Bytes zurück, praktisch um Speicherplatz vor dem Schreiben großer Dateien zu prüfen."}
+{"id": "2ee623a5df16", "tip": "shutil.which('ffmpeg') gibt den vollständigen Pfad eines Programms oder None zurück, der richtige Weg, um zu testen, ob ein Tool installiert ist."}
+{"id": "eee3aa264712", "tip": "secrets.token_urlsafe(32) erstellt ein starkes Zufallstoken; verwende niemals das random-Modul für Passwörter oder Schlüssel."}
+{"id": "45bf95436671", "tip": "hmac.compare_digest(a, b) vergleicht Geheimnisse in konstanter Zeit und verhindert Timing-Angriffe; verwende nicht == für Token."}
+{"id": "3d2e7cf998e4", "tip": "hashlib.sha256(data).hexdigest() liefert einen Datei- oder Text-Fingerabdruck; lies große Dateien in Stücken und rufe update für jedes Stück auf."}
+{"id": "cfaaae02e7b4", "tip": "hashlib.pbkdf2_hmac('sha256', password, salt, 600000) leitet einen Schlüssel aus einem Passwort ab; verwende ein zufälliges Salt und eine hohe Iterationszahl."}
+{"id": "41e49704ed3d", "tip": "uuid.uuid4().hex liefert eine zufällige 32-stellige Kennung, die sicher als Dateiname oder Schlüssel verwendet werden kann."}
+{"id": "16388e8dbee5", "tip": "struct.pack('>I', 5) schreibt eine Zahl als vier Bytes in Netzwerk-Reihenfolge und struct.unpack liest sie zurück, das Werkzeug für Binärprotokolle."}
+{"id": "d61fdb8c561b", "tip": "int.to_bytes(4, 'big') und int.from_bytes(b, 'big') konvertieren Zahlen und Bytes ohne das struct-Modul."}
+{"id": "696593e3b6aa", "tip": "str.encode('utf-8') erzeugt Bytes und bytes.decode('utf-8', errors='replace') schlägt bei fehlerhafter Eingabe nie fehl, nützlich für Logs von Geräten."}
+{"id": "2de26d3f1f74", "tip": "unicodedata.normalize('NFC', text) sorgt dafür, dass gleich aussehende türkische und akzentuierte Texte gleich verglichen werden; verwende casefold() statt lower() für Vergleiche ohne Groß-/Kleinschreibung."}
+{"id": "77da8e5a6987", "tip": "Türkische Buchstaben erfordern Vorsicht: 'I'.lower() ergibt i, nicht ı, in Python. Ersetze explizit, wenn du türkischen Text verarbeitest: text.replace('I','ı').lower()."}
+{"id": "2e3e3e7cfa5a", "tip": "re.sub(pattern, lambda m: ..., text) erlaubt es einer Funktion, jede Ersetzung zu berechnen."}
+{"id": "f1d5c62256dd", "tip": "Verwenden Sie Raw-Strings r'\\d+' für reguläre Ausdrücke, damit Backslashes nicht als Escape-Zeichen behandelt werden."}
+{"id": "a021f2c84788", "tip": "textwrap.dedent und textwrap.shorten bereinigen mehrzeilige Strings und kürzen Text auf eine Breite mit Auslassungspunkten."}
+{"id": "5bcbcf02d4fc", "tip": "Behalten Sie Referenzen auf Tasks, die mit asyncio.create_task erstellt wurden; ein Task ohne Referenz kann vom Garbage Collector gelöscht werden, bevor er fertig ist."}
+{"id": "df2a0a3378e6", "tip": "sys.exit('message') gibt die Nachricht an die Standardfehlerausgabe aus und beendet das Programm mit Code 1, eine kurze Art, ein Skript nach einem Fehler zu beenden."}
+{"id": "e4d5ca8f99bb", "tip": "Pythons venv isoliert Pakete pro Projekt: python3 -m venv .venv, dann .venv/bin/pip install name. Verwenden Sie den vollständigen Pfad zum venv-Python in systemd-Diensten."}
+{"id": "433e29b566a1", "tip": "pip install --break-system-packages ist auf neueren Debian-basierten Systemen außerhalb eines venv erforderlich; ein venv oder pipx vermeidet das Flag vollständig."}
+{"id": "ad0e109826a4", "tip": "pip freeze > requirements.txt speichert installierte Versionen und pip install -r requirements.txt stellt sie wieder her; fixieren Sie Versionen von Programmen, die unbeaufsichtigt laufen."}
+{"id": "e4567190cfbf", "tip": "pip list --outdated zeigt Pakete mit neueren Versionen; aktualisieren Sie einzeln und testen Sie, anstatt alles auf einmal zu aktualisieren."}
+{"id": "94f57d0dcc73", "tip": "python3 -m py_compile file.py prüft die Syntax, ohne das Programm auszuführen, ein schneller Test vor dem Neustart eines Dienstes."}
+{"id": "80d23766f9a1", "tip": "python3 -m timeit 'sum(range(100))' misst kleine Schnipsel und wählt die Anzahl der Schleifen für Sie aus."}
+{"id": "ddb1147d272e", "tip": "python3 -m cProfile -s cumtime script.py listet auf, wo ein Programm Zeit verbringt; beginnen Sie dort, bevor Sie Code für mehr Geschwindigkeit ändern."}
+{"id": "4624fe19f797", "tip": "python3 -m pdb script.py startet den Debugger; breakpoint() im Code hält dort an, n geht zur nächsten Zeile und c fährt fort."}
+{"id": "585aa10c0431", "tip": "python3 -m venv --system-site-packages .venv erstellt ein venv, das weiterhin apt-Pakete wie picamera2 und gpiozero auf Raspberry Pi OS nutzen kann."}
+{"id": "e59c37220de7", "tip": "unittest ist bei Python dabei: python3 -m unittest discover führt Dateien namens test_*.py aus, und self.assertEqual(a, b) zeigt beide Werte bei einem Fehler an."}
+{"id": "932ea511baff", "tip": "Verwenden Sie assert nur in Tests; Python entfernt assert-Anweisungen mit der Option -O, verwenden Sie sie also niemals zur Validierung von Benutzereingaben."}
+{"id": "ab5945460292", "tip": "Verwenden Sie niemals pickle.load für Daten, die Sie nicht selbst erstellt haben; es kann Code ausführen. Verwenden Sie JSON für den Datenaustausch."}
+{"id": "860708c27918", "tip": "Verwenden Sie yaml.safe_load, niemals yaml.load ohne Loader, wenn Sie YAML-Dateien lesen."}
+{"id": "dbfd07551258", "tip": "Öffnen Sie Dateien auch unter Windows mit encoding='utf-8'; die Standard-Codepage kann türkische Zeichen zerstören."}
+{"id": "7ee025eb4201", "tip": "print(..., flush=True) oder python3 -u sorgt dafür, dass Ausgaben sofort in Logs erscheinen; andernfalls wird die Ausgabe gepuffert, wenn keine Verbindung zu einem Terminal besteht, sodass systemd-Logs leer erscheinen."}
+{"id": "367c584d0d85", "tip": "Setzen Sie PYTHONUNBUFFERED=1 in einer Dienstdatei, um Logzeilen sofort im Journal zu erhalten."}
+{"id": "c0ccee5f27e2", "tip": "Ein Skript, das wie ein Standardmodul benannt ist, wie random.py oder json.py, unterbricht Importe des echten Moduls; benennen Sie es um."}
+{"id": "ac59e227e03a", "tip": "if __name__ == '__main__': verhindert, dass Code beim Importieren der Datei ausgeführt wird; platzieren Sie den Programmstart dort."}
+{"id": "283d2bb2093b", "tip": "sys.path und python3 -c 'import x; print(x.__file__)' zeigen, von wo ein Modul geladen wird, der schnellste Weg, um herauszufinden, welche Kopie verwendet wird."}
+{"id": "ccba8c4ab627", "tip": "Listen-Comprehension mit einer Bedingung ist schneller und klarer als append in einer Schleife: [x*2 for x in items if x > 0]."}
+{"id": "5ce0a6d2bf25", "tip": "Generator-Ausdrücke wie sum(x*x for x in data) erstellen keine Liste und verbrauchen fast keinen Speicher."}
+{"id": "3262e32aa6e1", "tip": "Verwenden Sie ''.join(parts), um lange Strings zu erstellen; das Hinzufügen von Strings in einer Schleife mit += ist bei großen Anzahlen langsam."}
+{"id": "c445cc695397", "tip": "str.startswith akzeptiert ein Tupel: name.endswith(('.jpg', '.png')) prüft mehrere Endungen gleichzeitig."}
+{"id": "e01fce9ff748", "tip": "Verwenden Sie round(x, 2) nur zur Anzeige; Floats sind ungenau, vergleichen Sie daher mit math.isclose und verwenden Sie decimal.Decimal für Geld."}
+{"id": "a11f7c3d4a90", "tip": "divmod(a, b) gibt Quotient und Rest zusammen zurück, zum Beispiel Minuten und Sekunden aus einer Anzahl von Sekunden."}
+{"id": "3b5001cee144", "tip": "min(items, key=...) und max(items, key=...) geben das gesamte Element mit dem kleinsten oder größten Schlüssel zurück; fügen Sie default=None für leere Listen hinzu."}
+{"id": "1d626d343f2a", "tip": "Slicing: items[::-1] kehrt eine Liste um, items[-3:] gibt die letzten drei und items[::2] jedes zweite Element."}
+{"id": "3a9cd544515e", "tip": "sys.getsizeof zeigt nur die flache Größe eines Objekts; für den tatsächlichen Speicherverbrauch verwenden Sie tracemalloc oder die Speicher-Spalte in top."}
+{"id": "0fff496379ac", "tip": "urllib.parse.urlparse teilt eine URL und parse_qs liest die Query; urlencode erstellt eine mit korrektem Escaping."}
+{"id": "8c5c688a73ad", "tip": "urllib.parse.quote maskiert Text für die Verwendung in einem Pfad, und unquote macht dies rückgängig."}
+{"id": "b7058fd722a0", "tip": "Geben Sie bei der requests-Bibliothek immer timeout=10 an; ohne dies kann ein Aufruf ewig hängen. Verwenden Sie raise_for_status(), um HTTP-Fehler in Exceptions umzuwandeln."}
+{"id": "2e37b17d04ae", "tip": "requests.Session verwendet Verbindungen und geteilte Header wieder, was bei vielen Anfragen an denselben Server viel schneller ist."}
+{"id": "33d854e225e7", "tip": "Wiederholen Sie Netzwerkaufrufe mit einer Schleife und wachsender Wartezeit, und wiederholen Sie nur Fehler, die vorübergehend sein können, wie Timeouts und 503, niemals 400 oder 401."}
+{"id": "c56b4e110c38", "tip": "Prüfen Sie Content-Length oder streamen Sie mit iter_content, wenn Sie große Dateien herunterladen; halten Sie diese nicht im Speicher."}
+{"id": "8b151bb2a691", "tip": "http.server ist nur für Tests gedacht; für den echten Einsatz wählen Sie aiohttp, Flask mit einem Produktionsserver oder einen anderen geeigneten Server."}
+{"id": "fa2d5fa4e743", "tip": "platform.machine() gibt aarch64 oder armv7l auf einem Raspberry Pi zurück, und platform.system() den Namen des Betriebssystems."}
+{"id": "55d708985e77", "tip": "os.cpu_count() gibt die Anzahl der Kerne an, und os.getloadavg() die Auslastung der letzten ein, fünf und fünfzehn Minuten unter Linux."}
+{"id": "c01404597fc8", "tip": "os.stat(path).st_mtime gibt die Änderungszeit an; vergleichen Sie diese mit time.time(), um alte Dateien zu finden."}
+{"id": "754037c3b565", "tip": "Verwenden Sie zipfile und tarfile aus der Standardbibliothek; extrahieren Sie nur vertrauenswürdige Archive oder prüfen Sie die Namen der Elemente, da ../ in Namen außerhalb des Zielordners schreiben kann."}
+{"id": "ab55b0624776", "tip": "gzip.open(path, 'rt') liest komprimierte Textdateien wie normale Dateien, und gzip.compress(bytes) arbeitet im Arbeitsspeicher."}
+{"id": "f7c5f27b56a5", "tip": "zlib.compress und zlib.decompress verkleinern Daten im Arbeitsspeicher; Level 1 ist schnell, Level 9 ist klein."}
+{"id": "dc125b56a9b2", "tip": "Verwenden Sie super().__init__() in Unterklassen, damit die Basisklasse initialisiert wird; das Vergessen ist eine häufige Ursache für fehlende Attribute."}
+{"id": "767fd0f5767e", "tip": "Verwenden Sie typing.Optional oder die X | None Syntax für Werte, die fehlen könnten, und prüfen Sie auf None, bevor Sie diese verwenden."}
+{"id": "bb96c6665a05", "tip": "Bevorzugen Sie is None und is not None für None-Tests und == für Werte; is bei Zahlen und Strings ist unzuverlässig."}
+{"id": "d0c75eba0692", "tip": "Halten Sie Funktionen kurz und geben Sie ihnen eine Aufgabe; wenn Sie 'und' im Namen benötigen, teilen Sie sie in zwei Funktionen auf."}
+{"id": "36449f3f9845", "tip": "grep -rn \"text\" --include=\"*.py\" . durchsucht nur Python-Dateien und zeigt Zeilennummern an; -l listet nur Dateinamen auf und -c zählt Treffer pro Datei."}
+{"id": "430b913c1160", "tip": "grep -v \"text\" file entfernt übereinstimmende Zeilen, grep -i ignoriert Groß-/Kleinschreibung und grep -w findet nur ganze Wörter."}
+{"id": "863d05b50eda", "tip": "grep -E 'a|b' verwendet erweiterte reguläre Ausdrücke, sodass Alternativen und + ohne Backslashes funktionieren."}
+{"id": "376c61c8ae3b", "tip": "grep -F 'a.b' sucht nach einer festen Zeichenfolge, ohne den Punkt als Muster zu behandeln, sicherer für Text mit Sonderzeichen."}
+{"id": "d9e13e9a7283", "tip": "grep -o 'pattern' gibt nur den übereinstimmenden Teil jeder Zeile aus, praktisch zum Extrahieren von Zahlen oder Wörtern."}
+{"id": "e2dfac68e412", "tip": "grep -A2 -B2 pattern zeigt zwei Zeilen nach und vor jedem Treffer; -C2 macht beides."}
+{"id": "7ea0ec08051f", "tip": "grep -q gibt nur einen Exit-Code zurück und druckt nichts aus, ideal in if-Anweisungen: if grep -q word file; then ..."}
+{"id": "376850b5ae49", "tip": "sed -i.bak 's/old/new/g' file bearbeitet eine Datei direkt und behält ein Backup mit der Endung .bak."}
+{"id": "ac7011bdb14d", "tip": "sed -n '5,10p' file druckt nur die Zeilen fünf bis zehn, und sed -n '/start/,/end/p' druckt einen Block zwischen zwei Mustern."}
+{"id": "299cf6aeb809", "tip": "sed '/^#/d;/^$/d' entfernt Kommentarzeilen und leere Zeilen und hinterlässt die aktive Konfiguration."}
+{"id": "1c5dd8d30a37", "tip": "sed mit einem anderen Trennzeichen vermeidet das Escapen von Schrägstrichen in Pfaden: sed 's|/old/path|/new/path|'."}
+{"id": "3e6a09f3834a", "tip": "awk '{s+=$1} END {print s}' addiert eine Spalte von Zahlen, und NR gibt die Zeilennummer an."}
+{"id": "52ba37d49760", "tip": "awk 'length > 80' file druckt Zeilen, die länger als 80 Zeichen sind, und awk 'NR>1' überspringt eine Kopfzeile."}
+{"id": "cc407a625906", "tip": "awk '!seen[$0]++' entfernt doppelte Zeilen und behält die ursprüngliche Reihenfolge bei, was sort -u nicht tut."}
+{"id": "0fb6437fca6a", "tip": "cut -d, -f2 file.csv nimmt das zweite kommagetrennte Feld; cut -c1-10 nimmt die ersten zehn Zeichen."}
+{"id": "ae558308d3af", "tip": "sort -n sortiert Zahlen, -r kehrt um, -k2 sortiert nach der zweiten Spalte und -u entfernt Duplikate; verwenden Sie sort -h für Größen wie 10K und 2M."}
+{"id": "854af70ba70e", "tip": "sort | uniq -c | sort -rn zählt, wie oft jede Zeile vorkommt, und zeigt die häufigste zuerst an."}
+{"id": "48279296536d", "tip": "tr -d '\\r' entfernt Windows-Wagenrückläufe; ein Skript mit CRLF-Zeilenenden schlägt mit 'bad interpreter'-Fehlern fehl."}
+{"id": "80ba50fa6a38", "tip": "tr 'a-z' 'A-Z' ändert die Groß-/Kleinschreibung, tr -s ' ' fasst wiederholte Leerzeichen zusammen und tr -cd '0-9' behält nur Ziffern."}
+{"id": "d18cb9768c73", "tip": "wc -l zählt Zeilen, wc -w Wörter und wc -c Bytes; wc -l < file druckt die Anzahl ohne den Dateinamen."}
+{"id": "10c9f7c13dc4", "tip": "head -n 5 und tail -n 5 zeigen den Anfang und das Ende; tail -n +2 überspringt die erste Zeile und tail -f folgt einer wachsenden Datei."}
+{"id": "8d4e7282aeb5", "tip": "tee file schreibt die Ausgabe gleichzeitig auf den Bildschirm und in eine Datei; tee -a hängt an; verwenden Sie sudo tee, um eine Datei mit Root-Rechten aus einer Pipeline zu schreiben."}
+{"id": "49929d8ddb3a", "tip": "xargs führt einen Befehl für jedes Eingabeelement aus: find . -name '*.tmp' -print0 | xargs -0 ls, mit -0 um ungewöhnliche Dateinamen zu verarbeiten."}
+{"id": "0829c3934e0a", "tip": "find . -name '*.log' -mtime +7 listet Dateien auf, die älter als sieben Tage sind; -mmin -10 bedeutet Änderung in den letzten zehn Minuten."}
+{"id": "1b8dbc9ca4eb", "tip": "find . -type f -size +100M listet Dateien über 100 MB auf, der schnelle Weg, um herauszufinden, was eine Festplatte füllt."}
+{"id": "d594148d9441", "tip": "find ... -exec cmd {} + übergibt viele Dateien an einen einzigen Befehlsaufruf und ist schneller als -exec cmd {} ;."}
+{"id": "0a434ff40659", "tip": "find . -type d -empty listet leere Ordner auf; fügen Sie -delete erst hinzu, nachdem Sie die Liste überprüft haben."}
+{"id": "0c029cebe686", "tip": "find . -newer file listet Dateien auf, die nach einer anderen Datei geändert wurden, nützlich um zu sehen, was ein Build oder eine Installation berührt hat."}
+{"id": "c2ad5b90dfc7", "tip": "ls -lhS sortiert nach Größe mit menschenlesbaren Einheiten, ls -lt nach Zeit, ls -ltr älteste zuerst und ls -d */ listet nur Ordner auf."}
+{"id": "787ce627c721", "tip": "du -sh * | sort -h zeigt Ordnergrößen sortiert an; du -h --max-depth=1 begrenzt die Tiefe."}
+{"id": "bec83f74138d", "tip": "df -h zeigt den freien Speicherplatz pro Mount und df -i zeigt freie Inodes; eine Festplatte kann voll mit winzigen Dateien sein, auch wenn Speicherplatz frei ist."}
+{"id": "e99ea34c07a6", "tip": "stat file zeigt Größe, Eigentümer, Modus und Zeiten; stat -c '%a %U %s' file gibt gewählte Felder in einer Zeile aus."}
+{"id": "4281ed99e7f8", "tip": "file name verrät den echten Typ einer Datei, egal welche Endung sie hat, ein schneller Check für Downloads und unbekannte Daten."}
+{"id": "1408660cd4b1", "tip": "ln -s target linkname erstellt einen symbolischen Link und ln -sfn target linkname ersetzt einen existierenden Link; readlink -f zeigt, wohin er letztlich zeigt."}
+{"id": "a0f75f379c64", "tip": "cp -a behält Berechtigungen, Zeiten und Links beim Kopieren von Ordnern bei, und cp -u kopiert nur neuere Dateien."}
+{"id": "5e2a58098d25", "tip": "mv -n und cp -n überschreiben niemals eine existierende Datei, und mv -v zeigt an, was passiert."}
+{"id": "083ee805a8db", "tip": "mkdir -p a/b/c erstellt alle Ebenen und schlägt nicht fehl, wenn der Ordner existiert; mkdir -m 700 setzt den Modus sofort."}
+{"id": "b97cdc11a270", "tip": "touch -d '2026-01-01 10:00' file setzt eine Datei-Zeit, und touch -r other file kopiert die Zeit einer anderen Datei."}
+{"id": "5b6db7095a6f", "tip": "basename path gibt den Dateinamen und dirname den Ordner; ${var##*/} und ${var%/*} tun dasselbe ohne ein Programm zu starten."}
+{"id": "395ec5f5c996", "tip": "${var%.*} entfernt die Endung und ${var##*.} gibt nur die Endung eines Dateinamens aus."}
+{"id": "595e49a19ce8", "tip": "${var:-default} nutzt einen Standardwert, wenn die Variable leer ist, ${var:=default} weist ihn auch zu und ${var:?message} stoppt mit einem Fehler."}
+{"id": "8d3cd76fc0db", "tip": "${#var} gibt die Länge eines Strings und ${var^^} macht ihn groß, ${var,,} klein in bash."}
+{"id": "13ac3e832317", "tip": "${var/old/new} ersetzt den ersten Treffer in einer Variable und ${var//old/new} ersetzt alle Treffer, ohne sed."}
+{"id": "c3c64beb17fe", "tip": "Arrays in bash: arr=(a b c), ${arr[@]} listet alle, ${#arr[@]} zählt und arr+=(d) hängt an; immer \"${arr[@]}\" quoten."}
+{"id": "d5d27a07c1d5", "tip": "Assoziative Arrays benötigen declare -A map; dann map[key]=value und ${!map[@]} listet die Schlüssel."}
+{"id": "b2480d64a14c", "tip": "Nutze [[ ]] in bash-Tests: es behandelt leere Variablen und Muster sicher, zum Beispiel [[ $name == a* ]]."}
+{"id": "7d409b69cdf7", "tip": "Numerische Tests: nutze (( a > b )) oder -gt, -lt und -eq; die Operatoren > und < innerhalb von [ ] vergleichen Text und leiten Dateien um."}
+{"id": "17c1e58d283e", "tip": "$(( a + b )) führt Ganzzahl-Mathematik in der Shell aus und $(( x % 2 )) gibt den Rest; für Dezimalzahlen nutze awk oder bc."}
+{"id": "69657b8aa167", "tip": "bc -l führt Dezimal-Mathematik aus: echo 'scale=2; 10/3' | bc ergibt 3.33."}
+{"id": "f3b571e7e4a8", "tip": "for f in *.txt; do ...; done loopt sicher über Dateien mit Leerzeichen, wenn du \"$f\" quotest; parse niemals die Ausgabe von ls."}
+{"id": "d74f0a047ddc", "tip": "seq 1 5 und brace expansion {1..5} generieren Zahlenlisten; {a,b}.txt expandiert zu a.txt b.txt und {01..10} behält führende Nullen."}
+{"id": "91bce2b3a6eb", "tip": "case \"$x\" in a) ... ;; b|c) ... ;; *) ... ;; esac ist übersichtlicher als viele if-Statements für mehrere Werte."}
+{"id": "df833d1dc4f1", "tip": "Nutze local innerhalb von Shell-Funktionen, damit Variablen nicht nach außen dringen, und gib einen Status mit return n zurück; Ausgabe geht an stdout."}
+{"id": "9e498ca9499a", "tip": "trap 'cleanup' EXIT führt eine Funktion aus, wann immer das Skript endet, auch nach Fehlern, der richtige Ort um temporäre Dateien zu löschen."}
+{"id": "cce2e3288b0d", "tip": "mktemp erstellt eine eindeutige temporäre Datei und mktemp -d einen eindeutigen Ordner; nutze niemals feste Namen wie /tmp/out."}
+{"id": "f30eab2aec94", "tip": "Quote immer Variablen: \"$var\". Ohne Quotes trennen Leerzeichen den Wert und ein Stern kann zu Dateinamen expandieren."}
+{"id": "a6dc272bfa37", "tip": "\"$@\" übergibt alle Argumente unverändert inklusive Leerzeichen, während $* sie verbindet; nutze \"$@\", wenn du Argumente weiterleitest."}
+{"id": "318044e0c490", "tip": "$? enthält den Exit-Code des letzten Befehls und $$ die Prozessnummer; speichere $? sofort, wenn du ihn später brauchst."}
+{"id": "77687e7962d7", "tip": "Exit-Codes: 0 bedeutet Erfolg, 1 allgemeiner Fehler, 2 falsche Verwendung, 126 nicht ausführbar, 127 Befehl nicht gefunden, 130 gestoppt mit Strg+C."}
+{"id": "6d5a4efa0dc2", "tip": "command1 && command2 führt den zweiten nur bei Erfolg aus und command1 || command2 nur bei Fehler; a && b || c ist kein echtes if-else."}
+{"id": "147d17462f42", "tip": "2>&1 sendet Fehlerausgabe an denselben Ort wie normale Ausgabe; &> file oder > file 2>&1 speichert beides; 2>/dev/null versteckt Fehler."}
+{"id": "a962115cf374", "tip": "Reihenfolge ist wichtig: command > file 2>&1 funktioniert, während command 2>&1 > file Fehler nur an das Terminal sendet."}
+{"id": "de9a35af60b7", "tip": "Here-Documents schreiben mehrzeiligen Text: cat <<'EOF' > file lässt $ Zeichen wegen der Quotes um EOF unverändert."}
+{"id": "bb89f01a768c", "tip": "Prozess-Substitution diff <(cmd1) <(cmd2) vergleicht die Ausgabe zweier Befehle ohne temporäre Dateien."}
+{"id": "692948f2e44c", "tip": "paste -sd, file verbindet alle Zeilen mit einem Komma, und paste a b stellt Dateien nebeneinander."}
+{"id": "6c3a50ab95da", "tip": "comm -12 sorted1 sorted2 gibt Zeilen aus, die in beiden sortierten Dateien sind, comm -23 nur in der ersten."}
+{"id": "2ad7f18b2c7d", "tip": "join kombiniert zwei sortierte Dateien über ein gemeinsames Feld wie ein Datenbank-Join."}
+{"id": "c1f561d4ff86", "tip": "column -t richtet Text in einer Tabelle aus; falls es fehlt, gibt printf mit Breiten wie %-10s dasselbe Ergebnis."}
+{"id": "6c30579199ba", "tip": "printf ist sicherer als echo für Escapes und Formate: printf '%s\\n' \"$var\" liest niemals einen Wert falsch, der mit einem Bindestrich beginnt."}
+{"id": "ee970ff2bbea", "tip": "printf '%05d' 42 füllt Zahlen mit Nullen auf und printf '%x' 255 gibt hexadezimal aus."}
+{"id": "011a001bc36f", "tip": "date +%Y-%m-%d_%H-%M-%S erstellt einen dateinamenfreundlichen Zeitstempel; date -d '1 day ago' und date -d @1700000000 konvertieren Zeiten."}
