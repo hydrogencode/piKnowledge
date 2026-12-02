@@ -2608,3 +2608,42 @@
 {"id": "4608b4ddfb06", "cmd": "touch o && stat -c %U o | grep -cE '.+'", "expect": "1"}
 {"id": "ec32bef6a587", "cmd": "truncate -s 10M sp && du -k sp | cut -f1 | awk '{print ($1 < 1000) ? \"sparse\" : \"full\"}'", "expect": "sparse"}
 {"id": "aee2971279d8", "cmd": "echo x > f && gzip -k f && ls | sort | tr '\\n' ' '", "expect": "f f.gz"}
+{"id": "1ced6e3f7860", "cmd": "ffmpeg -v error -f lavfi -i testsrc=size=320x180:rate=5 -t 1 a.mp4 && ffmpeg -v error -i a.mp4 -vf 'crop=ih*9/16:ih,scale=72:128' b.mp4 && ffprobe -v error -select_streams v -show_entries stream=width,height -of csv=p=0 b.mp4", "expect": "72,128"}
+{"id": "93cb87892cf4", "cmd": "ffmpeg -v error -f lavfi -i testsrc=size=64x64:rate=5 -t 3 v.mp4 && ffmpeg -v error -f lavfi -i sine=d=1 m.wav && ffmpeg -v error -i v.mp4 -stream_loop -1 -i m.wav -map 0:v -map 1:a -shortest -c:v copy o.mp4 && ffprobe -v error -show_entries format=duration -of csv=p=0 o.mp4 | cut -c1", "expect": "3"}
+{"id": "5625c10f621d", "cmd": "ffmpeg -v error -f lavfi -i testsrc=size=64x64:rate=5 -t 2 a.mp4 && ffprobe -v error -show_entries format=duration -of csv=p=0 a.mp4 | cut -c1", "expect": "2"}
+{"id": "41ae1ace5e44", "cmd": "ffmpeg -v error -f lavfi -i anullsrc=r=8000:cl=mono -t 1 s.wav && ffmpeg -i s.wav -af volumedetect -f null - 2>&1 | grep -o 'mean_volume: -[0-9]*' | head -1", "expect": "mean_volume: -9"}
+{"id": "d709cdf2033a", "cmd": "for n in a b; do ffmpeg -v error -f lavfi -i testsrc=size=64x64:rate=5 -t 1 $n.mp4; done && printf \"file 'a.mp4'\\nfile 'b.mp4'\\n\" > l.txt && ffmpeg -v error -f concat -safe 0 -i l.txt -c copy o.mp4 && ffprobe -v error -show_entries format=duration -of csv=p=0 o.mp4 | cut -c1", "expect": "2"}
+{"id": "efeb8aa225eb", "cmd": "ffmpeg -v error -f lavfi -i testsrc=size=64x64:rate=5 -t 1 -c:v libx264 -pix_fmt yuv420p -movflags +faststart a.mp4 && ffprobe -v error -select_streams v -show_entries stream=pix_fmt -of csv=p=0 a.mp4", "expect": "yuv420p"}
+{"id": "a0edbba13c46", "cmd": "ffmpeg -v error -f lavfi -i testsrc=size=64x64:rate=5 -t 6 a.mp4 && ffmpeg -v error -ss 1 -i a.mp4 -t 2 -c:v libx264 b.mp4 && ffprobe -v error -show_entries format=duration -of csv=p=0 b.mp4 | cut -c1", "expect": "2"}
+{"id": "daed1e99a8f9", "cmd": "ffmpeg -v error -f lavfi -i sine=d=4 -af 'afade=t=in:d=1,afade=t=out:st=3:d=1' o.wav && test -s o.wav && echo ok", "expect": "ok"}
+{"id": "e5e9fd345b87", "cmd": "ffmpeg -v error -f lavfi -i sine=f=300:d=2 a.wav && ffmpeg -v error -f lavfi -i sine=f=500:d=3 b.wav && ffmpeg -v error -i a.wav -i b.wav -filter_complex '[1:a]volume=0.2[m];[0:a][m]amix=inputs=2:duration=first' o.wav && ffprobe -v error -show_entries format=duration -of csv=p=0 o.wav | cut -c1", "expect": "2"}
+{"id": "36dedf049e11", "cmd": "ffmpeg -v error -f lavfi -i color=c=blue:s=64x64 -frames:v 1 p.png && ffmpeg -v error -f lavfi -i sine=d=2 a.wav && ffmpeg -v error -loop 1 -i p.png -i a.wav -c:v libx264 -tune stillimage -pix_fmt yuv420p -shortest o.mp4 && ffprobe -v error -show_entries format=duration -of csv=p=0 o.mp4 | cut -c1", "expect": "2"}
+{"id": "c5cd50e1a0bc", "cmd": "ffmpeg -v error -f lavfi -i testsrc=size=64x64:rate=5 -t 5 a.mp4 && ffmpeg -v error -ss 2 -i a.mp4 -frames:v 1 f.png && test -s f.png && echo ok", "expect": "ok"}
+{"id": "a3258f2dd8c3", "cmd": "ffmpeg -v error -f lavfi -i testsrc=size=64x64:rate=5 -t 4 -an a.mp4 && ffmpeg -v error -i a.mp4 -filter:v 'setpts=0.5*PTS' b.mp4 && ffprobe -v error -show_entries format=duration -of csv=p=0 b.mp4 | cut -c1", "expect": "2"}
+{"id": "9d7047274afa", "cmd": "ffmpeg -v error -f lavfi -i testsrc=size=64x64:rate=5 -t 1 a.mp4 && ffmpeg -v error -i a.mp4 -vf 'fps=5,scale=32:-1:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse' o.gif && head -c 3 o.gif", "expect": "GIF"}
+{"id": "17909292ef34", "cmd": "ffmpeg -v error -f lavfi -i sine=d=2 a.wav && ffmpeg -v error -i a.wav -af loudnorm=I=-16:TP=-1.5:LRA=11 -ar 44100 o.wav && test -s o.wav && echo ok", "expect": "ok"}
+{"id": "20e00106d4bc", "cmd": "ffmpeg -v error -f lavfi -i testsrc=size=64x64:rate=5 -t 2 a.mp4 && ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 a.mp4", "expect": "10"}
+{"id": "f8b0f19cc443", "cmd": "uname -m | grep -E -c 'aarch64|armv7l|x86_64'", "expect": "1"}
+{"id": "b83b44fcbe21", "cmd": "df -h / | tail -1 | awk '{print ($5 != \"\") ? \"ok\" : \"no\"}'", "expect": "ok"}
+{"id": "ab62b2918325", "cmd": "printf '<html><body>error</body></html>' > x.zip && file x.zip | grep -o -i html | head -1", "expect": "HTML"}
+{"id": "7105d41e0644", "cmd": "printf abc > f && sha256sum f | cut -c1-8", "expect": "ba7816bf"}
+{"id": "f3ff6bbbff05", "cmd": "dpkg -S \"$(command -v ls)\" | grep -c coreutils", "expect": "1"}
+{"id": "201637111a5b", "cmd": "printf '{\"a\":' > f.json && python3 -c \"import json\ntry:\n json.load(open('f.json'))\nexcept json.JSONDecodeError:\n print('bad json')\"", "expect": "bad json"}
+{"id": "f0e5fc4d73eb", "cmd": "python3 -c \"import os\nopen('a.tmp','w').write('x')\nos.replace('a.tmp','a')\nprint(open('a').read())\"", "expect": "x"}
+{"id": "345066e753fb", "cmd": "python3 -c \"from pathlib import Path; print((Path.home()/'Desktop').name)\"", "expect": "Desktop"}
+{"id": "490a2509b674", "cmd": "python3 -c \"from PIL import Image\nImage.new('RGB',(30,20)).save('a.png')\nprint(Image.open('a.png').size)\"", "expect": "(30, 20)"}
+{"id": "1389f05aecbf", "cmd": "python3 -u -c \"print('hi')\"", "expect": "hi"}
+{"id": "065bcbbb200f", "cmd": "sleep 30 & pgrep -f '[s]leep 30' >/dev/null && echo found; kill %1", "expect": "found"}
+{"id": "594c87de557a", "cmd": "(sleep 1; echo x > f) & for i in $(seq 5); do [ -s f ] && break; sleep 1; done; cat f", "expect": "x"}
+{"id": "643dbc2787f0", "cmd": "timeout 1 sleep 3; echo $?", "expect": "124"}
+{"id": "20a802746836", "cmd": "seq 100 > l && tail -n 1 l", "expect": "100"}
+{"id": "0f93206c1a24", "cmd": "bash -c 'set -euo pipefail; false; echo no' ; echo $?", "expect": "1"}
+{"id": "82958ef76912", "cmd": "touch 'a b' && f='a b' && ls \"$f\"", "expect": "a b"}
+{"id": "5221e54da28a", "cmd": "head -c 2000000 /dev/zero > big && head -c 10 /dev/zero > small && du -a . | sort -rn | sed -n 2p | grep -o big", "expect": "big"}
+{"id": "7cf0c3f939cb", "cmd": "command -v nosuchprog_x || echo missing", "expect": "missing"}
+{"id": "1edd273ab7ec", "cmd": "echo x > a; echo x > b; diff -u a b && echo same", "expect": "same"}
+{"id": "c39596ef6d20", "cmd": "git init -q r && cd r && echo a > f && git add f && git diff --staged --name-only", "expect": "f"}
+{"id": "4706f47289a0", "cmd": "git init -q r && cd r && echo a > f && git add f && git commit -qm i && echo b > f && git restore f && cat f", "expect": "a"}
+{"id": "804a31634fc4", "cmd": "echo x > a && tar czf a.tgz a && file a.tgz | grep -o -i gzip | head -1", "expect": "gzip"}
+{"id": "170648b151bb", "cmd": "echo old > f && cp f f.bak && echo new > f && cat f.bak", "expect": "old"}
+{"id": "ee7934494251", "cmd": "python3 -c \"from flask import Flask\napp=Flask('a')\n@app.route('/')\ndef i(): return 'ok'\nprint(app.test_client().get('/').status_code)\"", "expect": "200"}
