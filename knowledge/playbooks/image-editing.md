@@ -1,5 +1,5 @@
 title: Images: create, edit, convert
-keywords: image, resim, görsel, fotoğraf, photo, picture, png, jpg, logo, thumbnail, kapak, crop, resize, boyutlandır, wallpaper, poster
+keywords: image, resim, görsel, fotoğraf, photo, picture, png, jpg, logo, thumbnail, kapak, crop, resize, boyutlandır, wallpaper, poster, resmi, resim çiz, çiz, draw, drawing, illustration, çizim
 1. Pillow (python3-pil) for drawing, cropping and text; ImageMagick (convert or magick) for quick command line edits.
 2. Check the size first (identify FILE or Image.open().size) so crops and positions stay inside the picture.
 3. Resize keeping the aspect ratio; for thumbnails 1280x720 is the common YouTube size.
