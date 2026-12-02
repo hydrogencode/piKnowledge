@@ -1596,6 +1596,124 @@
 {"id": "3262e32aa6e1", "tip": "使用 ''.join(parts) 来构建长字符串；在循环中使用 += 添加字符串对于大量计数来说很慢。"}
 {"id": "c445cc695397", "tip": "str.startswith 接受元组：name.endswith(('.jpg', '.png')) 可同时检查多个后缀。"}
 {"id": "e01fce9ff748", "tip": "仅在显示时使用 round(x, 2)；浮点数是不精确的，因此请使用 math.isclose 进行比较，并使用 decimal.Decimal 处理金额。"}
+{"id": "a11f7c3d4a90", "tip": "divmod(a, b) 同时返回商和余数，例如从总秒数中计算分钟和秒。"}
+{"id": "3b5001cee144", "tip": "min(items, key=...) 和 max(items, key=...) 返回具有最小或最大键的整个项；对于空列表请添加 default=None。"}
+{"id": "1d626d343f2a", "tip": "切片：items[::-1] 反转列表，items[-3:] 获取最后三项，items[::2] 获取每隔一项的项。"}
+{"id": "3a9cd544515e", "tip": "sys.getsizeof 仅显示对象的浅层大小；若要获取真实内存大小，请使用 tracemalloc 或 top 中的 memory 列。"}
+{"id": "0fff496379ac", "tip": "urllib.parse.urlparse 拆分 URL 且 parse_qs 读取查询参数；urlencode 用正确的转义构建 URL。"}
+{"id": "8c5c688a73ad", "tip": "urllib.parse.quote 转义路径中的文本，unquote 将其还原。"}
+{"id": "b7058fd722a0", "tip": "使用 requests 库时务必传入 timeout=10；否则调用可能会永久挂起。使用 raise_for_status() 将 HTTP 错误转换为异常。"}
+{"id": "2e37b17d04ae", "tip": "requests.Session 重复使用连接和共享标头，对于向同一服务器发送的大量请求要快得多。"}
+{"id": "33d854e225e7", "tip": "通过循环和递增的休眠时间重试网络调用，并且只重试能通过的错误（例如超时和 503），绝不要重试 400 或 401。"}
+{"id": "c56b4e110c38", "tip": "下载大文件时检查 Content-Length 或使用 iter_content 进行流式传输；不要将它们全部保存在内存中。"}
+{"id": "8b151bb2a691", "tip": "http.server 仅用于测试；对于实际生产，请选择 aiohttp、带有生产级服务器的 Flask 或其他合适的服务器。"}
+{"id": "fa2d5fa4e743", "tip": "platform.machine() 在 Raspberry Pi 上返回 aarch64 或 armv7l，platform.system() 返回操作系统名称。"}
+{"id": "55d708985e77", "tip": "os.cpu_count() 提供核心数，os.getloadavg() 提供 Linux 上最近一分钟、五分钟和十五分钟的负载。"}
+{"id": "c01404597fc8", "tip": "os.stat(path).st_mtime 提供修改时间；将其与 time.time() 进行比较以查找旧文件。"}
+{"id": "754037c3b565", "tip": "使用标准库中的 zipfile 和 tarfile；仅提取受信任的归档文件或检查成员名称，因为名称中的 ../ 可以写入目标文件夹外部。"}
+{"id": "ab55b0624776", "tip": "gzip.open(path, 'rt') 像普通文件一样读取压缩文本文件，gzip.compress(bytes) 在内存中运行。"}
+{"id": "f7c5f27b56a5", "tip": "zlib.compress 和 zlib.decompress 在内存中缩减数据大小；level 1 速度快，level 9 体积小。"}
+{"id": "dc125b56a9b2", "tip": "在子类中使用 super().__init__() 以便初始化基类；忘记这一点是导致属性缺失的常见原因。"}
+{"id": "767fd0f5767e", "tip": "对于可能缺失的值，使用 typing.Optional 或 X | None 语法，并在使用它们之前检查 None。"}
+{"id": "bb96c6665a05", "tip": "针对 None 测试首选 is None 和 is not None，针对值使用 ==；在数字和字符串上使用 is 是不可靠的。"}
+{"id": "d0c75eba0692", "tip": "保持函数简短并赋予其单一职责；如果在名称中需要 and，请将其拆分为两个函数。"}
+{"id": "36449f3f9845", "tip": "grep -rn \"text\" --include=\"*.py\" . 仅搜索 Python 文件并显示行号；-l 仅列出文件名，-c 计算每个文件的匹配项。"}
+{"id": "430b913c1160", "tip": "grep -v \"text\" file 移除匹配的行，grep -i 忽略大小写，grep -w 仅匹配完整的单词。"}
+{"id": "863d05b50eda", "tip": "grep -E 'a|b' 使用扩展正则表达式，因此无需反斜杠即可使用多选和 +。"}
+{"id": "376c61c8ae3b", "tip": "grep -F 'a.b' 搜索固定字符串而不将点视为模式，对于包含特殊字符的文本更安全。"}
+{"id": "d9e13e9a7283", "tip": "grep -o 'pattern' 仅打印每行中匹配的部分，便于提取数字或单词。"}
+{"id": "e2dfac68e412", "tip": "grep -A2 -B2 pattern 显示每个匹配项之后和之前的两行；-C2 两者都显示。"}
+{"id": "7ea0ec08051f", "tip": "grep -q 仅返回退出代码且不打印任何内容，非常适合用于 if 语句中：if grep -q word file; then ..."}
+{"id": "376850b5ae49", "tip": "sed -i.bak 's/old/new/g' file 原地编辑文件并保留带有 .bak 后缀的备份。"}
+{"id": "ac7011bdb14d", "tip": "sed -n '5,10p' file 仅打印第五到第十行，sed -n '/start/,/end/p' 打印两个模式之间的块。"}
+{"id": "299cf6aeb809", "tip": "sed '/^#/d;/^$/d' 移除注释行和空行，仅保留有效配置。"}
+{"id": "1c5dd8d30a37", "tip": "使用不同的定界符的 sed 可避免转义路径中的斜杠：sed 's|/old/path|/new/path|'。"}
+{"id": "3e6a09f3834a", "tip": "awk '{s+=$1} END {print s}' 将一列数字相加，NR 提供行号。"}
+{"id": "52ba37d49760", "tip": "awk 'length > 80' file 打印长度超过 80 个字符的行，awk 'NR>1' 跳过标题行。"}
+{"id": "cc407a625906", "tip": "awk '!seen[$0]++' 移除重复行并保持原始顺序，这是 sort -u 做不到的。"}
+{"id": "0fb6437fca6a", "tip": "cut -d, -f2 file.csv 获取第二个逗号分隔的字段；cut -c1-10 获取前十个字符。"}
+{"id": "ae558308d3af", "tip": "sort -n 对数字排序，-r 反转，-k2 按第二列排序，-u 移除重复项；对于 10K 和 2M 等大小请使用 sort -h。"}
+{"id": "854af70ba70e", "tip": "sort | uniq -c | sort -rn 计算每行出现的频率并首先显示最频繁的行。"}
+{"id": "48279296536d", "tip": "tr -d '\\r' 移除 Windows 回车符；带有 CRLF 行尾的脚本会因 bad interpreter 错误而失败。"}
+{"id": "80ba50fa6a38", "tip": "tr 'a-z' 'A-Z' 用于更改大小写，tr -s ' ' 用于压缩连续的空格，而 tr -cd '0-9' 仅保留数字。"}
+{"id": "d18cb9768c73", "tip": "wc -l 计算行数，wc -w 计算单词数，wc -c 计算字节数；wc -l < file 输出行数但不显示文件名。"}
+{"id": "10c9f7c13dc4", "tip": "head -n 5 和 tail -n 5 分别显示开头和结尾；tail -n +2 跳过第一行，tail -f 用于跟踪不断增长的文件。"}
+{"id": "8d4e7282aeb5", "tip": "tee file 同时将输出写入屏幕和文件；tee -a 用于追加；使用 sudo tee 可以通过管道将内容写入属于 root 的文件。"}
+{"id": "49929d8ddb3a", "tip": "xargs 为每个输入项运行一条命令：find . -name '*.tmp' -print0 | xargs -0 ls，其中 -0 用于处理特殊的文件名。"}
+{"id": "0829c3934e0a", "tip": "find . -name '*.log' -mtime +7 列出七天前的文件；-mmin -10 表示在最近十分钟内修改过。"}
+{"id": "1b8dbc9ca4eb", "tip": "find . -type f -size +100M 列出大于 100 MB 的文件，这是找出磁盘被什么占满的快捷方法。"}
+{"id": "d594148d9441", "tip": "find ... -exec cmd {} + 将多个文件传递给单次命令调用，比 -exec cmd {} ; 更快。"}
+{"id": "0a434ff40659", "tip": "find . -type d -empty 列出空文件夹；只有在检查过列表后才能添加 -delete。"}
+{"id": "0c029cebe686", "tip": "find . -newer file 列出在另一个文件之后修改过的文件，这对于查看构建或安装修改了哪些内容很有用。"}
+{"id": "c2ad5b90dfc7", "tip": "ls -lhS 按人类可读的单位大小排序，ls -lt 按时间排序，ls -ltr 按最旧的排在前面，ls -d */ 仅列出文件夹。"}
+{"id": "787ce627c721", "tip": "du -sh * | sort -h 按顺序显示文件夹大小；du -h --max-depth=1 限制目录深度。"}
+{"id": "bec83f74138d", "tip": "df -h 显示每个挂载点的可用空间，df -i 显示可用 inode；即使磁盘有可用空间，也可能因为充满小文件而满了。"}
+{"id": "e99ea34c07a6", "tip": "stat file 显示大小、所有者、权限和时间；stat -c '%a %U %s' file 在单行中打印所选字段。"}
+{"id": "4281ed99e7f8", "tip": "file name 可以辨别文件的真实类型，无论其后缀是什么，这是检查下载内容和未知数据的快速方法。"}
+{"id": "1408660cd4b1", "tip": "ln -s target linkname 创建符号链接，ln -sfn target linkname 替换现有链接；readlink -f 显示它最终指向何处。"}
+{"id": "a0f75f379c64", "tip": "cp -a 在复制文件夹时保留权限、时间和链接，cp -u 仅复制更新的文件。"}
+{"id": "5e2a58098d25", "tip": "mv -n 和 cp -n 决不覆盖现有文件，mv -v 用于显示执行过程。"}
+{"id": "083ee805a8db", "tip": "mkdir -p a/b/c 创建所有层级且文件夹存在时不会报错；mkdir -m 700 一次性设置权限模式。"}
+{"id": "b97cdc11a270", "tip": "touch -d '2026-01-01 10:00' file 设置文件时间，touch -r other file 复制另一个文件的修改时间。"}
+{"id": "5b6db7095a6f", "tip": "basename path 获取文件名，dirname 获取文件夹；${var##*/} 和 ${var%/*} 无需启动外部程序即可实现相同效果。"}
+{"id": "395ec5f5c996", "tip": "${var%.*} 用于去除扩展名，${var##*.} 仅获取文件名的扩展名。"}
+{"id": "595e49a19ce8", "tip": "${var:-default} 在变量为空时使用默认值，${var:=default} 还会进行赋值，${var:?message} 会报错并终止。"}
+{"id": "8d3cd76fc0db", "tip": "在 bash 中，${#var} 获取字符串长度，${#var^^} 转为大写，${var,,} 转为小写。"}
+{"id": "13ac3e832317", "tip": "${var/old/new} 替换变量中的第一个匹配项，${var//old/new} 替换所有匹配项，无需使用 sed。"}
+{"id": "c3c64beb17fe", "tip": "bash 中的数组：arr=(a b c)，${arr[@]} 列出所有元素，${#arr[@]} 计算数量，arr+=(d) 追加元素；务必给 \"${arr[@]}\" 加引号。"}
+{"id": "d5d27a07c1d5", "tip": "关联数组需要使用 declare -A map；然后用 map[key]=value 赋值，${!map[@]} 列出所有键。"}
+{"id": "b2480d64a14c", "tip": "在 bash 测试中使用 [[ ]]：它能安全地处理空变量和模式，例如 [[ $name == a* ]]。"}
+{"id": "7d409b69cdf7", "tip": "数值测试：使用 (( a > b )) 或 -gt、-lt 和 -eq；[ ] 内部的运算符 > 和 < 用于比较文本和重定向文件。"}
+{"id": "17c1e58d283e", "tip": "$(( a + b )) 在 shell 中执行整数数学运算，$(( x % 2 )) 计算余数；若需小数运算，请使用 awk 或 bc。"}
+{"id": "69657b8aa167", "tip": "bc -l 用于执行小数数学运算：echo 'scale=2; 10/3' | bc 输出 3.33。"}
+{"id": "f3b571e7e4a8", "tip": "当给 \"$f\" 加了引号时，for f in *.txt; do ...; done 可以安全地遍历带空格的文件；切勿解析 ls 的输出。"}
+{"id": "d74f0a047ddc", "tip": "seq 1 5 和大括号扩展 {1..5} 用于生成数字列表；{a,b}.txt 会扩展为 a.txt b.txt，{01..10} 会保留前导零。"}
+{"id": "91bce2b3a6eb", "tip": "case \"$x\" in a) ... ;; b|c) ... ;; *) ... ;; esac 比针对多个值的多个 if 语句更清晰。"}
+{"id": "df833d1dc4f1", "tip": "在 shell 函数内部使用 local 以防止变量泄漏，并通过 return n 返回状态；输出应发送至 stdout。"}
+{"id": "9e498ca9499a", "tip": "trap 'cleanup' EXIT 会在脚本结束时（包括发生错误后）运行一个函数，这是删除临时文件的正确位置。"}
+{"id": "f30eab2aec94", "tip": "务必给变量加引号：\"$var\"。如果不加引号，空格会分割变量值，星号也可能会扩展为文件名。"}
+{"id": "a6dc272bfa37", "tip": "\"$@\" 可以原封不动地传递所有参数（包括空格），而 $* 会将它们连接在一起；转发参数时请使用 \"$@\"。"}
+{"id": "318044e0c490", "tip": "$? 保存上一条命令的退出码，$$ 保存进程号；如果稍后需要用到 $?，请立即将其保存下来。"}
+{"id": "77687e7962d7", "tip": "Exit codes: 0 means success, 1 general error, 2 wrong usage, 126 not executable, 127 command not found, 130 stopped with Ctrl+C."}
+{"id": "6d5a4efa0dc2", "tip": "command1 && command2 runs the second only on success and command1 || command2 only on failure; a && b || c is not a real if-else."}
+{"id": "147d17462f42", "tip": "2>&1 sends error output to the same place as normal output; &> file or > file 2>&1 saves both; 2>/dev/null hides errors."}
+{"id": "a962115cf374", "tip": "Order matters: command > file 2>&1 works, while command 2>&1 > file sends errors to the terminal only."}
+{"id": "de9a35af60b7", "tip": "Here documents write multi line text: cat <<'EOF' > file keeps $ signs unchanged because of the quotes around EOF."}
+{"id": "bb89f01a768c", "tip": "Process substitution diff <(cmd1) <(cmd2) compares the output of two commands without temporary files."}
+{"id": "692948f2e44c", "tip": "paste -sd, file joins all lines with a comma, and paste a b puts files side by side."}
+{"id": "6c3a50ab95da", "tip": "comm -12 sorted1 sorted2 prints lines that are in both sorted files, comm -23 only in the first."}
+{"id": "2ad7f18b2c7d", "tip": "join combines two sorted files on a common field like a database join."}
+{"id": "c1f561d4ff86", "tip": "column -t aligns text into a table; if it is missing, printf with widths such as %-10s gives the same."}
+{"id": "6c30579199ba", "tip": "printf is safer than echo for escapes and formats: printf '%s\\n' \"$var\" never misreads a value that starts with a dash."}
+{"id": "ee970ff2bbea", "tip": "printf '%05d' 42 pads numbers with zeros and printf '%x' 255 prints hexadecimal."}
+{"id": "011a001bc36f", "tip": "date +%Y-%m-%d_%H-%M-%S makes a file name friendly time stamp; date -d '1 day ago' and date -d @1700000000 convert times."}
+{"id": "a9908d10395c", "tip": "date +%s gives seconds since 1970; subtracting two values measures how long something took."}
+{"id": "d9dc83185606", "tip": "sleep 0.5 accepts decimals on Linux, and timeout 10 command stops a command after ten seconds with exit code 124."}
+{"id": "aaa6ad467e7b", "tip": "timeout -s KILL 5 command sends a hard kill if the program ignores the normal stop signal."}
+{"id": "c525238dc64c", "tip": "watch -n 2 command repeats a command every two seconds and shows the output in place; watch -d highlights changes."}
+{"id": "e335eb30c854", "tip": "nohup command & keeps a program running after the terminal closes, but systemd services or tmux are better for anything important."}
+{"id": "56f3a1a2bc1b", "tip": "jobs, fg, bg and Ctrl+Z let you pause a program and continue it in the background; disown removes a job from the shell."}
+{"id": "e01f44e10f49", "tip": "ps aux | grep name also lists the grep itself; use pgrep -af name or the trick grep [n]ame to avoid it."}
+{"id": "57e84de62fdc", "tip": "pgrep -f pattern lists process numbers and pkill -f pattern ends them; check with pgrep -af first."}
+{"id": "2a9d51d399b0", "tip": "lsof -p PID lists the files a program has open and lsof +D folder shows who uses a folder; useful when a disk will not unmount."}
+{"id": "bce73b99feb6", "tip": "strace -f -e trace=file program shows which files a program tries to open, a quick way to find a missing config or a permission problem."}
+{"id": "8bd13dec3676", "tip": "ulimit -n shows the open file limit of the shell; servers with many connections need a higher value, set LimitNOFILE in a service file."}
+{"id": "5abbbbcdbbfe", "tip": "nice -n 10 command starts a program with lower priority and renice changes a running one; ionice -c3 limits disk priority."}
+{"id": "8970bb0e21ba", "tip": "export VAR=value makes a variable visible to child programs; VAR=value command sets it for one command only."}
+{"id": "b219ebfd30a8", "tip": "env shows all variables, env -i starts a program with an empty environment and printenv NAME prints one value."}
+{"id": "0a8ddb5cdc11", "tip": "alias ll='ls -lah' in ~/.bashrc creates shortcuts; aliases do not work in scripts, use functions there."}
+{"id": "3cb71bfab3c8", "tip": "Ctrl+R searches the command history, !! repeats the last command, sudo !! repeats it with sudo and Ctrl+L clears the screen."}
+{"id": "7816392d77ab", "tip": "history -c clears the history of the session; commands that start with a space are not saved when HISTCONTROL=ignorespace is set."}
+{"id": "2c4dca63825a", "tip": "cd - goes back to the previous folder, pushd and popd keep a stack of folders, and cd without arguments goes home."}
+{"id": "24c29243b31e", "tip": "~/.bashrc runs for interactive shells and ~/.profile or ~/.bash_profile for login shells; put environment variables in ~/.profile."}
+{"id": "8667e36bc4b3", "tip": "source file or . file runs a script in the current shell, so its variables and functions remain after it ends."}
+{"id": "35972ffdb7c6", "tip": "bash -x script prints every command as it runs, and set -x and set +x switch the trace on and off for part of a script."}
+{"id": "bc53a63fee71", "tip": "Use shellcheck on every script; it finds quoting mistakes and unsafe patterns, and most editors can run it for you."}
+{"id": "268af10f1f3a", "tip": "Shebang lines: #!/usr/bin/env bash finds bash in the path, #!/bin/bash is fixed; make the file executable with chmod +x."}
+{"id": "e3de7c924031", "tip": "chmod 600 for private files, 644 for normal files, 755 for programs and folders; chmod -R changes whole trees, so use it with care."}
+{"id": "93e0bb6f1f20", "tip": "umask 077 makes new files private to the owner; check the current value by typing umask."}
+{"id": "8dd9a5ab8dc7", "tip": "id shows your user and groups, groups name shows another user's groups and usermod -aG group user adds a user to a group; log in again to apply."}
+{"id": "71c36a894304", "tip": "sudo -u user command runs a command as another user and sudo -i opens a root shell; visudo checks the syntax of the sudoers file before saving."}
 {"id": "231bbd1ece62", "tip": "cron 任务的环境变量极少：请使用完整路径，使用 >> /path/log 2>&1 重定向输出，并先用 env -i 测试命令。"}
 {"id": "7b467f0d38bd", "tip": "flock -n /tmp/job.lock command 可防止 cron 任务在上一次运行尚未结束时再次启动。"}
 {"id": "723ccdb5c99c", "tip": "rsync -a --delete source/ dest/ 使 dest 成为 source 的精确副本；源路径末尾的斜杠很重要，rsync -n 可先预览更改内容。"}
@@ -1674,6 +1792,9 @@
 {"id": "e4cabe6c579c", "tip": "麦克风和摄像头 API 需要安全上下文和用户权限；权限按源存储，因此地址更改后会再次询问。"}
 {"id": "253c885f1748", "tip": "iframe 内的页面需要 iframe 标签上有 allow=\"microphone; camera\" 才能使用这些设备，且父页面也必须被允许。"}
 {"id": "81896941a223", "tip": "Content-Security-Policy 限制了脚本、框架和连接的来源；阅读控制台消息以查看是哪个指令拦截了请求。"}
+{"id": "6b7e1327a55b", "tip": "xdotool type --delay 50 'text' 会在按键之间加上短暂的延迟来键入文本，这有助于解决丢弃快速输入的程序。"}
+{"id": "6e3f5d110bcc", "tip": "xdotool key ctrl+c 发送组合键，xdotool key Return 按下回车键；名称遵循 X 键符号。"}
+{"id": "eecb57fbfd25", "tip": "xdotool mousemove 100 200 click 1 移动指针并左键点击；xdotool getmouselocation 打印当前位置。"}
 {"id": "4e81b0e1651c", "tip": "xdotool search --name 'title' 可查找窗口编号，xdotool windowactivate ID 可在输入前将窗口置于前台。"}
 {"id": "b10807d3320f", "tip": "xdotool getactivewindow getwindowname 可打印当前焦点窗口的标题，是在向正确程序发送按键前的良好检查手段。"}
 {"id": "8c4a69b590bb", "tip": "xclip -selection clipboard 可从标准输入设置剪贴板，xclip -o 可读取它，这是粘贴任何语言文本的稳健方法。"}
@@ -1709,3 +1830,151 @@
 {"id": "adeae8478c1c", "tip": "git status --porcelain 可打印稳定的机器可读格式；输出为空意味着工作树是干净的。"}
 {"id": "d95a073a287b", "tip": "git add -p 可逐块暂存文件，使一次提交仅包含相关更改；y 暂存，n 跳过，s 分割块。"}
 {"id": "f58632e6a950", "tip": "git add -A 可暂存整个仓库中新增、修改和删除的文件；旧版本中的 git add . 不会暂存文件夹外的删除操作。"}
+{"id": "8f68e767dcf6", "tip": "git commit -m \"message\" -m \"second paragraph\" 为提交提供主题和正文；主题应控制在 50 个字符左右。"}
+{"id": "b5ce60ba86b7", "tip": "git commit --amend --no-edit 将暂存区的更改添加到上一次提交中且不改变其提交信息；切勿修改别人已经 pull 过的提交。"}
+{"id": "23efb1596e66", "tip": "git commit --amend -m \"new message\" 修正上一次提交的提交信息。"}
+{"id": "a3b5ead5c8f0", "tip": "git commit --allow-empty -m \"text\" 在没有更改的情况下进行提交，这是触发构建的一种简单方法。"}
+{"id": "dc2d2efe674d", "tip": "git log --oneline --graph --all 在终端中以小型树状图显示所有分支的历史记录。"}
+{"id": "c763774f4620", "tip": "git log -n 5 --format='%h %an %ar %s' 以自定义的单行格式打印最近五次提交。"}
+{"id": "b6f62afa1f1a", "tip": "git log -S\"text\" 查找添加或删除了某段文本的提交；git log -G\"regex\" 通过正则表达式匹配更改。"}
+{"id": "06f841b04787", "tip": "git log --since=\"2 weeks ago\" --until=\"yesterday\" 按日期限制历史记录，--author=\"name\" 按作者限制。"}
+{"id": "4c9f76a80bf4", "tip": "git shortlog -sn 统计每个作者的提交次数并进行排序，快速了解谁做了多少工作。"}
+{"id": "3cb5465158a9", "tip": "git diff --name-only 仅列出更改的文件名，--name-status 则为新增、修改或删除的文件添加一个字母标识。"}
+{"id": "53f4daddd853", "tip": "git diff --word-diff 按单词显示行内的更改，非常适合散文和长配置行。"}
+{"id": "c7cd2d8cf31c", "tip": "git diff --check 在提交之前查找诸如行尾空格之类的空白错误。"}
+{"id": "0b1e5cb1b5c4", "tip": "git show --stat HEAD 总结了最后一次提交更改了哪些文件以及行数。"}
+{"id": "749e647405e7", "tip": "git blame -L 10,20 file 显示最后是谁修改了第十到第二十行的代码；添加 -w 以忽略空白字符更改。"}
+{"id": "b06df4c29fe6", "tip": "git restore file 丢弃文件的未暂存更改，git restore --staged file 将其从暂存区移除，两者都不会移动分支。"}
+{"id": "ae2ac7ee5ab1", "tip": "git restore --source=HEAD~1 file 将较旧提交中的文件版本恢复到工作目录中。"}
+{"id": "920d88c50598", "tip": "git switch -c name 创建并切换到新分支，git switch - 返回上一个分支。"}
+{"id": "a107ccbe2045", "tip": "git branch --show-current 仅打印当前分支的名称，适合用于提示符和脚本。"}
+{"id": "71cd24e35e78", "tip": "git branch -m old new 重命名分支；git branch -d name 删除已合并的分支，-D 强制删除未合并的分支。"}
+{"id": "9f0aab23672c", "tip": "git branch --merged 列出其工作已经包含在当前分支中的分支，这些是可以安全删除的候选分支。"}
+{"id": "93cd528d8a95", "tip": "git merge --no-ff branch 始终创建一个合并提交，这使得历史记录中能保留曾存在过一个分支的事实。"}
+{"id": "5b8ddfbf4dd7", "tip": "git merge --ff-only branch 拒绝创建合并提交，当无法进行快进（fast-forward）时会失败；这是更新分支的安全方式。"}
+{"id": "b0b3781cc3fe", "tip": "如果不想现在解决冲突，git merge --abort 可以返回到以冲突告终的合并之前的状态。"}
+{"id": "7961a3c10a9c", "tip": "冲突标记是 <<<<<<<、======= 和 >>>>>>> 行；在选择最终文本后删除它们，然后执行 git add 该文件并进行提交。"}
+{"id": "aeaf993f7a49", "tip": "git checkout --ours file 或 git checkout --theirs file 为整个文件选择冲突的一侧；在 rebase 中，这两侧的含义会互换。"}
+{"id": "7eb871680c27", "tip": "git rebase main 将你的分支提交放到最新 main 的顶部；只能在没有其他人使用的分支上这样做。"}
+{"id": "28231a53407d", "tip": "git rebase --abort 停止变基并将分支恢复到变基前的状态，这是出错时的退出方式。"}
+{"id": "731bb6a0f20b", "tip": "git cherry-pick commit 将一个提交复制到当前分支，git cherry-pick -x 添加一行来指明原始提交。"}
+{"id": "ca217ed26d52", "tip": "git revert commit 创建一个新的提交来撤销旧的提交；这是撤销已共享提交的安全方法。"}
+{"id": "6129f74c9717", "tip": "git reset --mixed HEAD~1 撤销最后一次提交并取消暂存其更改，但保持文件原样；这是 git reset 的默认模式。"}
+{"id": "c25706099d5d", "tip": "git reset --hard 永久丢弃所有本地更改；请先检查 git status 和 git stash，因为未跟踪的文件不会被触及，但已更改的文件会丢失。"}
+{"id": "a8dd3f783469", "tip": "git reflog 列出 HEAD 曾经到过的地方，因此即使在糟糕的重置或删除分支后，你也可以找到丢失的提交并通过 git reset --hard HEAD@{1} 返回。"}
+{"id": "15a0ff19fe54", "tip": "git stash push -m \"name\" 使用标签保存更改，并且 git stash list 可以显示它们；git stash pop 应用最新的更改并将其删除。"}
+{"id": "d58955890942", "tip": "git stash push -u 同时存储未跟踪的文件，而 git stash show -p 显示 stash 包含的内容。"}
+{"id": "904fd6985669", "tip": "git stash apply 应用后保留 stash，git stash pop 会将其删除；git stash drop 用于删除不需要的 stash。"}
+{"id": "0c66574b7fb9", "tip": "git clean -n 显示哪些未跟踪的文件将被删除，git clean -fd 连同文件夹一起删除它们；请务必先运行带 -n 的版本。"}
+{"id": "66697d17a6eb", "tip": "git tag -a v1.0 -m \"text\" 创建带有作者和日期的附注标签；git tag -l 'v1.*' 按模式列出标签。"}
+{"id": "d9ded8a30934", "tip": "git push origin --tags 发送所有标签，而 git push origin :refs/tags/name 用于删除远程仓库上的标签。"}
+{"id": "62ad0a16e10e", "tip": "git remote prune origin 或 git fetch --prune 用于删除远程仓库中不再存在的远程分支的本地引用。"}
+{"id": "e0e2b3675725", "tip": "git push --force-with-lease 是一种更安全的强制推送：如果其他人在此期间推送了代码，它会失败；切勿在共享分支上使用普通的 --force。"}
+{"id": "44e37845837b", "tip": "git push -u origin branch 仅需设置一次上游分支，之后 git push 和 git pull 就可以直接运行而无需参数。"}
+{"id": "ec92547921db", "tip": "git config --global push.autoSetupRemote true 在首次推送新分支时自动设置上游（适用于 Git 2.37 及更高版本）。"}
+{"id": "0858e7916c3a", "tip": "git clone --depth 1 url 仅下载最新的提交，这在树莓派上节省时间和空间；git fetch --unshallow 稍后可用于获取完整的历史记录。"}
+{"id": "b6d8fc36520d", "tip": "git clone --branch name --single-branch url 仅下载一个分支。"}
+{"id": "26bba5b170be", "tip": "git worktree add ../folder branch 在另一个文件夹中检出第二个分支，这样你就可以在两个分支上工作而无需 stashing。"}
+{"id": "e2e753e05c1e", "tip": "git bisect 通过二分查找寻找引入 bug 的提交：git bisect start，git bisect bad，git bisect good commit，然后标记每一步；git bisect run script 可将其自动化。"}
+{"id": "ed23640fc23d", "tip": "git grep \"text\" 仅搜索被跟踪的文件，比 grep -r 更快；git grep -n 显示行号，git grep -c 统计每个文件的匹配项数量。"}
+{"id": "2ecee1280ca7", "tip": "git ls-files 列出被跟踪的文件；git ls-files --others --exclude-standard 列出尚未被忽略的新文件。"}
+{"id": "821fc49f82b4", "tip": "git check-ignore -v file 告诉你哪个 ignore 规则隐藏了一个文件，这是文件莫名其妙未被添加时的解答。"}
+{"id": "14bf3ad79841", "tip": "以斜杠开头的 .gitignore 模式（如 /build）仅匹配顶层文件夹；带有尾随斜杠的模式（如 logs/）仅匹配文件夹；! 用于恢复被忽略的名字。"}
+{"id": "f8d28186d054", "tip": "已被跟踪的文件不会被 .gitignore 忽略；使用 git rm --cached file 将其从跟踪中移除并提交。"}
+{"id": "b7798ebdc604", "tip": "git rm --cached -r folder 停止跟踪一个文件夹，但保留磁盘上的文件。"}
+{"id": "0a30dcc03654", "tip": "git mv old new 重命名文件并在一步中暂存重命名；git 随后也会通过相似的内容检测重命名。"}
+{"id": "d4e7bc79ee9e", "tip": "git config --global user.name 和 user.email 设置你提交的作者；不带 --global 的 git config user.email 仅为一个仓库设置。"}
+{"id": "62fb11647f9d", "tip": "git config --global alias.st \"status -sb\" 创建一个快捷方式；之后 git st 即可运行 git status -sb。"}
+{"id": "152e08e7b17f", "tip": "git config --global core.editor nano 设置提交信息的编辑器，git config --global core.autocrlf input 避免 Linux 上的 Windows 换行符问题。"}
+{"id": "e5d1566e13a5", "tip": ".gitattributes 中的一行（如 * text=auto eol=lf）对所有系统上的每个人保持相同的换行符。"}
+{"id": "e12549d0c936", "tip": "git config --global credential.helper store 将令牌保存在纯文本文件中；在共享计算机上，请使用缓存助手，例如 git config --global credential.helper 'cache --timeout=3600'。"}
+{"id": "1d8a9b227084", "tip": "切勿提交密钥。如果已提交，请立即撤销并替换它；在后续提交中删除它并不能将其从历史记录中移除。"}
+{"id": "0f0f729091fe", "tip": "git commit -S 使用密钥签署提交，git log --show-signature 显示签名是否有效；签名的发布版本证明该版本来自你。"}
+{"id": "80f439d83457", "tip": "git rev-parse --short HEAD 提供简短的哈希值，这对于版本字符串和文件名非常方便。"}
+{"id": "0672e998c6f3", "tip": "git rev-list --count HEAD 计算当前分支的提交次数。"}
+{"id": "8ab9c04a7961", "tip": "git cat-file -p HEAD 打印提交对象的内容，git cat-file -t 显示对象的类型。"}
+{"id": "06bff842881e", "tip": "git hash-object file 打印 git 给文件的哈希值，任何计算机上相同的内容该值都相同。"}
+{"id": "da2466f9da38", "tip": "git commit --no-verify 一次性跳过钩子；仅在你知道钩子为何失败时使用它。"}
+{"id": "a1d671a32766", "tip": "git config core.hooksPath .githooks 让仓库共享其钩子，因为 .githooks 文件夹可以被提交，而 .git/hooks 不能。"}
+{"id": "ebb85da26a8f", "tip": "git sparse-checkout set folder 仅检出大型仓库中所选的文件夹。"}
+{"id": "fdaaaef4a05a", "tip": "git lfs track \"*.psd\" 将大型二进制文件存储在正常历史记录之外；请先安装 git-lfs 并提交它更改的 .gitattributes 文件。"}
+{"id": "e0e4800ad122", "tip": "大型二进制文件和生成的文件会使仓库无限膨胀；请将模型、图像和构建产物排除在 git 之外，或者使用发布资产和 git lfs。"}
+{"id": "2c55d7af9a92", "tip": "git filter-repo 是从整个历史记录中彻底删除文件的现代工具；它会重写所有提交哈希，因此每个人都必须重新克隆。"}
+{"id": "61d60c8977c0", "tip": "git revert -m 1 merge_commit 撤销一个合并提交并保留第一个父节点（通常是 main 分支）。"}
+{"id": "81f3395514e8", "tip": "git rebse -i HEAD~3 允许你对最后三个提交进行重新排序、压缩或修改说明；使用 fixup 来合并提交但不保留其提交信息。"}
+{"id": "25cea05de126", "tip": "git commit --fixup=commit 和 git rebase -i --autosquash 会自动将修复提交移动到它们所修复的提交旁边。"}
+{"id": "01e61725d045", "tip": "git config rerere.enabled true 让 git 记住你是如何解决冲突的，并在冲突再次发生时应用相同的解决方案。"}
+{"id": "0402383407e1", "tip": "git log --first-parent --oneline 仅显示主分支的提交历史，每次合并显示为单个条目。"}
+{"id": "7e6083256ea8", "tip": "git diff --stat main 显示与 main 分支相比差异大小的精简摘要，在发起 Pull Request 之前非常有用。"}
+{"id": "137599132de8", "tip": "git update-index --assume-unchanged file 用于隐藏已追踪文件（如个人设置）的本地修改，--no-assume-unchanged 用于撤销；更好的方法是使用模板文件加本地忽略的副本。"}
+{"id": "5e7861c3e86d", "tip": "提交信息应该说明原因，而不仅仅是做了什么：第一行是祈使语气的简短主题，空一行，接着是说明原因的正文。"}
+{"id": "9ece9c3a5dba", "tip": "进行小的提交，每个提交只做一件事并通过构建；这样更容易审查、回滚和进行二分查找。"}
+{"id": "c8ccc269a8d3", "tip": "在推送前先拉取，并在每次提交前运行测试；一个损坏的 main 分支会浪费整个团队的时间。"}
+{"id": "55001e03719b", "tip": "在 Raspberry Pi 上，使用 git clone --depth 1 保持仓库精简，并在更新脚本中优先使用 git pull --ff-only，这样更新失败时永远不会留下半合并状态。"}
+{"id": "429fd49af813", "tip": "ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 file 仅输出媒体文件的时长（以秒为单位）。"}
+{"id": "0871295f2593", "tip": "ffmpeg -i in.mp4 -vf scale=-2:720 out.mp4 将高度调整为 720 像素并保持比例；-2 会使宽度为偶数，因为大多数编码器都需要这样。"}
+{"id": "2cd8917cc483", "tip": "ffmpeg -i in.mp4 -c:v libx264 -crf 23 -preset veryfast out.mp4 平衡了文件大小和速度；较低的 crf 意味着更好的质量和更大的文件，veryfast 则使编码在性能较弱的电脑上运行得更快。"}
+{"id": "aa4e52d0d757", "tip": "ffmpeg -framerate 30 -i frame_%04d.png -c:v libx264 -pix_fmt yuv420p out.mp4 将带编号的图片转为可在任何播放器中播放的视频。"}
+{"id": "133aa6cef019", "tip": "ffmpeg -i in.mp4 -vf fps=1 frame_%03d.png 每秒保存一张图片，而 -frames:v 1 只保存单张画面。"}
+{"id": "b36b1d8d9244", "tip": "ffmpeg -i in.wav -ar 16000 -ac 1 out.wav 将音频转换为 16 kHz 单声道，这是绝大多数语音识别工具期望的格式。"}
+{"id": "f92cd845f1c2", "tip": "ffmpeg -i in.mp3 -b:a 128k out.mp3 设置音频比特率，-q:a 2 为 mp3 选择一个良好的可变比特率。"}
+{"id": "cd1aca981ef2", "tip": "ffmpeg -f concat -safe 0 -i list.txt -c copy out.mp4 将使用相同编解码器的文件合并；list.txt 中每个文件占一行，格式为 file 'name.mp4'。"}
+{"id": "6bc20ce0ac0c", "tip": "ffmpeg -hide_banner -i file 仅打印文件的流信息；包含 Stream 的行显示了编解码器、尺寸和比特率。"}
+{"id": "2f5c8ab43b11", "tip": "ffmpeg -encoders 和 ffmpeg -decoders 列出你的构建版本支持的内容；使用 grep 搜索名称，例如 ffmpeg -encoders | grep libx264。"}
+{"id": "eeb2d58c2fe6", "tip": "ffmpeg -loglevel error -i in out 使输出保持安静，只显示真正的错误，-y 则无需询问直接覆盖，脚本通常需要这个参数。"}
+{"id": "46c3f9bac8e9", "tip": "ffmpeg -f v4l2 -i /dev/video0 -frames:v 1 shot.jpg 在 Linux 上从 USB 摄像头拍一张照片；-video_size 1280x720 用于选择分辨率。"}
+{"id": "34d28a1a6e88", "tip": "ffmpeg -f alsa -i hw:1,0 -t 5 out.wav 在 Linux 上从声卡录制五秒钟；arecord -l 显示声卡编号。"}
+{"id": "324214b563b1", "tip": "ImageMagick 的 convert in.png -resize 50% out.png 将图片缩小一半；mogrify -resize 800x *.jpg 会原地修改多个文件，因此请在副本上操作。"}
+{"id": "fb4daaab6bd3", "tip": "sqlite3 db.sqlite '.tables' 列出表，'.schema table' 显示表结构，'.mode column' 配合 '.headers on' 使输出更易读。"}
+{"id": "797e0b3693fd", "tip": "文本编辑器中的 JSON：尾随逗号、单引号或注释会使 JSON 无效；python3 -m json.tool file 会显示第一个错误的行号。"}
+{"id": "1b224f815d2c", "tip": "YAML 使用空格缩进，绝不使用制表符；冒号后跟一个空格来分隔键和值，诸如 yes、no 和 on 的值可能会被读取为布尔值，因此请给它们加引号。"}
+{"id": "d20c80920e34", "tip": "保存机密信息的配置文件（如 .env）权限应为 600，且绝不能放在 Web 服务器的目录中；使用 ls -l 检查。"}
+{"id": "000a501703b9", "tip": ".env 文件包含 KEY=value 格式的行，等号周围没有空格；带有空格或特殊文件的值需要加引号，该文件由程序或 systemd 读取而非 shell，除非你对其执行 source 操作。"}
+{"id": "f95cd17e5b36", "tip": "ls -ld folder 显示文件夹本身的权限；程序需要路径中每个文件夹都具有执行权限 x 才能访问其中的文件。"}
+{"id": "bcf1fa262614", "tip": "当 owner、group 和 others 这三类权限不够用时，setfacl 和 getfacl 可以提供更细粒度的用户权限；请先安装 acl 软件包。"}
+{"id": "d0fab09bf1a2", "tip": "共享文件夹上的粘滞位 chmod +t 允许用户只删除他们自己的文件；/tmp 目录具有此权限，并在权限中显示为 t。"}
+{"id": "b00822355ee9", "tip": "lsattr 和 chattr +i file 使文件不可变，因此在执行 chattr -i 之前连 root 用户也无法修改它；这对于保护工具不断重写的配置文件非常有用。"}
+{"id": "7746f0cd0413", "tip": "du -h --max-depth=1 / 2>/dev/null | sort -h 显示哪个顶级文件夹占用的空间最多；添加 -x 参数可将范围限制在单个文件系统中。"}
+{"id": "d2f974d39779", "tip": "ncdu folder 是终端中的交互式磁盘使用浏览器，你可以在其中进入文件夹并立即查看大小；使用 apt 安装它。"}
+{"id": "83b73b910dcd", "tip": "find / -xdev -type f -size +50M 2>/dev/null 仅列出根文件系统上的大文件，不会跨越到其他挂载点。"}
+{"id": "982275cfac42", "tip": "已被程序打开但已删除的文件会继续占用空间，直到程序结束；lsof +L1 可以列出这些文件，重启程序可释放空间。"}
+{"id": "0918a0171bbb", "tip": "硬链接在两个名称下共享相同的数据且不能跨文件系统；ls -i 显示 inode 编号，硬链接的该编号相同。"}
+{"id": "29d8495d17c5", "tip": "指向丢失目标的符号链接是悬空链接；find -xtype l 可以列出它们。"}
+{"id": "cb467bed07df", "tip": "mkfifo name 创建一个命名管道，使两个程序能够通过文件名交换数据而无需写入磁盘。"}
+{"id": "d473f25d317f", "tip": "mount | grep tmpfs 和 df -h /tmp 用于查看 /tmp 是否驻留在 RAM 中；在树莓派上，基于 RAM 的文件夹可以保护 SD 卡免受写入磨损。"}
+{"id": "33c66c3c75c8", "tip": "/dev/shm 是 Linux 上常驻的 RAM 磁盘；其中的文件读写速度极快，且会在重启时消失。"}
+{"id": "093e43bccdf9", "tip": "在脚本内部使用 mktemp -d 创建临时文件夹并用 trap 删除它们，切勿使用其他用户可能猜到的固定名称。"}
+{"id": "1a8833a12d8a", "tip": "通过 md5sum folder/* | sort > sums.txt 和后来的 md5sum -c sums.txt 可以检查文件是否发生更改，这是用于副本的低成本完整性测试。"}
+{"id": "de017613a75c", "tip": "sha256sum -c file.sha256 --ignore-missing 仅检查存在的文件，当校验和列表包含比你下载的更多文件时非常有用。"}
+{"id": "2cb51975d841", "tip": "rsync -a --exclude='*.tmp' source/ dest/ 用于跳过指定模式，而 --exclude-from=file 从文件中读取排除模式。"}
+{"id": "eea6736830c3", "tip": "rsync --link-dest=previous new/ 可以创建快照风格的备份，其中未更改的文件是指向最后一次备份的硬链接，不占用额外空间。"}
+{"id": "8ee75ef969b8", "tip": "tar -tvf archive 可以在解压前列出包含大小和日期的内容；使用 -C 将其解压到空文件夹中可避免混乱。"}
+{"id": "0e5cd8e54e4a", "tip": "在相同压缩率下，zstd 比 gzip 更快：tar -I zstd -cf out.tar.zst folder；xz -9 可以生成最小的文件，但需要更多时间和内存。"}
+{"id": "76706f8156a4", "tip": "pigz 或 xz -T0 会使用所有 CPU 核心进行压缩，这对多核板卡很有帮助；单核的 Pi Zero 无法从中受益。"}
+{"id": "397aa8b7ee3d", "tip": "7z a -p -mhe=on secret.7z folder 创建一个连文件名也能隐藏的归档；zip 的经典密码较弱，因此涉及机密时请首选 7z 或 age。"}
+{"id": "2618e50cd060", "tip": "age -p -o file.age file 使用密码短语加密文件，age -d -o file file.age 解密文件；gpg -c 使用更复杂的工具实现相同功能。"}
+{"id": "a9c531d37fd5", "tip": "openssl enc 和 gpg 适用于静态文件，但切勿自行发明加密算法；请使用经过测试且支持认证加密的工具，例如 age 或来自库中的 AES-GCM。"}
+{"id": "646cdd37b6a5", "tip": "openssl x509 -in cert.pem -noout -dates -subject 用于显示证书的过期时间；openssl s_client -connect host:443 从在线服务器读取证书。"}
+{"id": "deecb0b8db98", "tip": "file --mime-type -b name 用于打印 MIME 类型（例如 text/plain 或 image/png），非常适合检查上传和下载的文件。"}
+{"id": "72e530e13341", "tip": "exiftool file 用于显示图片的元数据，例如相机、时间和 GPS 位置；exiftool -all= file 可在分享照片前将其清除。"}
+{"id": "879995ed33b4", "tip": "文件名应避免使用空格、重音符号以及字符 : * ? \" < > |，因为 Windows 无法存储这些字符，这会导致系统间复制失败。"}
+{"id": "e7bdaedc09ec", "tip": "Windows 路径使用反斜杠和盘符，Linux 路径使用正斜杠；在代码中应使用路径库（Python 中的 pathlib，Go 中的 filepath）而不是拼接文本。"}
+{"id": "0cca05138ff6", "tip": "Windows 和 macOS 上的文件名不区分大小写，而 Linux 区分；名为 A.txt 和 a.txt 的两个文件可以同时存在于 Linux 上，但在复制到 Windows 时会出问题。"}
+{"id": "aa0a6cc13b62", "tip": "土耳其语环境下的 Excel CSV 文件通常使用分号作为分隔符、逗号作为小数符号，且编码可能是 Windows-1254；读取时请显式设置这两项。"}
+{"id": "0122e3cc7518", "tip": "dos2unix file 用于转换 Windows 换行符；如果没有它，可以使用 sed -i 's/\\r$//' file。带有 CRLF 的脚本会报错提示 bad interpreter。"}
+{"id": "d119efea1db9", "tip": "带有字节顺序标记（EF BB BF）开头的文件的开头可能会破坏脚本和 JSON；使用 sed -i '1s/^\\xEF\\xBB\\xBF//' file 将其移除。"}
+{"id": "830230f93b53", "tip": "当系统无法处理带重音的字母时，iconv -f UTF-8 -t ASCII//TRANSLIT 会将其转换为普通字母；例如土耳其语的 ş 会变成 s。"}
+{"id": "9d895d51ff82", "tip": "大型日志文件最好使用 less +F（实时跟踪）或 less -S（不换行）进行阅读；按 / 键搜索，按 n 键查找下一个匹配项。"}
+{"id": "34afb4e48539", "tip": "logrotate 根据大小或时间轮转日志：在 /etc/logrotate.d 中创建一个包含 rotate 4、weekly、compress 和 missingok 的文件可保留一个月的日志；logrotate -d file 可在不进行任何更改的情况下对其进行测试。"}
+{"id": "c89c46a9abfc", "tip": "编写日志的脚本应当写入固定位置（例如 /var/log/name 或 journal）并设置大小限制；没有限制的日志总有一天会填满 SD 卡。"}
+{"id": "b102c3a7c9c3", "tip": "inotifywait -m -e modify,create folder 用于监视文件夹并在事件发生时打印出来；需安装 inotify-tools；如果允许一分钟的延迟，使用 cron 定时任务会更简单。"}
+{"id": "fb19b6397344", "tip": "macOS 上的 fswatch 和 Linux 上的 inotifywait 可以对文件更改做出反应；用 find -newer 进行轮询虽然较慢但在任何地方都适用。"}
+{"id": "65b1e3cd594a", "tip": "文本文件应该以换行符结尾；许多工具（如 wc、diff 和 git）会发出“文件末尾没有换行符”的警告，因为行数是通过换行符来计算的。"}
+{"id": "a529f1a466e6", "tip": "使用 sort -V 按自然顺序对文件名排序，这样 file2 就会排在 file10 前面；ls -v 的作用相同。"}
+{"id": "9106d35d13f6", "tip": "rename 's/old/new/' *.txt 使用 Perl 模式一次性重命名许多文件（需 perl rename 软件包）；rename -n 可用于先预览结果。"}
+{"id": "be4aefb7ea1b", "tip": "带有 mv 和参数扩展的 for 循环可以在不使用额外工具的情况下安全重命名：for f in *.jpeg; do mv -- \"$f\" \"${f%.jpeg}.jpg\"; done。"}
+{"id": "21409f7a7573", "tip": "在可能以破折号开头的文件名之前使用 --，例如 rm -- \"$f\" 或 mv -- \"$a\" \"$b\"，这样它们就不会被当作选项解析。"}
+{"id": "c6f5aa933ca6", "tip": "在使用通配符删除之前，先运行带相同模式的 ls 并仔细阅读列表；rm -i 会对每个文件进行确认，在一个不熟悉的文件夹中花这点时间是值得的。"}
+{"id": "90dc7228f8e1", "tip": "将删除的文件移动到回收站而不是直接移除：安装 trash-cli 并使用 trash-put file、trash-list 和 trash-restore。"}
+{"id": "7ed839fa117b", "tip": "把你经常运行的脚本放到 ~/bin 或 /usr/local/bin 中并赋予它们可执行权限；使用 echo $PATH 检查该文件夹是否在 PATH 变量中。"}
+{"id": "29f16e42d441", "tip": "Cron 使用系统时区；请用 timedatectl 检查，并记住在时钟调整的那天，02:30 的任务可能会被跳过或重复执行。"}
