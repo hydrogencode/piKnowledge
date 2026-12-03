@@ -8677,3 +8677,64 @@
 {"id": "681bf5d8757f", "cat": "python", "tip": "Python's collections.Counter tallies how many times each item appears in an iterable in a single line.", "n": 0, "a": "seed"}
 {"id": "947f61d0b809", "cat": "git", "tip": "git cherry-pick applies a specific commit from one branch onto another without merging the whole branch.", "n": 0, "a": "seed"}
 {"id": "483229466419", "cat": "shell", "tip": "The history command's reverse search, triggered with ctrl-r, finds a previous command by typing part of it.", "n": 0, "a": "seed"}
+{"id": "3dd3a551d4f8", "cat": "raspberry-pi", "tip": "A multimeter's continuity setting beeps when two points are electrically connected, useful for checking a cable or trace for breaks.", "n": 0, "a": "seed"}
+{"id": "33ca5c320866", "cat": "raspberry-pi", "tip": "Breadboard rows are connected in short strips, while the outer rails run the full length for power and ground.", "n": 0, "a": "seed"}
+{"id": "113ef0ecfdcd", "cat": "raspberry-pi", "tip": "A soldering iron's tip temperature matters more than wattage alone; too cool a tip causes cold, unreliable joints.", "n": 0, "a": "seed"}
+{"id": "89422cda4d9b", "cat": "raspberry-pi", "tip": "Reflowing a suspicious solder joint by reheating it briefly often fixes an intermittent connection without desoldering.", "n": 0, "a": "seed"}
+{"id": "bbff0ea6759b", "cat": "raspberry-pi", "tip": "A 3D printer's first layer adhesion problems are often solved by releveling the bed rather than changing the filament.", "n": 0, "a": "seed"}
+{"id": "6ceaa9a89d29", "cat": "raspberry-pi", "tip": "CNC router bits wear down with use, and a dull bit produces rougher cuts even if the feed rate stays the same.", "n": 0, "a": "seed"}
+{"id": "d70e88435725", "cat": "raspberry-pi", "tip": "A laser cutter's focus height must match the material thickness, or cuts come out ragged or incomplete.", "n": 0, "a": "seed"}
+{"id": "fea420030b6c", "cat": "raspberry-pi", "tip": "A weather station's rain gauge should be emptied and checked periodically, since debris can block the tipping mechanism.", "n": 0, "a": "seed"}
+{"id": "f0c4ed8626a3", "cat": "raspberry-pi", "tip": "An automated plant watering system benefits from a soil moisture sensor placed at root depth, not just at the surface.", "n": 0, "a": "seed"}
+{"id": "244cfd538e60", "cat": "raspberry-pi", "tip": "A pet feeder's motor should be tested with an empty hopper first, since jammed food can strain the mechanism.", "n": 0, "a": "seed"}
+{"id": "8c0f7e3c7496", "cat": "raspberry-pi", "tip": "A security camera's motion detection sensitivity often needs tuning to avoid false triggers from moving shadows or small animals.", "n": 0, "a": "seed"}
+{"id": "f6caa5151c63", "cat": "raspberry-pi", "tip": "A smart garage door opener should include a physical fallback method, in case the automation fails while a car is outside.", "n": 0, "a": "seed"}
+{"id": "30f2ab711cd6", "cat": "raspberry-pi", "tip": "A video doorbell's power draw can be significant; check whether the existing doorbell wiring supplies enough current.", "n": 0, "a": "seed"}
+{"id": "216bc60f3ad5", "cat": "raspberry-pi", "tip": "An intercom project using a Pi needs low audio latency, which usually means avoiding heavy background processing on the same board.", "n": 0, "a": "seed"}
+{"id": "47111bbacdbb", "cat": "network", "tip": "A UPS with pure sine wave output is safer for sensitive electronics than a stepped approximation waveform.", "n": 0, "a": "seed"}
+{"id": "eb751e78cba8", "cat": "network", "tip": "Solar panel output varies with angle and shading, so a small test with a multimeter helps verify real-world performance before committing to a full install.", "n": 0, "a": "seed"}
+{"id": "244d353fcb48", "cat": "network", "tip": "A battery pack's mAh rating alone doesn't determine runtime; the actual voltage and efficiency of the connected device matter too.", "n": 0, "a": "seed"}
+{"id": "929fd78c3c64", "cat": "python", "tip": "The os.environ dictionary gives access to environment variables, useful for reading configuration without hardcoding secrets in source files.", "n": 0, "a": "seed"}
+{"id": "a2a772238cc0", "cat": "python", "tip": "Python's struct module packs and unpacks binary data, which is useful when talking to hardware over a byte-level protocol.", "n": 0, "a": "seed"}
+{"id": "813c3451e411", "cat": "python", "tip": "The time.perf_counter function is better suited than time.time for measuring short elapsed durations precisely.", "n": 0, "a": "seed"}
+{"id": "bd1dd2850ae9", "cat": "python", "tip": "A generator function uses yield instead of return, producing values lazily instead of building a whole list in memory.", "n": 0, "a": "seed"}
+{"id": "54cc8e287c9e", "cat": "python", "tip": "Python's any and all functions short-circuit, stopping as soon as the result is determined rather than checking every item.", "n": 0, "a": "seed"}
+{"id": "3f678bb42bbb", "cat": "gui", "tip": "A touchscreen's calibration file may need regenerating after changing the display resolution or orientation.", "n": 0, "a": "seed"}
+{"id": "dba99b2b702b", "cat": "gui", "tip": "Dragging a window between two monitors with different scaling factors can cause temporary blurriness until the app redraws.", "n": 0, "a": "seed"}
+{"id": "3667300b9736", "cat": "shell", "tip": "The du and df commands report disk usage differently; du looks at files while df looks at whole filesystems.", "n": 0, "a": "seed"}
+{"id": "aafb1ff753be", "cat": "shell", "tip": "A background job started with & can be brought back to the foreground with the fg command.", "n": 0, "a": "seed"}
+{"id": "e6b196762c43", "cat": "files", "tip": "Sparse files reserve space for a large file without actually writing zeros for every byte, saving disk space until data is written.", "n": 0, "a": "seed"}
+{"id": "bf968250288a", "cat": "git", "tip": "A shallow clone with --depth 1 downloads only the latest commit's history, useful for quickly grabbing a repository's current state.", "n": 0, "a": "seed"}
+{"id": "9fbc1786d79b", "cat": "systemd", "tip": "A systemd service's WorkingDirectory setting controls which folder relative paths in the service resolve against.", "n": 0, "a": "seed"}
+{"id": "85ed65504864", "cat": "apt", "tip": "The dpkg -L command lists every file installed by a specific package, useful for tracking down where something came from.", "n": 0, "a": "seed"}
+{"id": "a2ff6b27ad91", "cat": "network", "tip": "A network's broadcast address is the highest address in a subnet and is used to send packets to every device on that segment.", "n": 0, "a": "seed"}
+{"id": "db14e8701b73", "cat": "raspberry-pi", "tip": "Using a Pi as a dedicated project board rather than a daily-use computer makes it easier to recover from a bad experiment by just reflashing the SD card.", "n": 0, "a": "seed"}
+{"id": "5c6ca640b437", "cat": "python", "tip": "Python's pickle module can serialize complex objects, but loading a pickle from an untrusted source can execute arbitrary code.", "n": 0, "a": "seed"}
+{"id": "6cd804d6c8d2", "cat": "files", "tip": "The stat command shows detailed metadata about a file, including its exact permissions, size and modification timestamps.", "n": 0, "a": "seed"}
+{"id": "2240294d5405", "cat": "git", "tip": "A git tag can mark a specific release point in history, separate from the ongoing branch commits.", "n": 0, "a": "seed"}
+{"id": "e990e9ff9c98", "cat": "shell", "tip": "The alias command creates a shortcut for a longer command, which can be made permanent by adding it to a shell startup file.", "n": 0, "a": "seed"}
+{"id": "693a1d998001", "cat": "apt", "tip": "The command apt-cache search looks through package descriptions, useful when you don't know a package's exact name.", "n": 0, "a": "seed"}
+{"id": "6cd86a2c56d3", "cat": "systemd", "tip": "A systemd unit's After= setting controls startup ordering but doesn't by itself create a hard dependency.", "n": 0, "a": "seed"}
+{"id": "9b3a36eed596", "cat": "network", "tip": "A hostname's local resolution can be handled by mDNS, letting devices on the same network find each other without a central DNS server.", "n": 0, "a": "seed"}
+{"id": "ef1fa3dfca97", "cat": "raspberry-pi", "tip": "An always-on Pi benefits from a quality SD card rated for continuous writes, since cheap cards wear out faster under constant logging.", "n": 0, "a": "seed"}
+{"id": "b6048fab804a", "cat": "raspberry-pi", "tip": "A fan controlled by PWM based on temperature readings runs quieter than one that's simply always on at full speed.", "n": 0, "a": "seed"}
+{"id": "8004cf9728b5", "cat": "python", "tip": "The datetime module's timezone-aware objects avoid subtle bugs that come from mixing naive and aware datetimes.", "n": 0, "a": "seed"}
+{"id": "f1447eabf4fa", "cat": "python", "tip": "List comprehensions are often faster than an equivalent explicit loop with append, since the loop overhead is handled internally.", "n": 0, "a": "seed"}
+{"id": "b9f356e625c2", "cat": "gui", "tip": "A desktop notification daemon can be swapped out on Linux, which changes how popup alerts look without changing the apps sending them.", "n": 0, "a": "seed"}
+{"id": "6e0dddefe253", "cat": "files", "tip": "The lsof command lists which processes currently have a given file open, useful before unmounting a drive.", "n": 0, "a": "seed"}
+{"id": "ec9d5b6d7550", "cat": "git", "tip": "A merge conflict marker shows both versions of the conflicting section; resolving it means editing out the markers and choosing the final content.", "n": 0, "a": "seed"}
+{"id": "04c900cbf691", "cat": "shell", "tip": "The nohup command lets a process keep running after the terminal that started it closes.", "n": 0, "a": "seed"}
+{"id": "65c6051e6d96", "cat": "network", "tip": "A ping's TTL value decreases by one at each hop, which can hint at how many routers a packet passed through.", "n": 0, "a": "seed"}
+{"id": "b13bef32efa2", "cat": "raspberry-pi", "tip": "A Pi's HDMI output can be forced to a specific resolution in config.txt if automatic detection fails with an unusual monitor.", "n": 0, "a": "seed"}
+{"id": "e68144c2ff0a", "cat": "apt", "tip": "The command apt-get source downloads a package's source code, useful for building a customized version.", "n": 0, "a": "seed"}
+{"id": "96ccb541f802", "cat": "systemd", "tip": "Logs from a crashed service often include the exit code, which can be looked up to understand why the process terminated.", "n": 0, "a": "seed"}
+{"id": "94c63d7c8800", "cat": "python", "tip": "The json module's indent parameter in dump produces human-readable formatted output instead of a single compact line.", "n": 0, "a": "seed"}
+{"id": "1aa131d3c5d5", "cat": "files", "tip": "A symbolic link pointing to a relative path breaks if the link itself is moved to a different directory.", "n": 0, "a": "seed"}
+{"id": "e1e87feeef2f", "cat": "git", "tip": "The git reflog command can recover a commit that seems lost after a reset, as long as it hasn't been garbage collected yet.", "n": 0, "a": "seed"}
+{"id": "718af3f570a2", "cat": "network", "tip": "A dual-band router broadcasting the same network name on both bands lets devices automatically pick whichever band gives better performance.", "n": 0, "a": "seed"}
+{"id": "6983f824d4c9", "cat": "raspberry-pi", "tip": "An external USB hard drive connected to a Pi should use its own power supply if it draws more current than the Pi's USB port can provide.", "n": 0, "a": "seed"}
+{"id": "3914e857e7fc", "cat": "python", "tip": "The os.walk function recursively lists files and folders, returning each directory along with its files and subdirectories.", "n": 0, "a": "seed"}
+{"id": "8c7660510a92", "cat": "shell", "tip": "The du -sh * command run inside a folder shows a quick per-item size summary without descending further than one level.", "n": 0, "a": "seed"}
+{"id": "7296dd5c51ac", "cat": "files", "tip": "Renaming many files with a consistent pattern is often easier with a short script than a manual one-by-one rename.", "n": 0, "a": "seed"}
+{"id": "d4dfbd1d89e6", "cat": "git", "tip": "A pull request's diff view highlights changed lines, but reading the full file sometimes reveals context the diff alone misses.", "n": 0, "a": "seed"}
+{"id": "371a4d3e8a44", "cat": "apt", "tip": "Removing a package with apt remove keeps its configuration files, while apt purge deletes those as well.", "n": 0, "a": "seed"}
