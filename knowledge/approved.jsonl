@@ -4377,7 +4377,7 @@
 {"id": "1101c2f331b0", "cat": "files", "tip": "bc does decimal math in scripts: echo 'scale=2; 10/3' | bc prints 3.33, and bc -l loads a math library with sine, cosine and logarithm.", "n": 0, "a": "seed-verified"}
 {"id": "2dc25e12d846", "cat": "files", "tip": "Convert number bases with bc: echo 'obase=16; 255' | bc prints FF, and echo 'ibase=2; 1010' | bc prints 10, useful for masks and flags.", "n": 0, "a": "seed-verified"}
 {"id": "929eff96dd1e", "cat": "files", "tip": "Use printf '%d' 0xff to convert hex to decimal and printf '%x' 255 for the other way, with no extra program.", "n": 0, "a": "seed-verified"}
-{"id": "ab950f02a96b", "cat": "files", "tip": "Go builds a single static binary: GOOS=windows GOARCH=amd64 go build gives an exe from Linux, and CGO_ENABLED=0 avoids a C compiler and library dependencies.", "n": 0, "a": "seed-verified"}
+{"id": "ab950f02a96b", "cat": "files", "tip": "Go builds a single static binary: GOOS=windows GOARCH=amd64 go build gives an exe from Linux, and CGO_ENABLED=0 avoids a C compiler and library dependencies.", "n": 0, "a": "seed"}
 {"id": "582873d584da", "cat": "files", "tip": "go build -ldflags \"-s -w\" strips symbol tables and makes smaller binaries, and -X main.version=1.2 sets a string variable at build time.", "n": 0, "a": "seed-verified"}
 {"id": "802834a53535", "cat": "files", "tip": "Go's standard library has an HTTP server, JSON, crypto and WebSocket helpers in x packages, so a small tool needs no frameworks and compiles to one file.", "n": 0, "a": "seed"}
 {"id": "24156949bc82", "cat": "files", "tip": "gcc -Wall -O2 file.c -o prog compiles C with common warnings; read every warning, since most of them point to real bugs.", "n": 0, "a": "seed-verified"}
@@ -7265,7 +7265,7 @@
 {"id": "b557fab13a0b", "cat": "python", "tip": "Read a CSV into dictionaries with csv.DictReader so columns are found by name, not position.", "n": 0, "a": "seed-verified"}
 {"id": "389e0403bad7", "cat": "shell", "tip": "Add a timestamp to log lines with date -Iseconds, for example echo \"$(date -Iseconds),$VALUE\" >> log.csv.", "n": 0, "a": "seed-verified"}
 {"id": "8b24058b2107", "cat": "python", "tip": "A pygame loop needs clock.tick(60) each frame; without it the game runs as fast as the CPU allows and uses 100 percent of a core.", "n": 0, "a": "seed"}
-{"id": "62e969182d34", "cat": "python", "tip": "pygame can run without a screen for tests with SDL_VIDEODRIVER=dummy; a real game must still be started on the desktop for the user to play.", "n": 0, "a": "seed-verified"}
+{"id": "62e969182d34", "cat": "python", "tip": "pygame can run without a screen for tests with SDL_VIDEODRIVER=dummy; a real game must still be started on the desktop for the user to play.", "n": 0, "a": "seed"}
 {"id": "73873c0950a1", "cat": "python", "tip": "Show the controls and the score on screen in a game, and give a clear game over screen with a key to restart.", "n": 0, "a": "seed"}
 {"id": "be969d978683", "cat": "files", "tip": "Move files without overwriting existing ones with mv -n; the file stays in place if the target name exists.", "n": 0, "a": "seed-verified"}
 {"id": "fed97820ab35", "cat": "files", "tip": "Find duplicate files by content with sha256sum * | sort | uniq -w64 -d, not by name.", "n": 0, "a": "seed-verified"}
