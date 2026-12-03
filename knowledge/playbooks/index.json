@@ -5746,6 +5746,497 @@
   "size": 695
  },
  {
+  "slug": "fix-apt-slow",
+  "title": "apt is very slow",
+  "keywords": [
+   "apt yavaş",
+   "güncelleme çok yavaş"
+  ],
+  "sha": "35f76c776c1d",
+  "size": 174
+ },
+ {
+  "slug": "fix-arduino-upload-fails",
+  "title": "Arduino upload fails",
+  "keywords": [
+   "arduino yüklenmiyor",
+   "upload hatası"
+  ],
+  "sha": "0b116fa05633",
+  "size": 185
+ },
+ {
+  "slug": "fix-bluetooth-audio-choppy",
+  "title": "Bluetooth audio stutters",
+  "keywords": [
+   "bluetooth ses kesiliyor"
+  ],
+  "sha": "88733a9e1835",
+  "size": 179
+ },
+ {
+  "slug": "fix-browser-crashes",
+  "title": "Browser crashes or 'Aw Snap'",
+  "keywords": [
+   "tarayıcı çöküyor",
+   "sayfa çöktü"
+  ],
+  "sha": "39573e65d9c4",
+  "size": 185
+ },
+ {
+  "slug": "fix-camera-black-image",
+  "title": "Camera gives black images",
+  "keywords": [
+   "kamera siyah görüntü",
+   "resim karanlık"
+  ],
+  "sha": "04e64f6edf2e",
+  "size": 225
+ },
+ {
+  "slug": "fix-camera-purple",
+  "title": "Camera colors look wrong",
+  "keywords": [
+   "kamera renk yanlış",
+   "mor görüntü"
+  ],
+  "sha": "1364f1655d50",
+  "size": 215
+ },
+ {
+  "slug": "fix-certificate-expired",
+  "title": "Certificate expired",
+  "keywords": [
+   "sertifika süresi doldu",
+   "ssl expired"
+  ],
+  "sha": "708303f07976",
+  "size": 175
+ },
+ {
+  "slug": "fix-cors-errors",
+  "title": "CORS errors in the browser",
+  "keywords": [
+   "cors hatası",
+   "blocked by cors"
+  ],
+  "sha": "e1a22a3d31bb",
+  "size": 223
+ },
+ {
+  "slug": "fix-cron-no-output",
+  "title": "Scheduled job runs but does nothing",
+  "keywords": [
+   "zamanlanmış görev çalışmıyor gibi"
+  ],
+  "sha": "5999bae560bf",
+  "size": 185
+ },
+ {
+  "slug": "fix-desktop-black",
+  "title": "Black screen after login",
+  "keywords": [
+   "masaüstü siyah",
+   "giriş sonrası siyah ekran"
+  ],
+  "sha": "4e4800778fe6",
+  "size": 218
+ },
+ {
+  "slug": "fix-disk-full-logs",
+  "title": "Logs filled the disk",
+  "keywords": [
+   "log diski doldurdu",
+   "var log dolu"
+  ],
+  "sha": "31a8ad15b0f7",
+  "size": 212
+ },
+ {
+  "slug": "fix-dns-pihole-down",
+  "title": "Internet broken when Pi-hole is down",
+  "keywords": [
+   "pihole kapalı internet yok"
+  ],
+  "sha": "1304768e204a",
+  "size": 188
+ },
+ {
+  "slug": "fix-docker-no-space",
+  "title": "Docker filled the disk",
+  "keywords": [
+   "docker disk doldu"
+  ],
+  "sha": "fd702708f1d6",
+  "size": 178
+ },
+ {
+  "slug": "fix-esp32-boot-loop",
+  "title": "ESP32 keeps rebooting",
+  "keywords": [
+   "esp32 sürekli resetleniyor"
+  ],
+  "sha": "8dbc6dbec14d",
+  "size": 182
+ },
+ {
+  "slug": "fix-fan-always-on",
+  "title": "Fan always running",
+  "keywords": [
+   "fan sürekli çalışıyor"
+  ],
+  "sha": "9b48b60e97ab",
+  "size": 170
+ },
+ {
+  "slug": "fix-flask-not-reachable",
+  "title": "Flask app not reachable from other devices",
+  "keywords": [
+   "flask dışarıdan açılmıyor"
+  ],
+  "sha": "9f9899fe29e9",
+  "size": 199
+ },
+ {
+  "slug": "fix-git-permission-denied",
+  "title": "git permission denied (publickey)",
+  "keywords": [
+   "git publickey hatası",
+   "git yetki"
+  ],
+  "sha": "bf2af3ac99fa",
+  "size": 202
+ },
+ {
+  "slug": "fix-gpio-not-responding",
+  "title": "GPIO pin does nothing",
+  "keywords": [
+   "gpio çalışmıyor",
+   "led yanmıyor"
+  ],
+  "sha": "df5537769df7",
+  "size": 190
+ },
+ {
+  "slug": "fix-hdmi-audio-missing",
+  "title": "No sound over HDMI",
+  "keywords": [
+   "hdmi ses yok"
+  ],
+  "sha": "c80ac8fd78af",
+  "size": 165
+ },
+ {
+  "slug": "fix-high-temperature",
+  "title": "Pi runs hot",
+  "keywords": [
+   "pi çok ısınıyor",
+   "sıcaklık yüksek"
+  ],
+  "sha": "fe07307966f7",
+  "size": 181
+ },
+ {
+  "slug": "fix-https-mixed-content",
+  "title": "Mixed content warnings",
+  "keywords": [
+   "mixed content",
+   "https http karışık"
+  ],
+  "sha": "705e7c2837b2",
+  "size": 161
+ },
+ {
+  "slug": "fix-i2c-errors",
+  "title": "I2C read errors",
+  "keywords": [
+   "i2c hatası",
+   "remote i/o error"
+  ],
+  "sha": "ef7a47fe8396",
+  "size": 172
+ },
+ {
+  "slug": "fix-keyboard-repeat",
+  "title": "Keys repeat or stick",
+  "keywords": [
+   "tuş tekrar ediyor",
+   "klavye takılıyor"
+  ],
+  "sha": "073070d57739",
+  "size": 188
+ },
+ {
+  "slug": "fix-keyboard-wrong-chars",
+  "title": "Keyboard types wrong characters",
+  "keywords": [
+   "klavye yanlış yazıyor",
+   "harfler farklı"
+  ],
+  "sha": "93e7fcefe2cf",
+  "size": 198
+ },
+ {
+  "slug": "fix-locale-boxes",
+  "title": "Text shows boxes instead of letters",
+  "keywords": [
+   "kare karakterler",
+   "harfler görünmüyor"
+  ],
+  "sha": "2826a20e3fe8",
+  "size": 213
+ },
+ {
+  "slug": "fix-mouse-lag",
+  "title": "Mouse is laggy",
+  "keywords": [
+   "fare gecikmeli",
+   "mouse takılıyor"
+  ],
+  "sha": "a32b306cb207",
+  "size": 173
+ },
+ {
+  "slug": "fix-no-internet",
+  "title": "No internet on the Pi",
+  "keywords": [
+   "internet yok",
+   "bağlantı yok pi"
+  ],
+  "sha": "8be66b1a130e",
+  "size": 188
+ },
+ {
+  "slug": "fix-node-out-of-memory",
+  "title": "Node.js out of memory",
+  "keywords": [
+   "node bellek hatası",
+   "heap out of memory"
+  ],
+  "sha": "56a450d3ca9c",
+  "size": 177
+ },
+ {
+  "slug": "fix-ntfs-readonly",
+  "title": "NTFS drive is read-only",
+  "keywords": [
+   "ntfs salt okunur",
+   "windows diski yazılamıyor"
+  ],
+  "sha": "98c84e86deb4",
+  "size": 220
+ },
+ {
+  "slug": "fix-pi-freezes",
+  "title": "Pi freezes",
+  "keywords": [
+   "pi donuyor",
+   "sistem kilitleniyor"
+  ],
+  "sha": "52caa6d01dba",
+  "size": 199
+ },
+ {
+  "slug": "fix-pi-random-reboots",
+  "title": "Pi reboots randomly",
+  "keywords": [
+   "pi kendi kendine yeniden başlıyor",
+   "rastgele reboot"
+  ],
+  "sha": "7828548cc72d",
+  "size": 199
+ },
+ {
+  "slug": "fix-pi-wont-boot",
+  "title": "Pi does not boot",
+  "keywords": [
+   "pi açılmıyor",
+   "boot olmuyor",
+   "ekran gelmiyor"
+  ],
+  "sha": "1e02a6ecea4a",
+  "size": 288
+ },
+ {
+  "slug": "fix-pip-slow",
+  "title": "pip installs very slowly",
+  "keywords": [
+   "pip çok yavaş",
+   "kütüphane kurulumu uzun"
+  ],
+  "sha": "2bb1b5494454",
+  "size": 221
+ },
+ {
+  "slug": "fix-printer-offline",
+  "title": "Printer shows offline",
+  "keywords": [
+   "yazıcı çevrimdışı",
+   "yazdırmıyor"
+  ],
+  "sha": "3bcca5d89c77",
+  "size": 175
+ },
+ {
+  "slug": "fix-python-version-mismatch",
+  "title": "Script needs another Python version",
+  "keywords": [
+   "python sürümü uyumsuz",
+   "eski python lazım"
+  ],
+  "sha": "7aa2afcad814",
+  "size": 208
+ },
+ {
+  "slug": "fix-scanner-not-found",
+  "title": "Scanner not detected",
+  "keywords": [
+   "tarayıcı bulunamadı",
+   "scanimage boş"
+  ],
+  "sha": "a59b8b1dfe08",
+  "size": 186
+ },
+ {
+  "slug": "fix-screen-tearing",
+  "title": "Video tearing on screen",
+  "keywords": [
+   "ekran yırtılma",
+   "görüntü titriyor video"
+  ],
+  "sha": "a7a4052ac19d",
+  "size": 178
+ },
+ {
+  "slug": "fix-sd-corruption",
+  "title": "SD card corruption",
+  "keywords": [
+   "sd kart bozuldu",
+   "dosya sistemi hatası"
+  ],
+  "sha": "ef19754c224f",
+  "size": 194
+ },
+ {
+  "slug": "fix-serial-garbage",
+  "title": "Serial output is garbled",
+  "keywords": [
+   "seri port anlamsız karakter"
+  ],
+  "sha": "b459c4077a4e",
+  "size": 170
+ },
+ {
+  "slug": "fix-service-not-starting",
+  "title": "Service will not start",
+  "keywords": [
+   "servis başlamıyor",
+   "systemd hata"
+  ],
+  "sha": "d53d9a50ad0e",
+  "size": 203
+ },
+ {
+  "slug": "fix-sound-crackling",
+  "title": "Sound crackles",
+  "keywords": [
+   "ses cızırtılı",
+   "ses bozuk"
+  ],
+  "sha": "75cdba885263",
+  "size": 165
+ },
+ {
+  "slug": "fix-ssd-disconnects",
+  "title": "USB SSD disconnects",
+  "keywords": [
+   "ssd kopuyor",
+   "usb disk bağlantı kopuyor"
+  ],
+  "sha": "57a1c7f3672b",
+  "size": 202
+ },
+ {
+  "slug": "fix-ssh-slow-login",
+  "title": "SSH login is slow",
+  "keywords": [
+   "ssh yavaş bağlanıyor"
+  ],
+  "sha": "874e4f13b17e",
+  "size": 156
+ },
+ {
+  "slug": "fix-time-wrong",
+  "title": "Wrong time or date",
+  "keywords": [
+   "saat yanlış",
+   "tarih yanlış"
+  ],
+  "sha": "a75744b2ec72",
+  "size": 177
+ },
+ {
+  "slug": "fix-touchscreen-offset",
+  "title": "Touchscreen taps in wrong place",
+  "keywords": [
+   "dokunmatik kayık",
+   "dokunma yanlış yer"
+  ],
+  "sha": "87352e36b45b",
+  "size": 191
+ },
+ {
+  "slug": "fix-usb-drive-not-mounting",
+  "title": "USB drive does not appear",
+  "keywords": [
+   "usb bellek görünmüyor",
+   "flash tanınmıyor"
+  ],
+  "sha": "e1cff7b7e8f1",
+  "size": 219
+ },
+ {
+  "slug": "fix-vnc-cannot-connect",
+  "title": "VNC will not connect",
+  "keywords": [
+   "vnc bağlanmıyor",
+   "uzak masaüstü açılmıyor"
+  ],
+  "sha": "efbac51667e4",
+  "size": 215
+ },
+ {
+  "slug": "fix-webcam-low-fps",
+  "title": "USB webcam is slow",
+  "keywords": [
+   "webcam yavaş",
+   "düşük fps kamera"
+  ],
+  "sha": "64684bbc19f7",
+  "size": 187
+ },
+ {
+  "slug": "fix-wifi-slow",
+  "title": "Wi-Fi is slow",
+  "keywords": [
+   "wifi yavaş",
+   "kablosuz yavaş"
+  ],
+  "sha": "1c2480e712ef",
+  "size": 190
+ },
+ {
+  "slug": "fix-youtube-stutter",
+  "title": "Online videos stutter",
+  "keywords": [
+   "video takılıyor tarayıcı",
+   "youtube donuyor"
+  ],
+  "sha": "b0546457b977",
+  "size": 187
+ },
+ {
   "slug": "flame-sensor",
   "title": "Flame and smoke detection modules",
   "keywords": [
