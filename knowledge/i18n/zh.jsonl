@@ -2185,6 +2185,7 @@
 {"id": "cd7ad6afa4ec", "tip": "journalctl --verify 检查日志文件是否损坏，在 SD 卡遭遇断电后非常有用。"}
 {"id": "5e0838eecb37", "tip": "在 journald.conf 中，Storage=volatile 仅将日志保存在内存中，这减少了 SD 卡写入但会在重启时丢失日志；Storage=persistent 则会持久保存。"}
 {"id": "9fd067ec2b05", "tip": "journald.conf 中的 RateLimitIntervalSec 和 RateLimitBurst 决定了何时丢弃吵闹服务的消息；随后日志中会显示 Suppressed messages。"}
+{"id": "b8b97394c73e", "tip": "systemd-cat -t name command 会将命令的输出发送到带有标签的日志中，非常适合手动运行的脚本。"}
 {"id": "f2c605ac6a43", "tip": "loginctl list-sessions 显示登录会话，loginctl terminate-session id 结束指定会话；loginctl show-session id 显示类型是 x11 还是 wayland。"}
 {"id": "91941f52edb1", "tip": "loginctl lock-sessions 锁定所有桌面会话，loginctl poweroff 通过 logind 关闭计算机。"}
 {"id": "9f6b292d9272", "tip": "systemd-inhibit --what=sleep command 命令可防止计算机在命令运行期间进入睡眠状态；systemd-inhibit --list 显示谁在阻止睡眠。"}
@@ -2216,6 +2217,8 @@
 {"id": "40743b5f63bb", "tip": "交换文件也可以是一个单元：swapon --show 列出交换空间，dphys-swapfile 在 Raspberry Pi OS 上管理该文件。"}
 {"id": "d8f3a673c170", "tip": "systemctl daemon-reexec 会在不重启的情况下重新启动 systemd 本身，这很少需要，但可以释放卡住的管理进程。"}
 {"id": "4b717bcb804e", "tip": "coredumpctl gdb 在 gdb 中打开最近一次崩溃，coredumpctl list 显示崩溃的程序及其信号和时间。"}
+{"id": "f67a379cb580", "tip": "systemd-run --pty command 在带有终端的瞬态服务中启动命令，--property=MemoryMax=100M 像普通服务一样对其进行限制。"}
+{"id": "27f675857003", "tip": "systemd-run --on-calendar=\"*-*-* 03:00\" 命令可以在不编写文件的情况下创建一个瞬态定时器；systemctl list-timers 可以将其显示出来。"}
 {"id": "4dd9a6405d8c", "tip": "systemctl --state=failed --no-legend 仅打印失败的单元名称，便于在监控脚本中计数。"}
 {"id": "cc01796d736e", "tip": "systemctl status 显示服务的最后几行日志；添加 -n 50 查看更多，或者使用 journalctl -u name -n 50 --no-pager。"}
 {"id": "4406b4276e83", "tip": "After= 和 Requires= 是不同的：After= 仅排序，Requires= 创建依赖关系；当服务需要另一个服务先运行同时使用两者。"}
@@ -2624,3 +2627,202 @@
 {"id": "2b974d8ef409", "tip": "Flexbox 可以轻松居中内容：display: flex; align-items: center; justify-content: center; 并且 gap 设置子项之间的间距，无需外边距。"}
 {"id": "4fdc8299bf3d", "tip": "带有 grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) 的 CSS grid 无需媒体查询即可制作响应式卡片布局。"}
 {"id": "b07b366ed00d", "tip": "flex 或 grid 子项上的 min-width: 0 使长文本能够收缩而不是溢出；没有它，长单词会把布局撑得比屏幕还宽。"}
+{"id": "f8c33b8a505b", "tip": "overflow-wrap: anywhere 可以折断长单词和地址以适应布局，而 text-overflow: ellipsis 需要在同一元素上设置 overflow: hidden 和 white-space: nowrap。"}
+{"id": "008cb0ecaad8", "tip": "position: sticky; top: 0 可以在滚动时将页眉保持在视口中，它需要一个未将 overflow 设置为 hidden 或 auto 的父元素，否则将无法固定。"}
+{"id": "08d0161043fe", "tip": "z-index 仅对定位元素或 flex 及 grid 子元素有效；由 transform 或 opacity 创建的堆叠上下文可能会将子元素困在另一层之下。"}
+{"id": "8e81b83348c5", "tip": "使用 CSS 变量来表示颜色：:root { --bg: #fff } 和 var(--bg)；暗色主题只需在 prefers-color-scheme 的媒体查询内重新定义这些变量即可。"}
+{"id": "825e599a034d", "tip": "color-scheme: light dark 告诉浏览器以匹配的主题绘制表单控件和滚动条，这是修复暗色页面上白色输入框的一行代码解决方案。"}
+{"id": "fc7109634fe9", "tip": "accent-color 只需一行代码即可更改复选框、单选按钮和范围滑块的颜色，而 appearance: none 则允许你对其进行完全自定义样式。"}
+{"id": "93d7c424835f", "tip": ":focus-visible 选择器仅为键盘用户显示聚焦环；切勿在没有可见替代品的情况下移除轮廓。"}
+{"id": "fc805c1a930a", "tip": "使用 rem 设置字号，使用 em 设置组件内部的间距，这样所有内容都会随用户的文字大小设置进行缩放。"}
+{"id": "0b54e51922c2", "tip": "使用 clamp(1rem, 2.5vw, 1.5rem) 的流式字号可以在无需任何媒体查询的情况下，让文字大小在窗口的最小值和最大值之间随窗口缩放。"}
+{"id": "34f1f7ea0a26", "tip": "媒体查询应该是移动端优先的：先编写小屏幕的 CSS，再为大屏幕添加 @media (min-width: 768px)。"}
+{"id": "e01c296920c9", "tip": "使用 aspect-ratio: 16 / 9 在加载图片和视频时保持盒子形状，使用 object-fit: cover 填充盒子而不拉伸图片。"}
+{"id": "1adfc18030cc", "tip": "图片需要 width 和 height 属性，以便浏览器预留空间防止页面跳动；loading=\"lazy\" 用于延迟加载屏幕下方的图片。"}
+{"id": "2d190c7b847d", "tip": "以 WebP 或 AVIF 等现代格式提供图片，并在 picture 元素中提供备用图片，同时将其缩放到显示尺寸；巨大的图片是导致页面缓慢的最大原因。"}
+{"id": "a15b599cdb93", "tip": "SVG 图标缩放不失真且颜色继承自 currentColor，因此一个图标即可同时用于浅色和深色主题。"}
+{"id": "501eaaee588e", "tip": "字体：font-display: swap 会立即用备用字体显示文字；应限制字重，并且对于必须快速加载的工具，优先选择如 system-ui 的系统字体。"}
+{"id": "6197aa12ed8d", "tip": "User-select: none 可以防止在按钮上意外选中文字，但绝不能用在用户可能想要复制的内容上，例如代码和地址。"}
+{"id": "9cd96cd5c925", "tip": "使用带有 showModal() 的 dialog 元素来制作弹出窗口；它无需库即可处理焦点、Escape 键和背景遮罩。"}
+{"id": "4a3a3ffc5217", "tip": "details 和 summary 元素无需 JavaScript 即可实现折叠菜单，datalist 元素可为输入框提供建议。"}
+{"id": "88cea04ea3b3", "tip": "querySelector 返回第一个匹配项或 null；使用前务必检查是否为 null，因为选择器中的拼写错误会导致脚本报错并产生令人困惑的错误。"}
+{"id": "5a21011e5ff7", "tip": "事件委托：向父级添加一个监听器并检查 event.target.closest('.item')；这适用于后续添加的元素并能节省内存。"}
+{"id": "0debc4519e25", "tip": "addEventListener('click', fn, { once: true }) 会在第一次调用后移除监听器，而滚动和触摸事件上的 { passive: true } 可保持滚动流畅。"}
+{"id": "4d88c46f5e00", "tip": "使用 textContent 将文本放入页面，切勿将用户数据用于 innerHTML，因为 innerHTML 会运行事件属性中的脚本并引发 XSS。"}
+{"id": "d85b55ea2482", "tip": "createElement 和 append 从数据构建安全的 DOM 节点；带有 innerHTML 的模板字面量仅对您自己编写或转义过的文本安全。"}
+{"id": "577341bda17e", "tip": "async 函数返回 Promise；await 只能在其中工作，遗漏 await 会返回 Promise 对象而不是值，这是一个常见的错误。"}
+{"id": "087a0d6cab1c", "tip": "将 await 包裹在 try/catch 中或为 promise 添加 .catch；未处理的拒绝只会显示在控制台中，此时页面看起来会没有任何反应。"}
+{"id": "2a78e863155d", "tip": "Promise.all 并行运行多个 promise，并在其中一个失败时失败；Promise.allSettled 则会等待所有 promise 完成并报告每个结果。"}
+{"id": "54c953af349d", "tip": "带 credentials: 'same-origin' 的 fetch 仅向您自己的网站发送 Cookie；'include' 也会将它们发送到其他源，并且需要匹配的 CORS 标头。"}
+{"id": "33df02dbce99", "tip": "JSON 请求需要标头 Content-Type: application/json 和 JSON.stringify(body)；忘记此标头会导致许多服务器忽略请求体。"}
+{"id": "4ec35c2be3f8", "tip": "JavaScript 中的月份从 0 开始计数，因此 new Date(2026, 0, 1) 是 1 月；new Date('2026-01-01') 被解析为 UTC，而带时间且无时区的日期则是本地时间。"}
+{"id": "b0070d418544", "tip": "使用 Intl.DateTimeFormat 和 toLocaleString('tr-TR') 以用户的语言显示日期和数字，而不是手动格式化它们。"}
+{"id": "f0a8ee86681c", "tip": "== 运算符会进行类型转换；请使用 === 和 !== 以避免诸如 '0' == false 为 true 这类意外情况。"}
+{"id": "7e8107da45b1", "tip": "默认使用 const，当值发生变化时使用 let；var 具有函数作用域且会发生变量提升，这会在循环中引发错误。"}
+{"id": "148bbdfd1031", "tip": "可选链 a?.b?.c 和空值合并运算符 a ?? b 可以在没有错误的情况下处理缺失数据；|| 也会替换 0 和空文本，而 ?? 仅替换 null 和 undefined。"}
+{"id": "58f29b699e7b", "tip": "数组方法 map、filter、reduce、find 和 some 可以替代大多数循环；sort 会原地修改数组并按文本进行比较，除非您提供一个比较函数。"}
+{"id": "1ca1fadfec13", "tip": "JavaScript 中的数字是 64 位浮点数：0.1 + 0.2 不等于 0.3，且大于 2^53 的整数会丢失精度；BigInt 可用于处理大整数。"}
+{"id": "b9a5c9427fb1", "tip": "localStorage 仅存储文本，因此请使用 JSON.stringify 和 JSON.parse；由于它在隐私窗口以及存储空间满时会抛出异常，请将访问代码包裹在 try/catch 中。"}
+{"id": "157e302b6b22", "tip": "当标签页隐藏时，setInterval 会以较低的频率继续运行；对于动画，请使用 requestAnimationFrame，并在页面通过 visibilitychange 事件隐藏时停止定时器。"}
+{"id": "359eee94dc12", "tip": "对频繁触发的事件（例如 input 和 resize）进行防抖处理，即在最后一次事件触发后等待 200 到 300 毫秒再执行工作。"}
+{"id": "04319f232d25", "tip": "使用页面可见性 API (document.hidden) 在标签页处于后台时暂停轮询，并在其返回时通过新请求恢复。"}
+{"id": "1aa80dd9880d", "tip": "navigator.onLine 仅表示是否连接了网卡，并不代表互联网是否可用；请通过一个小请求和超时机制来测试。"}
+{"id": "172b53b0942d", "tip": "Service Worker 会缓存文件以供离线使用，但也会使旧版本保持活动状态；应为缓存名称设置版本号，并在 activate 事件中删除旧缓存。"}
+{"id": "89f01cb2f8f5", "tip": "包含 name、icons、start_url 和 display: standalone 的 Web 应用清单可使网站具备可安装性；Android 需要 192 和 512 像素的图标。"}
+{"id": "e4bd2d8ef9d0", "tip": "带有 viewport-fit=cover 和 env(safe-area-inset-bottom) 的视口元标签可防止控件被手机的刘海和主屏幕条遮挡。"}
+{"id": "7013f3dfb5ea", "tip": "touch-action: manipulation 可以消除按钮上的双击缩放延迟，而字号小于 16 像素的输入框会导致 iOS 在获得焦点时放大页面。"}
+{"id": "38b6e147e2c6", "tip": "内容安全策略：default-src 'self' 会阻止内联脚本和其他源；对于真正需要的内联代码，应添加 nonce 或 hash，而不是使用 unsafe-inline。"}
+{"id": "134e0fe5d0e5", "tip": "设置带有 HttpOnly（无脚本访问）、Secure（仅限 HTTPS）和 SameSite=Lax 的 cookie；没有这些标志的会话 cookie 更容易被窃取或滥用。"}
+{"id": "6d247d67f08c", "tip": "切勿将敏感信息放在前端代码、本地存储或 URL 中；浏览器收到的任何内容都可以被用户和页面上的其他脚本读取。"}
+{"id": "cc2b4bb85ada", "tip": "子资源完整性：带有 integrity=\"sha384-...\" 和 crossorigin 的 script 和 link 标签会拒绝来自 CDN 的被篡改文件，并且固定准确的版本可以避免意外。"}
+{"id": "e62f8c2b54e8", "tip": "打开链接时将 target=\"_blank\" 与 rel=\"noopener\" 结合使用，这样新页面就无法访问 window.opener；现代浏览器默认包含此行为，但旧浏览器不会。"}
+{"id": "6cde50e47fb1", "tip": "使用精确的 targetOrigin 并检查 event.origin 的 postMessage 是页面和 iframe 通信的安全方式；切勿将 '*' 用于敏感数据。"}
+{"id": "807928ed2d00", "tip": "不要将登录页面放入另一个网站的 iframe 中；X-Frame-Options 和 frame-ancestors 专门用于阻止此行为以防止点击劫持。"}
+{"id": "903da051f872", "tip": "浏览器越来越多地阻止第三方 cookie，因此 iframe 内部的嵌入式登录和跟踪会失败；请使用顶级登录或通过 postMessage 传递的令牌。"}
+{"id": "36a6564682b0", "tip": "Clipboard API 的读取需要权限提示和安全上下文；大多数浏览器在用户手势后才支持 writeText，而 execCommand copy 是旧的备用方案。"}
+{"id": "774bc3601b11", "tip": "带有 accept=\"image/*\" 和 capture 的文件输入框会在手机上打开相机；使用 FileReader 或 URL.createObjectURL 在上传前预览文件。"}
+{"id": "4d855494b5f3", "tip": "Notification 和 geolocation API 需要用户手势和安全上下文；仅当用户采取需要它们的操作时才询问，否则浏览器可能会永久阻止该提示。"}
+{"id": "f145e5e98f49", "tip": "WebRTC 音频和视频需要 HTTPS 或 localhost；当两个设备都位于严格的 NAT 后面时，设备间的通话通常需要 TURN 服务器，仅靠 STUN 会失败。"}
+{"id": "d60f85d00f82", "tip": "诸如 echoCancellation、noiseSuppression 和 sampleRate 的 getUserMedia 约束可改善语音捕获；实际值位于 track.getSettings() 中。"}
+{"id": "2ccd98c8c833", "tip": "MediaRecorder 将流录制成块；支持的格式有所不同，因此请测试 MediaRecorder.isTypeSupported('audio/webm') 并保留数据块直到停止。"}
+{"id": "cd1be8587a99", "tip": "使用 speechSynthesis.speak(new SpeechSynthesisUtterance(text)) 的语音合成无需服务器即可工作；可用的语音来自设备并异步加载。"}
+{"id": "217ed858e44b", "tip": "Web Audio API 在 iOS 和 Chrome 上启动之前需要用户手势；在点击处理程序中创建 AudioContext 或在那里调用 resume()。"}
+{"id": "00b8c7c4d745", "tip": "指针事件统一了鼠标、触摸和笔：使用 pointerdown、pointermove 和 pointerup，并设置 pointer-capture 以继续接收元素外部的移动。"}
+{"id": "7492a471acf1", "tip": "仅通过元素上的 touch-action: none 来阻止触摸拖动时的默认滚动；在被动监听器上调用 preventDefault 没有效果并会记录警告。"}
+{"id": "a4e885dee3fa", "tip": "canvas 元素需要在属性中指定大小，而不仅仅是在 CSS 中，否则绘图会显得模糊；在高密度屏幕上乘以 devicePixelRatio 以获得清晰的线条。"}
+{"id": "010395f494e5", "tip": "requestAnimationFrame 在下一次屏幕重绘之前运行，通常为每秒 60 次；根据经过的时间计算移动，而不是根据帧数。"}
+{"id": "39e0198efe40", "tip": "Web Workers 在另一个线程中运行 JavaScript，因此繁重的工作不会冻结页面；它们使用 postMessage 与页面通信，且不能操作 DOM。"}
+{"id": "68205306f813", "tip": "应用中的 WebView 是一个正常的网页引擎，拥有自己的存储和 cookie；显式启用 DOM 存储和 JavaScript，并在你支持的最旧的 Android 版本上进行测试。"}
+{"id": "46bf24790641", "tip": "在 Chrome 中，chrome://inspect 允许你通过 USB 调试 Android WebView 或手机上 Chrome 标签页的页面；应用必须启用 WebView 调试。"}
+{"id": "3c722c7a4a05", "tip": "开发人员工具中的 Lighthouse 审核速度、无障碍性和最佳实践，并提供具体修复列表；在没有扩展程序的隐身窗口中运行它。"}
+{"id": "611b6f99abcd", "tip": "Flask 的 request.form 包含表单字段，request.files 包含上传文件，request.json 包含解析后的 JSON 主体；当你需要原始字节时（例如检查签名），请使用 request.get_data()。"}
+{"id": "99d8fef5c2ec", "tip": "路由可以在 Flask 2 及更高版本中使用 @app.get('/') 和 @app.post('/') 限制方法，这比 methods=['GET', 'POST'] 更简短。"}
+{"id": "a8fe57656c1e", "tip": "尾部斜杠决定重定向：定义为 /about/ 的路由会将 /about 重定向到它，而定义为 /about 的路由会为 /about/ 返回 404；定义你要发布的表单。"}
+{"id": "508d4de6bb2c", "tip": "make_response(body, 201) 构建一个你可以修改的响应，例如在返回之前设置 resp.headers['X-Name'] = 'v' 和 resp.set_cookie(...)。"}
+{"id": "ceb08e539353", "tip": "视图可以返回一个元组 (body, status, headers)：return 'x', 202, {'X-A': '1'} 是 make_response 的简写形式。"}
+{"id": "d9719c18e55c", "tip": "Flask 的 g 对象在一次请求的生命周期内存在，并保存诸如数据库连接之类的数据；current_app 和 request 是指向活动应用和请求的代理。"}
+{"id": "2cdfe96aa394", "tip": "session['key'] = value 将小值存储在签名的 cookie 中；将其保持在约 4 KB 以下，并通过 PERMANENT_SESSION_LIFETIME 将 session.permanent = True 设置为更长的登录时间。"}
+{"id": "956a24786310", "tip": "flash('message') 在会话中存储一次性消息，get_flashed_messages() 在下一页中读取它，这是确认已保存表单的简单方法。"}
+{"id": "5221cd5be6dc", "tip": "abort(403) 会引发 HTTPException，因此它之后代码不会运行；带有 @app.errorhandler(403) 的自定义处理程序会为浏览器和 JSON 客户端塑造响应。"}
+{"id": "458559ac5b15", "tip": "@app.errorhandler(Exception) 捕获意外错误；在生产环境中，使用 app.logger.exception 记录它们并返回简短的 JSON 消息，切勿返回回溯信息。"}
+{"id": "a855ae95edff", "tip": "app.config.from_prefixed_env() 将以 FLASK_ 开头的环境变量读入配置中，因此设置在不同机器之间无需更改代码。"}
+{"id": "7724854d7a52", "tip": "app.config['MAX_CONTENT_LENGTH'] = 1024 * 1024 会拒绝带有 413 响应的更大请求主体，从而保护小型服务器免受巨大上传的影响。"}
+{"id": "0134d94e253f", "tip": "Jinja2 模板：{{ value }} 进行转义打印，{% if %}, {% for %} 和 {% set %} 是控制标签，{{ value|default('none') }} 用于处理缺失值。"}
+{"id": "c477894bfefc", "tip": "在 Jinja2 中，|tojson 过滤器使值可以安全地放入 script 标签中，这是将数据从 Flask 传递到 JavaScript 的正确方法。"}
+{"id": "1b5e57afc5c1", "tip": "Jinja2 自动转义将 HTML 模板中的 < 转换为 &lt;；render_template_string 也会转义，因此除非你将其标记为 |safe，否则用户文本无法注入标签。"}
+{"id": "23c7fecaf55b", "tip": "通过 @app.template_filter('name') 添加自定义的 Jinja 过滤器，context_processor 使变量在每个模板中都可用，而无需在每个视图中传递它们。"}
+{"id": "48becaaa04ef", "tip": "带有 _external=True 的 url_for 会构建包含协议和主机的完整地址，这对于电子邮件中的链接是必需的；SERVER_NAME 或 ProxyFix 设置决定了主机。"}
+{"id": "7ab0d6926075", "tip": "Blueprint 将路由保存在单独的文件中：bp = Blueprint('api', __name__, url_prefix='/api') 并使用 app.register_blueprint(bp)；url_for('api.name') 包含蓝图名称。"}
+{"id": "232ed9a1d5f2", "tip": "Flask 应用工厂 def create_app(): app = Flask(__name__); ...; return app 使测试更容易，因为每个测试都可以创建具有自己设置的新应用。"}
+{"id": "b2103876f201", "tip": "app.test_client() 在多次调用之间保留 cookies，因此你可以测试登录流程：发送登录请求，然后使用相同的客户端获取受保护的页面。"}
+{"id": "1f43049ba0c9", "tip": "app.test_cli_runner() 在测试中运行你自己的 flask 命令，@app.cli.command('name') 添加一个你可以作为 flask name 调用的命令。"}
+{"id": "79895ba7e4e7", "tip": "流式响应：return Response(generator(), mimetype='text/plain') 会在生成器产出数据时发送数据，因此长时间运行的任务可以显示进度而无需等待结束。"}
+{"id": "1e1687ed24c1", "tip": "after_this_request(func) 在一个特定的响应之后运行代码，例如在 send_file 完成后删除临时文件；该函数必须返回响应。"}
+{"id": "db2a811292fc", "tip": "send_file(path, as_attachment=True, download_name='name.txt') 强制以选定的文件名下载；conditional=True 支持范围和缓存头部。"}
+{"id": "7de68cbf6dab", "tip": "在旧版本中，Flask 中的 jsonify 函数和默认提供程序会按字母顺序对键进行排序；app.json.sort_keys = False 在 Flask 2.2 及更高版本中保持插入顺序。"}
+{"id": "d51b2cae54fe", "tip": "对 JSON 客户端的响应应该具有稳定的结构，例如带有正确状态码的 {\"error\": \"text\"}，这样前端代码只需要一个错误处理路径。"}
+{"id": "b1db51b4f721", "tip": "request.headers.get('X-Name') 不区分大小写地读取请求头，request.cookies 保存 cookies，request.remote_addr 保存客户端地址，除非设置了 ProxyFix，否则这是代理的地址。"}
+{"id": "5187ad76c978", "tip": "当 Content-Type 为 JSON 时，request.is_json 为 True，并且即使没有该头部，request.get_json(force=True) 也会解析正文，这对于规范性差的客户端非常有用。"}
+{"id": "fbaa6c0026cd", "tip": "Cookies：resp.set_cookie('n', 'v', max_age=3600, httponly=True, secure=True, samesite='Lax') 以及 resp.delete_cookie('n') 将其删除；安全 cookies 不会通过纯 HTTP 发送。"}
+{"id": "7f7e9d2ed2ee", "tip": "secrets.compare_digest 或 hmac.compare_digest 应该用于在视图中比较令牌；普通的 == 会泄露时间信息，对于秘密来说是一个不好的习惯。"}
+{"id": "c1d3e23ab470", "tip": "werkzeug.security.generate_password_hash(password) 添加随机盐和方法前缀；check_password_hash(hash, password) 进行验证，并且哈希可以作为文本存储。"}
+{"id": "c0fecf1b62d0", "tip": "Flask-Login 将用户保存在会话中；使用 @login_required 保护视图，并且始终在视图中检查对象的所有权，而不仅仅是检查某人是否登录。"}
+{"id": "a40312b4e5ec", "tip": "永远不要相信来自 URL 的 id：通过 id 和登录用户一起查询，例如 WHERE id = ? AND owner = ?，否则任何用户都可以通过更改数字来打开其他人的数据。"}
+{"id": "00ea2ae1102f", "tip": "验证并限制每个输入：最大长度、允许的字符和数字范围；返回带有字段名的 400 状态码，以便前端可以显示清晰的消息。"}
+{"id": "7a4667576e8a", "tip": "使用 markupsafe.escape 转义 HTML 中的用户文本，在 SQL 中仅使用参数化查询；两种不同的转义保护两个不同的地方。"}
+{"id": "f2d2ed7d3e32", "tip": "Flask 之前的中间件可以是一个普通的 WSGI 包装器：app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1) 信任应用前面的正好一个代理。"}
+{"id": "487547b8f05f", "tip": "健康检查路由应该轻量且公开：@app.get('/healthz') 返回 'ok'，让主机和你的监控程序无需登录即可检查服务。"}
+{"id": "adb9e8234c1d", "tip": "使用 app.url_map 列出所有路由：for r in app.url_map.iter_rules(): print(r.rule, r.methods)，快速检查是否注册了每个蓝图。"}
+{"id": "a6400dd2276a", "tip": "静态文件由 /static 处的 static 文件夹提供服务；在生产环境中，让 Web 服务器提供服务并设置带有文件版本号的长缓存头部。"}
+{"id": "beb441bc088f", "tip": "SEND_FILE_MAX_AGE_DEFAULT 控制浏览器缓存静态文件的时长；在生产环境中将其设置为几个小时，并在内容更改时更改文件名。"}
+{"id": "915ea17e2247", "tip": "waitress-serve --port 8000 module:app 是一个生产服务器，也可以在 Windows 上运行；它是纯 Python 编写的，易于在任何计算机上安装。"}
+{"id": "c9153fb9bdbe", "tip": "长时间运行的工作不应在请求内部运行：启动后台线程、队列工作进程或单独的进程，并返回一个可供客户端轮询的作业 id。"}
+{"id": "554e7b77ccbc", "tip": "在视图中启动的线程只有在你传递应用上下文时才能使用它：在线程函数内部使用 with app.app_context():。"}
+{"id": "c00f46d2492e", "tip": "作为状态的全局字典仅适用于单进程；如果有多个 gunicorn 工作进程，每个进程都有自己的副本，因此请使用数据库、Redis 或带锁的文件。"}
+{"id": "e798e3461e10", "tip": "带有 Flask 的 SQLite：每个请求打开一个连接（g），设置 row_factory = sqlite3.Row，使用 WAL 模式和超时，并在 @app.teardown_appcontext 中关闭。"}
+{"id": "69ae0b3f8518", "tip": "SQLAlchemy 会话必须在每个请求结束时关闭或移除；Flask-SQLAlchemy 会为你处理，错误发生后的 db.session.rollback() 会清除损坏的事务。"}
+{"id": "3b6c36c2b153", "tip": "迁移：使用 Flask-Migrate（Alembic）更改生产数据库的表；flask db migrate 创建脚本，flask db upgrade 应用它，并请先备份数据库。"}
+{"id": "775cbafb3029", "tip": "免费计划托管的数据库可能会休眠或限制连接；保持较低的连接数，并在暂停后的第一个请求时通过重试重新连接。"}
+{"id": "aa98bcdcc100", "tip": "PythonAnywhere 免费账户只允许向网站列表发出出站请求，并且在不活动后会让 Web 应用休眠；在计划集成之前检查白名单。"}
+{"id": "182e958b5b2a", "tip": "在 PythonAnywhere 上，应用从 WSGI 文件运行；更改代码后，点击 Web 选项卡上的 Reload，错误日志链接在同一页面上。"}
+{"id": "eac1b14be7fe", "tip": "使闲置应用休眠的免费 Web 主机需要一分钟才能唤醒；来自始终在线的设备的每隔几分钟的小请求可以保持它们唤醒。"}
+{"id": "8b0a116d565d", "tip": "将上传的文件保留在代码文件夹之外并排除在版本控制之外，因为大多数主机上的重新部署会替换文件系统；对于必须保留的数据，请使用对象存储或挂载的磁盘。"}
+{"id": "c6a26280771d", "tip": "使用 logging 模块记录日志并包含 request id 或 user；在主机上标准输出就是日志，因此直接打印到 stdout 和 stderr 就足够了。"}
+{"id": "d607cce2d28e", "tip": "Flask 调试模式会在文件更改时重新加载并显示交互式调试器；控制台中的 PIN 码可以保护它，但当服务器可访问时切勿保持开启。"}
+{"id": "9481ccbd0297", "tip": "在 Flask 中使用 pytest：一个返回 app.test_client() 的 fixture 可以让每个测试调用路由；对 status_code 和 response.get_json() 进行断言，并且每个行为只保留一个断言。"}
+{"id": "d79f95586dc5", "tip": "当 Flask 路由返回 None 时会引发 TypeError；确保每个代码路径都返回响应，包括 if 的 else 分支。"}
+{"id": "920e3f07ca1d", "tip": "apt-cache show name 打印软件包的完整控制记录，包括 Depends、Size 和 Description；apt-cache depends name 列出其依赖项。"}
+{"id": "41578f6ac246", "tip": "apt-cache search --names-only word 仅在软件包名称中搜索，与搜索所有描述相比，这会提供更简短、更干净的列表。"}
+{"id": "2f8b4baa4fb2", "tip": "apt-cache rdepends name 列出依赖于 name 的软件包，这显示了如果删除它会受到什么影响。"}
+{"id": "13e514a4ff71", "tip": "apt-cache madison name 显示所有可用版本及它们来源的仓库，在固定（pin）或降级软件包之前非常有用。"}
+{"id": "7b6c71264f93", "tip": "apt-get install --reinstall name 恢复你已删除或损坏的软件包的文件，而不删除其配置。"}
+{"id": "6f1349a98809", "tip": "在安装软件包之前，dpkg -c file.deb 列出软件包内部的文件，dpkg -I file.deb 打印其控制信息。"}
+{"id": "70f9f5edf511", "tip": "dpkg -s name 显示软件包是否已安装及其状态；dpkg -s name | grep Status 在正常时打印 install ok installed。"}
+{"id": "75742253524c", "tip": "dpkg -V name 根据存储的校验和验证软件包的已安装文件，当一切安装正常时什么也不打印。"}
+{"id": "1647fe52b6fe", "tip": "dpkg --get-selections 以某种格式列出已安装的软件包，dpkg --set-selections 和 apt-get dselect-upgrade 可以在另一系统上恢复它。"}
+{"id": "8c5d378cb07a", "tip": "dpkg-divert 永久性地将打包文件移到一旁，以便软件包升级不会覆盖你自己的版本；使用 dpkg-divert --list 列出转移项。"}
+{"id": "5cc21948ef55", "tip": "dpkg --add-architecture armhf 允许 64 位系统在 apt update 后安装 32 位软件包；dpkg --print-foreign-architectures 显示已启用的架构。"}
+{"id": "ae6f549ef364", "tip": "apt list --upgradable 显示具有更新版本的软件包，apt list --installed | grep name 按名称查找已安装的软件包。"}
+{"id": "6c209d8390e4", "tip": "apt-mark showhold 列出被保留（hold）的软件包，apt-mark showauto 列出作为依赖项安装且可能会被 autoremove 移除的软件包。"}
+{"id": "ae4e2134a46d", "tip": "apt autoremove --purge 连同配置一起移除未使用的依赖项；检查它显示的列表，因为它也可能移除你无意中使用的工具。"}
+{"id": "2d2da819f922", "tip": "apt-get --purge remove name 连同配置文件一起移除软件包；dpkg -l | grep '^rc' 列出已被移除但留下了配置文件的软件包。"}
+{"id": "bb0a0435cda7", "tip": "目录 /etc/apt/apt.conf.d/ 存放 apt 设置，例如 APT::Install-Recommends \"false\"；用于在小型系统上停止安装推荐的软件包。"}
+{"id": "c460f3fedee0", "tip": "apt-config dump 显示所有活动的 apt 设置，apt-config dump | grep Install-Recommends 指示是否安装了推荐的软件包。"}
+{"id": "3e86f2953376", "tip": "切勿随意混用 Debian 版本：从 testing 安装一个软件包可能会拉入新的 libc 并破坏系统；请改用 backports 或容器。"}
+{"id": "319a448fed3a", "tip": "apt show name | grep -E 'Depends|Installed-Size' 打印软件包所需的依赖项和磁盘空间，在小型 SD 卡上非常有用。"}
+{"id": "8c79dca5afda", "tip": "apt-get clean 清空软件包缓存，apt-get autoclean 仅移除无法再下载的版本；两者都是安全的。"}
+{"id": "3bdc82580ead", "tip": "du -sh /var/cache/apt 和 /var/lib/apt/lists 显示 apt 用于下载的软件包和软件包列表的空间大小；列表可以被删除并由 apt update 重新获取。"}
+{"id": "309c636d5a7b", "tip": "当 apt update 提示仓库更改了其 Release 信息时，针对你信任的仓库，运行一次 apt update --allow-releaseinfo-change。"}
+{"id": "fedf05d3dd43", "tip": "哈希和不匹配（Hash sum mismatch）错误通常由镜像源损坏或代理引起；小心地删除 /var/lib/apt/lists/*，再次运行 apt update，或者切换到其他镜像源。"}
+{"id": "4c629276bb6e", "tip": "/etc/apt/sources.list.d 中的仓库行需要在 deb 行中包含 signed-by=/etc/apt/keyrings/name.gpg；密钥文件使用 gpg --dearmor 添加，而不是用旧的 apt-key。"}
+{"id": "67322eaa7620", "tip": "仅保留你信任的仓库：每个添加的仓库都可以替换系统软件包，因为除非你进行 pin 操作，否则 apt 会安装它找到的最高版本。"}
+{"id": "4f4a7d1650de", "tip": "add-apt-repository 仅适用于 Ubuntu PPA；在 Debian 和 Raspberry Pi OS 上需手动编写源文件，并记住 PPA 是为 Ubuntu 库构建的。"}
+{"id": "958bf086c454", "tip": "Flatpak 和 snap 带有它们自己的库；在内存较小的 Raspberry Pi 上，优先使用 apt 软件包，仅对需要不同基础系统的软件使用容器。"}
+{"id": "f730a12e1408", "tip": "在 Debian 12 和 Raspberry Pi OS Bookworm 上，pip 拒绝安装到系统 Python 中（受外部管理的）；请使用 venv、pipx 或 apt 软件包 python3-name。"}
+{"id": "6250f9b078bc", "tip": "pipx install name 将命令行工具放入其自己的虚拟环境中，并在 ~/.local/bin 中创建一个链接；使用 apt 安装 pipx 并运行一次 pipx ensurepath。"}
+{"id": "d2badc74d163", "tip": "来自 apt 的 Node.js 可能较旧；当项目需要较新版本时，请检查 apt-cache policy nodejs 并使用官方仓库或 nvm。"}
+{"id": "938f1be51fc0", "tip": "使用 apt install name=1.2.3-1 安装特定版本；apt-cache madison name 显示可用的确切版本字符串。"}
+{"id": "f70de729649c", "tip": "升级后要求重启服务的软件包会使用 needrestart 或 checkrestart；重启列出的服务或重启系统以运行新库。"}
+{"id": "193671b42b81", "tip": "检查 /var/log/apt/history.log 中的最后升级日期以及 /var/log/apt/term.log 中的每个命令详情，这对于查看出现问题之前更改了什么很有用。"}
+{"id": "b51de736a904", "tip": "/var/log 中的 dpkg.log 列出了每个软件包的安装、升级和移除时间；grep ' install ' /var/log/dpkg.log 显示最近安装了什么。"}
+{"id": "8f632a0eb831", "tip": "诸如 Could not get lock /var/lib/dpkg/lock-frontend 之类的锁定错误意味着另一个软件包程序正在运行；使用 ps aux | grep -E 'apt|dpkg' 等待它，而不是删除锁文件。"}
+{"id": "631e8d2661d5", "tip": "在全新的 Raspberry Pi OS 上，首次启动可能会在后台运行升级或密钥设置；如果 apt 在初次启动后立即报告锁，请等待几分钟。"}
+{"id": "a8c771f33a12", "tip": "离线安装：在约束设备上使用 apt-get download 下载该软件包及其扅下依赖，复制 .deb 文件并运行 dpkg -i *.deb。"}
+{"id": "09b8e602103a", "tip": "使用 dpkg-scanpackages 或 apt-ftparchive 可以从 .deb 文件文件夹创建本地软件库；它允许多台设备在无网络情况下安装相同的软件集。"}
+{"id": "031bdf40dd66", "tip": "兟用升级配置在 /etc/apt/apt.conf.d/50unattended-upgrades 中；在不能自行重启的设备上将 Unattended-Upgrade::Automatic-Reboot 设置为 false。"}
+{"id": "8c397333cf79", "tip": "apt-listchanges 和 apt-listbugs 可在升级前显示新闻和已知虫洞；它们在 Debian testing 上很有用，在稳定的 Raspberry Pi OS 上需求较小。"}
+{"id": "1f6698b2947e", "tip": "后揸版 (Backports) 为稳定版 Debian 带来更新的软件包；启用 backports 源并使用 apt install -t bookworm-backports name 进行安装。"}
+{"id": "79e0b4ed6c95", "tip": "Raspberry Pi 基金会软件溓添加了基础设施、内核和 Pi 专用工具，标准 Debian 软件溓则添加了其他所有内容；两者都位于 Raspberry Pi OS 的 /etc/apt/sources.list.d 中。"}
+{"id": "adc88ffb3fcb", "tip": "在脚本中使用 apt-get -y install name || echo failed 以继续，或设置 set -e 以在第一个安装失败时停止，以确保不会忽略半配置的设备。"}
+{"id": "46b64ce8df76", "tip": "当程序启动时崩溃，先在终端中手动运行它；当相同程序作为服务运行或从图标启动时，您看到的错误通常会被隐藏。"}
+{"id": "8043cb4e5997", "tip": "用您能制作的最小示例来重现虫巧；在您简化示例的过程中，一半的虫巧会浮出水面。"}
+{"id": "6dcde18c4dbd", "tip": "在求助前，写下您的预期结果、实际发生的情况以及准确的错误文本；大多数问题在那个时停就能自行解决。"}
+{"id": "5c0b9f2850ba", "tip": "当两个东西同时改变并且某个东西损坏时，请撤销其中一个；猜测到底曯个引起的成本要比一个干净的测试要高。"}
+{"id": "fa39ac864b78", "tip": "仅在某些时停出现的虫巧通常与时序、内存、网络或共享资源有关；应记录时间和状态，而不是盯着代码。"}
+{"id": "5d67c41c4f77", "tip": "先添加日志，然后修复；没有日志行来证明其能用的修复往往只是一次幸运的改变。"}
+{"id": "5b1d3c4bdf51", "tip": "先检查简单的事项：电源、电缆、磁盘空间、日期和时间、权限以及服务是否真的在运行。"}
+{"id": "c0b7b48f1f32", "tip": "比较正常系统与损坏系统：对比它们的配置文件、软件包列表和版本；差异兠一二费力总是原因。"}
+{"id": "2985c648eed6", "tip": "在改变上使用二分查找；如果版本 10 可用而版本 20 失败，测试 15；git bisect 可自动为提交（commit）做这件事。"}
+{"id": "69cf25b49aea", "tip": "小黄鸭调试法（Rubber duck debugging）很有用：向某人或某物一行一行地解释问题会让您注意到错误的假设。"}
+{"id": "f8e67804eb6c", "tip": "阅读您运行的確切版本的文曰；行为和选项名称会在版本之间发生变化，老论坛答案现在可能是错误的。"}
+{"id": "1c928888f497", "tip": "发布说明和更新日志解释了为什么更新后某个东西停止工作；在更新您依赖的系统之前，请先阅读它们。"}
+{"id": "4704e2dac766", "tip": "在更改工作系统之前保留回滚路径：备份、快照、配置副本或第二张 SD 卡。"}
+{"id": "e1ea53439104", "tip": "在故障无妨的时间段进行更改，并且绝不要在您必须离开或睡觉之前；半完成的更改是最糟的状态。"}
+{"id": "52fbdf74cbee", "tip": "测试恢复，而不仅仅是备份；从未恢复过的备份只是一种希望，而非备份。"}
+{"id": "564347a313fb", "tip": "将备份存储在与原件不同的设备和不同的地方；一场火灾、盗窃或电力波动不应该将两者一网打尽。"}
+{"id": "1343133e8d7b", "tip": "自动化备份并让它们在失败时通知您；无人检查的备份任务会在几个月后黕默停止工作。"}
+{"id": "245dffc64251", "tip": "将密码和恢复步骤记录在安全的地方，例如密码管理器和抽屿里打印的恢复码功能。"}
+{"id": "3945e8a6e043", "tip": "带有长主密码和双因素认证的密码管理器比在处处重用一个聪明密码更安全。"}
+{"id": "1a82993468d2", "tip": "使用应用程序或硬件密钥的双因素认证远比 SMS 安全；启用它时保存恢复码。"}
+{"id": "5eda46f8bfd6", "tip": "钓鱼信息会营造紧迫感并索要登录或验证码；自己输入地址打开网站，绝不要向任何与您联系的人提供验证码。"}
+{"id": "32b64614c1e1", "tip": "保持操作系统、浏览器和路由器基础设施更新；大多数实际攻击使用的是已经有修复方案的已知氞洞。"}
+{"id": "44198cfd9ff6", "tip": "使用独立账户：日常工作使用普通账户，仅在需要时使用管理员权限；这样恶意软件的权力就会变小。"}
+{"id": "fd12ee04c958", "tip": "不要运行来自不可信来源的程序，并且在未先阅读时绝不要将下载页面传递给 shell；下载、检查然后运行。"}
+{"id": "4cdb54de5854", "tip": "使用发布者在自身网站上列出的校验和签名验证下载，而不是在托管该文件的页面上。"}
+{"id": "1df0ebf04f10", "tip": "公共场所的免费 Wi-Fi 开放供侦探；使用 HTTPS 网站、VPN，不要在未知网络上输入重要密码。"}
+{"id": "c408eb65f4b9", "tip": "覆盖或禁用不需要它们的应用程序的相机和麦克风权限；每几个月检查一次您的手机权限列表。"}
+{"id": "c0be1b475766", "tip": "注销并撤销丢失设备上的会话可以止止访问；大多数服务都有一个列出活跃会话并允许您结束它们的页面。"}
+{"id": "1e82504d2b21", "tip": "决不要分享显示 API 密钥、令牌、地址或代码的截图；裁努或隐藏它们，因为机器人会在公开图片和帖子中搜索机密。"}
+{"id": "61bf7a681732", "tip": "泄露的密钥必须替换，而不仅仅是隐藏；创建新密钥并删除旧密钥是唯一安全的答案，即使泄露时间很短。"}
+{"id": "df0bf4023e89", "tip": "为每个程序挈定其自己的 API 密钥并授予其所需的最小权限，以便在一处泄露时可以去除而不会破坏其他一切。"}
+{"id": "2d0e9269418b", "tip": "将密钥和令牌保存在环境文件或有权限 600 的密钥存储中，位于您提交或分享的项目文件夹之外。"}

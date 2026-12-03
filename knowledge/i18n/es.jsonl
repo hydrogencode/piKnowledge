@@ -1773,6 +1773,7 @@
 {"id": "7e7f34905477", "tip": "El servidor de desarrollo de Flask maneja una solicitud a la vez por defecto para flujos largos; usa threaded=True o un servidor real para streaming."}
 {"id": "1172ffbf8985", "tip": "Almacena la configuración en variables de entorno o en un archivo de configuración leído al inicio; mantén una configuración separada para pruebas y producción."}
 {"id": "a4ac37570e92", "tip": "Usa Flask-Limiter o un límite de proxy inverso para ralentizar los intentos de inicio de sesión y el abuso de la API; una aplicación Flask simple acepta solicitudes ilimitadas."}
+{"id": "7ed0ef7def7f", "tip": "CSRF protege formularios que usan cookies para iniciar sesión: use Flask-WTF o envíe un encabezado personalizado como X-Requested-With, que los navegadores no pueden agregar de manera cruzada (cross-site) sin una verificación de permisos."}
 {"id": "dcf07920102b", "tip": "CORS: establece Access-Control-Allow-Origin solo para orígenes en los que confíes; un asterisco junto con cookies es bloqueado por los navegadores y un asterisco solo expone tu API a cualquier sitio."}
 {"id": "d4e67a405d12", "tip": "Coloca la aplicación detrás de un proxy y usa ProxyFix de werkzeug.middleware.proxy_fix para que request.remote_addr y url_for usen la dirección y el esquema reales."}
 {"id": "4ae60ab7aa16", "tip": "No mantengas estado global en variables de módulo cuando ejecutes varios trabajadores de gunicorn; cada trabajador tiene su propia copia. Usa una base de datos o un archivo."}
@@ -1793,6 +1794,7 @@
 {"id": "e4cabe6c579c", "tip": "Las API de micrófono y cámara necesitan un contexto seguro y un permiso de usuario; el permiso se almacena por origen, por lo que una dirección cambiada vuelve a preguntar."}
 {"id": "253c885f1748", "tip": "Una página dentro de un iframe necesita allow=\"microphone; camera\" en la etiqueta iframe para usar estos dispositivos, y a la página principal también se le debe permitir."}
 {"id": "81896941a223", "tip": "Content-Security-Policy limita de dónde pueden provenir los scripts, marcos y conexiones; lea el mensaje de la consola para ver qué directiva bloqueó algo."}
+{"id": "6a9acc34fff7", "tip": "Las cookies SameSite no se envían en marcos de sitios cruzados (cross-site) de forma predeterminada; un inicio de sesión dentro de un iframe en otro sitio necesita SameSite=None y Secure, o un diseño diferente."}
 {"id": "f166ea185abc", "tip": "localStorage guarda datos por origen con aproximadamente 5 MB de espacio y sin caducidad; sessionStorage dura hasta que se cierra la pestaña; ninguno es seguro para secretos."}
 {"id": "07dbb7940245", "tip": "IndexedDB almacena datos estructurados grandes en el navegador y funciona con archivos; úselo en lugar de localStorage cuando necesite más de unos pocos megabytes."}
 {"id": "f06b25328cf6", "tip": "fetch no se rechaza en errores HTTP como 404 o 500; compruebe response.ok usted mismo y maneje los errores de red en catch."}
@@ -1965,6 +1967,7 @@
 {"id": "797e0b3693fd", "tip": "JSON en un editor de texto: una coma final, comillas simples o un comentario hacen que el JSON no sea válido; python3 -m json.tool file muestra la línea del primer error."}
 {"id": "1b224f815d2c", "tip": "YAML usa espacios para la indentación y nunca tabulaciones; dos puntos seguidos de un espacio separan la clave y el valor, y valores como yes, no y on pueden leerse como booleanos, así que encomíllalos."}
 {"id": "d20c80920e34", "tip": "Los archivos de configuración que contienen secretos, como .env, deben tener permisos 600 y no deben estar en la carpeta del servidor web; verifícalo con ls -l."}
+{"id": "000a501703b9", "tip": "Un archivo .env contiene líneas KEY=value sin espacios alrededor del signo igual; los valores con espacios o caracteres especiales necesitan comillas, y el archivo es leído por el programa o por systemd, no por el shell, a menos que lo cargue con source."}
 {"id": "f95cd17e5b36", "tip": "ls -ld folder muestra los permisos de una carpeta en sí misma; un programa necesita el bit de ejecución x en cada carpeta de la ruta para alcanzar un archivo dentro."}
 {"id": "bcf1fa262614", "tip": "setfacl y getfacl otorgan permisos más finos por usuario cuando las tres clases propietario, grupo y otros no son suficientes; instala el paquete acl primero."}
 {"id": "d0fab09bf1a2", "tip": "El bit sticky en una carpeta compartida, chmod +t, permite a los usuarios eliminar solo sus propios archivos; /tmp lo tiene y muestra una t en los permisos."}
@@ -2160,6 +2163,7 @@
 {"id": "7dd5f05e1e0c", "tip": "StartLimitIntervalSec=0 en la sección Unit desactiva el límite de velocidad de inicio, pero arregle la causa del bucle de fallos en su lugar."}
 {"id": "45266a9fd701", "tip": "OnFailure=name.service inicia otra unidad cuando esta falla, por ejemplo para enviar un mensaje o reiniciar una dependencia."}
 {"id": "571ca7082c9b", "tip": "Type=notify permite que un programa le diga a systemd cuándo está listo a través de sd_notify; Type=exec espera hasta que el programa esté realmente iniciado."}
+{"id": "702a5f3dbcec", "tip": "WatchdogSec=30 espera que el programa envíe una señal de mantenimiento (keep-alive) en un plazo de 30 segundos; de lo contrario, systemd lo reinicia; el programa debe llamar a sd_notify WATCHDOG=1."}
 {"id": "28afdadc0745", "tip": "Las variables de entorno de un servicio en ejecución se muestran con systemctl show -p Environment name y en /proc/PID/environ."}
 {"id": "8aa30a2af083", "tip": "systemctl show -p MainPID --value name imprime solo el número de proceso de un servicio, listo para scripts."}
 {"id": "515e52562bc6", "tip": "systemctl show -p ActiveEnterTimestamp --value name imprime cuándo se activó un servicio por última vez."}
@@ -2254,3 +2258,728 @@
 {"id": "48a46aade087", "tip": "raspi-config nonint do_boot_behaviour B4 configura el arranque en el escritorio con inicio de sesión automático, y B2 configura la consola con inicio de sesión automático; B1 es consola con contraseña."}
 {"id": "b433dac141bd", "tip": "raspi-config nonint do_i2c 0 habilita el bus I2C y do_spi 0 el bus SPI; 0 significa activado y 1 significa desactivado en la interfaz nonint."}
 {"id": "0fcab5e11d86", "tip": "raspi-config nonint do_expand_rootfs amplía la partición raíz para ocupar toda la tarjeta SD, necesario después de escribir una imagen pequeña en una tarjeta grande en algunas imágenes."}
+{"id": "3bc819295bdc", "tip": "df -h / muestra cuánto espacio de la tarjeta SD se está utilizando; si el sistema de archivos raíz parece pequeño después del flasheo, expándalo con raspi-config."}
+{"id": "49590b8040f4", "tip": "Raspberry Pi OS Lite arranca en una consola de texto y usa alrededor de 100 MB de RAM en reposo, una buena base para un agente que solo necesita un navegador bajo demanda."}
+{"id": "4e0193de734c", "tip": "Con un escritorio, la Pi 4 usa entre 300 y 500 MB de RAM; Chromium por sí solo puede requerir 500 MB o más por pestaña pesada, así que cierre pestañas en la automatización."}
+{"id": "dec5c9a37cdd", "tip": "Una Pi de quiosco o automatización debe ocultar el cursor del mouse, desactivar el apagado de pantalla y deshabilitar la pantalla de bloqueo; de lo contrario, una pantalla en reposo bloqueará las capturas de pantalla."}
+{"id": "5c6f4748d5fa", "tip": "xset s off, xset -dpms y xset s noblank desactivan el protector de pantalla y el ahorro de energía en X11; en Wayland, la configuración del compositor lo hace."}
+{"id": "8772af51c4fd", "tip": "En raspi-config, Display Options y Screen Blanking desactivan el apagado de pantalla en imágenes de X11; en Wayland labwc, esto se maneja mediante la configuración de inactividad del escritorio."}
+{"id": "a28a206db25d", "tip": "El audio HDMI, el conector para auriculares y las tarjetas de sonido USB son dispositivos diferentes; aplay -l los enumera y una configuración en el escritorio o alsamixer selecciona el predeterminado."}
+{"id": "ab731c7db990", "tip": "Una Pi puede usar un micrófono USB con arecord -D plughw:1,0 -f cd test.wav; verifique el nivel en alsamixer para que las grabaciones no salgan silenciosas."}
+{"id": "754a2e761517", "tip": "La Pi no tiene entrada de micrófono integrada; una tarjeta de sonido USB o un micrófono USB es la forma más sencilla de grabar sonido."}
+{"id": "26d8077d457c", "tip": "Un módulo de cámara de Raspberry Pi funciona con las herramientas rpicam en Bookworm; el antiguo raspistill y la pila de cámara heredada ya no están, por lo que los scripts antiguos necesitan actualización."}
+{"id": "fcac27240fd5", "tip": "libcamera y rpicam-apps necesitan un núcleo reciente; si rpicam-hello no muestra cámaras después de una actualización, verifique el cable plano y ejecute sudo apt full-upgrade."}
+{"id": "226430706d67", "tip": "La numeración GPIO tiene dos esquemas: números BCM como GPIO17 y números de pines físicos como el pin 11; gpiozero usa números BCM de forma predeterminada, por lo que mezclarlos es un error de cableado común."}
+{"id": "6d05c6558cd7", "tip": "pinout muestra una imagen de la cabecera GPIO en la terminal cuando gpiozero está instalado, por lo que no necesita un diagrama impreso."}
+{"id": "900766cbced6", "tip": "Use un cambiador de nivel (level shifter) entre un dispositivo de 5 V y un pin GPIO de la Pi, o un divisor de voltaje con dos resistencias en una entrada; nunca conecte 5 V directamente."}
+{"id": "9b4825891143", "tip": "Las resistencias de pull-up y pull-down mantienen un pin de entrada en un nivel definido; el botón de gpiozero usa un pull-up interno de forma predeterminada, por lo que el botón conecta el pin a tierra."}
+{"id": "748e8bb149eb", "tip": "Un sensor de temperatura DHT22 necesita una resistencia de pull-up en la línea de datos y un retraso de dos segundos entre lecturas; la biblioteca adafruit-circuitpython-dht es la opción mantenida."}
+{"id": "974a1402b48c", "tip": "Un sensor de temperatura DS18B20 utiliza el bus 1-Wire: agregue dtoverlay=w1-gpio a config.txt y lea los archivos en /sys/bus/w1/devices/."}
+{"id": "1fda2fc00eda", "tip": "Los dispositivos I2C comparten dos hilos y cada uno tiene una dirección; i2cdetect -y 1 los muestra, y dos dispositivos con la misma dirección necesitan un multiplexor o una configuración de dirección diferente."}
+{"id": "c1055cfe585a", "tip": "Los dispositivos SPI necesitan el bus SPI habilitado en raspi-config y un pin de selección de chip cada uno; spidev proporciona acceso desde Python con spidev.SpiDev()."}
+{"id": "1c86e81c9703", "tip": "PWM en la Pi: los pines 12, 13, 18 y 19 tienen PWM por hardware; el PWM por software de gpiozero tiembla bajo carga, lo que hace que los servos vibren."}
+{"id": "1d0397172227", "tip": "Un servo debe tener su propia fuente de 5 V con una tierra común; alimentarlo desde el pin de 5 V de la Pi puede provocar una caída de tensión en la Pi al arrancar el motor."}
+{"id": "5cec36ecf7bc", "tip": "Elimina el rebote de los botones por software o con un pequeño condensador; el botón gpiozero Button ya elimina el rebote con bounce_time cuando lo configuras."}
+{"id": "ac96e059128b", "tip": "El acceso a GPIO desde un servicio necesita el grupo correcto; el usuario debe estar en el grupo gpio en sistemas más antiguos, y en Bookworm se usan los dispositivos /dev/gpiochip."}
+{"id": "cdf8575f8508", "tip": "Una Pi puede funcionar sin monitor pero necesita un conector HDMI ficticio para algunas herramientas de escritorio remoto y capturas de pantalla, porque sin pantalla la sesión gráfica no tiene lienzo."}
+{"id": "519954bff18e", "tip": "VNC en la Pi: sudo raspi-config nonint do_vnc 0 activa el servidor, y se necesita una resolución fija en Opciones de pantalla de raspi-config para una Pi sin cabezal."}
+{"id": "3c96fceed819", "tip": "RealVNC en Bookworm funciona con Wayland a través de wayvnc; en las imágenes X11 se usa el servidor RealVNC más antiguo, así que elige el visor que corresponda."}
+{"id": "9073f8cfebcc", "tip": "El escritorio remoto a través de xrdp funciona en sesiones X11; necesita el paquete xrdp y una sesión X, y no comparte el escritorio que está en la pantalla HDMI."}
+{"id": "14015e0e1a61", "tip": "Usa ssh -X user@pi para mostrar un solo programa gráfico en tu propia computadora, y ssh -Y si -X da errores; el programa se ejecuta en la Pi pero se dibuja en tu pantalla."}
+{"id": "0bdf43e79c32", "tip": "Usa sudo apt update && sudo apt full-upgrade -y aproximadamente una vez al mes en una Pi que esté conectada a la red; reinicia después cuando el núcleo o el firmware hayan cambiado."}
+{"id": "009d375ab06c", "tip": "sudo apt install unattended-upgrades activa las actualizaciones automáticas de seguridad; para un dispositivo que nunca debe reiniciarse inesperadamente, configura Automatic-Reboot a false."}
+{"id": "bab754a9f35e", "tip": "dpkg -l | grep raspberrypi muestra los paquetes que contienen el firmware y el núcleo; retenerlos con apt-mark hold evita sorpresas en un sistema que funciona."}
+{"id": "8a9fcab439c4", "tip": "Una Pi que funcionaba y se detuvo tras una actualización a menudo se puede reparar iniciando un núcleo antiguo: vuelve a copiar la imagen del núcleo anterior o restaura una copia de seguridad de la tarjeta SD."}
+{"id": "1cca1ae3eb99", "tip": "Haz una copia de seguridad de una Pi en ejecución con rsync de /etc, /home y /opt, y mantén una lista de paquetes instalados con dpkg --get-selections > packages.txt para una reconstrucción rápida."}
+{"id": "7c0ded52cdd7", "tip": "La mejor copia de seguridad de una Pi es una imagen completa de la tarjeta SD después de que la configuración funcione; guárdala en otra computadora y etiquétala con la fecha."}
+{"id": "eba8b2742baa", "tip": "Usa dos tarjetas SD, una para pruebas y otra para el sistema que funciona; cambiar las tarjetas es más rápido que deshacer un mal experimento."}
+{"id": "a1fde77c9b45", "tip": "Usa f3 o badblocks en Linux para probar una tarjeta SD nueva en busca de capacidad falsa antes de confiar en ella; las tarjetas falsas pierden datos cuando están llenas."}
+{"id": "276b10de5b7f", "tip": "Escribe la imagen del SO con Raspberry Pi Imager o balenaEtcher y usa la opción de verificar; una escritura fallida es una causa común de errores aleatorios."}
+{"id": "16794429c5e4", "tip": "Activa el guardián de hardware con dtparam=watchdog=on y RuntimeWatchdogSec=15 en /etc/systemd/system.conf para que la Pi se reinicie sola cuando se congele."}
+{"id": "27bb5614fd93", "tip": "Un SAI HAT o una batería pequeña mantienen una Pi funcionando durante cortes de energía breves y permiten un apagado limpio; una pérdida repentina de energía es la principal causa de corrupción de tarjetas SD."}
+{"id": "3d3cbd6d340f", "tip": "Coloca un disipador de calor en la CPU, la RAM y el controlador USB de una Pi 4; el controlador USB también se calienta y puede causar errores USB cuando se ralentiza."}
+{"id": "d33f5cf7d7df", "tip": "Un ventilador controlado por el firmware de la Pi 5 se enciende a 50 grados por defecto; los saltos de temperatura se pueden cambiar con dtparam=fan_temp0 y las líneas relacionadas en config.txt."}
+{"id": "ffb4027ef16e", "tip": "Usa vcgencmd measure_temp en un cron o temporizador y registra el valor; un gráfico a lo largo del día muestra si tu refrigeración es suficiente bajo carga."}
+{"id": "adcb832e31e5", "tip": "La Pi 5 tiene un botón de encendido y un conector de batería RTC; con una batería pequeña conectada, el reloj mantiene la hora sin red."}
+{"id": "27bafe582caf", "tip": "La Pi 5 no proporciona un conector de audio de 3.5 mm ni una salida de vídeo analógico, y su modo periférico USB funciona únicamente en el puerto USB-C."}
+{"id": "acb71fbdbb27", "tip": "Una Pi 5 arranca más rápido desde un SSD NVMe a través de un HAT; establece el orden de arranque con raspi-config y habilita PCIe con dtparam=pciex1 en config.txt."}
+{"id": "0ce5a290ffda", "tip": "Usa un SSD USB 3 en una Pi 4 con una buena carcasa o adaptador; algunos adaptadores necesitan la opción de anomalías usb-storage.quirks=VID:PID:u en cmdline.txt para funcionar con UAS."}
+{"id": "28b5834e3b5b", "tip": "La Pi 4 puede arrancar desde USB cuando el gestor de arranque está actualizado; sudo rpi-eeprom-update muestra la versión y raspi-config te permite elegir el arranque USB."}
+{"id": "95311e2c60a6", "tip": "Una Pi que arranca solo con un teclado conectado suele tener un problema de alimentación o de orden de arranque; prueba con otra fuente de alimentación y un config.txt mínimo."}
+{"id": "51205ee0e6d1", "tip": "Usa una dirección fija a través de una reserva DHCP en el enrutador para que la Pi mantenga la misma dirección después de un reinicio; la Pi en sí no necesita ninguna configuración estática entonces."}
+{"id": "a9496e3bf20d", "tip": "Si wlan0 no aparece en la Pi, ejecuta rfkill list y configura el país de Wi-Fi; una radio bloqueada es la razón habitual en una instalación nueva."}
+{"id": "1b44eb37acae", "tip": "Raspberry Pi OS necesita que se configure el país de Wi-Fi antes de que se encienda la radio; Opciones de localización de raspi-config, WLAN Country lo hace, o nmcli radio wifi on después de configurar el país."}
+{"id": "8bc92df761de", "tip": "Un teclado o altavoz Bluetooth se empareja con bluetoothctl: power on, agent on, scan on, pair, trust y connect; trust hace que se vuelva a conectar después de un reinicio."}
+{"id": "5f979a19f5e3", "tip": "El audio Bluetooth en una Pi necesita pipewire-audio o pulseaudio-module-bluetooth instalados; sin ellos, un altavoz conectado no muestra salida de sonido."}
+{"id": "4a4821fabb35", "tip": "Una Pi que comparte su internet a través de un cable USB necesita un periférico de red; con g_ether la computadora host ve una nueva tarjeta de red y la Pi usa la dirección 169.254 o una estática."}
+{"id": "6e5d818775dd", "tip": "Una Pi puede ser un punto de acceso con NetworkManager: nmcli device wifi hotspot ifname wlan0 ssid name password pass crea uno sin paquetes adicionales en Bookworm."}
+{"id": "f8269a05d4ca", "tip": "Para una primera configuración rápida, usa la personalización del SO de Raspberry Pi Imager: configura el nombre de host, el usuario, el Wi-Fi, la configuración regional y las claves SSH, de modo que la Pi sea accesible en el primer arranque."}
+{"id": "74d55bf2812c", "tip": "Anota el nombre de host de la Pi, el usuario y cómo acceder a ella; de una Pi sin pantalla es fácil perder la pista cuando cambia la dirección."}
+{"id": "9dd4958abe9b", "tip": "str.strip('abc') elimina cualquiera de los caracteres a, b y c de ambos extremos, no el texto abc; esto sorprende a mucha gente."}
+{"id": "a0703a7bbd43", "tip": "str.split(None, 1) divide en cualquier espacio en blanco solo una vez, str.rsplit(',', 1) divide una vez desde la derecha, ideal para un nombre de archivo y su extensión."}
+{"id": "c3e86ededfbf", "tip": "str.splitlines() divide en todo tipo de saltos de línea y no deja un último elemento vacío, a diferencia de split('\\n')."}
+{"id": "9e2d8110d72c", "tip": "str.zfill(5) rellena un texto numérico con ceros a la izquierda y mantiene el signo: '42'.zfill(5) da 00042."}
+{"id": "93c1373e5a2f", "tip": "str.center, ljust y rjust alinean texto en un ancho fijo; f\"{text:^20}\" y f\"{text:<20}\" hacen lo mismo en un f-string."}
+{"id": "0fd3a7b4eab3", "tip": "str.isdigit() es True para caracteres como el superíndice dos; usa str.isdecimal() o una expresión regular cuando necesites dígitos reales."}
+{"id": "26c641ca1298", "tip": "str.translate con str.maketrans reemplaza muchos caracteres individuales a la vez y es más rápido que muchas llamadas a replace."}
+{"id": "e9f32938fb79", "tip": "str.format_map(dict) rellena marcadores de posición desde un diccionario y funciona con defaultdict para claves faltantes, útil para plantillas."}
+{"id": "81c987e14cdd", "tip": "'%s' % tuple necesita una tupla, por lo que '%s' % (value,) es seguro cuando el valor en sí mismo puede ser una tupla; los f-strings evitan el problema."}
+{"id": "ea481d3ed7ee", "tip": "int('0x1f', 16) y int('1f', 16) dan ambos 31, int('0b101', 0) detecta la base a partir del prefijo, y hex(), bin() y oct() van en sentido contrario."}
+{"id": "ce40ba78e1c0", "tip": "Los enteros en Python no tienen límite de tamaño, por lo que 2**1000 funciona; pero la conversión a float de enteros gigantes genera OverflowError."}
+{"id": "b60315970444", "tip": "Punto flotante: 0.1 + 0.2 no es 0.3; usa round para visualización, math.isclose para comparación y decimal.Decimal para dinero."}
+{"id": "79002b919a9c", "tip": "decimal.Decimal('1.10') + Decimal('2.20') es exactamente 3.30; crea siempre Decimal a partir de una cadena, no de un float."}
+{"id": "8cb372c32a87", "tip": "fractions.Fraction(1, 3) mantiene fracciones exactas, y Fraction('0.25') da 1/4, útil para proporciones exactas."}
+{"id": "6688365e2250", "tip": "round(2.5) da 2 y round(3.5) da 4, porque Python redondea al par más cercano; usa Decimal con ROUND_HALF_UP para redondeo escolar."}
+{"id": "0219f9a737e4", "tip": "math.floor, math.ceil e int difieren para números negativos: int(-1.5) es -1, math.floor(-1.5) es -2."}
+{"id": "6ca83c7a3a6e", "tip": "a // b redondea hacia abajo hacia menos infinito y a % b tiene el signo de b, por lo que -7 // 2 es -4 y -7 % 2 es 1."}
+{"id": "8595a4f5ac87", "tip": "statistics.mean, median y stdev ofrecen estadísticas simples sin numpy; statistics.median_low y median_high seleccionan puntos de datos reales."}
+{"id": "ddb6a989f9e8", "tip": "random.sample(items, 3) selecciona tres elementos diferentes, random.choice selecciona uno y random.shuffle baraja una lista en su lugar; usa random.seed(1) para repetir una prueba."}
+{"id": "87ca501bef38", "tip": "random.choices(items, weights=[5,1], k=3) selecciona con reemplazo y pesos, por ejemplo para una tabla de botín en un juego."}
+{"id": "afec40dfa5f9", "tip": "math.hypot(x, y) da la distancia desde el origen y math.dist(p, q) la distancia entre dos puntos, con menos errores de redondeo que una fórmula hecha a mano."}
+{"id": "fa32e9154899", "tip": "math.atan2(y, x) da el ángulo de una dirección en los cuatro cuadrantes; math.degrees lo convierte, una herramienta básica para apuntar en juegos y robots."}
+{"id": "8fb9716afc22", "tip": "Limita un valor con max(low, min(high, x)); una pequeña función clamp(x, lo, hi) mantiene los valores de sensores y las posiciones de controles deslizantes dentro de los límites."}
+{"id": "d8d1a944faf8", "tip": "La interpolación lineal es a + (b - a) * t con t de 0 a 1; mapea un valor de un rango a otro con (x - a1) / (a2 - a1) * (b2 - b1) + b1."}
+{"id": "f8529350b49a", "tip": "bisect.bisect_left(sorted_list, x) encuentra un lugar en una lista ordenada en tiempo logarítmico, y bisect.insort inserta y mantiene el orden."}
+{"id": "264d683cb694", "tip": "heapq.nsmallest(3, items) y nlargest devuelven los extremos sin ordenar todo, y heapq.heappush con heappop crea una cola de prioridad."}
+{"id": "ee8b3e9df183", "tip": "sorted(items, key=str.lower) ordena ignorando mayúsculas/minúsculas, y sorted con una clave de tupla como (-score, name) ordena por puntuación descendente y nombre ascendente."}
+{"id": "02eae489ce24", "tip": "list.sort() devuelve None y modifica la lista; sorted() devuelve una lista nueva; asignar x = x.sort() hace que se pierda la lista."}
+{"id": "e16a010826ae", "tip": "list.index(x) genera ValueError si falta x; compruébalo primero con x in list o captura el error, y usa enumerate cuando necesites las posiciones de todas las coincidencias."}
+{"id": "e1ea2db51a3b", "tip": "dict.pop(key, None) elimina una clave y nunca genera errores; del d[key] genera KeyError si falta la clave."}
+{"id": "cb93ce51c083", "tip": "Los diccionarios mantienen el orden de inserción desde Python 3.7; sorted(d.items(), key=lambda kv: kv[1]) ofrece una vista ordenada, y dict(sorted(...)) una copia ordenada."}
+{"id": "6350c960acd2", "tip": "dict.fromkeys(items) elimina duplicados y mantiene el orden: list(dict.fromkeys([3,1,3,2])) da [3, 1, 2], mientras que set() pierde el orden."}
+{"id": "61d4539ff3eb", "tip": "collections.ChainMap(a, b) busca una clave en varios diccionarios en orden sin copiarlos, una forma limpia de superponer configuraciones."}
+{"id": "a27b53df367a", "tip": "Una tupla con un solo elemento necesita una coma: (1,) es una tupla y (1) es solo el número uno entre paréntesis."}
+{"id": "127eeb97794d", "tip": "Desempaquetar con un asterisco toma el resto: first, *rest = [1, 2, 3] deja rest como [2, 3], y a, b = b, a intercambia dos variables."}
+{"id": "cacd1e896c0f", "tip": "El guion bajo es el nombre habitual para un valor que ignoras: a, _ = pair, y en un bucle for _ in range(3) se repite tres veces."}
+{"id": "fe7572a52395", "tip": "set.add, set.discard y set.remove: remove genera KeyError si falta un elemento, discard no."}
+{"id": "73981f687bb7", "tip": "frozenset puede ser clave de diccionario o elemento de conjunto, porque es hashable; un conjunto normal no puede."}
+{"id": "48938a8f6360", "tip": "Compara floats y secuencias con cuidado: [1,2] == [1,2] es True, [1,2] is [1,2] es False porque is compara la identidad."}
+{"id": "a699c47e125b", "tip": "Los enteros pequeños y algunas cadenas están en caché, por lo que a is b puede ser True por accidente; nunca uses is para comparar valores."}
+{"id": "e74ef4209d89", "tip": "Las comparaciones en cadena funcionan: 0 < x < 10 es lo mismo que 0 < x and x < 10, y x se evalúa una sola vez."}
+{"id": "eb9771cb5682", "tip": "and y or devuelven uno de sus operandos, no solo True o False: name = user_input or 'default' toma el valor por defecto para texto vacío."}
+{"id": "8d105d3b33b8", "tip": "Los valores que cuentan como falsos son None, 0, 0.0, texto vacío, listas vacías, dicts y sets; if items: comprueba si no está vacío, pero 0 también es falso, así que usa is None para los ausentes."}
+{"id": "9720dd5268a6", "tip": "La expresión condicional a if cond else b es una expresión; anídala solo una vez, porque las cadenas se vuelven difíciles de leer."}
+{"id": "4672d4b35cb9", "tip": "Usa range(len(x)) solo cuando realmente necesites el índice; de lo contrario, itera sobre los elementos directamente o con enumerate."}
+{"id": "aeb7fc322a5a", "tip": "reversed(items) y sorted(items, reverse=True) son iteradores y listas; reversed funciona en secuencias y no las copia."}
+{"id": "0a80563b8ea4", "tip": "itertools.product('ab', repeat=2) crea todas las combinaciones con repetición, permutations ordena elementos y combinations elige subconjuntos."}
+{"id": "2749cd090fc9", "tip": "itertools.accumulate([1,2,3]) da los totales acumulados 1, 3, 6, e itertools.pairwise(items) (Python 3.10) da pares vecinos."}
+{"id": "c6bcd99628d6", "tip": "itertools.cycle repite un iterable para siempre, itertools.repeat(x, n) repite un valor n veces e itertools.count(10, 5) cuenta 10, 15, 20 y así sucesivamente."}
+{"id": "539e0238ed7d", "tip": "itertools.zip_longest(a, b, fillvalue=0) empareja listas de diferentes longitudes y rellena los espacios faltantes en lugar de recortar."}
+{"id": "6323611b38ba", "tip": "itertools.takewhile y dropwhile cortan un flujo según una condición, itertools.filterfalse mantiene los elementos que no pasan la prueba."}
+{"id": "8363f0d975f5", "tip": "functools.partial(func, 2) fija el primer argumento y devuelve una nueva función, un reemplazo limpio para lambdas pequeñas en devoluciones de llamada."}
+{"id": "a653937e7df2", "tip": "functools.reduce(lambda a, b: a*b, items, 1) pliega una lista en un solo valor; para sumas y productos prefiere sum y math.prod."}
+{"id": "c80c81fc8723", "tip": "Trampa de enlace tardío: las lambdas creadas en un bucle ven el último valor de la variable del bucle; enlázala con un argumento por defecto: lambda i=i: i."}
+{"id": "53150dd75d81", "tip": "typing.TypedDict describe las claves de un dict para los verificadores de tipos, typing.Protocol describe el comportamiento sin herencia y typing.Literal limita un valor a constantes dadas."}
+{"id": "08c5776f1477", "tip": "from __future__ import annotations retrasa la evaluación de las pistas de tipo, por lo que una clase puede mencionarse a sí misma en sus propios métodos."}
+{"id": "93f8ad329e69", "tip": "sys.stdin.read() lee toda la entrada y for line in sys.stdin lee línea por línea, lo que permite que un script funcione en una tubería."}
+{"id": "1c3720c8020b", "tip": "print(*items, sep=', ', end='') imprime sin una nueva línea y con un separador; file=sys.stderr envía el texto a la salida de error estándar."}
+{"id": "61326192951a", "tip": "input() siempre devuelve texto; conviértelo con int() o float() y atrapa ValueError, y strip() elimina el salto de línea y los espacios."}
+{"id": "f4fffc2c674a", "tip": "Path.suffix, stem, name y parent dividen una ruta: Path('/a/b.tar.gz').suffix es .gz y suffixes devuelve ['.tar', '.gz']."}
+{"id": "6be9893bc8c7", "tip": "Path.with_suffix('.bak') y with_name('x.txt') construyen una nueva ruta a partir de una antigua sin operaciones de cadena."}
+{"id": "d8c165878613", "tip": "Path.resolve() da la ruta absoluta con enlaces resueltos y Path.home() la carpeta de inicio; Path.cwd() es la carpeta actual."}
+{"id": "fee0ea4d3177", "tip": "os.environ['NAME'] genera KeyError cuando falta la variable y os.environ.get devuelve None; os.getenv hace lo mismo que get."}
+{"id": "b5690e1b4922", "tip": "os.path.expanduser('~/x') convierte la tilde en la carpeta de inicio y os.path.expandvars('$HOME/x') rellena las variables de entorno."}
+{"id": "0a0bfb5d74ed", "tip": "os.makedirs(path, exist_ok=True) es la forma antigua y Path.mkdir(parents=True, exist_ok=True) la nueva forma de crear todas las carpetas faltantes."}
+{"id": "911119c098a4", "tip": "os.getpid() da el número de proceso y os.kill(pid, 0) comprueba si un proceso existe; psutil ofrece mucho más en cualquier sistema."}
+{"id": "a51c1d68fa5c", "tip": "os.urandom(16) da bytes aleatorios del sistema, secrets.token_bytes(16) es lo mismo con un nombre más claro para secretos."}
+{"id": "3c74520405a5", "tip": "time.strftime('%Y-%m-%d %H:%M:%S') formatea la hora local y time.gmtime() da UTC; datetime.strptime analiza texto de vuelta a un datetime."}
+{"id": "8181a6dc4562", "tip": "datetime.timestamp() da los segundos desde 1970 y datetime.fromtimestamp(ts, tz=timezone.utc) construye un datetime con zona horaria a partir de él."}
+{"id": "0e92b8e00d60", "tip": "calendar.monthrange(2026, 2) devuelve el día de la semana del primer día y el número de días, por lo que el último día de febrero de 2026 es 28."}
+{"id": "18e6d5fed205", "tip": "datetime.date.today().isocalendar() da el año ISO, el número de semana y el día de la semana, y date.weekday() cuenta el lunes como 0."}
+{"id": "681a93456e80", "tip": "dateutil.relativedelta añade meses correctamente, lo cual timedelta no puede hacer; el 31 de enero más un mes da el 28 de febrero; instala python-dateutil."}
+{"id": "8e4219f07c3e", "tip": "El GIL permite que solo un hilo ejecute código Python a la vez; los hilos ayudan con la espera en red y disco, mientras que multiprocessing ayuda con bucles pesados para la CPU."}
+{"id": "387a7f54266d", "tip": "if __name__ == '__main__': es obligatorio alrededor del código de multiprocessing en Windows y macOS, porque los procesos hijo importan el archivo de nuevo."}
+{"id": "65375752b790", "tip": "shlex.quote(text) hace que un valor sea seguro para una línea de comandos de shell y shlex.split(line) divide una línea de comandos como lo hace el shell; evita shell=True con la entrada del usuario."}
+{"id": "cae81f0d34ca", "tip": "signal.alarm(5) genera SIGALRM después de cinco segundos en Linux, un tiempo de espera simple para un bloque de código; no existe en Windows."}
+{"id": "4a7b95474b22", "tip": "socket.gethostname() y socket.gethostbyname(name) dan el nombre de host y una dirección IPv4; socket.getaddrinfo devuelve todas las direcciones, IPv6 también."}
+{"id": "ed745f7821e3", "tip": "Un flujo TCP no tiene límites de mensaje: recv(1024) puede devolver medio mensaje o dos; envía un prefijo de longitud como struct.pack('>I', n) o un salto de línea y lee hasta que llegue."}
+{"id": "a8e9e37eccb7", "tip": "selectors o select.select esperan muchos sockets a la vez sin hilos; asyncio se basa en las mismas llamadas al sistema y es más fácil para código nuevo."}
+{"id": "0a49786dd167", "tip": "http.client y urllib.request no necesitan paquetes adicionales: urllib.request.urlopen(url, timeout=10).read() obtiene una página, pero requests es más sencillo para cabeceras, sesiones y JSON."}
+{"id": "1c7b5ff94abd", "tip": "JSON no tiene tuplas, conjuntos ni bytes y sus claves siempre son texto: json.dumps({1: 'a'}) da {\"1\": \"a\"}, por lo que las claves enteras se devuelven como texto."}
+{"id": "9d93ac4765d1", "tip": "tomllib.loads(text) analiza TOML en un diccionario en la biblioteca estándar de Python 3.11 y versiones posteriores, y solo lee; escribir requiere un paquete como tomli-w."}
+{"id": "bc8d992dc67f", "tip": "pickle no es seguro para datos de otros y se rompe entre versiones de Python; shelve y sqlite3 son mejores para almacenamiento local simple y json para intercambio."}
+{"id": "11fad9bd0b31", "tip": "binascii.hexlify y bytes.hex dan texto hexadecimal; int.from_bytes(b, 'little') lee números en orden de bytes menor primero (little endian) utilizados por la mayoría de microcontroladores."}
+{"id": "c24fbebe3607", "tip": "Una suma de comprobación como zlib.crc32(data) encuentra daños accidentales en los datos y no es una verificación de seguridad; use hashlib.sha256 o un HMAC para seguridad."}
+{"id": "a793b9c080f8", "tip": "hmac.new(key, msg, 'sha256').hexdigest() firma un mensaje con un secreto compartido, y hmac.compare_digest lo comprueba sin fugas de tiempo."}
+{"id": "dda84297b0d3", "tip": "secrets.choice(alphabet) y secrets.token_hex(16) son las herramientas correctas para contraseñas y tokens, porque random es predecible."}
+{"id": "b30e328a34c8", "tip": "Las contraseñas deben almacenarse como hashes lentos con sal: hashlib.scrypt o pbkdf2_hmac con una sal aleatoria y un alto coste, nunca un sha256 plano de la contraseña sola."}
+{"id": "8efa6047768f", "tip": "importlib.import_module('name') carga un módulo por un nombre de texto, e importlib.util.find_spec('name') indica si un módulo está instalado sin importarlo."}
+{"id": "bfc0dc5b1018", "tip": "sys.version_info >= (3, 9) comprueba la versión de Python en el código, y sys.platform comienza con linux, win32 o darwin."}
+{"id": "20a3224c0beb", "tip": "python3 -m site muestra las carpetas donde se instalan los paquetes, y python3 -m pip --version muestra a qué Python pertenece un pip, la solución para paquetes instalados para el Python incorrecto."}
+{"id": "44017b5d2db8", "tip": "python3 -c 'import sys; print(sys.executable)' muestra qué intérprete se ejecuta, útil dentro de entornos virtuales y servicios."}
+{"id": "570f4f5d14be", "tip": "python3 -m venv .venv y luego .venv/bin/python script.py ejecuta un script con sus paquetes sin activar; los servicios deben usar esta ruta completa."}
+{"id": "c9def7158cb3", "tip": "pip install --no-cache-dir ahorra espacio en una tarjeta SD, y pip cache purge vacía la caché; pip download -d folder obtiene ruedas (wheels) para una instalación sin conexión."}
+{"id": "6d63d89ccdea", "tip": "pip show name muestra la versión, ubicación y dependencias de un paquete instalado, y pip show -f lista sus archivos."}
+{"id": "4318c41bdecf", "tip": "Una línea de requirements.txt como name==1.2.3 fija una versión exacta; añada hashes con pip-compile --generate-hashes para instalaciones que nunca deben cambiar."}
+{"id": "0cdd3bfeb61a", "tip": "pyproject.toml es el archivo de proyecto moderno: [project] contiene el nombre, versión y dependencias, y [build-system] nombra la herramienta de compilación como setuptools o hatchling."}
+{"id": "0cebbf8b26bc", "tip": "python3 -m build crea una rueda (wheel) y un archivo fuente a partir de pyproject.toml, y twine upload los envía a un índice de paquetes; pruebe primero en TestPyPI."}
+{"id": "0c6d296a1627", "tip": "python3 -m compileall folder compila todos los archivos a bytecode e informa de errores de sintaxis en cada archivo de un proyecto a la vez."}
+{"id": "d57b0ae9ead8", "tip": "python3 -W ignore script.py oculta las advertencias y python3 -W error las convierte en excepciones; el módulo warnings puede filtrar una categoría en el código."}
+{"id": "23a80dd32f56", "tip": "python3 -O elimina las sentencias assert y python3 -OO también las cadenas de documentación (docstrings); nunca confíe en assert para comprobaciones que siempre deben ocurrir."}
+{"id": "8dc7dcb6f07b", "tip": "python3 -i script.py ejecuta un script y luego le deja en el indicador interactivo con todas sus variables, una forma rápida de depurar un estado."}
+{"id": "bbc5f5bf7894", "tip": "python3 -m pydoc name muestra la documentación de un módulo en la terminal y python3 -m pydoc -k word busca en los resúmenes de los módulos."}
+{"id": "061b4ec2dad5", "tip": "help(object) y dir(object) son la forma más rápida de explorar una biblioteca en el indicador; vars(obj) muestra los atributos como un diccionario."}
+{"id": "efe96169193a", "tip": "inspect.signature(func) muestra los parámetros de una función, e inspect.getsource(func) imprime su código fuente; ambos ayudan cuando falta la documentación."}
+{"id": "2bb111c485d7", "tip": "sys.excepthook puede capturar cada error no capturado del hilo principal para registrarlo; threading.excepthook hace lo mismo para los hilos, por lo que los errores en segundo plano no se pierden."}
+{"id": "89572905ef11", "tip": "faulthandler.enable() imprime una traza (traceback) cuando el intérprete se bloquea o se cuelga ante una señal; faulthandler.dump_traceback_later(30) muestra dónde está atascado un programa."}
+{"id": "fedd28776b75", "tip": "gc.collect() fuerza una limpieza de ciclos de referencia y gc.get_count() muestra los contadores de generación; las llamadas manuales rara vez ayudan, pero son útiles en pruebas de fugas."}
+{"id": "4ad9b2e7a390", "tip": "Prefiera la composición a la herencia profunda: mantenga un objeto como atributo y llame a sus métodos; es más fácil de probar y de cambiar después."}
+{"id": "3c0d4bb3830a", "tip": "Use __all__ = ['name'] en un módulo para listar los nombres públicos que exporta from module import *, y comience los nombres auxiliares privados con un guión bajo."}
+{"id": "70e66d8cca40", "tip": "Evite las importaciones circulares moviendo el código compartido a un tercer módulo o importando dentro de una función; el error dice cannot import name porque el módulo solo se cargó a medias."}
+{"id": "e96eba768963", "tip": "El código a nivel de módulo se ejecuta una vez en la primera importación; manténgalo libre de efectos secundarios como llamadas de red para que importar el módulo en las pruebas sea seguro."}
+{"id": "e359d712433f", "tip": "Nombre las constantes en letras maysculas, las clases en CapWords y las funciones y variables en snake_case; PEP 8 es el estilo común, y ruff o black formatean el código automáticamente."}
+{"id": "a83ad1d24821", "tip": "zip(a, b, strict=True) genera un error cuando las listas tienen diferentes longitudes en lugar de recortar silenciosamente la más larga; necesita Python 3.10 o posterior."}
+{"id": "d6568401956c", "tip": "Escriba archivos de forma segura escribiendo en un nombre temporal y luego llamando a os.replace; el reemplazo es atómico, por lo que una pérdida de energía nunca deja un archivo medio escrito."}
+{"id": "c43bbd3e369c", "tip": "argparse con action='store_true' crea un indicador (flag) que es False por defecto y True cuando se proporciona."}
+{"id": "c601d9cec1d5", "tip": "dataclasses.dataclass crea __init__, __repr__ y comparación para clases de datos simples; field(default_factory=list) es la forma correcta de tener una lista por defecto."}
+{"id": "d512fc54184a", "tip": "Nunca use un valor predeterminado mutable como def f(x=[]); la misma lista es compartida por todas las llamadas. Use None y cree la lista dentro."}
+{"id": "1e8ab28ec02a", "tip": "functools.lru_cache(maxsize=None) almacena en caché los resultados de una función pura; cache_clear() la vacía."}
+{"id": "6a190ba68ccb", "tip": "itertools.groupby agrupa solo elementos vecinos iguales, así que primero ordena los datos por la misma clave."}
+{"id": "ce990599cf9a", "tip": "Usa el operador de Walrus cuando necesites un valor y una comprobación juntos: if (n := len(items)) > 10: print(n)."}
+{"id": "9c2c309a0225", "tip": "Las sentencias match en Python 3.10 y versiones posteriores comparan la estructura: match command.split(): case ['go', direction]: ..."}
+{"id": "236e7a96540b", "tip": "int(x) genera un ValueError con texto incorrecto; envuelve la entrada del usuario en try/except ValueError en lugar de comprobar con isdigit(), que falla con números negativos."}
+{"id": "1818acb46b50", "tip": "raise NewError('text') from err mantiene el error original como la causa en la traza."}
+{"id": "7c3d059b272d", "tip": "try/except/else/finally: else se ejecuta solo cuando no ocurre ningún error y finally siempre se ejecuta, un buen lugar para liberar recursos."}
+{"id": "21d1d874d87c", "tip": "contextlib.suppress(FileNotFoundError) ignora un error esperado dentro de un bloque with, más corto que try/except/pass."}
+{"id": "aa97a10ff90a", "tip": "Escribe tu propio administrador de contexto con @contextlib.contextmanager y yield; el código después de yield se ejecuta al salir, también después de errores si usas try/finally."}
+{"id": "0ee75ad40477", "tip": "tempfile.TemporaryDirectory() crea una carpeta que se borra cuando termina el bloque with, ideal para pruebas."}
+{"id": "007d19322efd", "tip": "csv.writer(f).writerow(row) pone comillas a los campos correctamente; nunca construyas líneas CSV con join, porque las comas en los datos las rompen."}
+{"id": "391f60953693", "tip": "sqlite3 es parte de Python: conecta, ejecuta con marcadores ? y haz commit. Nunca formatees valores en texto SQL con f-strings."}
+{"id": "25a294646a9a", "tip": "sqlite3.Row como row_factory te permite leer columnas por nombre: row['name'] en lugar de row[0]."}
+{"id": "378e5da67093", "tip": "PRAGMA journal_mode=WAL en SQLite permite lectores durante una escritura y es más rápido en la mayoría de los sistemas; es un buen valor predeterminado para servidores pequeños."}
+{"id": "1330d0c037da", "tip": "Usa with conn: en sqlite3 para hacer commit si hay éxito y rollback si hay una excepción; no cierra la conexión."}
+{"id": "e9cd902113b7", "tip": "sqlite3 executemany inserta muchas filas en una sola llamada y es mucho más rápido que hacer un bucle con execute y commit cada vez."}
+{"id": "62f4e742e4d8", "tip": "threading.Event es una señal de parada limpia para hilos de trabajo: haz un bucle con while not stop.is_set(): y usa stop.wait(1) en lugar de time.sleep(1)."}
+{"id": "7140efc7c683", "tip": "queue.Queue es seguro para hilos; pon elementos en un hilo y recógelos en otro, con task_done y join para esperar a que termine el trabajo."}
+{"id": "a32970d47c9f", "tip": "Marca los hilos en segundo plano con daemon=True para que no bloqueen la salida del programa; usa hilos normales cuando deban terminar su trabajo."}
+{"id": "3da1df567a00", "tip": "concurrent.futures.ThreadPoolExecutor ejecuta muchas tareas de E/S en paralelo con map; usa ProcessPoolExecutor para tareas pesadas de CPU."}
+{"id": "3b4218d08c71", "tip": "threading.Lock en un bloque with protege los datos compartidos; sin él, dos hilos pueden actualizar el mismo contador a la vez y perder cambios."}
+{"id": "4d277f833702", "tip": "asyncio.run(main()) inicia un bucle de eventos una vez al principio del programa; nunca lo llames desde dentro de un bucle en ejecución."}
+{"id": "ae705c04330f", "tip": "asyncio.gather(*tasks) ejecuta corrutinas al mismo tiempo y devuelve los resultados en orden; añade return_exceptions=True para que un fallo no oculte los demás."}
+{"id": "71e9b63e0e64", "tip": "asyncio.wait_for(coro, timeout=5) cancela una corrutina después de cinco segundos con TimeoutError, la forma estándar de acotar una llamada de red."}
+{"id": "a32451a6834f", "tip": "Nunca llames a funciones bloqueantes como time.sleep o requests.get dentro de código asíncrono; usa asyncio.sleep y un cliente asíncrono, o ejecútalas con asyncio.to_thread."}
+{"id": "c6fc775c0bde", "tip": "asyncio.Semaphore(5) limita cuántas tareas se ejecutan a la vez, por ejemplo, cinco descargas paralelas."}
+{"id": "f426dda73f57", "tip": "asyncio.Queue conecta productores y consumidores dentro de un bucle de eventos; put y get admiten await y respetan maxsize."}
+{"id": "14d43650f6e4", "tip": "signal.signal(signal.SIGTERM, handler) permite que un programa cierre archivos y conexiones limpiamente cuando systemd lo detiene."}
+{"id": "6df62ac4f390", "tip": "atexit.register(function) ejecuta código de limpieza cuando el intérprete sale normalmente; no se ejecuta tras una interrupción forzosa (kill) o un fallo."}
+{"id": "623b71517ba4", "tip": "unittest.mock.patch reemplaza una función durante una prueba, por lo que las pruebas no necesitan red o hardware reales."}
+{"id": "fb1a551a7edb", "tip": "Usa yield en una función para producir valores uno por uno; la función se ejecuta solo hasta donde el consumidor lo pide, ideal para leer archivos gigantescos."}
+{"id": "5bbba9dec0cb", "tip": "copy.deepcopy copia datos anidados por completo; list.copy() y un slice copian solo la lista externa, las listas internas siguen compartidas."}
+{"id": "d79fb156feea", "tip": "socket.settimeout(5) hace que las lecturas bloqueantes fallen después de cinco segundos en lugar de esperar para siempre; establécelo en cada socket que crees."}
+{"id": "5a33e333b731", "tip": "socket.setsockopt(SOL_SOCKET, SO_REUSEADDR, 1) permite que un servidor se reinicie de inmediato sin el error de dirección ya en uso."}
+{"id": "8e1574c935f6", "tip": "Asocia un servidor de pruebas al puerto 0 y el sistema elegirá un puerto libre; léelo de nuevo con getsockname()[1]."}
+{"id": "5a210e3a092c", "tip": "os.chmod(path, 0o600) restringe un archivo a su propietario; crea archivos secretos con os.open(path, os.O_CREAT|os.O_WRONLY, 0o600) para que otros nunca puedan leerlos."}
+{"id": "1809fa694f8f", "tip": "os.walk(path) recorre un árbol de carpetas; modifica dirnames in situ para omitir carpetas como .git."}
+{"id": "da801a7e197f", "tip": "fcntl.flock en un archivo de bloqueo evita que dos copias de un script se ejecuten al mismo tiempo en Linux."}
+{"id": "afc71fba758c", "tip": "memoryview y bytearray evitan copias cuando manejas búferes binarios grandes y los divides en porciones (slices)."}
+{"id": "dfb7f0b7bb27", "tip": "enum.Enum proporciona constantes con nombre y comparación segura; usa auto() para no numerar los valores a mano."}
+{"id": "64c0f8cd10f8", "tip": "@property convierte un método en un atributo que puede calcular o validar valores mientras quienes lo llaman siguen escribiendo obj.name."}
+{"id": "7f893550ff5d", "tip": "@staticmethod y @classmethod: usa un classmethod para constructores alternativos como Config.from_file(path)."}
+{"id": "7d5e821de786", "tip": "sqlite3 db.sqlite '.backup copy.sqlite' hace una copia consistente de una base de datos que está en uso; copiar el archivo con cp puede dar una copia rota."}
+{"id": "eed53e3d0629", "tip": "sqlite3 db 'PRAGMA integrity_check;' imprime ok cuando una base de datos está sana; ejecútalo tras un apagón en una Raspberry Pi."}
+{"id": "b664358f0969", "tip": "VACUUM en SQLite reconstruye el archivo y libera el espacio de las filas borradas; necesita espacio libre en disco de aproximadamente el tamaño de la base de datos."}
+{"id": "0a12a82399a2", "tip": "CREATE INDEX en las columnas por las que filtras u ordenas acelera mucho las consultas; EXPLAIN QUERY PLAN muestra si SQLite lo usa."}
+{"id": "b4e48d7136ce", "tip": "Una barra invertida al final continúa un comando en la siguiente línea, y una tubería o && al final de una línea hace lo mismo sin barra invertida."}
+{"id": "a4f4d4bc43ed", "tip": "bytes y str son tipos distintos: b'a' + 'a' lanza TypeError; codifica el texto con .encode() antes de enviar y decodifica bytes con .decode()."}
+{"id": "2c7956ce1c28", "tip": "Un promedio móvil de los últimos n valores con collections.deque(maxlen=n) y sum(d) / len(d) suaviza datos de sensores con ruido sin almacenar todo el historial."}
+{"id": "10216df308e0", "tip": "Los ordenamientos en Python son estables, así que ordenar por una clave y luego por otra mantiene el primer orden entre elementos iguales; ordena primero por la clave menor."}
+{"id": "ee4fb8f62194", "tip": "Eliminar elementos de una lista mientras la recorres se salta elementos; recorre una copia o construye una nueva lista con una comprensión."}
+{"id": "68fe4ddc79c6", "tip": "dict.setdefault(key, []).append(x) crea la lista en el primer uso, un patrón de agrupación de una línea; defaultdict(list) hace lo mismo."}
+{"id": "712d90ae31bf", "tip": "dict.items() mientras modificas el diccionario lanza RuntimeError; recorre list(d.items()) cuando borres claves."}
+{"id": "9dc85e35079c", "tip": "Solo los objetos hasheables pueden ser claves de diccionarios o miembros de conjuntos; las listas y los diccionarios no lo son, usa tuplas o frozensets en su lugar."}
+{"id": "cf89cc5105d2", "tip": "Una clase que define __eq__ sin __hash__ no es hasheable; define ambos cuando los objetos deban funcionar en conjuntos y como claves."}
+{"id": "d8fe74e192ce", "tip": "for ... else ejecuta el bloque else solo cuando el bucle no alcanzó un break, un patrón ordenado para bucles de búsqueda."}
+{"id": "31ded484339d", "tip": "while True con break está bien para bucles que necesitan la primera pasada; el operador morsa elimina lecturas duplicadas: while (line := f.readline()):."}
+{"id": "dc9bbde9ed2d", "tip": "functools.cache es un nombre más corto para lru_cache(maxsize=None) en Python 3.9 y posteriores, y functools.cached_property calcula un atributo una vez por objeto."}
+{"id": "d5d2c158400f", "tip": "functools.wraps(func) dentro de un decorador mantiene el nombre y el docstring de la función envuelta, para que los registros y help muestren el nombre correcto."}
+{"id": "7313bd10030c", "tip": "Un decorador con argumentos necesita tres niveles de funciones: la externa toma los argumentos, la del medio toma la función y la interna es el envoltorio."}
+{"id": "b3c7eb26de07", "tip": "Una clausura mantiene acceso a las variables de la función circundante; usa nonlocal para cambiarlas, de lo contrario la asignación crea una nueva variable local."}
+{"id": "ce490bc8822c", "tip": "*args recolecta argumentos posicionales extra en una tupla y **kwargs recolecta argumentos de palabras clave extra en un diccionario; un * solo en la firma hace que los argumentos posteriores sean solo por palabra clave."}
+{"id": "3937bd1d350d", "tip": "Una barra diagonal en la firma de una función, def f(a, /, b), hace que los argumentos anteriores sean solo posicionales (Python 3.8 y posteriores)."}
+{"id": "d75f04b8d6c6", "tip": "Llama a una función con una lista o diccionario de argumentos usando f(*args, **kwargs); el asterisco desempaqueta la lista en argumentos posicionales."}
+{"id": "d373c8a0d586", "tip": "Los docstring en triple comilla están disponibles en tiempo de ejecución como func.__doc__ y a través de help(func); un resumen de una línea al principio hace que las herramientas lo muestren bien."}
+{"id": "acfe1a873bce", "tip": "abc.ABC con @abstractmethod crea una clase base que no se puede instanciar hasta que las subclases implementen los métodos."}
+{"id": "ef9fabc0d97c", "tip": "__repr__ debería ayudar en la depuración y __str__ debería ayudar a los usuarios; define __repr__ primero, porque print recurre a él por defecto."}
+{"id": "8fabcb0d4ec3", "tip": "__eq__, __lt__ y functools.total_ordering te dan todas las comparaciones a partir de dos métodos; dataclass(order=True) hace lo mismo a partir de los campos."}
+{"id": "c9e22ece0560", "tip": "dataclass(frozen=True) hace que las instancias sean inmutables y hasheables, por lo que funcionan como claves de diccionario."}
+{"id": "f1e318e06722", "tip": "dataclasses.asdict(obj) convierte una clase de datos en un diccionario y dataclasses.replace(obj, x=5) hace una copia modificada."}
+{"id": "8a2f65543d5c", "tip": "__enter__ y __exit__ hacen que una clase se pueda usar en un bloque with; __exit__ recibe los detalles del error y devuelve True solo para ocultar el error."}
+{"id": "5123842552c8", "tip": "Los iteradores necesitan __iter__ y __next__; una función generadora es más corta, y yield from pasa los elementos de otro iterable."}
+{"id": "3c6919edb78d", "tip": "Un generador puede recibir valores con send(): x = yield value; esta es la base de las corrutinas pero rara vez se necesita en código nuevo, usa asyncio."}
+{"id": "0d80be4d4169", "tip": "open(path, 'a') añade al final, 'x' crea y falla si el archivo existe, 'rb' y 'wb' funcionan con bytes y no necesitan codificación."}
+{"id": "ae19a4cec009", "tip": "Path('f').read_text(encoding='utf-8') y write_text(text, encoding='utf-8') son reemplazos de una línea para open y read; ambos cierran el archivo por ti."}
+{"id": "11c6d30e6727", "tip": "Path.iterdir() lista una carpeta, Path.rglob('*.py') busca debajo de ella y Path.stat().st_size da el tamaño en bytes."}
+{"id": "73f4d0f51d9f", "tip": "Path.unlink(missing_ok=True) borra un archivo sin error cuando no está ahí, y shutil.rmtree borra todo un árbol de carpetas; comprueba la ruta primero."}
+{"id": "cf500d050298", "tip": "shutil.copy2 conserva las marcas de tiempo, shutil.copytree copia una carpeta con dirs_exist_ok=True en Python 3.8 y posteriores, y shutil.move funciona entre unidades."}
+{"id": "5baf943c6868", "tip": "shutil.make_archive('name', 'zip', 'folder') crea un zip de una carpeta en una llamada, y shutil.unpack_archive extrae formatos conocidos."}
+{"id": "10d9610053b9", "tip": "os.scandir(path) es más rápido que os.listdir cuando necesitas tipos de archivo o tamaños, porque obtiene esa información sin una llamada adicional."}
+{"id": "9928a0712303", "tip": "os.replace(src, dst) sobrescribe el objetivo de forma atómica, os.rename puede fallar en Windows cuando el objetivo ya existe."}
+{"id": "831163671bf9", "tip": "os.fsync(f.fileno()) después de f.flush() fuerza los datos al disco, necesario cuando una pérdida de energía no debe perder una escritura; combínalo con la escritura en un archivo temporal y os.replace."}
+{"id": "54ca593f732c", "tip": "time.sleep acepta números de punto flotante; para esperar una condición usa threading.Event.wait(timeout) para que la espera pueda terminar antes."}
+{"id": "c509751aeb44", "tip": "Nunca compares fechas y horas ingenuas (naive) y conscientes (aware): genera un TypeError; usa horas conscientes en todas partes o conviértelas con astimezone."}
+{"id": "31bb259083d2", "tip": "threading.Timer(5, func).start() llama a una función una vez después de un retraso y .cancel() la detiene; para trabajos repetidos escribe un bucle con Event.wait(interval)."}
+{"id": "55f82365d91b", "tip": "Los hilos daemon se eliminan abruptamente al salir y pueden dejar archivos a medio escribir; haz join en los hilos normales y usa un Event de parada para un apagado limpio."}
+{"id": "3729e836a4a5", "tip": "multiprocessing.Pool(2).map(func, items) ejecuta una función en procesos paralelos; la función debe definirse a nivel de módulo para que pueda ser serializada (pickled)."}
+{"id": "1bba63f6ec63", "tip": "queue.Queue(maxsize=10) bloquea a los productores cuando está llena, lo que proporciona una contrapresión natural; get(timeout=1) permite que un trabajador compruebe un indicador de parada regularmente."}
+{"id": "ff5698fe2687", "tip": "concurrent.futures.as_completed(futures) produce resultados a medida que terminan y future.result(timeout=5) espera con un límite; las excepciones se generan en result()."}
+{"id": "5ec0b7a621f6", "tip": "Usa socket.create_connection((host, port), timeout=5) para conectarte con un tiempo de espera; prueba todas las direcciones del nombre por ti."}
+{"id": "08dab07d49c7", "tip": "socket.sendall(data) envía todo y genera un error en caso de fallo, mientras que send puede enviar solo una parte; usa siempre sendall para TCP."}
+{"id": "ff2eb884da5e", "tip": "socket.socketpair() crea dos sockets conectados dentro de un mismo programa, una forma conveniente de probar código de protocolos sin red."}
+{"id": "4f2e8b57bc47", "tip": "json.loads(text) genera json.JSONDecodeError con la línea y columna del error, así que atrápalo y muestra un mensaje claro al remitente."}
+{"id": "16ad48fa7ad3", "tip": "json.dump(obj, f, indent=2, sort_keys=True) escribe archivos estables que se comparan bien en git; default=str permite que json escriba fechas convirtiendo tipos desconocidos a texto."}
+{"id": "42652b9b0cad", "tip": "NaN e Infinity no son JSON válidos; json.dumps(float('nan'), allow_nan=False) genera un error, lo que protege a otros analizadores de datos erróneos."}
+{"id": "98021d4c032f", "tip": "configparser lee archivos INI: parser.read('a.ini'), parser['section']['key'] y parser.getint, getboolean convierten tipos; tomllib lee TOML en Python 3.11 y posteriores."}
+{"id": "0a9550404d76", "tip": "traceback.format_exc() devuelve el texto de la excepción actual, y traceback.print_exc() lo imprime; regístralo con logging.exception dentro del bloque except."}
+{"id": "767cd7092e52", "tip": "tracemalloc.start() y luego tracemalloc.take_snapshot().statistics('lineno') muestra qué líneas asignan más memoria, la herramienta para encontrar una pérdida."}
+{"id": "d273c6a937df", "tip": "weakref.ref(obj) mantiene una referencia que no evita que el objeto sea liberado; WeakValueDictionary crea cachés que se limpian solos."}
+{"id": "8177e9198482", "tip": "Un atributo de clase mutable como items = [] es compartido por todas las instancias; define las listas en __init__ o usa dataclass field(default_factory=list)."}
+{"id": "981adeb40bdb", "tip": "Las propiedades con un setter validan los valores al asignar: @x.setter def x(self, v): ...; genera un ValueError para entradas incorrectas."}
+{"id": "274ab437bdf4", "tip": "El orden de herencia sigue el MRO: ClassName.__mro__ lo muestra, y super() llama a la siguiente clase en ese orden, lo cual importa con varios padres."}
+{"id": "0a8099d01f4b", "tip": "Una máscara de subred de /24 significa 256 direcciones con 254 hosts utilizables; /16 significa 65536 direcciones y /30 da solo 2 hosts utilizables."}
+{"id": "0288ab0fa8f2", "tip": "Dos ordenadores pueden comunicarse directamente solo cuando ambas direcciones están en la misma subred; de lo contrario, el tráfico va a la puerta de enlace, por lo que una máscara incorrecta hace que los dispositivos en el mismo cable sean inaccesibles."}
+{"id": "1e639e82bc0a", "tip": "Los números de puerto van del 0 al 65535: del 0 al 1023 son conocidos, del 1024 al 49151 registrados y del 49152 al 65535 se usan para puertos de clientes temporales."}
+{"id": "8b374d335aa1", "tip": "Puertos comunes: 22 SSH, 53 DNS, 80 HTTP, 123 NTP, 443 HTTPS, 1883 MQTT, 3306 MySQL, 5432 PostgreSQL, 5900 VNC y 3389 escritorio remoto."}
+{"id": "c9c26cf904ac", "tip": "TCP garantiza el orden y la entrega con retransmisión, UDP no; usa UDP para audio en directo, juegos y descubrimiento, TCP para archivos, web y comandos."}
+{"id": "419f8b415a30", "tip": "Los paquetes UDP de más de unos 1472 bytes se fragmentan en Ethernet y a menudo se pierden; mantén los datagramas por debajo de 1200 bytes para una entrega segura a través de internet."}
+{"id": "ca267cbf7195", "tip": "El MTU de Ethernet habitual es de 1500 bytes, y un segmento TCP transporta hasta 1460 bytes de datos; las VPN y PPPoE reducen el MTU, lo que provoca conexiones que se cuelgan en transferencias grandes."}
+{"id": "86da87a6b23a", "tip": "Los nombres DNS no distinguen mayúsculas de minúsculas y cada etiqueta puede tener 63 caracteres como máximo, el nombre completo 253; los guiones bajos no están permitidos en los nombres de host."}
+{"id": "aba7804daaae", "tip": "Una respuesta DNS tiene un TTL que indica cuánto tiempo se puede almacenar en caché; después de cambiar un registro, la dirección antigua aún se puede usar durante ese tiempo."}
+{"id": "e98753a24bb7", "tip": "Tipos de registros: A es una dirección IPv4, AAAA una dirección IPv6, CNAME un alias, MX servidores de correo, TXT texto como SPF, y NS los servidores de nombres de una zona."}
+{"id": "644fece67c41", "tip": "dig +short TXT name muestra registros de texto y dig +trace name sigue la delegación desde la raíz, lo que encuentra de dónde viene una respuesta incorrecta."}
+{"id": "0685c900f3b8", "tip": "nslookup name funciona en Windows y Linux para una búsqueda rápida; nslookup name server pregunta a un servidor DNS elegido, por ejemplo un solucionador público, para comparar respuestas."}
+{"id": "40970ac58167", "tip": "Si un sitio se abre por dirección pero no por nombre, el DNS es el problema; si se abre por nombre en un ordenador pero no en otro, comprueba la configuración del servidor DNS y el archivo hosts."}
+{"id": "ced0edf7133d", "tip": "Una entrada en el archivo hosts anula el DNS en ese ordenador: en Windows es C:\\Windows\\System32\\drivers\\etc\\hosts y en Linux /etc/hosts, una dirección y un nombre por línea."}
+{"id": "4e1ed9741a8d", "tip": "Los nombres mDNS que terminan en .local se resuelven mediante multidifusión en la red local y necesitan avahi en Linux, Bonjour en macOS; Windows 10 y 11 también los admiten."}
+{"id": "5070bc293399", "tip": "Los canales de Wi-Fi 1, 6 y 11 no se solapan en 2.4 GHz; elige el menos congestionado de los tres y usa un ancho de 20 MHz allí porque 40 MHz solapa a los vecinos."}
+{"id": "76aa7314c58d", "tip": "La Wi-Fi de 5 GHz tiene más canales y menos interferencias pero menor alcance; los canales DFS pueden cambiar cuando se detecta un radar, lo que interrumpe las conexiones durante un minuto."}
+{"id": "80012e334204", "tip": "Una malla o un segundo punto de acceso deben usar el mismo SSID y contraseña pero un canal diferente, y conectarse por cable cuando sea posible, porque el enlaceinalámbrico reduce la velocidad a la mitad."}
+{"id": "b93a93879bf4", "tip": "WPA2 o WPA3 con una contraseña larga protege la Wi-Fi; WEP y las redes abiertas no son seguras, y WPS con un PIN debe desactivarse en el enrutador."}
+{"id": "8ae327ba4a61", "tip": "Una red de invitados mantiene a los visitantes y dispositivos IoT baratos alejados de tus ordenadores; habilita el aislamiento de clientes en ella para que los dispositivos no puedan comunicarse entre sí."}
+{"id": "1cf343d150f6", "tip": "La velocidad de Wi-Fi en la lista del enrutador es la velocidad de enlace, no el rendimiento real; espera aproximadamente la mitad en la práctica y michtela con iperf3 entre dos dispositivos."}
+{"id": "1c6855899a8d", "tip": "Ethernet ofrece menor retraso y velocidad estable; Gigabit necesita un cable Cat5e o superior y los cuatro pares, y un cable dañado suele reducirse a 100 Mbit."}
+{"id": "2dee414f9c65", "tip": "ethtool eth0 muestra la velocidad de enlace y el dúplex de una conexión por cable; 100Mb/s en un puerto Gigabit apunta a un cable defectuoso o a un puerto de conmutador pobre."}
+{"id": "067e169f4013", "tip": "Los adaptadores PLC (Powerline) y los adaptadores Ethernet USB funcionan bien para una Pi en una habitación alejada; evita los cables alargadores con protectores contra sobretensiones, que bloquean la señal de los adaptadores PLC."}
+{"id": "5c1a17e436b0", "tip": "Un conmutador conecta dispositivos en una red y reenvía por dirección MAC, un enrutador conecta redes por dirección IP; un enrutador doméstico combina ambos con un cortafuegos y DHCP."}
+{"id": "834827ab4119", "tip": "DHCP proporciona a un dispositivo dirección, máscara, puerta de enlace y servidor DNS por un tiempo de concesión; renueva con sudo dhclient -r && sudo dhclient en sistemas más antiguos o nmcli connection up name en NetworkManager."}
+{"id": "75c9a8d77a1b", "tip": "Dos servidores DHCP en una red, por ejemplo un enrutador y un punto de acceso olvidado, causan conflictos de direcciones aleatorios; desactiva DHCP en el segundo dispositivo."}
+{"id": "f19daac8db5f", "tip": "Una dirección IP duplicada hace que ambos ordenadores pierdan las conexiones al azar; arping -D -I eth0 address comprueba si una dirección ya está en uso."}
+{"id": "13f78dfa28ef", "tip": "NAT permite que muchos dispositivos privados compartan una dirección pública; las conexiones entrantes desde el exterior necesitan reenvío de puertos, UPnP o un túnel, porque el enrutador no sabe dónde enviarlas."}
+{"id": "0e51c102adee", "tip": "Problemas de NAT Hairpin: un servicio accesible desde el exterior por el nombre público puede fallar desde el interior de la misma red; usa la dirección local o DNS dividida en casa."}
+{"id": "44706388ea5e", "tip": "Un túnel inverso como ssh -R 9000:localhost:22 user@server hace que un ordenador detrás de NAT sea accesible a través de un servidor; autossh reinicia el túnel cuando se cae."}
+{"id": "aaf8a2151025", "tip": "Cloudflare Tunnel y servicios similares se conectan hacia afuera desde tu dispositivo, por lo que no es necesario abrir ningún puerto en el enrutador; el tráfico pasa por el proveedor, por lo que el cifrado de extremo a extremo en tu aplicación sigue importando."}
+{"id": "d54c03e033a5", "tip": "WebSocket mantiene una conexión abierta para mensajes en ambas direcciones; los próxies y las redes móviles cierran las inactivas, así que envía un ping cada 20 a 30 segundos."}
+{"id": "e7bcf837fb2a", "tip": "Códigos de estado HTTP: 2xx éxito, 3xx redirección, 4xx el cliente cometió un error, 5xx el servidor falló; 401 significa no conectado, 403 no permitido, 429 demasiadas solicitudes, 502 y 504 un servidor de origen malo o lento."}
+{"id": "eb877b3a9890", "tip": "Métodos HTTP: GET lee y no debe cambiar datos, POST crea, PUT reemplaza, PATCH cambia parte de un recurso y DELETE elimina; OPTIONS es utilizado por los navegadores para comprobaciones CORS."}
+{"id": "b8460d1bf06d", "tip": "Una redirección 301 es permanente y almacenada en caché por los navegadores, 302 y 307 son temporales; 307 y 308 mantienen el método de solicitud, 301 y 302 pueden convertir POST en GET."}
+{"id": "f4dc541c8399", "tip": "Caché HTTP: Cache-Control: max-age=3600 permite reutilizar una respuesta durante una hora, no-store prohíbe el almacenamiento en caché y ETag con If-None-Match permite al servidor responder 304 Not Modified."}
+{"id": "3d369bc19e60", "tip": "La compresión con Content-Encoding gzip o br reduce las transferencias de texto en un 70 por ciento o más; habilítala en el proxy inverso y nunca compruebes imágenes o vídeos ya comprimidos."}
+{"id": "08dd28ccdd70", "tip": "HTTP/2 multiplexa muchas solicitudes en una conexión y necesita HTTPS en los navegadores; HTTP/3 usa UDP y ayuda en redes móviles con pérdidas, y ambos se activan en el proxy inverso."}
+{"id": "1553ff230e0b", "tip": "La codificación de transferencia chunked envía una respuesta sin saber su tamaño de antemano; cada fragmento comienza con su longitud en hexadecimal y el final es un fragmento de longitud cero."}
+{"id": "e1a5ecfa56fc", "tip": "Server-sent events envía líneas de texto que comienzan con data: sobre una respuesta HTTP normal con Content-Type text/event-stream; los navegadores se reconectan por sí solos y EventSource no necesita ninguna biblioteca."}
+{"id": "0167eec5a082", "tip": "Una solicitud de long polling espera en el servidor hasta que llegan los datos y luego regresa; funciona a través de cualquier proxy y es una alternativa cuando WebSocket está bloqueado."}
+{"id": "3f62fb248ecd", "tip": "Las conexiones Keep-alive reutilizan una conexión TCP para varias solicitudes; los clientes que abren una nueva conexión por solicitud desperdician tiempo en apretones de manos, así que usa un objeto de sesión."}
+{"id": "a001b1aae194", "tip": "Los certificados caducan después de un máximo de 398 días para sitios públicos, y Let's Encrypt ofrece certificados de 90 días que se renuevan automáticamente con certbot o caddy."}
+{"id": "fe7fe39a51e2", "tip": "HSTS indica a los navegadores que usen HTTPS solo para un sitio durante un tiempo determinado (Strict-Transport-Security: max-age=31536000); establécelo solo cuando HTTPS funcione en todas partes en ese nombre."}
+{"id": "4429b6c43677", "tip": "La cabecera Host permite que un servidor responda por muchos nombres; una solicitud a la dirección sin la cabecera Host correcta llega al sitio predeterminado."}
+{"id": "fa47c2bc8d16", "tip": "X-Forwarded-For y X-Forwarded-Proto son configurados por los proxies inversos y pueden ser falsificados por los clientes, así que confía en ellos solo desde tu propio proxy y configúralo explícitamente."}
+{"id": "148c59d0925f", "tip": "Limita la tasa por usuario o dirección en el proxy; 429 con una cabecera Retry-After indica a los clientes bien comportados cuándo intentarlo de nuevo."}
+{"id": "74a43a1e38aa", "tip": "Abre solo los puertos que necesites en el enrutador y prefiere una VPN para el acceso de administración; los servicios como SSH expuestos a internet son atacados en cuestión de minutos."}
+{"id": "717880d94cdf", "tip": "No cambies nada sobre el puerto SSH como medida de seguridad única; las claves, el inicio de sesión con contraseña desactivado y fail2ban importan, un puerto cambiado solo reduce el ruido de los registros."}
+{"id": "4bc38f05840f", "tip": "PermitRootLogin no y AllowUsers name en sshd_config reducen la superficie de ataque; prueba una segunda sesión antes de cerrar la primera cuando cambies la configuración de SSH."}
+{"id": "791517d4f247", "tip": "ssh -v user@host imprime cómo proceden la conexión y la autenticación; -vvv muestra más y es la primera herramienta cuando no se acepta una clave."}
+{"id": "27482d197e21", "tip": "ssh-agent mantiene las claves desbloqueadas en la memoria para que escribas la contraseña una vez; ssh-add -l lista las claves cargadas y ssh -A reenvía el agente, lo cual debes usar solo para hosts de confianza."}
+{"id": "c69526ebbd51", "tip": "scp tiene un protocolo antiguo con debilidades; sftp o rsync sobre SSH son mejores, y las versiones recientes de scp usan sftp internamente."}
+{"id": "1c69b43f2541", "tip": "sftp user@host abre una sesión interactiva con get, put, ls, cd y lcd; añade -b file para ejecutar comandos desde un archivo en un script."}
+{"id": "b65a0e905dca", "tip": "Un túnel SSH inverso más un keep-alive puede darte acceso remoto a una Raspberry Pi detrás de NAT, pero un túnel administrado o una VPN son más fáciles de mantener seguros."}
+{"id": "7776f4197b46", "tip": "ssh user@host command ejecuta un comando sin una sesión de shell; pon el comando entre comillas para que tu shell local no expanda comodines o variables antes de enviarlo."}
+{"id": "464f5bc39399", "tip": "ssh -t user@host sudo command asigna un terminal, que sudo necesita para pedir una contraseña; sin -t verás un mensaje sobre la ausencia de un tty."}
+{"id": "c86c105dfca6", "tip": "Cuando SSH se cuelga al iniciar sesión, UseDNS no en sshd_config y un DNS que funcione en el servidor eliminan el retraso de las búsquedas inversas."}
+{"id": "4ee8caf43e59", "tip": "Despierta un ordenador con etherwake o wakeonlan y su dirección MAC; el objetivo necesita Wake-on-LAN habilitado en el firmware y ethtool -s eth0 wol g en Linux."}
+{"id": "26bc71405388", "tip": "Un paquete mágico son seis bytes de 0xFF seguidos de la dirección MAC de destino repetida dieciséis veces, enviado como difusión UDP, normalmente al puerto 9."}
+{"id": "821273715122", "tip": "Las direcciones MAC tienen seis bytes; los primeros tres identifican al fabricante; muchos teléfonos usan direcciones privadas aleatorias por red Wi-Fi, por lo que la lista de un router puede mostrar un nuevo dispositivo tras un reinicio."}
+{"id": "ed96ef08d221", "tip": "arp -n y ip neigh muestran la tabla de vecinos vistos recientemente con sus direcciones MAC; ip neigh flush all la borra cuando un dispositivo cambia su tarjeta de red."}
+{"id": "60720bc91bf0", "tip": "nmap -sT -p 22,80,443 host comprueba solo tres puertos; escanear las redes de otras personas sin permiso puede ser ilegal, así que escanea tus propios dispositivos."}
+{"id": "b71f9dd562ad", "tip": "nmap -sV host intenta encontrar versiones de servicios y -O adivina el sistema operativo; ejecútalo en tu propia Pi para ver qué expone a la red."}
+{"id": "ea190fc8c4a6", "tip": "curl --interface wlan0 url envía la solicitud a través de una tarjeta de red, lo que prueba cada conexión cuando un ordenador tiene tanto Ethernet como Wi-Fi."}
+{"id": "4e7f31f496d2", "tip": "Las métricas en ip route deciden qué ruta gana cuando dos coinciden: se prefiere el valor más bajo, por lo que Ethernet obtiene una métrica más baja que Wi-Fi por defecto en la mayoría de los sistemas."}
+{"id": "afe1b34d1f1e", "tip": "Si un ordenador tiene dos redes y la incorrecta transporta tráfico de internet, comprueba ip route y las métricas de la ruta por defecto antes de culpar al router."}
+{"id": "ece0423a48c8", "tip": "La configuración de bridge, bond y VLAN pertenece a NetworkManager o systemd-networkd; pruébala desde una consola, porque un ajuste incorrecto corta la sesión SSH que usas para cambiarla."}
+{"id": "9274926508d4", "tip": "Una VLAN añade una etiqueta a las tramas Ethernet para que un solo cable transporte varias redes separadas; el puerto del switch debe configurarse como trunk o access para coincidir."}
+{"id": "49c4eb127333", "tip": "Hora de red: NTP usa el puerto UDP 123; chrony o systemd-timesyncd mantienen los relojes dentro de unos milisegundos, y timedatectl muestra si el reloj está sincronizado."}
+{"id": "c2708f755994", "tip": "Syslog usa el puerto UDP 514 por defecto; un servidor de registros remoto como rsyslog o una subida al journal guarda los registros de un dispositivo que falla."}
+{"id": "b528488476c7", "tip": "MQTT es un protocolo ligero de publicación y suscripción en el puerto 1883 (8883 con TLS), muy adecuado para sensores en una Pi; mosquitto es el intermediario habitual y mosquitto_pub y mosquitto_sub lo prueban."}
+{"id": "a4999ce31361", "tip": "Los tópicos MQTT usan barras diagonales como home/livingroom/temperature, + coincide con un nivel y # coincide con todos los niveles inferiores; los mensajes retenidos dan al nuevo suscriptor el último valor de inmediato."}
+{"id": "fcc3cb9aabd5", "tip": "Usa un nombre de usuario, una contraseña y TLS para MQTT cuando el intermediario sea accesible más allá de tu propia red; un intermediario abierto en internet es usado por extraños."}
+{"id": "6e8f4f22eabd", "tip": "Home Assistant, Node-RED y Grafana funcionan bien en una Raspberry Pi 4 y se conectan a sensores mediante MQTT; asigna a cada uno una dirección fija y haz copias de seguridad de sus carpetas de configuración."}
+{"id": "763674d88709", "tip": "Un portal cautivo intercepta la primera solicitud web en una Wi-Fi pública; abre un sitio http simple, como la dirección de comprobación de conectividad de tu sistema, para obtener la página de inicio de sesión."}
+{"id": "164b306701d6", "tip": "Prueba el acceso a internet en scripts conectándote a un pequeño punto final conocido con un tiempo de espera corto, no solo mediante ping, porque ICMP está bloqueado en algunas redes."}
+{"id": "2e1cc0a04da4", "tip": "ping utiliza ICMP, que los cortafuegos a menudo bloquean; una respuesta de ping faltante no prueba que un host o sus servicios estén caídos."}
+{"id": "81a5983b738c", "tip": "traceroute muestra asteriscos cuando los routers no responden; la ruta aún puede funcionar, así que juzga por los últimos saltos que responden y por la pérdida en mtr."}
+{"id": "12b246642b40", "tip": "La pérdida de paquetes superior al 1 por ciento perjudica la voz y el vídeo, y superior al 5 por ciento hace que TCP sea lento; mtr muestra en qué salto comienza la pérdida, pero solo cuenta la pérdida que continúa hasta el final."}
+{"id": "57c5a24202ed", "tip": "Bufferbloat hace que la conexión sea lenta bajo carga; un router con gestión inteligente de colas (SQM, fq_codel) mantiene el retraso bajo mientras se ejecutan descargas."}
+{"id": "fe35418b12bf", "tip": "Las pruebas de velocidad miden solo la conexión a un servidor; haz pruebas a varios y mide dentro de tu casa con iperf3 para separar los límites del Wi-Fi de la conexión a internet."}
+{"id": "0071511edcc0", "tip": "Cifras de latencia: menos de 20 ms es excelente, de 50 a 100 ms está bien para la mayoría de las cosas, más de 150 ms hace que el escritorio remoto y las llamadas de voz se sientan lentos."}
+{"id": "4f21d2fa20a3", "tip": "El ancho de banda se mide en bits, los archivos en bytes: una línea de 100 Mbit/s transfiere como máximo 12.5 megabytes por segundo, divide entre 8."}
+{"id": "b2a9b20a6142", "tip": "Un archivo de 1 GB a través de 50 Mbit/s tarda unos 160 segundos a máxima velocidad (1000 * 8 / 50), y en la práctica un poco más debido a la sobrecarga del protocolo."}
+{"id": "41869a8168d8", "tip": "Comprueba qué programa usa la red con ss -tp o nethogs; en Windows, el monitor de recursos y netstat -b muestran lo mismo."}
+{"id": "735d1f1bed57", "tip": "En Windows, netstat -ano lista las conexiones con el número de proceso, y tasklist | findstr PID muestra el programa; ipconfig /all muestra la configuración completa del adaptador."}
+{"id": "2c271fb86260", "tip": "En Windows, ipconfig /flushdns borra la caché de DNS, ipconfig /release y /renew refrescan la concesión DHCP y netsh winsock reset reparan pilas de red dañadas, seguido de un reinicio."}
+{"id": "dce5c698c3c5", "tip": "El Firewall de Windows Defender pregunta la primera vez que un programa escucha en un puerto; permítelo solo para redes privadas y elimina las reglas antiguas en wf.msc cuando ya no uses un programa."}
+{"id": "9980b8d85f36", "tip": "Prueba un puerto desde Windows con Test-NetConnection host -Port 22 en PowerShell; muestra si la conexión TCP tiene éxito."}
+{"id": "16de7e2fe8b9", "tip": "El punto de acceso de un teléfono es una red rápida para una Pi: la Pi se une a él como Wi-Fi y la lista de dispositivos conectados del teléfono muestra la dirección."}
+{"id": "df7e66ab421f", "tip": "Las aplicaciones de Android e iOS pueden bloquear el tráfico http sin cifrar; los dispositivos locales suelen necesitar http, por lo que las aplicaciones que hablan con ellos necesitan una excepción de texto plano o un túnel seguro."}
+{"id": "ad9e0525b3bd", "tip": "Un teléfono con datos móviles no puede alcanzar las direcciones 192.168.x.x de tu casa; usa una VPN, un servicio de túnel o un servidor de retransmisión al que se conecte tu dispositivo."}
+{"id": "e6b939032913", "tip": "Los sitios web en la misma Wi-Fi pueden ser accesibles por IP pero estar bloqueados por el aislamiento de clientes en el router; desactiva el aislamiento en la red que transporta tus propios dispositivos."}
+{"id": "22b4417ce81f", "tip": "CSS box-sizing: border-box hace que el ancho incluya el relleno y el borde, que es el valor predeterminado más sensato; configúralo para todos los elementos con *, *::before, *::after."}
+{"id": "2b974d8ef409", "tip": "Flexbox centra las cosas fácilmente: display: flex; align-items: center; justify-content: center; y gap establece el espacio entre hijos sin márgenes."}
+{"id": "4fdc8299bf3d", "tip": "CSS grid con grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) crea un diseño de tarjetas responsivo sin media queries."}
+{"id": "b07b366ed00d", "tip": "min-width: 0 en un hijo de flex o grid permite que el texto largo se reduzca en lugar de desbordarse; sin él, una palabra larga puede hacer que el diseño sea más ancho que la pantalla."}
+{"id": "f8c33b8a505b", "tip": "overflow-wrap: anywhere rompe las palabras largas y direcciones para que encajen, y text-overflow: ellipsis necesita overflow: hidden y white-space: nowrap en el mismo elemento."}
+{"id": "008cb0ecaad8", "tip": "position: sticky; top: 0 mantiene un encabezado a la vista al desplazar, y necesita un padre sin overflow configurado como hidden o auto, o no se fijará."}
+{"id": "08d0161043fe", "tip": "z-index solo funciona en elementos posicionados o hijos de flex y grid; un contexto de apilamiento creado por transform u opacity puede atrapar a un hijo bajo otra capa."}
+{"id": "8e81b83348c5", "tip": "Usa variables CSS para colores: :root { --bg: #fff } y var(--bg); un tema oscuro solo redefine las variables dentro de una media query para prefers-color-scheme."}
+{"id": "825e599a034d", "tip": "color-scheme: light dark le indica al navegador que dibuje los controles de formularios y barras de desplazamiento en el tema correspondiente, una solución de una línea para entradas blancas en una página oscura."}
+{"id": "fc7109634fe9", "tip": "accent-color cambia el color de casillas de verificación, radios y controles deslizantes con una línea, y appearance: none te permite estilizarlos por completo."}
+{"id": "93d7c424835f", "tip": "El selector :focus-visible muestra un anillo de enfoque solo para usuarios de teclado; nunca elimines los contornos sin dar un reemplazo visible."}
+{"id": "fc805c1a930a", "tip": "Usa rem para tamaños de fuente y em para espaciado dentro de componentes, para que todo se ajuste con la configuración de tamaño de texto del usuario."}
+{"id": "0b54e51922c2", "tip": "Un tamaño de fuente fluido con clamp(1rem, 2.5vw, 1.5rem) crece con la ventana entre un mínimo y un máximo sin ninguna media query."}
+{"id": "34f1f7ea0a26", "tip": "Las media queries deben ser mobile first: escribe primero el CSS para pantallas pequeñas y añade @media (min-width: 768px) para pantallas más grandes."}
+{"id": "e01c296920c9", "tip": "Usa aspect-ratio: 16 / 9 para mantener las cajas en forma al cargar imágenes y videos, y object-fit: cover para llenar una caja sin estirar una imagen."}
+{"id": "1adfc18030cc", "tip": "Las imágenes necesitan atributos width y height para que el navegador reserve espacio y la página no salte; loading=\"lazy\" retrasa las imágenes fuera de la pantalla visible."}
+{"id": "2d190c7b847d", "tip": "Sirve imágenes en formatos modernos como WebP o AVIF con una alternativa en un elemento picture, y redimensiónalas al tamaño de visualización; las imágenes gigantes son la mayor causa de páginas lentas."}
+{"id": "a15b599cdb93", "tip": "Los iconos SVG se escalan sin pérdida y toman su color de currentColor, por lo que un icono funciona en temas claros y oscuros."}
+{"id": "501eaaee588e", "tip": "Fuentes: font-display: swap muestra el texto de inmediato en una fuente alternativa; limita los pesos y prefiere fuentes del sistema como system-ui para herramientas que deban cargar rápido."}
+{"id": "6197aa12ed8d", "tip": "User-select: none detiene la selección accidental de texto en botones, pero nunca en contenido que la gente pueda querer copiar, como códigos y direcciones."}
+{"id": "9cd96cd5c925", "tip": "Usa el elemento dialog con showModal() para ventanas emergentes; maneja el foco, la tecla Escape y el fondo oscuro sin una librería."}
+{"id": "4a3a3ffc5217", "tip": "Los elementos details y summary crean acordeones sin JavaScript, y el elemento datalist proporciona sugerencias de entrada."}
+{"id": "88cea04ea3b3", "tip": "querySelector devuelve la primera coincidencia o null; comprueba si es null antes de usarlo, porque un error tipográfico en un selector romperá el script con un error confuso."}
+{"id": "5a21011e5ff7", "tip": "Delegación de eventos: añade un oyente a un padre y comprueba event.target.closest('.item'); funciona para elementos añadidos más tarde y ahorra memoria."}
+{"id": "0debc4519e25", "tip": "addEventListener('click', fn, { once: true }) elimina el oyente después de la primera llamada, y { passive: true } en eventos de desplazamiento y táctiles mantiene el desplazamiento fluido."}
+{"id": "4d88c46f5e00", "tip": "Usa textContent para poner texto en la página y nunca innerHTML con datos de usuarios, porque innerHTML ejecuta scripts en atributos de eventos y habilita XSS."}
+{"id": "d85b55ea2482", "tip": "createElement y append construyen nodos DOM seguros a partir de datos; las plantillas de cadena con innerHTML solo son seguras para texto que hayas escrito tú mismo o que hayas escapado."}
+{"id": "577341bda17e", "tip": "Las funciones async devuelven promesas; await solo funciona dentro de ellas, y un await faltante devuelve un objeto Promise en lugar del valor, un error frecuente."}
+{"id": "087a0d6cab1c", "tip": "Envuelve await en try/catch o añade .catch a una promesa; un rechazo no manejado solo se muestra en la consola, y la página entonces parece no hacer nada."}
+{"id": "2a78e863155d", "tip": "Promise.all ejecuta promesas en paralelo y falla cuando una falla; Promise.allSettled espera a todas e informa de cada resultado."}
+{"id": "54c953af349d", "tip": "fetch con credentials: 'same-origin' envía cookies solo a tu propio sitio; 'include' las envía a otros orígenes también y necesita cabeceras CORS coincidentes."}
+{"id": "33df02dbce99", "tip": "Una solicitud JSON necesita la cabecera Content-Type: application/json y JSON.stringify(body); olvidar la cabecera hace que muchos servidores ignoren el cuerpo."}
+{"id": "4ec35c2be3f8", "tip": "Date en JavaScript cuenta los meses desde 0, por lo que new Date(2026, 0, 1) es enero; new Date('2026-01-01') se analiza como UTC mientras que una fecha con hora y sin zona es hora local."}
+{"id": "b0070d418544", "tip": "Usa Intl.DateTimeFormat y toLocaleString('tr-TR') para mostrar fechas y números en el idioma del usuario en lugar de formatearlos a mano."}
+{"id": "f0a8ee86681c", "tip": "El operador == convierte tipos; usa === y !== para evitar sorpresas como que '0' == false sea true."}
+{"id": "7e8107da45b1", "tip": "Usa const por defecto y let cuando un valor cambie; var tiene ámbito de función y elevación, lo que causa errores en bucles."}
+{"id": "148bbdfd1031", "tip": "El encadenamiento opcional a?.b?.c y el operador nulo a ?? b manejan datos faltantes sin errores; || también reemplaza 0 y texto vacío, ?? solo null y undefined."}
+{"id": "58f29b699e7b", "tip": "Los métodos de matriz map, filter, reduce, find y some reemplazan a la mayoría de los bucles; sort cambia la matriz en el lugar y compara como texto a menos que proporciones una función."}
+{"id": "1ca1fadfec13", "tip": "Los números en JavaScript son flotantes de 64 bits: 0.1 + 0.2 no es 0.3 y los enteros superiores a 2^53 pierden precisión; BigInt está disponible para enteros grandes."}
+{"id": "b9a5c9427fb1", "tip": "localStorage almacena solo texto, así que usa JSON.stringify y JSON.parse; envuelve el acceso en try/catch porque genera un error en ventanas privadas y cuando el almacenamiento está lleno."}
+{"id": "157e302b6b22", "tip": "setInterval sigue ejecutándose cuando una pestaña está oculta pero a un ritmo lento; para animaciones usa requestAnimationFrame y detén los temporizadores cuando la página esté oculta con el evento visibilitychange."}
+{"id": "359eee94dc12", "tip": "Elimina el ruido de los eventos que se disparan a menudo, como input y resize, esperando de 200 a 300 ms después del último evento antes de realizar el trabajo."}
+{"id": "04319f232d25", "tip": "Usa la API de visibilidad de la página (document.hidden) para pausar el sondeo mientras una pestaña está en segundo plano y retómalo con una solicitud nueva cuando regrese."}
+{"id": "1aa80dd9880d", "tip": "navigator.onLine solo indica si una tarjeta de red está conectada, no si internet funciona; pruébalo con una solicitud pequeña y un tiempo de espera."}
+{"id": "172b53b0942d", "tip": "Los service workers almacenan archivos en caché para uso sin conexión pero también mantienen vivas las versiones antiguas; versiona el nombre de la caché y elimina las cachés antiguas en el evento activate."}
+{"id": "89f01cb2f8f5", "tip": "Un manifiesto de aplicación web con name, icons, start_url y display: standalone hace que un sitio sea instalable; se necesitan iconos de 192 y 512 píxeles para Android."}
+{"id": "e4bd2d8ef9d0", "tip": "La etiqueta meta viewport con viewport-fit=cover y env(safe-area-inset-bottom) mantiene los controles fuera de la muesca y de la barra de inicio en los teléfonos."}
+{"id": "7013f3dfb5ea", "tip": "touch-action: manipulation elimina el retraso del zoom de doble toque en los botones, y los campos de entrada con un tamaño de fuente inferior a 16 píxeles hacen que iOS haga zoom en la página al enfocar."}
+{"id": "38b6e147e2c6", "tip": "Política de seguridad de contenido: default-src 'self' bloquea scripts en línea y otrosorígenes; añade un nonce o hash para el código en línea que realmente necesites en lugar de unsafe-inline."}
+{"id": "134e0fe5d0e5", "tip": "Configura las cookies con HttpOnly (sin acceso por script), Secure (solo HTTPS) y SameSite=Lax; las cookies de sesión sin estas marcas son más fáciles de robar o usar mal."}
+{"id": "6d247d67f08c", "tip": "Nunca pongas secretos en el código del extremo delantero (front end), almacenamiento local o URLs; todo lo que el navegador recibe puede ser leído por el usuario y por otros scripts en la página."}
+{"id": "cc2b4bb85ada", "tip": "Integridad de subrecursos: las etiquetas script y link con integrity=\"sha384-...\" y crossorigin rechazan un archivo modificado de una red de entrega de contenidos (CDN), y fijar versiones exactas evita sorpresas."}
+{"id": "e62f8c2b54e8", "tip": "Abre enlaces con target=\"_blank\" junto con rel=\"noopener\" para que la nueva página no pueda alcanzar window.opener; los navegadores modernos lo implican pero los antiguos no."}
+{"id": "6cde50e47fb1", "tip": "postMessage con un targetOrigin exacto y una comprobación de event.origin es la forma segura para que una página y un iframe se comuniquen; nunca uses '*' con datos sensibles."}
+{"id": "8151b5160481", "tip": "Un iframe se puede restringir con el atributo sandbox y la lista de permitidos; sandbox sin allow-same-origin le da a la página un origen único que no puede leer tus cookies."}
+{"id": "807928ed2d00", "tip": "No pongas una página de inicio de sesión en un iframe en otro sitio; X-Frame-Options y frame-ancestors la bloquean a propósito para prevenir el secuestro de clics (clickjacking)."}
+{"id": "903da051f872", "tip": "Los navegadores bloquean las cookies de terceros cada vez más, por lo que los inicios de sesión incrustados y el seguimiento dentro de iframes fallan; usa un inicio de sesión de nivel superior o un token pasado por postMessage."}
+{"id": "36a6564682b0", "tip": "La lectura de la API de Portapapeles (Clipboard API) necesita una solicitud de permiso y un contexto seguro; writeText funciona después de un gesto del usuario en la mayoría de los navegadores, y execCommand copy es la alternativa antigua."}
+{"id": "774bc3601b11", "tip": "La entrada de archivo con accept=\"image/*\" y capture abre la cámara en los teléfonos; usa FileReader o URL.createObjectURL para previsualizar un archivo antes de cargarlo."}
+{"id": "4d855494b5f3", "tip": "Las APIs de notificación y geolocalización necesitan un gesto del usuario y un contexto seguro; pregunta solo cuando el usuario realice una acción que las necesite, o los navegadores pueden bloquear la solicitud para siempre."}
+{"id": "f145e5e98f49", "tip": "El audio y video de WebRTC necesitan HTTPS o localhost; las llamadas entre dos dispositivos a menudo necesitan un servidor TURN cuando ambos están detrás de NAT estricta, y STUN por sí solo falla allí."}
+{"id": "d60f85d00f82", "tip": "Las restricciones de getUserMedia como echoCancellation, noiseSuppression y sampleRate mejoran la captura de voz; los valores reales están en track.getSettings()."}
+{"id": "2ccd98c8c833", "tip": "MediaRecorder graba una transmisión en fragmentos; los formatos compatibles difieren, así que prueba MediaRecorder.isTypeSupported('audio/webm') y guarda los fragmentos hasta que se detenga."}
+{"id": "cd1be8587a99", "tip": "La síntesis de voz con speechSynthesis.speak(new SpeechSynthesisUtterance(text)) funciona sin servidor; las voces disponibles provienen del dispositivo y se cargan de forma asíncrona."}
+{"id": "217ed858e44b", "tip": "La API de Web Audio necesita un gesto del usuario antes de comenzar en iOS y Chrome; crea el AudioContext en un controlador de clics o llama a resume() allí."}
+{"id": "00b8c7c4d745", "tip": "Los eventos de puntero unifican ratón, táctil y lápiz: usa pointerdown, pointermove y pointerup, y setPointerCapture para seguir recibiendo movimientos fuera del elemento."}
+{"id": "7492a471acf1", "tip": "Evita el desplazamiento predeterminado en arrastres táctiles solo con touch-action: none en el elemento; llamar a preventDefault en un oyente pasivo no tiene efecto y registra una advertencia."}
+{"id": "a4e885dee3fa", "tip": "El elemento canvas necesita un tamaño en los atributos, no solo en CSS, o los dibujos se verán borrosos; multiplícalo por devicePixelRatio para obtener líneas nítidas en pantallas de alta densidad."}
+{"id": "010395f494e5", "tip": "requestAnimationFrame se ejecuta antes del próximo repintado de la pantalla, generalmente 60 veces por segundo; calcula el movimiento a partir del tiempo transcurrido, no del número de fotogramas."}
+{"id": "39e0198efe40", "tip": "Los Web Workers ejecutan JavaScript en otro hilo, por lo que el trabajo pesado no congela la página; se comunican con la página mediante postMessage y no pueden tocar el DOM."}
+{"id": "68205306f813", "tip": "Un WebView en una aplicación es un motor web normal con su propio almacenamiento y cookies; habilita el almacenamiento DOM y JavaScript explícitamente y pruébalo en la versión de Android más antigua que admitas."}
+{"id": "46bf24790641", "tip": "En Chrome, chrome://inspect te permite depurar una página de un WebView de Android o una pestaña de Chrome en un teléfono a través de USB; la aplicación debe habilitar la depuración de WebView."}
+{"id": "3c722c7a4a05", "tip": "Lighthouse en las herramientas de desarrollo audita la velocidad, accesibilidad y mejores prácticas y ofrece una lista de correcciones concretas; ejecútalo en una ventana privada sin extensiones."}
+{"id": "611b6f99abcd", "tip": "request.form de Flask contiene campos de formulario, request.files contiene archivos subidos y request.json contiene un cuerpo JSON analizado; usa request.get_data() cuando necesites los bytes sin procesar, por ejemplo para comprobar una firma."}
+{"id": "99d8fef5c2ec", "tip": "Una ruta puede limitar los métodos con @app.get('/') y @app.post('/') en Flask 2 y posteriores, lo cual es más corto que methods=['GET', 'POST']."}
+{"id": "a8fe57656c1e", "tip": "Una barra diagonal final decide las redirecciones: una ruta definida como /about/ redirige /about hacia ella, mientras que una ruta definida como /about da 404 para /about/; define la forma que quieras publicar."}
+{"id": "508d4de6bb2c", "tip": "make_response(body, 201) construye una respuesta que puedes modificar, por ejemplo resp.headers['X-Name'] = 'v' y resp.set_cookie(...) antes de devolverla."}
+{"id": "ceb08e539353", "tip": "Una vista puede devolver una tupla (body, status, headers): return 'x', 202, {'X-A': '1'} es la forma abreviada de make_response."}
+{"id": "243036174c43", "tip": "redirect(url_for('name')) después de un POST exitoso evita un segundo envío cuando el usuario recarga la página; este es el patrón post/redirect/get."}
+{"id": "d9719c18e55c", "tip": "El objeto g de Flask vive durante una solicitud y contiene datos como una conexión a una base de datos; current_app y request son proxies para la aplicación y la solicitud activas."}
+{"id": "2cdfe96aa394", "tip": "session['key'] = value almacena valores pequeños en una cookie firmada; mantenla por debajo de unos 4 KB, y establece session.permanent = True con PERMANENT_SESSION_LIFETIME para un inicio de sesión más largo."}
+{"id": "956a24786310", "tip": "flash('message') almacena un mensaje de una sola vez en la sesión y get_flashed_messages() lo lee en la página siguiente, una forma sencilla de confirmar un formulario guardado."}
+{"id": "5221cd5be6dc", "tip": "abort(403) genera una HTTPException, por lo que el código posterior no se ejecuta; un manejador personalizado con @app.errorhandler(403) da forma a la respuesta para navegadores y clientes JSON."}
+{"id": "458559ac5b15", "tip": "@app.errorhandler(Exception) captura errores inesperados; regístralos con app.logger.exception y devuelve un mensaje JSON breve, nunca el seguimiento (traceback), en producción."}
+{"id": "a855ae95edff", "tip": "app.config.from_prefixed_env() lee variables de entorno que comienzan con FLASK_ en la configuración, por lo que los ajustes no necesitan cambios de código entre máquinas."}
+{"id": "7724854d7a52", "tip": "app.config['MAX_CONTENT_LENGTH'] = 1024 * 1024 rechaza cuerpos de solicitud más grandes con una respuesta 413, protegiendo un servidor pequeño de cargas enormes."}
+{"id": "0134d94e253f", "tip": "Plantillas Jinja2: {{ value }} imprime con escape, {% if %}, {% for %} y {% set %} son etiquetas de control, y {{ value|default('none') }} maneja valores faltantes."}
+{"id": "c477894bfefc", "tip": "En Jinja2, el filtro |tojson hace que un valor sea seguro para colocarlo en una etiqueta script, que es la forma correcta de pasar datos de Flask a JavaScript."}
+{"id": "1b5e57afc5c1", "tip": "El autoescape de Jinja2 convierte < en &lt; en plantillas HTML; render_template_string también escapa, por lo que el texto del usuario no puede inyectar etiquetas a menos que lo marques como |safe."}
+{"id": "23c7fecaf55b", "tip": "Un filtro Jinja personalizado se añade con @app.template_filter('name'), y context_processor hace que las variables estén disponibles en cada plantilla sin tener que pasarlas en cada vista."}
+{"id": "48becaaa04ef", "tip": "url_for con _external=True construye una dirección completa que incluye el esquema y el host, necesaria para enlaces en correos electrónicos; SERVER_NAME o una configuración de ProxyFix deciden el host."}
+{"id": "7ab0d6926075", "tip": "Los Blueprints mantienen rutas en archivos separados: bp = Blueprint('api', __name__, url_prefix='/api') y app.register_blueprint(bp); url_for('api.name') incluye el nombre del blueprint."}
+{"id": "232ed9a1d5f2", "tip": "Una fábrica de aplicaciones Flask, def create_app(): app = Flask(__name__); ...; return app, facilita las pruebas porque cada prueba puede crear una aplicación nueva con sus propia configuración."}
+{"id": "b2103876f201", "tip": "app.test_client() mantiene las cookies entre llamadas, por lo que puedes probar un flujo de inicio de sesión: envía el inicio de sesión y luego obtén una página protegida con el mismo cliente."}
+{"id": "1f43049ba0c9", "tip": "app.test_cli_runner() ejecuta tus propios comandos de flask en las pruebas, y @app.cli.command('name') añade un comando que puedes llamar como flask name."}
+{"id": "79895ba7e4e7", "tip": "Respuesta en streaming: return Response(generator(), mimetype='text/plain') envía datos a medida que el generador los produce, para que los trabajos largos muestren progreso sin esperar al final."}
+{"id": "1e1687ed24c1", "tip": "after_this_request(func) ejecuta código después de una respuesta específica, por ejemplo para eliminar un archivo temporal después de que send_file haya terminado; la función debe devolver la respuesta."}
+{"id": "db2a811292fc", "tip": "send_file(path, as_attachment=True, download_name='name.txt') fuerza una descarga con un nombre de archivo elegido; conditional=True admite cabeceras de rango y caché."}
+{"id": "7de68cbf6dab", "tip": "La función jsonify y el proveedor predeterminado en Flask ordenan las claves alfabéticamente en versiones antiguas; app.json.sort_keys = False mantiene el orden de inserción en Flask 2.2 y posteriores."}
+{"id": "d51b2cae54fe", "tip": "Las respuestas a los clientes JSON deben tener una forma estable, por ejemplo {\"error\": \"text\"} con el código de estado correcto, para que el código del frontend solo necesite una ruta de error."}
+{"id": "b1db51b4f721", "tip": "request.headers.get('X-Name') lee una cabecera de solicitud sin distinguir entre mayúsculas y minúsculas, request.cookies contiene las cookies y request.remote_addr la dirección del cliente, que es la dirección del proxy a menos que se configure ProxyFix."}
+{"id": "5187ad76c978", "tip": "request.is_json es True cuando el Content-Type es JSON, y request.get_json(force=True) analiza el cuerpo incluso sin esa cabecera, lo cual es útil con clientes descuidados."}
+{"id": "fbaa6c0026cd", "tip": "Cookies: resp.set_cookie('n', 'v', max_age=3600, httponly=True, secure=True, samesite='Lax') y resp.delete_cookie('n') la eliminan; las cookies seguras no se envían a través de HTTP plano."}
+{"id": "7f7e9d2ed2ee", "tip": "secrets.compare_digest o hmac.compare_digest deben comparar tokens en las vistas; un == plano filtra información de tiempo y es un mal hábito para secretos."}
+{"id": "c1d3e23ab470", "tip": "werkzeug.security.generate_password_hash(password) añade una sal aleatoria y un prefijo de método; check_password_hash(hash, password) lo verifica, y el hash se puede almacenar como texto."}
+{"id": "c0fecf1b62d0", "tip": "Flask-Login mantiene al usuario en la sesión; protege las vistas con @login_required, y comprueba siempre la propiedad del objeto en la vista, no solo que alguien haya iniciado sesión."}
+{"id": "a40312b4e5ec", "tip": "Nunca confíes en un id de la URL: consulta por id y el usuario conectado juntos, por ejemplo WHERE id = ? AND owner = ?, o cualquier usuario podrá abrir los datos de otras personas cambiando un número."}
+{"id": "00ea2ae1102f", "tip": "Valida y limita cada entrada: longitud máxima, caracteres permitidos y rangos numéricos; devuelve 400 con el nombre del campo para que el frontend pueda mostrar un mensaje claro."}
+{"id": "7a4667576e8a", "tip": "Escapa el texto del usuario en HTML con markupsafe.escape, y en SQL solo con parámetros; dos escapes diferentes protegen dos lugares diferentes."}
+{"id": "cba921860e7a", "tip": "Añade cabeceras de seguridad en una función after_request: nosniff, una regla de marcos, una política de remitente y una Content-Security-Policy; pruébalas con las herramientas de desarrollo del navegador."}
+{"id": "f2d2ed7d3e32", "tip": "Un middleware antes de Flask puede ser un envoltorio WSGI plano: app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1) confía exactamente en un proxy delante de la aplicación."}
+{"id": "487547b8f05f", "tip": "Una ruta de salud debe ser barata y abierta: @app.get('/healthz') devolviendo 'ok' permite al host y a tus monitores comprobar el servicio sin iniciar sesión."}
+{"id": "adb9e8234c1d", "tip": "Usa app.url_map para listar todas las rutas: for r in app.url_map.iter_rules(): print(r.rule, r.methods), una comprobación rápida de que cada blueprint está registrado."}
+{"id": "a6400dd2276a", "tip": "Los archivos estáticos se sirven desde la carpeta static en /static; en producción deja que el servidor web los sirva y establece cabeceras de caché largas con una versión en el nombre del archivo."}
+{"id": "beb441bc088f", "tip": "SEND_FILE_MAX_AGE_DEFAULT controla cuánto tiempo almacenan los navegadores los archivos estáticos en caché; estabelcítalo en unas pocas horas en producción y cambia el nombre del archivo cuando cambie el contenido."}
+{"id": "915ea17e2247", "tip": "waitress-serve --port 8000 module:app es un servidor de producción que también funciona en Windows; es Python puro y fácil de instalar en cualquier ordenador."}
+{"id": "c9153fb9bdbe", "tip": "El trabajo de larga duración no debe ejecutarse dentro de una solicitud: inicia un hilo en segundo plano, un trabajador de cola o un proceso separado y devuelve un id de trabajo que el cliente pueda consultar."}
+{"id": "554e7b77ccbc", "tip": "Un hilo iniciado en una vista puede usar el contexto de la aplicación solo si se lo pasas: with app.app_context(): dentro de la función del hilo."}
+{"id": "c00f46d2492e", "tip": "Los diccionarios globales como estado funcionan solo con un proceso; con varios workers de gunicorn cada uno tiene su propia copia, así que usa una base de datos, Redis o un archivo con bloqueo."}
+{"id": "e798e3461e10", "tip": "SQLite con Flask: abre una conexión por petición (g), establece row_factory = sqlite3.Row, usa modo WAL y un tiempo de espera (timeout), y cierra en @app.teardown_appcontext."}
+{"id": "69ae0b3f8518", "tip": "Las sesiones de SQLAlchemy deben cerrarse o eliminarse al final de cada petición; Flask-SQLAlchemy lo hace por ti, y db.session.rollback() después de un error limpia una transacción rota."}
+{"id": "3b6c36c2b153", "tip": "Migraciones: usa Flask-Migrate (Alembic) para cambiar tablas de una base de datos en producción; flask db migrate crea un script, flask db upgrade lo aplica, y haz una copia de seguridad de la base de datos primero."}
+{"id": "775cbafb3029", "tip": "Las bases de datos alojadas en planes gratuitos pueden suspenderse o limitar conexiones; mantén el número de conexiones bajo y reconéctate con un reintento en la primera petición después de una pausa."}
+{"id": "aa98bcdcc100", "tip": "Las cuentas gratuitas de PythonAnywhere permiten peticiones salientes solo a una lista de sitios y suspenden la aplicación web tras inactividad; comprueba la lista blanca antes de planificar integraciones."}
+{"id": "182e958b5b2a", "tip": "En PythonAnywhere la aplicación se ejecuta desde un archivo WSGI; tras cambiar código pulsa Reload en la pestaña Web, y los registros de errores están enlazados en la misma página."}
+{"id": "eac1b14be7fe", "tip": "Los servidores web gratuitos que suspenden una aplicación inactiva tardan un minuto en reactivarse; una pequeña petición cada pocos minutos desde un dispositivo que esté siempre encendido los mantiene despiertos."}
+{"id": "8b0a116d565d", "tip": "Mantén los archivos subidos fuera de la carpeta de código y fuera del control de versiones, porque los redespliegues en la mayoría de los servidores reemplazan el sistema de archivos; usa almacenamiento de objetos o un disco montado para los datos que debas conservar."}
+{"id": "c6a26280771d", "tip": "Registra con el módulo logging e incluye el ID de petición o usuario; en los servidores la salida estándar es el registro, así que imprimir en stdout y stderr es suficiente."}
+{"id": "d607cce2d28e", "tip": "El modo de depuración de Flask se recarga ante cambios de archivos y muestra un depurador interactivo; el PIN en la consola lo protege, pero nunca lo dejes activado cuando el servidor sea accesible."}
+{"id": "9481ccbd0297", "tip": "pytest con Flask: una fixture que ceda (yield) app.test_client() permite que cada test llame a rutas; haz aserciones en status_code y response.get_json() y mantén una aserción por comportamiento."}
+{"id": "d79f95586dc5", "tip": "Cuando una ruta de Flask devuelve None genera un TypeError; asegúrate de que cada ruta de código devuelva una respuesta, incluyendo la rama else de un if."}
+{"id": "920e3f07ca1d", "tip": "apt-cache show name imprime el registro de control completo de un paquete incluyendo Depends, Size y Description; apt-cache depends name lista sus dependencias."}
+{"id": "41578f6ac246", "tip": "apt-cache search --names-only word busca solo en los nombres de paquetes, lo que da una lista más corta y limpia que una búsqueda en todas las descripciones."}
+{"id": "2f8b4baa4fb2", "tip": "apt-cache rdepends name lista los paquetes que dependen de name, lo que muestra qué se vería afectado si lo eliminas."}
+{"id": "13e514a4ff71", "tip": "apt-cache madison name muestra todas las versiones disponibles y los repositorios de los que provienen, útil antes de fijar (pin) o degradar un paquete."}
+{"id": "7b6c71264f93", "tip": "apt-get install --reinstall name restaura los archivos de un paquete que borraste o rompiste, sin eliminar su configuración."}
+{"id": "6f1349a98809", "tip": "dpkg -c file.deb lista los archivos dentro de un paquete y dpkg -I file.deb imprime su información de control, antes de instalarlo."}
+{"id": "70f9f5edf511", "tip": "dpkg -s name muestra si un paquete está instalado y su estado; dpkg -s name | grep Status imprime install ok installed cuando está bien."}
+{"id": "75742253524c", "tip": "dpkg -V name verifica los archivos instalados de un paquete frente a las sumas de verificación almacenadas, y no imprime nada cuando todo está como se instaló."}
+{"id": "1647fe52b6fe", "tip": "dpkg --get-selections lista los paquetes instalados en un formato que dpkg --set-selections y apt-get dselect-upgrade pueden restaurar en otro sistema."}
+{"id": "8c5d378cb07a", "tip": "dpkg-divert aparta un archivo empaquetado permanentemente para que una actualización de paquetes no sobrescriba tu propia versión; lista las desviaciones con dpkg-divert --list."}
+{"id": "5cc21948ef55", "tip": "dpkg --add-architecture armhf permite a un sistema de 64 bits instalar paquetes de 32 bits después de apt update; dpkg --print-foreign-architectures muestra qué está habilitado."}
+{"id": "ae6f549ef364", "tip": "apt list --upgradable muestra paquetes con versiones más nuevas, y apt list --installed | grep name encuentra un paquete instalado por su nombre."}
+{"id": "6c209d8390e4", "tip": "apt-mark showhold lista los paquetes retenidos, y apt-mark showauto lista los paquetes que se instalaron como dependencias y pueden eliminarse con autoremove."}
+{"id": "ae4e2134a46d", "tip": "apt autoremove --purge elimina dependencias no utilizadas junto con su configuración; comprueba la lista que muestra porque también puede eliminar herramientas que usaste sin darte cuenta."}
+{"id": "2d2da819f922", "tip": "apt-get --purge remove name elimina un paquete con sus archivos de configuración; dpkg -l | grep '^rc' lista los paquetes que fueron eliminados pero dejaron archivos de configuración atrás."}
+{"id": "bb0a0435cda7", "tip": "El archivo /etc/apt/apt.conf.d/ contiene la configuración de apt, por ejemplo APT::Install-Recommends \"false\"; para dejar de instalar paquetes recomendados en un sistema pequeño."}
+{"id": "c460f3fedee0", "tip": "apt-config dump muestra toda la configuración activa de apt, y apt-config dump | grep Install-Recommends indica si los paquetes recomendados están instalados."}
+{"id": "3e86f2953376", "tip": "Nunca mezcles versiones de Debian a la ligera: instalar un paquete de testing puede traer una nueva libc y romper el sistema; usa backports o un contenedor en su lugar."}
+{"id": "319a448fed3a", "tip": "apt show name | grep -E 'Depends|Installed-Size' imprime las dependencias y el espacio en disco que necesita un paquete, útil en una tarjeta SD pequeña."}
+{"id": "8c79dca5afda", "tip": "apt-get clean vacía la caché de paquetes y apt-get autoclean elimina solo las versiones que ya no se pueden descargar; ambas acciones son seguras."}
+{"id": "3bdc82580ead", "tip": "du -sh /var/cache/apt y /var/lib/apt/lists muestran cuánto espacio usa apt para los paquetes descargados y las listas de paquetes; las listas se pueden borrar y volver a obtener con apt update."}
+{"id": "309c636d5a7b", "tip": "Cuando apt update dice que un repositorio cambió su información Release, ejecuta apt update --allow-releaseinfo-change una vez; para repositorios en los que confíes."}
+{"id": "fedf05d3dd43", "tip": "Los errores de discrepancia de suma hash (hash sum mismatch) suelen deberse a un mal espejo (mirror) o un proxy; borra /var/lib/apt/lists/* con cuidado, ejecuta apt update de nuevo o cámbiate a otro espejo."}
+{"id": "4c629276bb6e", "tip": "Las líneas de repositorio en /etc/apt/sources.list.d necesitan signed-by=/etc/apt/keyrings/name.gpg en la línea deb; el archivo de clave se añade con gpg --dearmor, no con el antiguo apt-key."}
+{"id": "67322eaa7620", "tip": "Mantén solo los repositorios en los que confíes: cada repositorio añadido puede reemplazar paquetes del sistema, porque apt instala la versión más alta que encuentra a menos que la fijes."}
+{"id": "4f4a7d1650de", "tip": "add-apt-repository es solo para PPA de Ubuntu; en Debian y Raspberry Pi OS escribe el archivo de fuentes a mano, y recuerda que los PPA están compilados para bibliotecas de Ubuntu."}
+{"id": "958bf086c454", "tip": "Flatpak y snap traen sus propias bibliotecas; en una Raspberry Pi con poca memoria prefiere paquetes apt, y usa un contenedor solo para el software que necesite un sistema base diferente."}
+{"id": "f730a12e1408", "tip": "En Debian 12 y Raspberry Pi OS Bookworm pip se niega a instalar en el Python del sistema (entorno administrado externamente); usa un venv, pipx o el paquete apt python3-name."}
+{"id": "6250f9b078bc", "tip": "pipx install name pone una herramienta de línea de comandos en su propio entorno virtual y un enlace en ~/.local/bin; instala pipx con apt y ejecuta pipx ensurepath una vez."}
+{"id": "d2badc74d163", "tip": "Node.js de apt puede ser antiguo; comprueba apt-cache policy nodejs y usa el repositorio oficial o nvm cuando un proyecto necesite una versión más nueva."}
+{"id": "938f1be51fc0", "tip": "Instala una versión específica con apt install name=1.2.3-1; apt-cache madison name muestra las cadenas de versión exactas que están disponibles."}
+{"id": "f70de729649c", "tip": "Un paquete que pide un reinicio de servicio tras una actualización usa needrestart o checkrestart; reinicia los servicios listados o reinicia para ejecutar las nuevas bibliotecas."}
+{"id": "193671b42b81", "tip": "Comprueba la fecha de la última actualización en /var/log/apt/history.log y los detalles de cada comando en /var/log/apt/term.log, útil para ver qué cambió antes de un problema."}
+{"id": "b51de736a904", "tip": "dpkg.log en /var/log lista cada instalación, actualización y eliminación de paquetes con tiempos; grep ' install ' /var/log/dpkg.log muestra qué se instaló recientemente."}
+{"id": "8f632a0eb831", "tip": "Los errores de bloqueo como Could not get lock /var/lib/dpkg/lock-frontend significan que otro programa de paquetes se está ejecutando; espéralo con ps aux | grep -E 'apt|dpkg' en lugar de borrar archivos de bloqueo."}
+{"id": "631e8d2661d5", "tip": "En un Raspberry Pi OS limpio, el primer arranque puede ejecutar una actualización o configuración de claves en segundo plano; espera unos minutos si apt informa de un bloqueo justo después del primer inicio."}
+{"id": "a8c771f33a12", "tip": "Instalaciones offline: apt-get download el paquete y todas sus dependencias en un ordenador conectado con la misma arquitectura y versión, copia los archivos .deb y ejecuta dpkg -i *.deb."}
+{"id": "09b8e602103a", "tip": "Un repositorio local a partir de una carpeta de archivos .deb se hace con dpkg-scanpackages o apt-ftparchive; permite que varios dispositivos instalen el mismo conjunto sin internet."}
+{"id": "031bdf40dd66", "tip": "Las actualizaciones desatendidas se configuran en /etc/apt/apt.conf.d/50unattended-upgrades; establece Unattended-Upgrade::Automatic-Reboot en false en un dispositivo que no deba reiniciarse solo."}
+{"id": "8c397333cf79", "tip": "apt-listchanges y apt-listbugs muestran noticias y errores conocidos antes de una actualización; son útiles en Debian testing, menos necesarios en un Raspberry Pi OS estable."}
+{"id": "1f6698b2947e", "tip": "Backports trae paquetes más nuevos a una versión estable de Debian; habilita la línea de backports e instala con apt install -t bookworm-backports name."}
+{"id": "79e0b4ed6c95", "tip": "El repositorio de la fundación Raspberry Pi añade el firmware, el kernel y las herramientas específicas de Pi, y el repositorio estándar de Debian añade todo lo demás; ambos están en /etc/apt/sources.list.d en Raspberry Pi OS."}
+{"id": "adc88ffb3fcb", "tip": "Usa apt-get -y install name || echo failed en los scripts para continuar, o set -e para parar en la primera instalación fallida, para que un dispositivo a medio configurar nunca pase desapercibido."}
+{"id": "46b64ce8df76", "tip": "Cuando un programa falla al iniciar, ejecútalo a mano en una terminal primero; el error que ves ahí suele estar oculto cuando el mismo programa se ejecuta como un servicio o desde un icono."}
+{"id": "8043cb4e5997", "tip": "Reproduce un error con el ejemplo más pequeño que puedas hacer; la mitad de todos los errores revelan su causa mientras reduces el ejemplo."}
+{"id": "6dcde18c4dbd", "tip": "Apunta lo que esperabas, lo que pasó en su lugar y el texto exacto del error antes de pedir ayuda; la mayoría de preguntas se responden solas en ese punto."}
+{"id": "5c0b9f2850ba", "tip": "Cuando dos cosas cambiaron a la vez y algo se rompió, deshacer una de ellas; adivinar cuál lo causó cuesta más que una prueba limpia."}
+{"id": "fa39ac864b78", "tip": "Un error que aparece solo a veces suele ser sobre temporización, memoria, red o un recurso compartido; registra tiempos y estados en lugar de mirar fijamente al código."}
+{"id": "5d67c41c4f77", "tip": "Añade registro (logging) primero, luego arregla; un arreglo sin una línea de registro para probar que funcionó suele resultar ser un cambio afortunado."}
+{"id": "5b1d3c4bdf51", "tip": "Comprueba las cosas simples primero: alimentación, cable, espacio en disco, fecha y hora, permisos y si el servicio realmente se está ejecutando."}
+{"id": "c0b7b48f1f32", "tip": "Compara un sistema que funciona con uno roto: haz un diff de sus archivos de configuración, listas de paquetes y versiones; la diferencia es casi siempre la causa."}
+{"id": "2985c648eed6", "tip": "Usa búsqueda binaria en los cambios: si la versión 10 funciona y la versión 20 falla, prueba la 15; git bisect hace esto para los commits automáticamente."}
+{"id": "69cf25b49aea", "tip": "La depuración con patito de goma (rubber duck debugging) funciona: explicar el problema línea por línea a alguien o algo te hace notar la suposición errónea."}
+{"id": "f8e67804eb6c", "tip": "Lee la documentación de la versión exacta que ejecutas; el comportamiento y los nombres de las opciones cambian entre versiones, y las respuestas antiguas de foros pueden ser erróneas ahora."}
+{"id": "1c928888f497", "tip": "Las notas de la versión (release notes) y los registros de cambios (changelogs) explican por qué algo dejó de funcionar tras una actualización; léelos antes de actualizar un sistema del que dependes."}
+{"id": "4704e2dac766", "tip": "Mantén una ruta de vuelta atrás (rollback) antes de cambiar un sistema que funciona: una copia de seguridad, una instantánea (snapshot), una copia de la configuración o una segunda tarjeta SD."}
+{"id": "e1ea53439104", "tip": "Haz cambios durante un tiempo en el que un fallo no cause daños, y nunca justo antes de tener que marcharte o dormir; un cambio a medio terminar es el peor estado."}
+{"id": "52fbdf74cbee", "tip": "Prueba la restauración, no solo la copia de seguridad: una copia de seguridad que nunca se ha restaurado es una esperanza, no una copia de seguridad."}
+{"id": "564347a313fb", "tip": "Almacena las copias de seguridad en un dispositivo diferente y en un lugar distinto al original; un incendio, robo o subida de tensión no debería llevarse ambas."}
+{"id": "1343133e8d7b", "tip": "Automatiza las copias de seguridad y haz que te avisen cuando fallen; una tarea de copia de seguridad que nadie revisa deja de funcionar silenciosamente al cabo de unos meses."}
+{"id": "245dffc64251", "tip": "Documenta contraseñas y pasos de recuperación en un lugar seguro, como un gestor de contraseñas y una copia impresa de los códigos de recuperación en un cajón."}
+{"id": "3945e8a6e043", "tip": "Un gestor de contraseñas con una frase maestra larga y autenticación de doble factor protege mejor que reutilizar una contraseña ingeniosa en todas partes."}
+{"id": "1a82993468d2", "tip": "La autenticación de doble factor con una aplicación o una llave de hardware es mucho más segura que por SMS; guarda los códigos de recuperación cuando la habilites."}
+{"id": "5eda46f8bfd6", "tip": "Los mensajes de phising crean urgencia y piden un inicio de sesión o un código; abre el sitio escribiendo la dirección tú mismo y nunca des un código de verificación a nadie que contacte contigo."}
+{"id": "2d4a6880b580", "tip": "Comprueba la barra de direcciones antes de escribir una contraseña, y prefiere los marcadores para bancos y cuentas; los dominios falsos (look-alike) usan pequeños cambios de ortografía."}
+{"id": "32b64614c1e1", "tip": "Mantén el sistema operativo, el navegador y el firmware del router actualizados; la mayoría de los ataques reales usan agujeros conocidos que ya tienen solución."}
+{"id": "44198cfd9ff6", "tip": "Usa cuentas separadas: una cuenta normal para el trabajo diario y derechos de administrador solo cuando sea necesario; así el malware tendrá menos poder."}
+{"id": "fd12ee04c958", "tip": "No ejecutes programas de fuentes no confiables y nunca canalices una descarga a una shell sin leerla primero; descarga, inspecciona y luego ejecuta."}
+{"id": "4cdb54de5854", "tip": "Verifica las descargas con la suma de verificación o la firma que el editor publica en su propio sitio, no en la página que aloja el archivo."}
+{"id": "1df0ebf04f10", "tip": "El Wi-Fi gratuito en lugares públicos es vulnerable al espionaje; usa sitios HTTPS, una VPN y no introduzcas contraseñas importantes en una red desconocida."}
+{"id": "c408eb65f4b9", "tip": "Cubre o desactiva los permisos de cámara y micrófono de las aplicaciones que no los necesites; revisa la lista de permisos de tu teléfono cada pocos meses."}
+{"id": "c0be1b475766", "tip": "Cerrar sesión y revocar sesiones en dispositivos perdidos detiene el acceso; la mayoría de los servicios tienen una página que enumera las sesiones activas y te permite finalizarlas."}
+{"id": "1e82504d2b21", "tip": "Nunca compartas capturas de pantalla que muestren API keys, tokens, direcciones o códigos; recórtalos o escóndelos, porque los bots buscan imágenes y publicaciones públicas en busca de secretos."}
+{"id": "61bf7a681732", "tip": "Un secreto filtrado debe ser reemplazado, no solo ocultado; crear una nueva key y eliminar la antigua es la única respuesta segura, incluso si la filtración fue breve."}
+{"id": "df0bf4023e89", "tip": "Dale a cada programa su propia API key con los mínimos derechos necesarios, para que una filtración pueda eliminarse sin romper todo lo demás."}
+{"id": "2d0e9269418b", "tip": "Guarda las keys y tokens en archivos de entorno o en un almacén de secretos con permiso 600, fuera de la carpeta del proyecto que confirmas (commit) o compartes."}
+{"id": "880f3d678784", "tip": "Los límites de velocidad y cuotas de las API son parte del diseño: almacena respuestas en caché, retrocede ante errores 429 y mantén un contador para que un bucle no agote tu cuota en minutos."}
+{"id": "3ecfadb7a22d", "tip": "Las alertas de presupuesto en cuentas de nube y de IA previenen sorpresas; establece primero un límite bajo y súbelo cuando conozcas el uso real."}
+{"id": "32f46b484918", "tip": "Lee la página de precios para los niveles gratuitos antes de desarrollar sobre ellos: la suspensión por inactividad, las horas mensuales y los límites de almacenamiento deciden si un proyecto funciona."}
+{"id": "7ec5d69ddc44", "tip": "Los planes de alojamiento gratuito cambian sin previo aviso; mantén tus datos y configuración exportables para que mudarte a otro host tome una hora, no una semana."}
+{"id": "bcc8239ee5a8", "tip": "Elige tecnología aburrida para las partes que no puedes permitirte perder: archivos, SQLite, cron y HTTP plano han funcionado durante décadas y son fáciles de reparar."}
+{"id": "f7df44d15e26", "tip": "Prefiere una herramienta simple que entiendas a tres ingeniosas; cada pieza móvil adicional es otra cosa que se rompe por la noche."}
+{"id": "3fee988fe8be", "tip": "Escribe el README antes de que el código esté terminado: qué es, cómo instalarlo, cómo ejecutarlo y cómo probarlo; esto fuerza un diseño simple y ayuda a tu futuro yo."}
+{"id": "b34e7c29b67d", "tip": "Pon una breve sección de solución de problemas (troubleshooting) en cada README con los tres problemas que te sucedieron; la próxima persona con el mismo problema te lo agradecerá."}
+{"id": "357af88353bf", "tip": "Usa nombres significativos para archivos y funciones; un nombre que dice lo que algo hace no necesita comentarios y sobrevive a la refactorización."}
+{"id": "5d0e5179f70a", "tip": "Comenta el por qué, no el qué: el código ya dice lo que hace, mientras que la razón de una elección sorprendente se pierde sin una nota."}
+{"id": "9c33ac368740", "tip": "Mantén las funciones pequeñas y los archivos enfocados; cuando te desplaces durante un minuto para entender una función, divídela."}
+{"id": "e3084df07735", "tip": "Elimina código muerto y archivos no utilizados; el control de versiones los recuerda, y un proyecto más pequeño es más fácil de entender."}
+{"id": "fe24dc75a0f1", "tip": "Haz que los errores sean visibles: un mensaje que dice qué falló, con qué entrada y qué intentar a continuación ahorra horas en comparación con un error genérico."}
+{"id": "bbf63b566df8", "tip": "Falla pronto y ruidosamente para los errores de programación, y maneja los problemas esperados, como la falta de red, de forma silenciosa con reintentos y un estado claro."}
+{"id": "0e8123390db6", "tip": "Valida la entrada en la frontera del programa y confía en los datos que contiene; las comprobaciones en todas partes hacen que el código sea ruidoso y aun así omiten casos."}
+{"id": "14593a194b0c", "tip": "Usa tiempos de espera (timeouts) para cada llamada externa y decide de antemano qué sucede cuando se agota el tiempo; esperar para siempre nunca es una buena respuesta."}
+{"id": "95f5db45aac3", "tip": "Los reintentos necesitan un límite, esperas crecientes y algo de aleatoriedad; cien dispositivos reintentando cada segundo pueden derribar un servidor que acaba de recuperarse."}
+{"id": "04898c2df8de", "tip": "Las operaciones idempotentes se pueden repetir de forma segura; diseña peticiones y scripts para que ejecutarlos dos veces dé el mismo resultado que ejecutarlos una vez."}
+{"id": "106265a9acfa", "tip": "Mantén el estado en un solo lugar; dos copias de la misma información se desincronizan y el error aparece cuando no coinciden."}
+{"id": "04d45d14cb4f", "tip": "Usa UTC para los tiempos almacenados y conviértelos a la zona horaria local solo cuando los muestres; guarda el nombre de la zona original cuando la hora local importe."}
+{"id": "0f7147e38957", "tip": "Almacena el dinero como enteros de la unidad más pequeña, como centavos, o como decimales; los flotantes binarios dan resultados como 0.30000000000000004."}
+{"id": "7388907d4bc6", "tip": "Usa UTF-8 en todas partes y decláralo en archivos, bases de dados, cabeceras HTTP y HTML; las codificaciones mixtas aparecen como signos de interrogación y letras turcas rotas."}
+{"id": "a42292472d10", "tip": "Los nombres de archivos y el texto de usuario pueden contener espacios, comillas, acentos y emojis; prueba tu programa con dicha entrada antes de que lo hagan usuarios reales."}
+{"id": "6f9ca31a93d8", "tip": "Ordena y compara texto con las reglas del idioma cuando sea importante: la i turca con y sin punto se comporta de manera diferente al inglés en mayúsculas y minúsculas."}
+{"id": "76c728daa8bb", "tip": "Nunca construyas SQL, comandos de shell o HTML uniendo cadenas con la entrada del usuario; usa parámetros, listas de argumentos y funciones de escape."}
+{"id": "56c47580589f", "tip": "Añade un número de versión a los archivos y protocolos que compartes entre programas, para que un programa nuevo aún pueda leer datos antiguos y saber cuándo no puede hacerlo."}
+{"id": "81ddd8d1aace", "tip": "Las publicaciones pequeñas y frecuentes son más seguras que las grandes y raras; cada cambio es fácil de entender y de deshacer."}
+{"id": "6c45e20f32c4", "tip": "Mantén un registro de cambios (changelog) con fechas y una breve razón para cada cambio, incluso para un proyecto personal; la memoria se desvanece rápidamente."}
+{"id": "404f06195919", "tip": "Usa una lista de tareas con una próxima acción por elemento; un elemento vago como mejorar el sistema nunca se termina, mientras que corregir el retraso de reintento en el script de sincronización se puede hacer hoy."}
+{"id": "ac1b2786511c", "tip": "Estima tu propio tiempo con un factor de dos o tres; las incógnitas como instalaciones, controladores y problemas de red consumen la mayor parte del tiempo."}
+{"id": "546dfbb9bf5a", "tip": "Tómate descansos cuando te estanques; un paseo a menudo resuelve lo que una hora frente a la pantalla no pudo, y los cambios cansados por la noche provocan el siguiente problema."}
+{"id": "fce988742fa8", "tip": "Aprende bien un editor y el shell; la velocidad al editar, buscar y ejecutar comandos hace que cualquier proyecto sea más rápido que cualquier framework nuevo."}
+{"id": "afc17dfb1ca8", "tip": "Mantén un archivo de notas con comandos que te costó mucho encontrar; buscar en tus propias notas es más rápido que volver a buscar en la web."}
+{"id": "e2f2f62ffbf4", "tip": "Las capturas de pantalla de un error junto con el texto completo del registro son la mejor manera de pedir ayuda; una foto de la pantalla recorta las líneas que importan."}
+{"id": "b5c4413095a4", "tip": "Cuando le pidas comandos a un asistente de IA, indícale tu sistema, versión y lo que ya probaste, y pídele que explique cada comando antes de ejecutarlo."}
+{"id": "2964fe083bd4", "tip": "Trata las respuestas de la IA como borradores: pruébalas en un lugar seguro, lee lo que un comando borra o cambia, y compáralo con la documentación oficial para cualquier cosa importante."}
+{"id": "97eb28994e3c", "tip": "No pegues secretos, datos privados ni información personal de otras personas en herramientas en línea o chats de IA que no controles."}
+{"id": "18f30ec2ecd7", "tip": "Para una tarea larga con un asistente de IA, pide primero un plan y una lista de comprobaciones, luego trabaja en pasos pequeños y verifica cada resultado antes del siguiente."}
+{"id": "e03dbc75003c", "tip": "Indícale a un asistente de IA los límites de la tarea: qué carpeta puede modificar, qué comandos están prohibidos y qué no se debe borrar nunca."}
+{"id": "95b4796e2916", "tip": "Mantén las acciones sensibles bajo confirmación humana: borrar datos, gastar dinero, enviar mensajes y cambiar la configuración de red o seguridad debe solicitar aprobación primero."}
+{"id": "399de9b5beb7", "tip": "Una automatización que se ejecuta sin supervisión necesita un interruptor de apagado de emergencia, un registro, un límite en lo que puede cambiar y una alerta cuando hace algo inusual."}
+{"id": "ce0f0446eb21", "tip": "Prueba las automatizaciones primero en una copia de los datos o en un dispositivo de repuesto; un script que funciona en tres archivos puede eliminar tres mil si hay una ruta incorrecta."}
+{"id": "91fb7e3aa6e7", "tip": "Usa los modos de simulación (dry run) siempre que una herramienta los ofrezca: rsync -n, git clean -n, apt-get -s y find sin -delete muestran el efecto antes de que ocurra."}
+{"id": "37b8c56bd028", "tip": "Un trabajo programado necesita un tiempo de espera (timeout), un bloqueo contra ejecuciones superpuestas y un registro con fecha; sin ellos, una ejecución bloqueada impide todas las posteriores."}
+{"id": "9041a1f9a64a", "tip": "Monitorea con un latido simple: el dispositivo llama a una URL o escribe un archivo cada pocos minutos, y se dispara una alerta cuando la señal se detiene."}
+{"id": "c71124015522", "tip": "Disco lleno, memoria agotada, certificado vencido y reloj incorrecto causan una gran parte de todas las interrupciones; verifica estos cuatro primero."}
+{"id": "3c30c0f814a7", "tip": "Los certificados, dominios, claves de API y suscripciones caducan; coloca las fechas en un calendario con un recordatorio dos semanas antes."}
+{"id": "e0552031dbc1", "tip": "Una tarjeta SD de repuesto con una imagen lista, una fuente de alimentación de repuesto y un cable de repuesto convierten una Raspberry Pi averiada en un proyecto de fin de semana resuelto en cinco minutos."}
+{"id": "9c1e083880ce", "tip": "Etiqueta los cables y dispositivos con su propósito y dirección; después de un año, nadie recuerda qué cable negro va en qué sitio."}
+{"id": "91243575fe7a", "tip": "Mantén un diagrama simple de la red y los dispositivos: qué dirección y nombre tiene cada uno, cómo se conectan y qué puertos están abiertos (port forwarding)."}
+{"id": "5e34deb0c2c1", "tip": "Usa una dirección fija o un nombre para cada dispositivo en la red doméstica mediante reservas DHCP, para que los scripts y marcadores sigan funcionando después de los reinicios."}
+{"id": "eadb5a315f8c", "tip": "La energía es la causa más subestimada de problemas en computadoras pequeñas: una buena fuente, cables cortos y gruesos y un protector contra sobretensiones evitan la corrupción y comportamientos extraños."}
+{"id": "8312755707c6", "tip": "El calor acorta la vida de la electrónica: mantén los dispositivos ventilados, lejos del sol directo y limpia el polvo de los ventiladores y disipadores una vez al año."}
+{"id": "f1dc3a6eec2d", "tip": "Haz una copia de seguridad automática de las fotos y documentos del teléfono en un segundo lugar; los teléfonos se pierden y se rompen más a menudo que las computadoras."}
+{"id": "153745b7eddf", "tip": "Guarda los instaladores y licencias de software importante en una carpeta con notas; reinstalar una computadora toma horas si tienes que buscarlos."}
+{"id": "f80690450e21", "tip": "Atajos de teclado de Windows que ahorran tiempo: Win+E abre archivos, Win+V muestra el historial del portapapeles, Win+Shift+S toma un área de captura de pantalla y Win+Ctrl+D añade un escritorio virtual."}
+{"id": "64e6406c8ee6", "tip": "La combinación de teclas de Windows Ctrl+Shift+Esc abre el administrador de tareas directamente, y Win+R abre el cuadro de ejecución donde puedes escribir cmd, powershell o la ruta de una carpeta."}
+{"id": "c26479150286", "tip": "En PowerShell, Get-Help command -Examples muestra ejemplos para cualquier comando, y Get-Command *word* busca comandos por nombre."}
+{"id": "3303a57a0ab6", "tip": "Windows Terminal con el Subsistema de Windows para Linux ofrece un shell de Linux real en Windows; wsl --install lo configura y los archivos de ambos sistemas se pueden compartir por ruta."}
+{"id": "63a211eb1752", "tip": "En Windows, las rutas largas y los nombres reservados como CON, NUL y COM1 no se pueden usar como nombres de archivo, y el límite de longitud de carpeta de 260 caracteres puede romper árboles de proyectos profundos."}
+{"id": "5fde083ad5c0", "tip": "Los nombres de archivos en Windows no distinguen mayúsculas de minúsculas y usan barras invertidas; el código de Git y Python que se ejecuta en ambos sistemas debe usar barras diagonales o bibliotecas de rutas."}
+{"id": "523626182a35", "tip": "Task Scheduler ejecuta programas al iniciar sesión o según un horario en Windows; elige Ejecutar tanto si el usuario ha iniciado sesión como si no para trabajos en segundo plano y revisa la pestaña Historial en busca de errores."}
+{"id": "f608a557fb29", "tip": "Windows Defender puede marcar pequeños ejecutables desconocidos creados por herramientas de aficionados; firma tus programas o envíalos a Microsoft para su análisis, y diles a los usuarios cómo verificar el archivo."}
+{"id": "678627c5a613", "tip": "Ejecuta un programa como usuario normal a menos que realmente necesite derechos de administrador; pedir privilegios elevados sin necesidad hace que la gente haga clic en cada advertencia."}
+{"id": "5f000da35573", "tip": "Las opciones de desarrollo de Android activan la depuración USB; adb devices lista los teléfonos conectados, adb install app.apk instala un paquete y adb logcat muestra el registro de las aplicaciones."}
+{"id": "3dd2782929f0", "tip": "adb logcat -s tag muestra solo una etiqueta y adb logcat -c limpia el registro, una forma rápida de capturar el mensaje de error de tu propia aplicación en un teléfono."}
+{"id": "6e73d1dfa873", "tip": "adb shell pm list packages | grep name encuentra un paquete instalado, adb uninstall package lo desinstala y adb shell am start -n package/activity lo inicia."}
+{"id": "fa802377248b", "tip": "Un APK debe estar firmado con la misma clave para actualizar una aplicación instalada; si la firma difiere, Android rechaza la actualización y la aplicación anterior debe desinstalarse primero."}
+{"id": "c855846b6802", "tip": "Las aplicaciones de Android WebView necesitan el permiso INTERNET, y el HTTP en texto plano está bloqueado desde Android 9 a menos que el manifiesto o la configuración de seguridad de red lo permitan para un host."}
+{"id": "21b2f9ca0fed", "tip": "Android mantiene las aplicaciones en segundo plano limitadas; la optimización de batería puede detener los servicios, así que pida a los usuarios que eximan a las aplicaciones de larga ejecución o usen un servicio en primer plano con una notificación."}
+{"id": "f262b54f17bc", "tip": "En Android 13 y versiones posteriores, las notificaciónes necesitan un permiso en tiempo de ejecución, y el micrófono y la cámara necesitan permiso cada vez que la directiva lo indique; solicítelos cuando el usuario inicie la función."}
+{"id": "f0239eaf19b9", "tip": "Pruebe las aplicaciones móviles en un teléfono antiguo y pequeño, con una red lenta y con la pantalla girada; la mayoría de los problemas reales aparecen ahí."}
+{"id": "7ab98ee7280f", "tip": "Un código QR puede llevar un enlace o texto corto para emparejar un dispositivo con un teléfono; manténgalo por debajo de unos 300 caracteres para que sea fácil de escanear."}
+{"id": "150b0e778717", "tip": "Los proyectos de Raspberry Pi necesitan una vía de acceso: claves SSH, una dirección conocida y una alternativa como una conexión serie o USB gadget, para que una configuración de red incorrecta no sea el fin del acceso."}
+{"id": "d0ef4fb25a21", "tip": "Documente los pasos para reconstruir su dispositivo principal desde una tarjeta en blanco: versión de imagen, paquetes, archivos de configuración y servicios; el día que lo necesite no se acordará."}
+{"id": "6b255e602a26", "tip": "Controle las versiones de sus archivos de configuración en git, por ejemplo, /etc cambia con etckeeper o un repositorio privado, para que pueda ver qué cambió y restaurar un estado anterior."}
+{"id": "aa5d08c090b7", "tip": "Mantenga los secretos fuera del control de versiones pero rastree un archivo de plantilla como .env.example con los nombres de las variables y valores de muestra inofensivos."}
+{"id": "fd29e747f085", "tip": "Una carpeta de proyecto con README, un script de inicio, un archivo de requisitos y una configuración de ejemplo está lista para otros y para usted después de un descanso."}
+{"id": "3a3b19bb6192", "tip": "Use un Makefile o un pequeño script de ejecución para comandos comunes como start, test y deploy, para que estén escritos una sola vez y no se vuelva a escribir de memoria."}
+{"id": "c6f868176fc2", "tip": "Compruebe los códigos de salida y la salida de cada paso en los scripts de deploy y deténgase ante el primer fallo; un script que continúa después de un error propaga daños."}
+{"id": "e6957f2c6ffd", "tip": "Despliegue copiando a una nueva carpeta y cambiando un enlace simbólico, para que una versión fallida se pueda deshacer apuntando el enlace de nuevo a la carpeta antigua."}
+{"id": "dffb1e1fe609", "tip": "Mantenga la última versión funcional disponible; antes de reemplazar un programa o imagen, aparte el anterior con una fecha en el nombre."}
+{"id": "7dc4ab809000", "tip": "Imprima las versiones en los registros al inicio: la versión del programa, la versión de Python, el sistema operativo y el modelo de dispositivo hacen que los informes de errores de otras máquinas sean mucho más fáciles."}
+{"id": "8d89b55ab10e", "tip": "Un watchdog que reinicia un programa colgado es un parche; encuentre y solucione el cuelgue, y registre cada reinicio para saber con qué frecuencia ocurre."}
+{"id": "93958340290f", "tip": "Las fugas de memoria se muestran como memoria que crece lentamente en top durante días; las políticas de reinicio las ocultan, pero un gráfico del uso de memoria apunta al código que crece."}
+{"id": "3a93154181f1", "tip": "Cuando el sistema se sienta lento, mire la CPU, la memoria, el swap, el disco y la red en ese orden con top, free, iostat y ss antes de adivinar."}
+{"id": "bd54c7c007ad", "tip": "Una tarjeta SD que está casi llena o muy vieja hace que todo el sistema sea lento; compruebe df -h y considere un SSD para cualquier cosa que escriba mucho."}
+{"id": "33ea97290556", "tip": "Prefiera leer registros con filtros (grep, journalctl -p) en lugar de desplazarse; empiece desde la hora del problema y mire un minuto antes."}
+{"id": "495e0467f1e0", "tip": "Un buen informe de errores incluye: qué hizo, qué esperaba, qué pasó, el texto exacto del error, la versión y la hora; con eso un problema está medio resuelto."}
+{"id": "0e8eae5404e5", "tip": "Dé las gracias y comparta la solución cuando resuelva un problema sobre el que preguntó; la siguiente persona con el mismo error encuentra la respuesta y las comunidades siguen siendo útiles."}
+{"id": "fc515332940c", "tip": "En JavaScript 0.1 + 0.2 no es 0.3 porque los números son de coma flotante binaria; compare con una pequeña tolerancia o trabaje en enteros como céntimos."}
+{"id": "7698fe7fc8d8", "tip": "El operador laxo == convierte tipos, por lo que '0' == false es verdadero; use === y !== para comparar sin conversión."}
+{"id": "003d17abb4ff", "tip": "Array.prototype.sort() sin una función ordena como texto, por lo que [10, 9, 1] se convierte en [1, 10, 9]; pase (a, b) => a - b para ordenar números."}
+{"id": "82378513879b", "tip": "El operador de fusión nula ?? reemplaza solo null y undefined, mientras que || también reemplaza 0 y texto vacío, así que use ?? para números que puedan ser cero."}
+{"id": "538c95aeb257", "tip": "El encadenamiento opcional a?.b?.c devuelve undefined en lugar de lanzar un error cuando falta una parte, y a?.[0] y a?.() funcionan de la misma manera."}
+{"id": "046353186fdb", "tip": "Los números superiores a 2 elevado a 53 pierden precisión en JavaScript; use BigInt, escrito como 123n, para enteros grandes como identificadores y recuentos de bytes."}
+{"id": "68fe13207914", "tip": "typeof null es 'object' por razones históricas y NaN no es igual a sí mismo; use value === null y Number.isNaN(value) para estas comprobaciones."}
+{"id": "7e46688c5933", "tip": "parseInt('12px') da 12 pero Number('12px') da NaN; Number es más estricto, y parseInt necesita la base como segundo argumento para resultados seguros."}
+{"id": "2ee38c4e428d", "tip": "toFixed devuelve texto y redondea valores binarios, por lo que (1.005).toFixed(2) da '1.00'; use Intl.NumberFormat o céntimos enteros para dinero."}
+{"id": "7d8a017f6a86", "tip": "Un texto de fecha con hora y sin zona se analiza en la zona horaria local y uno que termina en Z en UTC, por lo que el mismo texto puede dar horas diferentes en diferentes ordenadores."}
+{"id": "6502b8acfb16", "tip": "toLocaleString('tr-TR') formatea los números al estilo turco, con puntos para los miles y coma para los decimales, y la API Intl hace lo mismo para fechas y monedas."}
+{"id": "e265c870eccd", "tip": "Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul' }) formatea una fecha para una zona horaria elegida, para que el servidor y el navegador muestren el mismo día."}
+{"id": "3df167ef67b4", "tip": "Ordene texto con localeCompare y un idioma: ['ç','c','d'].sort((a, b) => a.localeCompare(b, 'tr')) pone ç después de c, mientras que la ordenación predeterminada usa puntos de código."}
+{"id": "ddc04119d47c", "tip": "toUpperCase y toLowerCase aceptan una configuración regional: 'i'.toLocaleUpperCase('tr') da la İ mayúscula con punto, lo cual importa para el texto en turco."}
+{"id": "19b959df61d2", "tip": "Un var dentro de un bucle es compartido por todas las devoluciones de llamada, por lo que los closures ven el último valor; let crea una nueva variable para cada ronda."}
+{"id": "19e4d9f2538d", "tip": "Las promesas se ejecutan antes que los temporizadores: una devolución de llamada then se ejecuta antes de un setTimeout de 0 milisegundos, porque las microtareas van primero en el bucle de eventos."}
+{"id": "7550b169a6bc", "tip": "Una función async siempre devuelve una promesa, por lo que olvidar await le da un objeto Promise en lugar del valor."}
+{"id": "47950791d10b", "tip": "Promise.allSettled espera a cada promesa e informa del estado y valor de cada una, mientras que Promise.all se rechaza tan pronto como una falla."}
+{"id": "924e36936d18", "tip": "Promise.race se resuelve con la primera promesa asentada, que es la forma habitual de añadir un tiempo de espera a una solicitud junto con una promesa de temporizador."}
+{"id": "3b21acdef8cd", "tip": "JSON.stringify omite undefined y funciones y convierte NaN en null, por lo que un viaje de ida y vuelta a través de JSON cambia tales valores."}
+{"id": "7b6a4d566369", "tip": "structuredClone(obj) hace una copia profunda que incluye fechas, maps y sets, mientras que un viaje de ida y vuelta con JSON convierte las fechas en texto y descarta los maps."}
+{"id": "a9636cbe6e2f", "tip": "[...new Set(array)] elimina duplicados y mantiene la primera aparición en orden, una deduplicación de una línea para valores primitivos."}
+{"id": "97a350badf39", "tip": "Object.fromEntries(Object.entries(obj).map(...)) transforma los valores o claves de un objeto, y Object.entries proporciona pares que se pueden ordenar."}
+{"id": "be257f722779", "tip": "Array.from({ length: 3 }, (_, i) => i) crea la lista [0, 1, 2], y new Array(3) por sí solo crea ranuras vacías que map y forEach omiten."}
+{"id": "e3bb04989d52", "tip": "Array.prototype.at(-1) devuelve el último elemento y String.prototype.at(-1) el último carácter, más fácil que length - 1."}
+{"id": "46b3dba01104", "tip": "includes encuentra NaN mientras que indexOf no, y indexOf devuelve -1 para un elemento faltante, así que pruébalo con === -1 y nunca con un if plano."}
+{"id": "3cd8f2fdeb31", "tip": "Las claves de objeto que parecen enteros van primero en orden ascendente, por lo que el orden de las claves en un objeto no siempre es el orden de inserción; usa un Map cuando el orden importe."}
+{"id": "258276432618", "tip": "Un Map mantiene el orden de inserción para cualquier tipo de clave y tiene una propiedad size, y un Set contiene valores únicos; ambos son iterables con for...of."}
+{"id": "1df9a7331b6c", "tip": "URL y URLSearchParams analizan y construyen direcciones de forma segura: new URL(text).searchParams.get('x') lee un parámetro y set() codifica el valor por ti."}
+{"id": "9301a05d16d1", "tip": "encodeURIComponent codifica un valor para su uso dentro de una consulta o ruta, y encodeURI deja caracteres como / y ? intactos; mezclarlos rompe las direcciones."}
+{"id": "a960155a005c", "tip": "crypto.randomUUID() proporciona un identificador aleatorio en navegadores en páginas seguras y en Node, y crypto.getRandomValues llena arrays tipados con números aleatorios seguros; Math.random no es seguro."}
+{"id": "26b7e960c3b7", "tip": "TextEncoder().encode('ş').length es 2, porque UTF-8 usa más de un byte para muchas letras; la longitud de la cadena cuenta unidades UTF-16, no bytes o caracteres visibles."}
+{"id": "007c077cd8bd", "tip": "String.prototype.replaceAll reemplaza cada coincidencia y padStart y padEnd crean texto de ancho fijo, por ejemplo '5'.padStart(3, '0') es '005'."}
+{"id": "7ca6afda5906", "tip": "La desestructuración con valores predeterminados y renombrado facilita las opciones: const { a = 1, b: other } = obj; y los argumentos de funciones se pueden desestructurar de la misma manera."}
+{"id": "ac7a5bd77203", "tip": "El operador de propagación copia arrays y objetos con un nivel de profundidad: {...a, x: 1} da una copia modificada, pero los objetos anidados siguen compartidos."}
+{"id": "d2f05d42ef73", "tip": "Los closures recuerdan las variables del lugar donde se creó una función, por lo que los contadores y el estado privado no necesitan una clase: function make() { let n = 0; return () => ++n; }"}
+{"id": "1f659ab0b19c", "tip": "this dentro de una función normal depende de cómo se llame y dentro de una función flecha proviene del código circundante, razón por la cual las devoluciones de llamada usan funciones flecha."}
+{"id": "b7f80c1d1539", "tip": "Establece un parámetro predeterminado con = en la firma; un valor predeterminado se usa solo cuando el argumento es undefined, no para null o 0."}
+{"id": "ea6c948f1d43", "tip": "try/catch con funciones async necesita await dentro del bloque try; sin await la promesa se rechaza después de que el bloque termina y nada lo atrapa."}
+{"id": "8531cc739371", "tip": "Number.isInteger y Number.isFinite comprueban valores sin convertirlos; el isNaN e isFinite globales convierten primero y dan respuestas sorprendentes."}
+{"id": "b6671d4abec2", "tip": "Math.max(...array) falla con arrays muy grandes debido al límite de argumentos; usa array.reduce((a, b) => Math.max(a, b)) para listas enormes."}
+{"id": "c649b57af9cb", "tip": "La trampa de ordenamiento de comas: ['b', 'a', 'C'].sort() pone a C primero porque las letras mayúsculas van antes que las minúsculas; ordena con localeCompare para el orden humano."}
+{"id": "61a357b3c205", "tip": "Un bucle for...in recorre claves incluyendo las heredadas, un bucle for...of recorre valores de iterables; usa Object.keys o for...of con entries para objetos planos."}
+{"id": "5ddf284bde07", "tip": "El bucle de eventos nunca ejecuta dos fragmentos de JavaScript a la vez; un bucle largo congela la página, así que divide el trabajo en fragmentos con setTimeout o muévelo a un Web Worker."}
+{"id": "82c582326088", "tip": "Las propiedades personalizadas CSS se heredan y resuelven en el uso: un elemento puede establecer --c: red y un hijo puede usar var(--c), la base de los temas claro y oscuro."}
+{"id": "6b242853f546", "tip": "La característica multimedia prefers-color-scheme sigue el tema del sistema; en las pruebas Playwright puede cambiarlo con color_scheme='dark' o page.emulate_media."}
+{"id": "4fd46ea1b52f", "tip": "Una cuadrícula con repeat(auto-fit, minmax(100px, 1fr)) coloca tantas columnas como quepan: en un contenedor de 320 píxeles de ancho caben tres columnas de 100 píxeles."}
+{"id": "2d3085076cc4", "tip": "display: none elimina un elemento del diseño y del árbol de accesibilidad, visibility: hidden mantiene su espacio; los elementos que están ocultos no son encontrados como visibles por las pruebas."}
+{"id": "26966f6ec0e8", "tip": "Establecer innerHTML con texto no confiable ejecuta controladores de eventos como onerror en una etiqueta de imagen, mientras que textContent muestra el texto tal cual; usa textContent para datos de usuario."}
+{"id": "f841afa673c0", "tip": "La delegación de eventos funciona porque los eventos burbujean: un detector de clics en un padre puede manejar elementos que se añaden después, usando event.target.closest('.item')."}
+{"id": "e895dddbaf31", "tip": "localStorage puede lanzar un SecurityError en páginas sin un origen normal, así que envuelve cada uso en try/catch y mantén una alternativa en una variable."}
+{"id": "2f3ec2319ae2", "tip": "Los localizadores de Playwright esperan automáticamente a que un elemento esté adjunto y visible antes de hacer clic o escribir, por lo que la mayor parte del código de espera manual no es necesario."}
+{"id": "56f96965f728", "tip": "page.screenshot(path='x.png', full_page=True) guarda toda la página, y locator.screenshot() solo un elemento, una forma rápida de comprobar un diseño en un servidor sin pantalla."}
+{"id": "4db92888c86f", "tip": "Playwright puede emular un teléfono: new_page(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True) activa el diseño móvil y los eventos táctiles."}
+{"id": "df6710137480", "tip": "Playwright puede leer la consola de una página con page.on('console', handler), por lo que los errores de JavaScript en tu propia página aparecen en la salida de las pruebas."}
+{"id": "2f35d3bee013", "tip": "Un error de página como una excepción no atrapada llega a través de page.on('pageerror', handler); registra tanto console como pageerror cuando pruebes una aplicación web."}

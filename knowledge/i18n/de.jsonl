@@ -1679,3 +1679,183 @@
 {"id": "6c30579199ba", "tip": "printf ist sicherer als echo für Escapes und Formate: printf '%s\\n' \"$var\" liest niemals einen Wert falsch, der mit einem Bindestrich beginnt."}
 {"id": "ee970ff2bbea", "tip": "printf '%05d' 42 füllt Zahlen mit Nullen auf und printf '%x' 255 gibt hexadezimal aus."}
 {"id": "011a001bc36f", "tip": "date +%Y-%m-%d_%H-%M-%S erstellt einen dateinamenfreundlichen Zeitstempel; date -d '1 day ago' und date -d @1700000000 konvertieren Zeiten."}
+{"id": "a9908d10395c", "tip": "date +%s gibt Sekunden seit 1970 aus; das Subtrahieren zweier Werte misst, wie lange etwas gedauert hat."}
+{"id": "d9dc83185606", "tip": "sleep 0.5 akzeptiert Dezimalzahlen unter Linux, und timeout 10 command stoppt einen Befehl nach zehn Sekunden mit dem Exit-Code 124."}
+{"id": "aaa6ad467e7b", "tip": "timeout -s KILL 5 command sendet einen harten Kill, wenn das Programm das normale Stoppsignal ignoriert."}
+{"id": "c525238dc64c", "tip": "watch -n 2 command wiederholt einen Befehl alle zwei Sekunden und zeigt die Ausgabe an Ort und Stelle; watch -d hebt Änderungen hervor."}
+{"id": "e335eb30c854", "tip": "nohup command & lässt ein Programm nach dem Schließen des Terminals weiterlaufen, aber systemd-Dienste oder tmux sind für alles Wichtige besser."}
+{"id": "56f3a1a2bc1b", "tip": "jobs, fg, bg und Strg+Z lassen dich ein Programm anhalten und im Hintergrund fortsetzen; disown entfernt einen Job von der Shell."}
+{"id": "e01f44e10f49", "tip": "ps aux | grep name listet auch den grep selbst auf; verwende pgrep -af name oder den Trick grep [n]ame, um das zu vermeiden."}
+{"id": "57e84de62fdc", "tip": "pgrep -f pattern listet Prozessnummern auf und pkill -f pattern beendet sie; prüfe zuerst mit pgrep -af."}
+{"id": "2a9d51d399b0", "tip": "lsof -p PID listet die Dateien auf, die ein Programm geöffnet hat, und lsof +D folder zeigt, wer einen Ordner nutzt; nützlich, wenn sich eine Festplatte nicht aushängen lässt."}
+{"id": "bce73b99feb6", "tip": "strace -f -e trace=file program zeigt, welche Dateien ein Programm zu öffnen versucht, ein schneller Weg, um eine fehlende Konfiguration oder ein Berechtigungsproblem zu finden."}
+{"id": "8bd13dec3676", "tip": "ulimit -n zeigt das Limit für offene Dateien der Shell; Server mit vielen Verbindungen benötigen einen höheren Wert, setze LimitNOFILE in einer Dienstdatei."}
+{"id": "5abbbbcdbbfe", "tip": "nice -n 10 command startet ein Programm mit niedrigerer Priorität und renice ändert ein laufendes; ionice -c3 begrenzt die Festplattenpriorität."}
+{"id": "8970bb0e21ba", "tip": "export VAR=value macht eine Variable für Kindprogramme sichtbar; VAR=value command setzt sie nur für einen Befehl."}
+{"id": "b219ebfd30a8", "tip": "env zeigt alle Variablen, env -i startet ein Programm mit einer leeren Umgebung und printenv NAME gibt einen Wert aus."}
+{"id": "0a8ddb5cdc11", "tip": "alias ll='ls -lah' in ~/.bashrc erstellt Verknüpfungen; Aliase funktionieren in Skripten nicht, verwende dort Funktionen."}
+{"id": "3cb71bfab3c8", "tip": "Strg+R durchsucht den Befehlsverlauf, !! wiederholt den letzten Befehl, sudo !! wiederholt ihn mit sudo und Strg+L löscht den Bildschirm."}
+{"id": "7816392d77ab", "tip": "history -c löscht den Verlauf der Sitzung; Befehle, die mit einem Leerzeichen beginnen, werden nicht gespeichert, wenn HISTCONTROL=ignorespace gesetzt ist."}
+{"id": "2c4dca63825a", "tip": "cd - geht zurück zum vorherigen Ordner, pushd und popd behalten einen Ordnerstapel bei, und cd ohne Argumente geht nach Hause."}
+{"id": "24c29243b31e", "tip": "~/.bashrc läuft für interaktive Shells und ~/.profile oder ~/.bash_profile für Login-Shells; lege Umgebungsvariablen in ~/.profile ab."}
+{"id": "8667e36bc4b3", "tip": "source file oder . file führt ein Skript in der aktuellen Shell aus, sodass seine Variablen und Funktionen nach dem Ende erhalten bleiben."}
+{"id": "35972ffdb7c6", "tip": "bash -x script gibt jeden Befehl bei der Ausführung aus, und set -x und set +x schalten die Ablaufverfolgung für einen Teil eines Skripts ein und aus."}
+{"id": "bc53a63fee71", "tip": "Verwende shellcheck für jedes Skript; es findet Zitatfehler und unsichere Muster, und die meisten Editoren können es für dich ausführen."}
+{"id": "268af10f1f3a", "tip": "Shebang-Zeilen: #!/usr/bin/env bash findet bash im Pfad, #!/bin/bash ist fest; mache die Datei mit chmod +x ausführbar."}
+{"id": "e3de7c924031", "tip": "chmod 600 für private Dateien, 644 für normale Dateien, 755 für Programme und Ordner; chmod -R ändert ganze Bäume, also mit Vorsicht verwenden."}
+{"id": "93e0bb6f1f20", "tip": "umask 077 macht neue Dateien privat für den Besitzer; überprüfe den aktuellen Wert durch Eingabe von umask."}
+{"id": "8dd9a5ab8dc7", "tip": "id zeigt deinen Benutzer und deine Gruppen, groups name zeigt die Gruppen eines anderen Benutzers und usermod -aG group user fügt einen Benutzer zu einer Gruppe hinzu; melde dich erneut an, um dies anzuwenden."}
+{"id": "71c36a894304", "tip": "sudo -u user command führt einen Befehl als ein anderer Benutzer aus und sudo -i öffnet eine Root-Shell; visudo überprüft die Syntax der sudoers-Datei vor dem Speichern."}
+{"id": "ab63109717c7", "tip": "Umleitung mit sudo: sudo echo x > /root/file schlägt fehl, da die Umleitung als du läuft; verwende stattdessen echo x | sudo tee /root/file."}
+{"id": "231bbd1ece62", "tip": "Ein Cronjob hat eine minimale Umgebung: verwende vollständige Pfade, leite die Ausgabe mit >> /path/log 2>&1 um und teste den Befehl zuerst in env -i."}
+{"id": "7b467f0d38bd", "tip": "flock -n /tmp/job.lock command verhindert, dass ein Cronjob erneut gestartet wird, während der letzte Durchlauf noch läuft."}
+{"id": "723ccdb5c99c", "tip": "rsync -a --delete source/ dest/ macht dest zu einer exakten Kopie; der Schrägstrich am Ende der Quelle ist wichtig, und rsync -n zeigt zuerst, was sich ändern würde."}
+{"id": "b962b02f53b3", "tip": "tar czf archive.tar.gz folder erstellt ein komprimiertes Archiv, tar xzf entpackt es und tar tf listet Inhalte auf; -C dir wählt den Ordner aus."}
+{"id": "65efa6174cf6", "tip": "tar --exclude='*.log' lässt Dateien aus, und tar xf archive path extrahiert nur ein einzelnes Element."}
+{"id": "9bc64c384654", "tip": "gzip -k behält die Originaldatei, gunzip -c file.gz gibt den Inhalt ohne Extrahieren aus und zcat liest komprimierte Dateien direkt; xz komprimiert stärker, aber langsamer."}
+{"id": "a04a0e3235b7", "tip": "zip -r archive.zip folder und unzip -l archive.zip listen Dateien auf; unzip -d dir entpackt in einen Ordner."}
+{"id": "61e3760edcfc", "tip": "md5sum und sha256sum erstellen Prüfsummen und sha256sum -c file.sha256 verifiziert Downloads; vergleiche immer mit dem veröffentlichten Wert."}
+{"id": "d42f6f374d79", "tip": "split -b 10M file part_ teilt eine große Datei in Teile und cat part_* > file fügt sie wieder zusammen."}
+{"id": "cd0f2df4355c", "tip": "diff -u old new zeigt Änderungen in dem Format, das patch versteht; diff -r vergleicht Ordner und diff -q sagt nur, ob sich Dateien unterscheiden."}
+{"id": "454bae214070", "tip": "cmp file1 file2 vergleicht Dateien Byte für Byte und beendet sich nur bei Gleichheit mit 0, schneller als diff für Binärdateien."}
+{"id": "bb344e723648", "tip": "od -c file und xxd file zeigen die tatsächlichen Bytes, nützlich um versteckte Zeichen wie Wagenrückläufe oder Byte Order Marks zu sehen."}
+{"id": "357d0dcde49f", "tip": "strings file gibt lesbaren Text in Binärdateien aus, nützlich um Versionsnummern und Nachrichten in Programmen zu finden."}
+{"id": "37664acc5cb4", "tip": "iconv -f ISO-8859-9 -t UTF-8 file konvertiert alte türkische Textdateien nach UTF-8; file -i zeigt die vermutete Kodierung."}
+{"id": "5cde888b99d4", "tip": "rev kehrt jede Zeile um und tac gibt eine Datei von der letzten bis zur ersten Zeile aus."}
+{"id": "200d691f628f", "tip": "shuf -n 1 file wählt eine zufällige Zeile aus und shuf -i 1-10 liefert Zahlen in zufälliger Reihenfolge."}
+{"id": "81114046277a", "tip": "yes | command beantwortet jede Frage mit y und yes text | head -n 5 gibt eine Zeile fünf Mal aus, praktisch für Tests."}
+{"id": "83dd5a02cb3a", "tip": "nl nummeriert Zeilen einer Datei und cat -n macht dasselbe; cat -A zeigt Tabs als ^I und Zeilenenden als $, um versteckte Zeichen zu finden."}
+{"id": "95f9678fcc1a", "tip": "expand und unexpand konvertieren Tabs und Leerzeichen; fold -w 60 bricht lange Zeilen bei einer bestimmten Breite um."}
+{"id": "5ed059388227", "tip": "jq '.name' file.json liest ein Feld aus JSON, jq -r entfernt Anführungszeichen, jq -c gibt kompakte Zeilen aus und jq '.[] | select(.x > 1)' filtert Elemente."}
+{"id": "8f800ba25a73", "tip": "jq -n --arg v \"$value\" '{key: $v}' erstellt JSON mit korrektem Escaping, erstelle JSON niemals durch das Zusammenfügen von Strings in einem Skript."}
+{"id": "c5cc11478e56", "tip": "curl -s url | jq -r '.items[].name' listet ein Feld jedes Elements in einer Array-Antwort auf."}
+{"id": "c734ba4fe948", "tip": "envsubst füllt ${VAR}-Platzhalter in einer Vorlage aus der Umgebung, ein einfacher Weg, Konfigurationsdateien zu erstellen."}
+{"id": "013261cb7100", "tip": "Verwende getopts in Bash, um Optionen wie -v und -f file in Skripten zu lesen; shift entfernt verarbeitete Argumente."}
+{"id": "4cd40f738dbe", "tip": "read -p 'Question: ' -r answer fragt den Benutzer, read -t 5 stoppt das Warten nach fünf Sekunden und read -s versteckt getippten Text für Passwörter."}
+{"id": "9ba4780b4b0f", "tip": "Verwende printf '%s\\n' \"${array[@]}\" | sort, um die Elemente eines Arrays zu sortieren, eines pro Zeile."}
+{"id": "66b7350b2818", "tip": "mapfile -t lines < file liest eine Datei ohne Schleife in ein Array ein, eine Zeile pro Element."}
+{"id": "02eb9bd428e9", "tip": "Verwende readonly für Konstanten und declare -r in Skripten; der Versuch, sie zu ändern, stoppt das Skript und findet Tippfehler."}
+{"id": "b22532ddde84", "tip": "$RANDOM liefert in Bash eine Zufallszahl von 0 bis 32767; das ist in Ordnung für Jitter und Tests, aber nicht für Geheimnisse."}
+{"id": "87cb29878446", "tip": "Brace Expansion erstellt massenhaft Dateien: touch file_{a,b,c}.txt, und mv file.{txt,bak} benennt in einem kurzen Befehl um."}
+{"id": "dc829614c487", "tip": "Globs: ** gleicht Ordner rekursiv ab nach shopt -s globstar, und shopt -s nullglob bewirkt, dass ein nicht übereinstimmendes Muster zu Nichts statt zu sich selbst expandiert."}
+{"id": "6d8bf912b124", "tip": "Führe lange Jobs mit ionice und nice aus, damit das System responsive bleibt: nice -n 19 ionice -c3 command."}
+{"id": "8c34fca996e6", "tip": "screen -S name startet eine benannte Sitzung, Strg+A gefolgt von D trennt die Verbindung und screen -r name kehrt zurück; tmux macht dasselbe mit tmux new -s name und tmux attach -t name."}
+{"id": "9b440f896c68", "tip": "tmux new -d -s job 'command' startet einen Befehl in einer losgelösten Sitzung; tmux ls listet Sitzungen auf und tmux kill-session -t job beendet eine."}
+{"id": "e8c5caa9a68f", "tip": "In tmux teilt Strg+B gefolgt von % vertikal, Strg+B gefolgt von \" horizontal, Strg+B gefolgt von den Pfeiltasten bewegt zwischen Bereichen und Strg+B gefolgt von [ scrollt zurück."}
+{"id": "7859bfdc9c90", "tip": "Terminal-Tipp: Strg+C stoppt ein Programm, Strg+D beendet die Eingabe, Strg+Z pausiert, Strg+A und Strg+E springen an den Zeilenanfang und -ende, Strg+W löscht ein Wort."}
+{"id": "67ff6f4ad9d3", "tip": "return jsonify(data) setzt den JSON-Inhaltstyp; die direkte Rückgabe eines Dicts funktioniert ebenfalls in Flask 1.1 und neuer."}
+{"id": "b7fc49f4bc4d", "tip": "request.get_json(silent=True) gibt bei fehlerhaftem JSON None zurück, statt einen Fehler auszulösen, sodass du mit einer klaren 400-Meldung antworten kannst."}
+{"id": "2af238870b26", "tip": "request.args.get('page', 1, type=int) liest einen Abfrageparameter mit einem Standardwert und konvertiert ihn, ohne bei fehlerhafter Eingabe abzustürzen."}
+{"id": "f552b6d851eb", "tip": "Verwende abort(404) oder abort(400, 'message'), um eine Anfrage von überall in einer Ansichtsfunktion mit einem HTTP-Fehler zu stoppen."}
+{"id": "3d6eff318d8a", "tip": "Führe app.run(debug=True) niemals auf einer aus dem Netzwerk erreichbaren Maschine aus; der Debugger erlaubt Codeausführung. Verwende stattdessen einen Produktionsserver."}
+{"id": "b5da5533e41a", "tip": "gunicorn -w 2 --threads 4 passt gut auf kleine Platinen wie einen Raspberry Pi; jeder Worker verbraucht Speicher, daher sind mehr Worker nicht immer besser."}
+{"id": "f2411b8badf6", "tip": "SECRET_KEY muss lang, zufällig und aus dem Code herausgehalten werden: app.config['SECRET_KEY'] = os.environ['SECRET_KEY']; ein Ändern meldet alle Benutzer ab."}
+{"id": "9a1586ea83fd", "tip": "Session-Cookies in Flask sind signiert, nicht verschlüsselt; speichern Sie keine Geheimnisse in der Session und setzen Sie SESSION_COOKIE_HTTPONLY sowie SESSION_COOKIE_SAMESITE='Lax'."}
+{"id": "91f5f9929c59", "tip": "Setzen Sie SESSION_COOKIE_SECURE=True, wenn die Website über HTTPS läuft, damit das Cookie niemals unverschlüsselt über HTTP übertragen wird."}
+{"id": "c1644a092edf", "tip": "Verwenden Sie Blueprint, um eine große Anwendung in Dateien aufzuteilen, und registrieren Sie sie mit app.register_blueprint(bp, url_prefix='/api')."}
+{"id": "72f2c5094b79", "tip": "@app.errorhandler(404) und @app.errorhandler(500) geben eigene Seiten oder JSON für Fehler zurück, sodass Benutzer niemals einen rohen Traceback sehen."}
+{"id": "a2ba3c4f8c38", "tip": "@app.before_request wird vor jeder Anfrage und @app.after_request danach ausgeführt; nutzen Sie sie für Logging, Authentifizierungsprüfungen und Sicherheits-Header."}
+{"id": "928145c02d77", "tip": "Fügen Sie Sicherheits-Header in after_request hinzu: X-Content-Type-Options nosniff, X-Frame-Options oder eine Content-Security-Policy frame-ancestors Regel sowie Referrer-Policy."}
+{"id": "283c9148b2f7", "tip": "send_from_directory('folder', filename) liefert eine Datei sicher aus; fügen Sie Benutzereingaben niemals selbst in einen Pfad ein, da ../ aus dem Ordner ausbricht."}
+{"id": "72fd45378430", "tip": "werkzeug.utils.secure_filename bereinigt einen hochgeladenen Dateinamen; begrenzen Sie außerdem die Upload-Größe mit app.config['MAX_CONTENT_LENGTH']."}
+{"id": "47a7bbe36d29", "tip": "Prüfen Sie den Dateityp von Uploads anhand des Inhalts und nicht anhand des vom Browser gesendeten Namens; speichern Sie Uploads außerhalb des static-Ordners."}
+{"id": "ecafcd0fc24f", "tip": "url_for('view_name') erstellt Links aus Funktionsnamen, damit sie korrekt bleiben, wenn Sie eine Route ändern; url_for('static', filename='a.css') verlinkt statische Dateien."}
+{"id": "0aef194cadf8", "tip": "jsonify und Response mit mimetype='text/event-stream' können Events an einen Browser streamen; verwenden Sie einen Generator und setzen Sie Cache-Control no-cache."}
+{"id": "7e7f34905477", "tip": "Der Entwicklungsserver von Flask verarbeitet bei langen Streams standardmäßig eine Anfrage nach der anderen; verwenden Sie threaded=True oder einen echten Server für das Streaming."}
+{"id": "1172ffbf8985", "tip": "Speichern Sie die Konfiguration in Umgebungsvariablen oder einer beim Start gelesenen Konfigurationsdatei; halten Sie eine separate Konfiguration für Tests und Produktion vor."}
+{"id": "a4ac37570e92", "tip": "Verwenden Sie Flask-Limiter oder eine Reverse-Proxy-Begrenzung, um Anmeldeversuche und API-Missbrauch zu verlangsamen; eine einfache Flask-App akzeptiert unbegrenzte Anfragen."}
+{"id": "dcf07920102b", "tip": "CORS: Setzen Sie Access-Control-Allow-Origin nur für Origins, denen Sie vertrauen; ein Sternchen zusammen mit Cookies wird von Browsern blockiert und ein Sternchen allein setzt Ihre API jeder Website aus."}
+{"id": "d4e67a405d12", "tip": "Platzieren Sie die App hinter einem Proxy und verwenden Sie ProxyFix aus werkzeug.middleware.proxy_fix, damit request.remote_addr und url_for die echte Adresse und das echte Schema verwenden."}
+{"id": "4ae60ab7aa16", "tip": "Behalten Sie keinen globalen Zustand in Modulvariablen, wenn Sie mehrere Gunicorn-Worker ausführen; jeder Worker hat seine eigene Kopie. Verwenden Sie eine Datenbank oder Datei."}
+{"id": "a89cdea9dafd", "tip": "Verwenden Sie SQLite im WAL-Modus für kleine Flask-Apps; öffnen Sie eine Verbindung pro Anfrage und schließen Sie sie in teardown_appcontext."}
+{"id": "85d0a76f1c57", "tip": "Geben Sie die richtigen Statuscodes zurück: 201 nach dem Erstellen von etwas, 204 ohne Inhalt, 400 bei fehlerhafter Eingabe, 401 nicht angemeldet, 403 verboten und 404 nicht gefunden."}
+{"id": "21fd6ed6ec33", "tip": "Validieren Sie Eingaben an der Schnittstelle: Überprüfen Sie Typen, Längen und erlaubte Werte, bevor Sie Daten aus Anfragen verwenden."}
+{"id": "463817a87bb6", "tip": "Hashen Sie Passwörter mit werkzeug.security.generate_password_hash, besser noch scrypt oder argon2, und prüfen Sie sie mit check_password_hash; speichern Sie niemals Klartextpasswörter."}
+{"id": "8223fc8ef0f2", "tip": "Schreiben Sie eine kleine /health-Route, die ok zurückgibt, nachdem sie die Datenbank kontaktiert hat; Monitoring-Tools und Load Balancer können diese nutzen."}
+{"id": "7cdf34cca604", "tip": "Verwenden Sie flask shell, um eine Python-Shell mit dem App-Kontext zu öffnen, was der schnellste Weg zum Testen von Datenbankcode ist."}
+{"id": "9b012a6c6bda", "tip": "Aktivieren Sie das automatische Neuladen von Templates und den Reload nur in der Entwicklung; in der Produktion kosten sie Zeit und können Worker unerwartet neu starten."}
+{"id": "4a3ae2a0d2f3", "tip": "Chrome und Edge öffnen die Entwicklertools mit F12; der Reiter Netzwerk zeigt jede Anfrage, deren Timing und Header, und Preserve log behält Einträge über Seitenaufrufe hinweg bei."}
+{"id": "97f94a6dcee9", "tip": "Im Reiter Netzwerk, Kopieren als cURL (Copy as cURL) wiederholt eine Anfrage im Terminal, ein schneller Weg, ein Problem außerhalb des Browsers zu reproduzieren."}
+{"id": "c2f802967d84", "tip": "Der Reiter Konsole zeigt JavaScript-Fehler mit Datei und Zeile; klicken Sie auf den Link, um zum Code zu springen und dort einen Haltepunkt (Breakpoint) zu setzen."}
+{"id": "3e7d45776c10", "tip": "Der Reiter Anwendung in den Entwicklertools zeigt Cookies, lokalen Speicher und Service Worker; Daten löschen setzt eine Seite für Tests in einen sauberen Zustand zurück."}
+{"id": "d22a1e80a805", "tip": "Ein Hard Reload mit Strg+Shift+R ignoriert den Cache; die Entwicklertools bieten zudem eine Option Cache deaktivieren, die funktioniert, solange sie geöffnet sind."}
+{"id": "85411f93fd10", "tip": "Service Worker cachen Seiten aggressiv; wenn weiterhin eine alte Version angezeigt wird, heben Sie die Registrierung im Reiter Anwendung auf oder verwenden Sie Update bei Reload."}
+{"id": "894e6679e1e4", "tip": "Gemischte Inhalte: Eine HTTPS-Seite kann keine HTTP-Skripte oder -Frames laden; Browser blockieren diese, mit Ausnahme von localhost-Adressen, die als sicher gelten."}
+{"id": "e4cabe6c579c", "tip": "Die Mikrofon- und Kamera-APIs erfordern einen sicheren Kontext und eine Benutzerberechtigung; die Berechtigung wird pro Origin gespeichert, weshalb eine geänderte Adresse erneut nachfragt."}
+{"id": "253c885f1748", "tip": "Eine Seite in einem iframe benötigt allow=\"microphone; camera\" am iframe-Tag, um diese Geräte zu nutzen, und auch die übergeordnete Seite muss dies erlauben."}
+{"id": "81896941a223", "tip": "Content-Security-Policy schränkt ein, woher Skripte, Frames und Verbindungen stammen dürfen; lesen Sie die Konsolenausgabe, um zu sehen, welche Direktive etwas blockiert hat."}
+{"id": "f166ea185abc", "tip": "localStorage speichert Daten pro Origin mit etwa 5 MB Speicherplatz und ohne Ablaufdatum; sessionStorage bleibt bis zum Schließen des Tabs erhalten; keines davon ist sicher für Geheimnisse."}
+{"id": "07dbb7940245", "tip": "IndexedDB speichert große strukturierte Daten im Browser und funktioniert mit Dateien; verwenden Sie es statt localStorage, wenn Sie mehr als ein paar Megabyte benötigen."}
+{"id": "f06b25328cf6", "tip": "fetch schlägt bei HTTP-Fehlern wie 404 oder 500 nicht fehl; prüfen Sie response.ok selbst und behandeln Sie Netzwerkfehler im catch."}
+{"id": "a5926201429a", "tip": "Verwenden Sie AbortController mit fetch, um eine Anfrage abzubrechen oder ein Zeitlimit zu setzen: controller.abort() nach setTimeout."}
+{"id": "a38ad09db8e4", "tip": "WebSocket-Verbindungen fallen nicht unter CORS; prüfen Sie den Origin-Header auf dem Server, damit andere Websites Ihre Socket-Verbindung nicht mit den Cookies des Besuchers nutzen können."}
+{"id": "efd64da3efd0", "tip": "navigator.clipboard.writeText benötigt einen sicheren Kontext sowie einen Klick oder Tastendruck; ältere Fallbacks verwenden eine versteckte textarea und document.execCommand('copy')."}
+{"id": "e75176b6b563", "tip": "Die Spracherkennung der Web Speech API funktioniert in Chrome und Edge, sendet Audio jedoch an einen Anbieterserver und schlägt ohne Netzwerk fehl; sie ist in Firefox nicht vorhanden."}
+{"id": "44b39c732a94", "tip": "navigator.mediaDevices.getUserMedia({audio:true}) fragt nach dem Mikrofon; lesen Sie bei Fehlern err.name aus: NotAllowedError bedeutet verweigert, NotFoundError bedeutet kein Gerät."}
+{"id": "d5bfd1089191", "tip": "Die automatische Audiowiedergabe wird blockiert, bis der Benutzer einmal auf die Seite klickt oder tippt; starten Sie Audio aus einem Button-Handler."}
+{"id": "d9467750e34b", "tip": "Setzen Sie meta viewport width=device-width, initial-scale=1, damit Seiten auf Handys nicht als winzige Desktop-Seiten angezeigt werden."}
+{"id": "e1d1d7ea284f", "tip": "Verwenden Sie 100dvh statt 100vh für Vollbild-Layouts auf Handys; 100vh ignoriert die sich bewegende Adressleiste und schneidet Inhalte ab."}
+{"id": "ea55dfa6a2d3", "tip": "prefers-color-scheme: dark in CSS folgt dem System-Theme, und ein data-theme-Attribut am html-Element ermöglicht es Benutzern, dies zu überschreiben."}
+{"id": "9a49e3662e7c", "tip": "CSS-Custom-Properties wie --bg und --fg, die auf :root definiert sind, machen helle und dunkle Themes zu einer Sache von wenigen geänderten Werten."}
+{"id": "b566653843d7", "tip": "Verwenden Sie rem-Einheiten und clamp() für Schriftgrößen, damit sich Text ohne Media Queries an Benutzereinstellungen und Bildschirmbreite anpasst."}
+{"id": "a0204c1e8476", "tip": "Schaltflächen müssen echte button-Elemente sein; sie funktionieren mit Tastatur und Screenreadern, während ein anklickbares div das nicht tut."}
+{"id": "917284f779c5", "tip": "Jedes Bild benötigt einen Alt-Text und jedes Formularfeld ein Label; diese beiden Korrekturen lösen die meisten Barrierefreiheitsprobleme."}
+{"id": "1a774457aa55", "tip": "Ein Farbkontrast von mindestens 4,5 zu 1 für normalen Text sorgt für Lesbarkeit; Entwicklertools zeigen das Verhältnis in der Farbauswahl an."}
+{"id": "67c32aa8d28a", "tip": "Eine Webseite kann mit einem Manifest und einem Service Worker als App installiert werden; unter Android zeigt Chrome Installieren an, und der Standalone-Modus blendet die Adressleiste aus."}
+{"id": "e7e21b55d1ae", "tip": "Für Windows-Apps mit Webschnittstelle bietet WebView2 einen eingebetteten Chromium-Browser, der bereits Teil von Windows 11 und den meisten Windows 10-Systemen ist."}
+{"id": "0f5815074c61", "tip": "Aktivieren Sie in einer Android-WebView JavaScript und DOM-Speicher und erlauben Sie gemischte Inhalte nur bei Bedarf; Service Worker benötigen einen sicheren Ursprung und funktionieren möglicherweise nicht bei benutzerdefinierten Schemas."}
+{"id": "99b7eace0fc7", "tip": "chromium-browser --kiosk url startet im Vollbild ohne Leisten, die übliche Art, ein Dashboard auf einem Raspberry-Pi-Bildschirm anzuzeigen."}
+{"id": "6fd77b9af307", "tip": "Fügen Sie --noerrdialogs --disable-infobars --check-for-update-interval=31536000 zu einem Kiosk-Befehl hinzu, um Fehlerblasen und Update-Hinweise auszublenden."}
+{"id": "ba202458626b", "tip": "--user-data-dir=/path startet Chromium mit einem eigenen Profilordner, sodass Einstellungen und Anmeldungen eines Kiosks sich nicht mit anderen Nutzungen vermischen."}
+{"id": "b48faa1a2f0b", "tip": "--autoplay-policy=no-user-gesture-required lässt Kiosk-Seiten Ton ohne Klick abspielen."}
+{"id": "5d6ab586ef26", "tip": "--use-fake-ui-for-media-stream akzeptiert die Mikrofonberechtigung automatisch; verwenden Sie dies nur auf einem Gerät, das Sie kontrollieren, und mit einer festen Adresse."}
+{"id": "7166f2d983da", "tip": "--remote-debugging-port=9222 öffnet eine Debugging-Schnittstelle auf localhost zur Automatisierung; exponieren Sie diesen Port niemals im Netzwerk."}
+{"id": "9f88edc24cd2", "tip": "--headless=new mit --screenshot=file.png url erstellt einen Screenshot ohne Fenster, praktisch zum Testen einer Seite auf einem Server."}
+{"id": "9bf38a092c04", "tip": "Chromium auf einem Raspberry Pi 4 benötigt aktivierte Hardwarebeschleunigung und ausreichend Speicher; schließen Sie andere Programme und verwenden Sie eine leichte Seite für flüssige Ergebnisse."}
+{"id": "ec21642a510c", "tip": "Verwenden Sie --disable-features=Translate, um die Übersetzungsblase auszublenden, und --password-store=basic, um die Schlüsselbund-Abfrage auf einem Kiosk zu vermeiden."}
+{"id": "54644618b93b", "tip": "Eine Absturzmeldung \"Chromium didn't shut down correctly\" nach einem Stromausfall kann entfernt werden, indem exit_type in der Preferences-Datei des Profils vor dem nächsten Start auf Normal gesetzt wird."}
+{"id": "85cc96a62d0f", "tip": "Playwright kann Chromium von Python oder Node.js aus steuern: page.goto, page.click, page.screenshot; führen Sie es headless auf einem Server aus."}
+{"id": "0b478960e2a2", "tip": "Playwright kann ein Telefon emulieren: browser.new_context(**playwright.devices['Pixel 5']) legt Größe, User Agent und Touch fest."}
+{"id": "cd2d19328882", "tip": "Playwright gewährt Berechtigungen mit context.grant_permissions(['microphone']) und kann Geräte mit den Flags für virtuelle Medienströme vortäuschen."}
+{"id": "9b6fd955bd91", "tip": "Verwenden Sie context.storage_state(path='state.json') in Playwright, um eine Anmeldung zu speichern und später ohne erneutes Einloggen wiederzuverwenden."}
+{"id": "8884ce059653", "tip": "xdotool benötigt X11; es funktioniert nicht unter Wayland. Wechseln Sie auf Raspberry Pi OS Bookworm in raspi-config zu X11, bevor Sie es verwenden."}
+{"id": "6b7e1327a55b", "tip": "xdotool type --delay 50 'text' tippt Text mit einer kurzen Verzögerung zwischen den Tasten ein, was Programmen hilft, die schnelle Eingaben verschlucken."}
+{"id": "6e3f5d110bcc", "tip": "xdotool key ctrl+c sendet eine Tastenkombination und xdotool key Return drückt die Eingabetaste; Namen folgen den X-Tastensymbolen."}
+{"id": "eecb57fbfd25", "tip": "xdotool mousemove 100 200 click 1 bewegt den Zeiger und klickt links; xdotool getmouselocation gibt die aktuelle Position aus."}
+{"id": "4e81b0e1651c", "tip": "xdotool search --name 'title' findet Fensternummern und xdotool windowactivate ID bringt ein Fenster in den Vordergrund, bevor Text hineingetippt wird."}
+{"id": "b10807d3320f", "tip": "xdotool getactivewindow getwindowname gibt den Titel des fokussierten Fensters aus, eine gute Prüfung, bevor Tasten an das richtige Programm gesendet werden."}
+{"id": "8c4a69b590bb", "tip": "xclip -selection clipboard füllt die Zwischenablage aus der Standardeingabe und xclip -o liest sie aus, ein robuster Weg, um Text in jeder Sprache einzufügen."}
+{"id": "81cd296aa3e5", "tip": "wmctrl -l listet Fenster auf und wmctrl -a title holt eines anhand des Namens in den Vordergrund; xprop zeigt Fenstereigenschaften an, nachdem Sie auf ein Fenster geklickt haben."}
+{"id": "627c63d6ce64", "tip": "xrandr listet Bildschirme und Auflösungen auf, und xrandr --output HDMI-1 --mode 1920x1080 ändert den Modus eines Ausgangs."}
+{"id": "e9895103f9e8", "tip": "xset s off -dpms deaktiviert Bildschirmschonung und Energiesparmodus, was für Dashboards und Kioske benötigt wird, die eingeschaltet bleiben müssen."}
+{"id": "44e7b1cd0346", "tip": "unclutter -idle 1 blendet den Mauszeiger nach einer Sekunde Inaktivität aus, ein Standardwerkzeug für Kioske."}
+{"id": "4d527fa895c9", "tip": "Wayland hat kein universelles Werkzeug wie xdotool; ydotool arbeitet über das Kernel-Eingabegerät und benötigt seinen Daemon sowie Root-Rechte."}
+{"id": "15abf0b06ecb", "tip": "scrot file.png macht einen Screenshot unter X11 und grim file.png auf Wayland-Compositorn wie labwc; prüfen Sie den Sitzungstyp mit echo $XDG_SESSION_TYPE."}
+{"id": "691f603ed8e7", "tip": "Jede Eingabe benötigt ein Label, das über for und id verknüpft ist; Platzhalter verschwinden während der Eingabe und sind keine Labels."}
+{"id": "df228c05fd84", "tip": "Verwenden Sie den richtigen Eingabetyp: email, tel, number, url, date und password bieten Smartphones eine bessere Tastatur und kostenlose Validierung."}
+{"id": "8bc49ede40b8", "tip": "autocomplete-Werte wie username, current-password, new-password und one-time-code ermöglichen es Passwortmanagern und Smartphones, Felder korrekt auszufüllen."}
+{"id": "9997bcb5ceed", "tip": "inputmode=\"numeric\" mit pattern=\"[0-9]*\" zeigt das Nummern-Tastenfeld auf Smartphones für Codes ohne die Macken von type number."}
+{"id": "f76966dc9d01", "tip": "Deaktivieren Sie den Absende-Button nur während die Anfrage läuft und zeigen Sie eine Fehlermeldung in der Nähe des Felds an, wenn der Server sie ablehnt, in klaren Worten, die sagen, was geändert werden muss."}
+{"id": "8e4a24162769", "tip": "Vertrauen Sie niemals allein der browserseitigen Validierung; wiederholen Sie jede Prüfung auf dem Server, da Anfragen auch ohne die Seite gesendet werden können."}
+{"id": "6c5bfbe0e288", "tip": "Zeigen Sie Passwortanforderungen an, bevor der Benutzer tippt, und erlauben Sie das Einfügen in Passwortfelder, damit Passwortmanager funktionieren."}
+{"id": "a81ad3ffdd64", "tip": "Halten Sie Formulare kurz; jedes zusätzliche Feld vergrault Leute. Fragen Sie nach einer E-Mail-Adresse anstelle eines Benutzernamens, wenn Sie ohnehin Codes senden."}
+{"id": "a133e2057762", "tip": "Geben Sie nach einem fehlgeschlagenen Login eine allgemeine Meldung wie falsche E-Mail oder falsches Passwort aus; Meldungen, die besagen, welcher Teil falsch ist, helfen Angreifern."}
+{"id": "50a9ad7925c2", "tip": "Halten Sie die Fokusreihenfolge natürlich und setzen Sie autofocus nur auf das erste Feld eines kurzen Formulars; Screenreader-Nutzer sind auf eine logische Reihenfolge angewiesen."}
+{"id": "7f2f43db0db1", "tip": "Das Drücken der Eingabetaste in einem Formular sollte es absenden; verwenden Sie ein echtes Formularelement und einen Absende-Button anstelle von Tastatur-Eventhandlern auf Eingaben."}
+{"id": "08238852229a", "tip": "Verwenden Sie button type=\"button\" für Buttons, die ein Formular nicht absenden dürfen; der Standardtyp innerhalb eines Formulars ist submit."}
+{"id": "1aa8904f64b0", "tip": "Speichern Sie einen Entwurf langer Formulare in localStorage, damit ein Aktualisieren oder eine verlorene Verbindung die Arbeit des Benutzers nicht löscht."}
+{"id": "8063d77f1f16", "tip": "Design für Touch: Buttons sollten mindestens 44 mal 44 Pixel groß sein mit Abstand dazwischen, damit Finger den richtigen treffen."}
+{"id": "65d29e609664", "tip": "Zeigen Sie klare Zustände für Laden, Leerlauf, Fehler und Erfolg; ein Bildschirm ohne Feedback fühlt sich kaputt an, selbst wenn er funktioniert."}
+{"id": "5db6c4c2e590", "tip": "Verwenden Sie die Sprache des Benutzers in Labels und Meldungen und legen Sie Texte in einer Datei ab, damit das Hinzufügen einer anderen Sprache keine Codeänderungen erfordert."}
+{"id": "4c51383973c0", "tip": "Behalten Sie eine primäre Aktion pro Bildschirm bei, machen Sie sie sichtbar und benennen Sie sie mit einem Verb, das sagt, was passiert, wie Änderungen speichern oder Code senden."}
+{"id": "995afb7a914b", "tip": "Halten Sie den Text im Dunkelmodus etwas gedämpfter als reines Weiß auf reinem Schwarz und testen Sie beide Themes auf Kontrast; Schatten funktionieren auf dunklen Hintergründen schlecht, verwenden Sie Ränder."}
+{"id": "f58166d7956d", "tip": "Bestätigen Sie destruktive Aktionen mit einer klaren Nachricht, die benennt, was gelöscht wird, und bieten Sie nach Möglichkeit Rückgängigmachen an."}
+{"id": "292dc4ad471e", "tip": "Verwenden Sie native Desktop-Fenster über WebView2, Qt oder Tauri für Apps, die nicht von einem Browser abhängen sollen; sie starten schneller als Electron und verbrauchen weniger Speicher."}
+{"id": "9bb40156a0ce", "tip": "Testen Sie zuerst auf dem kleinsten Bildschirm; wenn ein Layout bei 360 Pixeln Breite funktioniert, skaliert es sich normalerweise gut nach oben."}
+{"id": "ff4522a8a3a9", "tip": "git init -b main erstellt ein Repository, dessen erster Branch bereits main heißt, ohne globale Einstellungen zu ändern."}
+{"id": "f95150908be5", "tip": "git status -sb gibt einen kurzen Status mit der Branch-Zeile zuerst aus, leicht zu lesen und in Skripten zu verwenden."}
+{"id": "adeae8478c1c", "tip": "git status --porcelain gibt ein stabiles maschinenlesbares Format aus; eine leere Ausgabe bedeutet einen sauberen Arbeitsbaum."}
+{"id": "d95a073a287b", "tip": "git add -p fügt eine Datei Stück für Stück hinzu, sodass ein Commit nur die zusammengehörigen Änderungen enthält; y fügt hinzu, n überspringt, s teilt ein Stück."}
+{"id": "f58632e6a950", "tip": "git add -A fügt neue, geänderte und gelöschte Dateien im gesamten Repository hinzu; git add . hat in älteren Versionen Löschungen außerhalb des Ordners nicht hinzugefügt."}
+{"id": "8f68e767dcf6", "tip": "git commit -m \"nachricht\" -m \"zweiter absatz\" gibt einem Commit einen Betreff und einen Textkörper; der Betreff sollte in etwa 50 Zeichen passen."}
+{"id": "b5ce60ba86b7", "tip": "git commit --amend --no-edit fügt vorgemerkte Änderungen dem letzten Commit hinzu, ohne dessen Nachricht zu ändern; ändern Sie niemals Commits per Amend, die andere bereits gepullt haben."}
