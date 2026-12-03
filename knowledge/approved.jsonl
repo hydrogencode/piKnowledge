@@ -7870,3 +7870,129 @@
 {"id": "7cdae423bd37", "cat": "general", "tip": "Never invent data or fake outputs to look successful.", "n": 0, "a": "seed"}
 {"id": "ae89dcbba794", "cat": "general", "tip": "When unsure what the user means, pick the most reasonable reading and state it.", "n": 0, "a": "seed"}
 {"id": "214dc89a3257", "cat": "general", "tip": "Leave the system in a working state even if the task is unfinished.", "n": 0, "a": "seed"}
+{"id": "c4826286bb8b", "cat": "python", "tip": "Turkish case conversion: 'I'.lower() gives 'i' in Python, but in Turkish it should be 'ı'; replace I with ı before lowering Turkish text.", "n": 0, "a": "seed"}
+{"id": "bcff9d66e8db", "cat": "python", "tip": "unicodedata.normalize('NFC', text) makes accented letters compare equal when they came from different sources.", "n": 0, "a": "seed"}
+{"id": "74f63f606cc0", "cat": "python", "tip": "str.casefold() is better than lower() for case-insensitive matching across languages.", "n": 0, "a": "seed"}
+{"id": "25023881cf1d", "cat": "python", "tip": "To strip accents for search keys, normalize to NFKD and drop combining marks.", "n": 0, "a": "seed"}
+{"id": "1a742a013351", "cat": "python", "tip": "locale.setlocale(locale.LC_COLLATE, 'tr_TR.UTF-8') with sorted(key=locale.strxfrm) sorts Turkish words correctly.", "n": 0, "a": "seed"}
+{"id": "bfc2d53c6b30", "cat": "python", "tip": "babel formats dates, numbers and currencies per locale, such as Turkish lira formatting.", "n": 0, "a": "seed"}
+{"id": "f539f1051fc9", "cat": "python", "tip": "Use Decimal for money; floats cause rounding errors like 0.1 + 0.2.", "n": 0, "a": "seed"}
+{"id": "8caec350209d", "cat": "python", "tip": "round() uses banker's rounding; use Decimal.quantize with ROUND_HALF_UP for school-style rounding.", "n": 0, "a": "seed"}
+{"id": "f8b981cb809f", "cat": "python", "tip": "math.isclose compares floats with a tolerance instead of ==.", "n": 0, "a": "seed"}
+{"id": "651cbc94b0d9", "cat": "python", "tip": "int('0x1F', 16) parses hex; format(n, 'b') prints binary.", "n": 0, "a": "seed"}
+{"id": "71fb535ddc93", "cat": "python", "tip": "random.seed(42) makes random results repeatable for tests.", "n": 0, "a": "seed"}
+{"id": "c0bbb98c7078", "cat": "python", "tip": "secrets.token_urlsafe(16) makes safe random tokens for links and API keys.", "n": 0, "a": "seed"}
+{"id": "b641a1f8172e", "cat": "python", "tip": "uuid.uuid4() gives a unique ID for records and file names.", "n": 0, "a": "seed"}
+{"id": "b35d1c326ecb", "cat": "python", "tip": "hashlib.md5 is fine for duplicate detection but not for security; use sha256 for integrity.", "n": 0, "a": "seed"}
+{"id": "473d24e3fb1b", "cat": "python", "tip": "struct.unpack reads binary data from sensors and files with exact byte layouts.", "n": 0, "a": "seed"}
+{"id": "c3f12e365524", "cat": "python", "tip": "textwrap.dedent cleans indentation of multi-line strings in code.", "n": 0, "a": "seed"}
+{"id": "24bebb2e782a", "cat": "python", "tip": "textwrap.fill(text, 60) wraps text to a width for terminal or receipt printers.", "n": 0, "a": "seed"}
+{"id": "895a1a41b488", "cat": "python", "tip": "string.Template does simple $name substitution safely for user-provided templates.", "n": 0, "a": "seed"}
+{"id": "8a9c4f98bff9", "cat": "python", "tip": "re.sub with a function as replacement allows computed replacements.", "n": 0, "a": "seed"}
+{"id": "df46c2268637", "cat": "python", "tip": "re.compile once outside loops when using the same pattern many times.", "n": 0, "a": "seed"}
+{"id": "7ea45549699a", "cat": "python", "tip": "glob.glob('**/*.py', recursive=True) finds files in subfolders.", "n": 0, "a": "seed"}
+{"id": "74bb68efde3a", "cat": "python", "tip": "os.walk yields folders and files; modify dirnames in place to skip folders.", "n": 0, "a": "seed"}
+{"id": "e84a51a398ac", "cat": "python", "tip": "fnmatch matches shell-style patterns against names in custom filters.", "n": 0, "a": "seed"}
+{"id": "e75e4a5bb21c", "cat": "python", "tip": "zipfile can read files inside a zip without extracting all of it.", "n": 0, "a": "seed"}
+{"id": "aa4881faf201", "cat": "python", "tip": "lzma and bz2 modules handle .xz and .bz2 compressed files.", "n": 0, "a": "seed"}
+{"id": "77708501dee5", "cat": "python", "tip": "tarfile.open(...).extractall(filter='data') blocks unsafe paths in Python 3.12+.", "n": 0, "a": "seed"}
+{"id": "0370ba6622bf", "cat": "python", "tip": "shelve stores Python objects in a simple persistent dict for quick scripts.", "n": 0, "a": "seed"}
+{"id": "ae6106354a32", "cat": "python", "tip": "pickle is unsafe for untrusted data; use JSON for anything from outside.", "n": 0, "a": "seed"}
+{"id": "33bcdf06ffd6", "cat": "python", "tip": "heapq keeps the smallest items first for priority queues and top-N problems.", "n": 0, "a": "seed"}
+{"id": "82f3af4fa6b2", "cat": "python", "tip": "bisect inserts into sorted lists and finds positions quickly.", "n": 0, "a": "seed"}
+{"id": "db73d9ebc31b", "cat": "python", "tip": "functools.partial pre-fills function arguments for callbacks.", "n": 0, "a": "seed"}
+{"id": "e09356bd2f68", "cat": "python", "tip": "contextlib.suppress(FileNotFoundError) ignores one expected error cleanly.", "n": 0, "a": "seed"}
+{"id": "04a68746e2d6", "cat": "python", "tip": "Use type hints with dataclasses to document data shapes in larger scripts.", "n": 0, "a": "seed"}
+{"id": "d75ec35029b0", "cat": "python", "tip": "enum.Enum gives named constants for states like IDLE, RUNNING, DONE.", "n": 0, "a": "seed"}
+{"id": "3e5fa0745113", "cat": "python", "tip": "match statements (Python 3.10+) handle many cases of structured data clearly.", "n": 0, "a": "seed"}
+{"id": "c938c276e3d5", "cat": "python", "tip": "walrus operator := assigns inside expressions, like while (line := f.readline()).", "n": 0, "a": "seed"}
+{"id": "dac7ea57cfd0", "cat": "python", "tip": "Generators with yield process big files line by line without loading them fully.", "n": 0, "a": "seed"}
+{"id": "4a6e330bd43e", "cat": "python", "tip": "sys.stdin can be read line by line to make scripts work in shell pipes.", "n": 0, "a": "seed"}
+{"id": "6f08ca380dd5", "cat": "python", "tip": "print(..., flush=True) makes output appear immediately in logs and pipes.", "n": 0, "a": "seed"}
+{"id": "581ce9d4e288", "cat": "python", "tip": "PYTHONUNBUFFERED=1 in a service shows prints in the journal right away.", "n": 0, "a": "seed"}
+{"id": "6575664b0646", "cat": "python", "tip": "Use python3 -m pip rather than pip to be sure which Python gets the package.", "n": 0, "a": "seed"}
+{"id": "2a3ac4e17151", "cat": "python", "tip": "pip install --user installs to the home folder but is blocked on new Raspberry Pi OS; use a venv.", "n": 0, "a": "seed"}
+{"id": "aec7e501687c", "cat": "python", "tip": "pip download can fetch wheels on one machine to install offline on another of the same type.", "n": 0, "a": "seed"}
+{"id": "f57ae2397604", "cat": "python", "tip": "Pin versions in requirements for repeatable installs, especially on servers.", "n": 0, "a": "seed"}
+{"id": "b3c0f65b9fb8", "cat": "python", "tip": "Use pytest for tests; plain assert statements give clear failure messages.", "n": 0, "a": "seed"}
+{"id": "610e11651ddf", "cat": "python", "tip": "pytest -x stops at the first failure; -k NAME runs matching tests.", "n": 0, "a": "seed"}
+{"id": "2ddc176e133a", "cat": "python", "tip": "Doctest runs examples written in docstrings as tests.", "n": 0, "a": "seed"}
+{"id": "f9f53b112845", "cat": "python", "tip": "Write small pure functions; they are easier to test than code mixed with I/O.", "n": 0, "a": "seed"}
+{"id": "e516805c5c10", "cat": "python", "tip": "tqdm adds a progress bar to loops with one wrapper call.", "n": 0, "a": "seed"}
+{"id": "121e01a16475", "cat": "python", "tip": "schedule.every(10).minutes.do(job) is a simple in-process scheduler.", "n": 0, "a": "seed"}
+{"id": "afc8108ae309", "cat": "python", "tip": "watchdog library reacts to file changes in folders.", "n": 0, "a": "seed"}
+{"id": "3afbb1821887", "cat": "python", "tip": "paho-mqtt publishes and subscribes to MQTT topics for sensors and smart home.", "n": 0, "a": "seed"}
+{"id": "629ee764330c", "cat": "python", "tip": "websockets library makes simple WebSocket servers and clients with asyncio.", "n": 0, "a": "seed"}
+{"id": "ee2a6863cedc", "cat": "python", "tip": "aiohttp runs async web servers and clients for many concurrent connections.", "n": 0, "a": "seed"}
+{"id": "f0a31367812b", "cat": "python", "tip": "httpx supports both sync and async HTTP with a requests-like API.", "n": 0, "a": "seed"}
+{"id": "c869a9c4edde", "cat": "python", "tip": "beautifulsoup4 with lxml parses HTML pages; select() takes CSS selectors.", "n": 0, "a": "seed"}
+{"id": "098703f52456", "cat": "python", "tip": "feedparser reads RSS and Atom feeds into simple Python objects.", "n": 0, "a": "seed"}
+{"id": "e1c6d9b1062f", "cat": "python", "tip": "python-telegram-bot or plain HTTP calls to the Bot API send Telegram messages.", "n": 0, "a": "seed"}
+{"id": "be6d0f8b4859", "cat": "python", "tip": "smtplib with SMTP_SSL and an app password sends email from Gmail and similar services.", "n": 0, "a": "seed"}
+{"id": "06fdc20f50de", "cat": "python", "tip": "email.message.EmailMessage builds emails with attachments correctly.", "n": 0, "a": "seed"}
+{"id": "3d427772dc04", "cat": "python", "tip": "qrcode library makes QR images: qrcode.make('text').save('qr.png').", "n": 0, "a": "seed"}
+{"id": "9d4c3aed395e", "cat": "python", "tip": "reportlab or fpdf2 creates PDFs from Python with text, tables and images.", "n": 0, "a": "seed"}
+{"id": "ca1cc24e1263", "cat": "python", "tip": "python-docx creates and edits Word documents.", "n": 0, "a": "seed"}
+{"id": "315d3620568b", "cat": "python", "tip": "python-pptx creates PowerPoint slides from data.", "n": 0, "a": "seed"}
+{"id": "af193134ae58", "cat": "python", "tip": "openpyxl writes formulas as strings like '=SUM(A1:A10)'; Excel calculates them when opened.", "n": 0, "a": "seed"}
+{"id": "5f1f0d1dfccd", "cat": "python", "tip": "PyYAML: use yaml.safe_load, never yaml.load on untrusted files.", "n": 0, "a": "seed"}
+{"id": "2dc7886c230a", "cat": "general", "tip": "Minecraft Java servers need Java 21 for recent versions; check with java -version.", "n": 0, "a": "seed"}
+{"id": "44372dd5f34c", "cat": "general", "tip": "Give a Minecraft server -Xms and -Xmx memory flags below the Pi's free RAM, leaving room for the OS.", "n": 0, "a": "seed"}
+{"id": "efaeea67088b", "cat": "general", "tip": "Paper or Purpur servers run faster than vanilla on a Pi.", "n": 0, "a": "seed"}
+{"id": "680082a6560a", "cat": "general", "tip": "Lower view-distance and simulation-distance in server.properties to improve Pi server performance.", "n": 0, "a": "seed"}
+{"id": "d933127ac280", "cat": "general", "tip": "Pre-generate the Minecraft world with a plugin like Chunky so players do not cause lag exploring.", "n": 0, "a": "seed"}
+{"id": "0a4b08cff7b9", "cat": "general", "tip": "eula=true in eula.txt is required after reading the Minecraft EULA.", "n": 0, "a": "seed"}
+{"id": "2591199dcfce", "cat": "general", "tip": "online-mode=true keeps account verification on; offline servers let anyone use any name.", "n": 0, "a": "seed"}
+{"id": "58fc56f12a35", "cat": "general", "tip": "Use a whitelist on small private servers to keep strangers out.", "n": 0, "a": "seed"}
+{"id": "8e6dc57d0a58", "cat": "general", "tip": "Back up the Minecraft world folder while the server is stopped or after save-off and save-all.", "n": 0, "a": "seed"}
+{"id": "6179df41529f", "cat": "general", "tip": "Bedrock players can join Java servers through the Geyser plugin.", "n": 0, "a": "seed"}
+{"id": "9020e40282c5", "cat": "general", "tip": "Luanti (formerly Minetest) is in apt as minetest on many releases; games are installed separately.", "n": 0, "a": "seed"}
+{"id": "fbaeb0a25a78", "cat": "general", "tip": "Luanti worlds live in the worlds folder of the user's minetest data folder.", "n": 0, "a": "seed"}
+{"id": "a654d9e1df2c", "cat": "general", "tip": "Luanti mods are enabled per world in the world configuration screen or world.mt.", "n": 0, "a": "seed"}
+{"id": "7d62e53a7e81", "cat": "general", "tip": "Run a Luanti server headless with minetestserver --world PATH --gameid minetest_game.", "n": 0, "a": "seed"}
+{"id": "a23c3e085650", "cat": "general", "tip": "In Luanti, the F5 key shows coordinates; F12 takes a screenshot.", "n": 0, "a": "seed"}
+{"id": "eff36a434190", "cat": "general", "tip": "Luanti screenshots go to the screenshots folder in the user's data folder.", "n": 0, "a": "seed"}
+{"id": "7651081c95fb", "cat": "general", "tip": "To play a game automatically for a recording, hold movement keys with waits instead of single taps.", "n": 0, "a": "seed"}
+{"id": "4b03068d4029", "cat": "general", "tip": "Game recordings must come from the real game window, not generated test patterns.", "n": 0, "a": "seed"}
+{"id": "4a6c22cbe652", "cat": "general", "tip": "Close the game cleanly when done so worlds save correctly.", "n": 0, "a": "seed"}
+{"id": "b3df1dc087d1", "cat": "general", "tip": "SuperTuxKart, Mindustry and OpenTTD run well on a Pi 4 for gaming demos.", "n": 0, "a": "seed"}
+{"id": "6a11216c0cdb", "cat": "general", "tip": "RetroPie and Batocera turn a Pi into a retro console; use only game files you own legally.", "n": 0, "a": "seed"}
+{"id": "fb5a6d95f185", "cat": "general", "tip": "Steam games do not run natively on ARM; streaming with Moonlight or Steam Link is the usual way.", "n": 0, "a": "seed"}
+{"id": "b50a179cc126", "cat": "general", "tip": "For game benchmarks, record FPS with the game's own counter or MangoHud where supported.", "n": 0, "a": "seed"}
+{"id": "7fc922a6afcc", "cat": "general", "tip": "Lower screen resolution to 720p for smoother 3D games on a Pi 4.", "n": 0, "a": "seed"}
+{"id": "326ecf2feac8", "cat": "general", "tip": "USB game controllers usually work as joystick devices; jstest checks the buttons.", "n": 0, "a": "seed"}
+{"id": "605bb1f41fb2", "cat": "general", "tip": "8BitDo controllers have a mode switch; X-input mode works best on Linux.", "n": 0, "a": "seed"}
+{"id": "00f618deef2d", "cat": "general", "tip": "Unity games need ARM64 Linux builds to run on a Pi.", "n": 0, "a": "seed"}
+{"id": "f4944acd56ee", "cat": "general", "tip": "Godot exports to Linux ARM64 for running your own games on a Pi.", "n": 0, "a": "seed"}
+{"id": "afb83706fbc9", "cat": "general", "tip": "Scratch 3 runs on the Pi desktop and is good for children's first games.", "n": 0, "a": "seed"}
+{"id": "d5773b9998f5", "cat": "general", "tip": "Thonny is the beginner Python editor included with Raspberry Pi OS.", "n": 0, "a": "seed"}
+{"id": "c9ee86afbc4c", "cat": "general", "tip": "Geany is a light code editor for the Pi; VS Code works but uses more RAM.", "n": 0, "a": "seed"}
+{"id": "313a44288810", "cat": "general", "tip": "For writing documents, LibreOffice Writer exports to DOCX and PDF.", "n": 0, "a": "seed"}
+{"id": "ab89587eb87c", "cat": "general", "tip": "LibreOffice Calc opens CSV files with an import dialog to choose separator and encoding.", "n": 0, "a": "seed"}
+{"id": "843fcc55579d", "cat": "general", "tip": "To convert many documents, use libreoffice --headless --convert-to pdf *.docx.", "n": 0, "a": "seed"}
+{"id": "ce6e44afad9f", "cat": "general", "tip": "Pandoc converts between Markdown, Word, HTML and PDF (PDF needs a LaTeX engine).", "n": 0, "a": "seed"}
+{"id": "72c7ed589b58", "cat": "general", "tip": "For posters, Inkscape for vector designs and GIMP for photo editing.", "n": 0, "a": "seed"}
+{"id": "e6d091e3354a", "cat": "general", "tip": "Export print designs as PDF at the right size with bleed; screens use PNG at 72 to 150 DPI.", "n": 0, "a": "seed"}
+{"id": "27b96d45958b", "cat": "general", "tip": "A4 is 210x297 mm; at 300 DPI that is 2480x3508 pixels.", "n": 0, "a": "seed"}
+{"id": "3f4d1a8f4d69", "cat": "general", "tip": "For social media images, square 1080x1080 and vertical 1080x1920 are common sizes.", "n": 0, "a": "seed"}
+{"id": "16d4581e3531", "cat": "general", "tip": "YouTube thumbnails are 1280x720; keep text large enough to read on phones.", "n": 0, "a": "seed"}
+{"id": "42a0195a1b26", "cat": "general", "tip": "Vertical short videos are 1080x1920 at 30 fps, under 60 seconds for most platforms.", "n": 0, "a": "seed"}
+{"id": "a63ce75b6bd9", "cat": "general", "tip": "Use royalty-free music with clear licenses for videos you publish.", "n": 0, "a": "seed"}
+{"id": "3eb172a36f29", "cat": "general", "tip": "Credit sources and licenses for images and sounds you use.", "n": 0, "a": "seed"}
+{"id": "e222d1b2838d", "cat": "general", "tip": "When making a report, put the main finding first, then supporting details.", "n": 0, "a": "seed"}
+{"id": "94745c3a988f", "cat": "general", "tip": "Charts need titles, axis labels and units to be understood without explanation.", "n": 0, "a": "seed"}
+{"id": "09b23e7dc271", "cat": "general", "tip": "Avoid pie charts with many slices; bar charts compare values more clearly.", "n": 0, "a": "seed"}
+{"id": "9293550d7b8c", "cat": "general", "tip": "Use consistent date formats in reports; YYYY-MM-DD sorts correctly.", "n": 0, "a": "seed"}
+{"id": "36d0eb946f68", "cat": "general", "tip": "For Turkish documents, check that fonts include ş, ğ, ı, İ, ç, ö, ü before exporting.", "n": 0, "a": "seed"}
+{"id": "67e47a1deac4", "cat": "general", "tip": "Keep a README in each project folder explaining what it is and how to run it.", "n": 0, "a": "seed"}
+{"id": "ef566dcbf962", "cat": "general", "tip": "Version your important files with dates or git rather than overwriting.", "n": 0, "a": "seed"}
+{"id": "5793936d8162", "cat": "general", "tip": "Store passwords in a password manager, not in text files.", "n": 0, "a": "seed"}
+{"id": "87a8fa3777c7", "cat": "general", "tip": "Back up before major changes: OS upgrades, disk moves, big edits.", "n": 0, "a": "seed"}
+{"id": "f1cad3825d14", "cat": "general", "tip": "A UPS protects a Pi server from power cuts that corrupt SD cards.", "n": 0, "a": "seed"}
+{"id": "481f41a2193c", "cat": "general", "tip": "Label cables and disks; it saves time when something fails.", "n": 0, "a": "seed"}
+{"id": "3a5aec5fea62", "cat": "general", "tip": "Keep spare SD cards with a working image for quick recovery.", "n": 0, "a": "seed"}
+{"id": "b376a62dd343", "cat": "general", "tip": "Write down the steps you used to set something up; future you will need them.", "n": 0, "a": "seed"}
+{"id": "28f8d300f6d9", "cat": "general", "tip": "Use free and open-source tools when possible; avoid paid services unless the user asks.", "n": 0, "a": "seed"}
+{"id": "a49cdcddfca2", "cat": "general", "tip": "Check the license before using code from the internet in a project you share.", "n": 0, "a": "seed"}
+{"id": "a91a2a58f2c5", "cat": "general", "tip": "For school projects, keep raw data and photos of your setup as evidence.", "n": 0, "a": "seed"}
+{"id": "e79e31b0d712", "cat": "general", "tip": "Measure several times and report the average and spread, not one lucky result.", "n": 0, "a": "seed"}
