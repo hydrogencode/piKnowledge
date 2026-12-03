@@ -2677,6 +2677,7 @@
 {"id": "cc2b4bb85ada", "tip": "子资源完整性：带有 integrity=\"sha384-...\" 和 crossorigin 的 script 和 link 标签会拒绝来自 CDN 的被篡改文件，并且固定准确的版本可以避免意外。"}
 {"id": "e62f8c2b54e8", "tip": "打开链接时将 target=\"_blank\" 与 rel=\"noopener\" 结合使用，这样新页面就无法访问 window.opener；现代浏览器默认包含此行为，但旧浏览器不会。"}
 {"id": "6cde50e47fb1", "tip": "使用精确的 targetOrigin 并检查 event.origin 的 postMessage 是页面和 iframe 通信的安全方式；切勿将 '*' 用于敏感数据。"}
+{"id": "8151b5160481", "tip": "iframe 可以通过 sandbox 属性和允许列表进行限制；不带 allow-same-origin 的 sandbox 会为页面提供一个无法读取你的 Cookie 的唯一来源。"}
 {"id": "807928ed2d00", "tip": "不要将登录页面放入另一个网站的 iframe 中；X-Frame-Options 和 frame-ancestors 专门用于阻止此行为以防止点击劫持。"}
 {"id": "903da051f872", "tip": "浏览器越来越多地阻止第三方 cookie，因此 iframe 内部的嵌入式登录和跟踪会失败；请使用顶级登录或通过 postMessage 传递的令牌。"}
 {"id": "36a6564682b0", "tip": "Clipboard API 的读取需要权限提示和安全上下文；大多数浏览器在用户手势后才支持 writeText，而 execCommand copy 是旧的备用方案。"}
@@ -2700,6 +2701,7 @@
 {"id": "a8fe57656c1e", "tip": "尾部斜杠决定重定向：定义为 /about/ 的路由会将 /about 重定向到它，而定义为 /about 的路由会为 /about/ 返回 404；定义你要发布的表单。"}
 {"id": "508d4de6bb2c", "tip": "make_response(body, 201) 构建一个你可以修改的响应，例如在返回之前设置 resp.headers['X-Name'] = 'v' 和 resp.set_cookie(...)。"}
 {"id": "ceb08e539353", "tip": "视图可以返回一个元组 (body, status, headers)：return 'x', 202, {'X-A': '1'} 是 make_response 的简写形式。"}
+{"id": "243036174c43", "tip": "成功 POST 后使用 redirect(url_for('name')) 可以避免用户重新加载页面时重复提交；这就是 post/redirect/get 模式。"}
 {"id": "d9719c18e55c", "tip": "Flask 的 g 对象在一次请求的生命周期内存在，并保存诸如数据库连接之类的数据；current_app 和 request 是指向活动应用和请求的代理。"}
 {"id": "2cdfe96aa394", "tip": "session['key'] = value 将小值存储在签名的 cookie 中；将其保持在约 4 KB 以下，并通过 PERMANENT_SESSION_LIFETIME 将 session.permanent = True 设置为更长的登录时间。"}
 {"id": "956a24786310", "tip": "flash('message') 在会话中存储一次性消息，get_flashed_messages() 在下一页中读取它，这是确认已保存表单的简单方法。"}
@@ -2730,6 +2732,7 @@
 {"id": "a40312b4e5ec", "tip": "永远不要相信来自 URL 的 id：通过 id 和登录用户一起查询，例如 WHERE id = ? AND owner = ?，否则任何用户都可以通过更改数字来打开其他人的数据。"}
 {"id": "00ea2ae1102f", "tip": "验证并限制每个输入：最大长度、允许的字符和数字范围；返回带有字段名的 400 状态码，以便前端可以显示清晰的消息。"}
 {"id": "7a4667576e8a", "tip": "使用 markupsafe.escape 转义 HTML 中的用户文本，在 SQL 中仅使用参数化查询；两种不同的转义保护两个不同的地方。"}
+{"id": "cba921860e7a", "tip": "在一个 after_request 函数中添加安全标头：nosniff、frame 规则、referrer 策略以及 Content-Security-Policy；使用浏览器的开发者工具进行测试。"}
 {"id": "f2d2ed7d3e32", "tip": "Flask 之前的中间件可以是一个普通的 WSGI 包装器：app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1) 信任应用前面的正好一个代理。"}
 {"id": "487547b8f05f", "tip": "健康检查路由应该轻量且公开：@app.get('/healthz') 返回 'ok'，让主机和你的监控程序无需登录即可检查服务。"}
 {"id": "adb9e8234c1d", "tip": "使用 app.url_map 列出所有路由：for r in app.url_map.iter_rules(): print(r.rule, r.methods)，快速检查是否注册了每个蓝图。"}
@@ -2826,3 +2829,359 @@
 {"id": "61bf7a681732", "tip": "泄露的密钥必须替换，而不仅仅是隐藏；创建新密钥并删除旧密钥是唯一安全的答案，即使泄露时间很短。"}
 {"id": "df0bf4023e89", "tip": "为每个程序挈定其自己的 API 密钥并授予其所需的最小权限，以便在一处泄露时可以去除而不会破坏其他一切。"}
 {"id": "2d0e9269418b", "tip": "将密钥和令牌保存在环境文件或有权限 600 的密钥存储中，位于您提交或分享的项目文件夹之外。"}
+{"id": "880f3d678784", "tip": "API 的速率限制和配额是设计的一部分：缓存答案、在遇到 429 错误时进行退避，并保留一个计数器，以免循环在几分钟内耗尽你的配额。"}
+{"id": "3ecfadb7a22d", "tip": "云服务和 AI 账户的预算警报可以防止意外；先设置较低的限额，等了解实际使用情况后再提高。"}
+{"id": "32f46b484918", "tip": "在基于免费层构建之前，请先阅读其定价页面：不活动后休眠、每月小时数和存储限制决定了一个项目是否可行。"}
+{"id": "7ec5d69ddc44", "tip": "免费托管计划可能会随时更改；请确保您的数据和配置可导出，以便迁移到其他主机只需一小时，而不是一周。"}
+{"id": "bcc8239ee5a8", "tip": "对于不能承受丢失的部分，请选择稳定可靠的技术：files、SQLite、cron和plain HTTP已经运行了数十年，并且易于修复。"}
+{"id": "f7df44d15e26", "tip": "比起三个聪明的工具，不如选择一个你理解的简单工具；每一个额外的活动部件都是另一个可能在夜间损坏的东西。"}
+{"id": "3fee988fe8be", "tip": "在代码编写完成之前先写README：它是什么、如何安装、如何运行以及如何测试；这能迫使设计保持简单，并有助于未来的你。"}
+{"id": "b34e7c29b67d", "tip": "在每个README中加入一个简短的故障排除部分，列出你遇到的三个问题；下一个遇到同样问题的人会感谢你的。"}
+{"id": "357af88353bf", "tip": "为文件和函数使用有意义的名字；一个能说明其用途的名字不需要注释，并且能够经受住重构的考验。"}
+{"id": "5d0e5179f70a", "tip": "注释应该说明“为什么”而不是“是什么”：代码已经说明了它在做什么，而没有注释的话，做出某个令人意外的选择的原因就会丢失。"}
+{"id": "9c33ac368740", "tip": "保持函数短小，文件专注；当你需要滚动一分钟才能理解一个函数时，就把它拆分。"}
+{"id": "e3084df07735", "tip": "删除死代码和未使用的文件；版本控制会记住它们，而且较小的项目更容易理解。"}
+{"id": "fe24dc75a0f1", "tip": "使错误清晰可见：一条说明什么失败了、使用了什么输入以及接下来该尝试什么的错误信息，比一个通用的failed能节省数小时的时间。"}
+{"id": "bbf63b566df8", "tip": "对于编程错误，应尽早且大声地报错；而对于诸如网络丢失等预期的常见问题，则应通过重试和清晰的状态安静地处理。"}
+{"id": "0e8123390db6", "tip": "在程序的边界验证输入，并信任内部的数据；到处检查会使代码臃肿，却依然会漏掉某些情况。"}
+{"id": "14593a194b0c", "tip": "为每个外部调用设置超时，并提前决定超时后该做什么；永远等待绝不是一个好答案。"}
+{"id": "95f5db45aac3", "tip": "重试需要限制次数、递增等待时间和引入随机性；一百个设备每秒都在重试，可能会压垮刚恢复的服务端。"}
+{"id": "04898c2df8de", "tip": "幂等操作可以安全地重复执行；设计请求和脚本时，应确保运行两次的结果与运行一次相同。"}
+{"id": "106265a9acfa", "tip": "将状态保存在一个地方；同一信息的两份副本会出现偏差，而当它们不一致时就会产生Bug。"}
+{"id": "04d45d14cb4f", "tip": "存储时间时使用UTC，只有在显示时才转换为本地时区；当本地时间很重要时，请存储原始的时区名称。"}
+{"id": "0f7147e38957", "tip": "将金额存储为最小单位的整数（如美分）或使用decimals；二进制浮点数会产生类似0.30000000000000004的结果。"}
+{"id": "7388907d4bc6", "tip": "到处使用UTF-8并在文件、数据库、HTTP headers和HTML中进行声明；混合编码会显示为问号和损坏的土耳其语字母。"}
+{"id": "a42292472d10", "tip": "文件名和用户文本可能包含空格、引号、重音符号和emoji；在真实用户使用之前，请用此类输入测试你的程序。"}
+{"id": "6f9ca31a93d8", "tip": "在需要时，按照该语言的规则对文本进行排序和比较：土耳其语中有点和无点的i在大写和小写时的表现与英语不同。"}
+{"id": "76c728daa8bb", "tip": "切勿通过将字符串与用户输入拼接来构建SQL、shell commands或HTML；请使用parameters、argument lists和escaping functions。"}
+{"id": "56c47580589f", "tip": "在你程序间共享的文件和协议中添加版本号，以便新程序仍然可以读取旧数据，并在无法读取时识别出来。"}
+{"id": "81ddd8d1aace", "tip": "小而频繁的发布比大型稀有的发布更安全；每次更改都易于理解和撤销。"}
+{"id": "6c45e20f32c4", "tip": "保留一份包含日期和每次更改简短原因的changelog，即使是个人项目也是如此；记忆消退得很快。"}
+{"id": "404f06195919", "tip": "使用包含每项一个下一步行动的任务列表；诸如“改进系统”这样模糊的项目永远无法完成，而“修复同步脚本中的重试延迟”今天就能完成。"}
+{"id": "ac1b2786511c", "tip": "将你自己的时间估算乘以二或三；诸如安装、drivers和网络问题等未知因素会占用大部分时间。"}
+{"id": "546dfbb9bf5a", "tip": "卡住时休息一下；散步通常能解决在屏幕前坐一小时也解决不了的问题，而深夜疲劳时的修改会导致下一个问题。"}
+{"id": "fce988742fa8", "tip": "熟练掌握一个editor和shell；在编辑、搜索和运行命令方面的速度，比任何新framework都能让每个项目更快。"}
+{"id": "afc17dfb1ca8", "tip": "准备一个笔记文件，记录那些你花了很长时间才找到的命令；搜索自己的笔记比重新在网上搜索更快。"}
+{"id": "e2f2f62ffbf4", "tip": "错误的截图加上log的完整文本是寻求帮助的最佳方式；屏幕的照片会截断关键的行。"}
+{"id": "b5c4413095a4", "tip": "向AI助手询问命令时，请说明你的系统、version以及你已经尝试过的方法，并要求它在运行每个命令之前先进行解释。"}
+{"id": "2964fe083bd4", "tip": "将AI的回答视为草稿：在安全的地方测试它们，阅读命令删除或修改了什么，并与官方文档进行对比以防万一。"}
+{"id": "97eb28994e3c", "tip": "切勿将机密、私密数据或他人的个人信息粘贴到你无法控制的在线工具或AI chats中。"}
+{"id": "18f30ec2ecd7", "tip": "对于AI助手的长期任务，先要求其制定计划和检查清单，然后小步快跑，在进行下一步之前验证每个结果。"}
+{"id": "e03dbc75003c", "tip": "向AI助手告知任务的限制：它可以修改哪个folder，哪些commands是禁用的，以及绝对不能删除什么。"}
+{"id": "95b4796e2916", "tip": "将敏感操作置于人工确认之后：删除数据、花钱、发送消息以及更改网络或security设置时应首先进行询问。"}
+{"id": "399de9b5beb7", "tip": "无人值守运行的自动化程序需要一个kill switch、log、对其可更改内容的限制，以及在做异常事情时的alert。"}
+{"id": "ce0f0446eb21", "tip": "请先在数据的副本或备用设备上测试自动化；一个在三个文件上运行正常的脚本，在路径错误时可能会删除三千个文件。"}
+{"id": "91fb7e3aa6e7", "tip": "只要工具有模拟运行模式，就尽量使用：rsync -n、git clean -n、apt-get -s 以及不带 -delete 的 find 可以在执行前显示效果。"}
+{"id": "37b8c56bd028", "tip": "计划任务需要超时机制、防止重复运行的锁机制以及带日期的日志；如果没有这些，一个卡住的进程会阻塞所有后续运行。"}
+{"id": "9041a1f9a64a", "tip": "使用简单的心跳机制进行监控：设备每隔几分钟访问一个 URL 或写入一个文件，当信号停止时触发警报。"}
+{"id": "c71124015522", "tip": "磁盘占满、内存耗尽、证书过期和时钟错误占了所有故障的大部分；请首先检查这四项。"}
+{"id": "3c30c0f814a7", "tip": "证书、域名、API 密钥和订阅会过期；将日期记入日历，并在两周前设置提醒。"}
+{"id": "e0552031dbc1", "tip": "备用且烧录好镜像的 SD 卡、备用电源和备用线缆可以将一次树莓派故障从周末的项目变成五分钟的更换。"}
+{"id": "9c1e083880ce", "tip": "为线缆和设备贴上用途和地址标签；一年之后没人记得哪根黑线连到哪里。"}
+{"id": "91243575fe7a", "tip": "保存一份简单的网络和设备图：每个设备拥有什么地址和名称、它们如何连接以及转发了哪些端口。"}
+{"id": "5e34deb0c2c1", "tip": "通过 DHCP 静态绑定为家庭网络中的每个设备使用固定地址或名称，这样脚本和书签在重启后依然有效。"}
+{"id": "eadb5a315f8c", "tip": "电源是小型计算机中最被低估的问题原因：优质的电源、短而粗的线缆以及电涌保护器可以防止数据损坏和怪异行为。"}
+{"id": "8312755707c6", "tip": "热量会缩短电子产品的寿命：保持设备通风，避免阳光直射，并且每年清理一次风扇和散热片上的灰尘。"}
+{"id": "f1dc3a6eec2d", "tip": "将手机照片和文档自动备份到第二个地方；手机丢失和损坏的频率比电脑更高。"}
+{"id": "153745b7eddf", "tip": "将重要软件的安装包和许可证连同说明存放在一个文件夹中；当你必须到处搜寻时，重新安装电脑会花掉数小时。"}
+{"id": "f80690450e21", "tip": "节省时间的 Windows 键盘快捷键：Win+E 打开文件，Win+V 显示剪贴板历史，Win+Shift+S 截图，Win+Ctrl+D 添加虚拟桌面。"}
+{"id": "64e6406c8ee6", "tip": "Windows 组合键 Ctrl+Shift+Esc 直接打开任务管理器，Win+R 打开运行框，你可以在其中输入 cmd、powershell 或文件夹路径。"}
+{"id": "c26479150286", "tip": "在 PowerShell 中，Get-Help command -Examples 显示任何命令的示例，Get-Command *word* 按名称搜索命令。"}
+{"id": "3303a57a0ab6", "tip": "带有 Windows 子系统 Linux 的 Windows 终端在 Windows 上提供了真正的 Linux shell；wsl --install 进行安装，并且两个系统的文件可以通过路径共享。"}
+{"id": "63a211eb1752", "tip": "在 Windows 上，长路径以及诸如 CON、NUL 和 COM1 的保留名不能用作文件名，并且 260 个字符的文件夹长度限制可能会破坏深层项目树。"}
+{"id": "5fde083ad5c0", "tip": "Windows 文件名大小写不敏感且使用反斜杠；在两个系统上运行的 Git 和 Python 代码应使用正斜杠或路径库。"}
+{"id": "523626182a35", "tip": "任务计划程序可以在 Windows 登录时或按计划运行程序；对于后台作业，请选择“不管是否登录都要运行”，并检查“历史记录”选项卡以查找错误。"}
+{"id": "f608a557fb29", "tip": "Windows Defender 可能会标记由业余工具制作的小型未知可执行文件；对程序进行签名或将其提交给 Microsoft 进行分析，并告诉用户如何验证文件。"}
+{"id": "678627c5a613", "tip": "除非真正需要管理员权限，否则请以普通用户身份运行程序；无缘无故地请求提权会让用户对每个提示点过去。"}
+{"id": "5f000da35573", "tip": "Android 开发者选项开启 USB 调试；adb devices 列出连接的手机，adb install app.apk 安装软件包，adb logcat 显示应用日志。"}
+{"id": "3dd2782929f0", "tip": "adb logcat -s tag 仅显示一个标签，adb logcat -c 清除日志，这是在手机上捕获自己应用崩溃消息的快捷方法。"}
+{"id": "6e73d1dfa873", "tip": "adb shell pm list packages | grep name 查找已安装的软件包，adb uninstall package 将其卸载，adb shell am start -n package/activity 启动它。"}
+{"id": "fa802377248b", "tip": "APK 必须使用相同的密钥签名才能更新已安装的应用；如果签名不同，Android 会拒绝更新，必须先卸载旧应用。"}
+{"id": "c855846b6802", "tip": "Android WebView 应用需要 INTERNET 权限，并且从 Android 9 开始阻止明文 HTTP，除非清单或网络安全配置允许某个主机使用。"}
+{"id": "21b2f9ca0fed", "tip": "Android 限制了后台应用；电池优化可能会停止服务，因此请要求用户将长时间运行的应用加入白名单或使用带通知的前台服务。"}
+{"id": "f262b54f17bc", "tip": "在 Android 13 及更高版本中，通知需要运行时权限，并且根据策略要求麦克风和摄像头每次都需要权限；在用户启动该功能时进行请求。"}
+{"id": "f0239eaf19b9", "tip": "在旧手机和小屏幕手机上、在慢速网络下以及旋转屏幕的情况下测试移动应用；大多数真实问题都会在那里显现。"}
+{"id": "7ab98ee7280f", "tip": "二维码可以承载用于将设备与手机配对的链接或短文本；将其控制在 300 个字符以内，以便于扫描。"}
+{"id": "150b0e778717", "tip": "树莓派项目需要一个入口：SSH 密钥、已知地址以及诸如串口或 USB 模块连接之类的后备方案，这样网络设置错误就不会导致彻底失去访问权限。"}
+{"id": "d0ef4fb25a21", "tip": "记录从空白卡重新构建主设备的步骤：镜像版本、软件包、配置文件和服务；当你需要的那天你将记不起来。"}
+{"id": "6b255e602a26", "tip": "在 git 中对配置文件进行版本控制，例如使用 etckeeper 或私有仓库记录 /etc 的更改，这样你就可以看到更改了什么并恢复到较早的状态。"}
+{"id": "aa5d08c090b7", "tip": "将敏感信息排除在版本控制之外，但要跟踪诸如 .env.example 这样的模板文件，其中包含变量名称和无害的示例值。"}
+{"id": "fd29e747f085", "tip": "包含 README、启动脚本、需求文件和示例配置的项目文件夹已经为其他人以及休息过后的你自己准备好了。"}
+{"id": "3a3b19bb6192", "tip": "为常见命令（如 start、test 和 deploy）使用 Makefile 或小型运行脚本，这样只需编写一次，而不必凭记忆重新输入。"}
+{"id": "c6f868176fc2", "tip": "检查部署脚本中每个步骤的退出码和输出，并在第一次失败时停止；在错误发生后继续运行的脚本会扩大损害。"}
+{"id": "e6957f2c6ffd", "tip": "通过复制到新文件夹并切换符号链接来进行部署，这样通过将链接重新指向旧文件夹就可以撤消失败的版本。"}
+{"id": "dffb1e1fe609", "tip": "保留最后一个正常工作的版本；在你替换程序或镜像之前，把旧的复制一份并在名字里加上日期。"}
+{"id": "7dc4ab809000", "tip": "在启动日志中打印版本信息：程序版本、Python版本、操作系统和设备型号，这能让来自其他机器的bug报告更容易处理。"}
+{"id": "8d89b55ab10e", "tip": "用看门狗重启卡死的程序只是权宜之计；找出并修复卡死问题，并记录每次重启以便了解它发生的频率。"}
+{"id": "93958340290f", "tip": "内存泄漏在top中表现为几天内内存缓慢增长；重启策略掩盖了它们，但内存使用率的图表会指向导致增长的代码。"}
+{"id": "3a93154181f1", "tip": "当系统感觉变慢时，先不要猜测，依次用top、free、iostat和ss查看CPU、内存、交换分区、磁盘和网络。"}
+{"id": "bd54c7c007ad", "tip": "快满或很旧的SD卡会让整个系统变慢；检查df -h，对于大量写入的场景考虑使用SSD。"}
+{"id": "33ea97290556", "tip": "比起滚动查看，更推荐使用过滤器（grep、journalctl -p）阅读日志；从问题发生的时间开始，并查看它发生前一分钟的日志。"}
+{"id": "495e0467f1e0", "tip": "一个好的错误报告包括：你做了什么、你期望什么、发生了什么、错误的具体文本、版本和时间；有了这些，问题就解决了一半。"}
+{"id": "0e8eae5404e5", "tip": "当你解决了一个你提问过的问题时，说声谢谢并分享修复方法；下一个遇到相同错误的人就能找到答案，社区也能保持互助。"}
+{"id": "fc515332940c", "tip": "在JavaScript中0.1 + 0.2不等于0.3，因为数字是二进制浮点数；请使用一个小容差进行比较，或者使用整数（例如美分）进行运算。"}
+{"id": "7698fe7fc8d8", "tip": "宽松运算符==会转换类型，所以'0' == false为true；请使用===和!==进行不进行类型转换的比较。"}
+{"id": "003d17abb4ff", "tip": "不带函数的Array.prototype.sort()会按文本排序，所以[10, 9, 1]会变成[1, 10, 9]；传入(a, b) => a - b来对数字进行排序。"}
+{"id": "82378513879b", "tip": "空值合并运算符??仅替换null和undefined，而||还会替换0和空文本，因此请对可能为零的数字使用??。"}
+{"id": "538c95aeb257", "tip": "可选链a?.b?.c在某一部分缺失时会返回undefined而不是抛出错误，a?.[0]和a?.()的工作方式也一样。"}
+{"id": "046353186fdb", "tip": "大于2的53次方的数字在JavaScript中会失去精度；对于ID和字节计数等大整数，请使用以n结尾的BigInt，如123n。"}
+{"id": "68fe13207914", "tip": "由于历史原因typeof null是'object'，且NaN不等于自身；对于这些检查，请使用value === null和Number.isNaN(value)。"}
+{"id": "7e46688c5933", "tip": "parseInt('12px')返回12，但Number('12px')返回NaN；Number更严格，而parseInt需要将进制作为第二个参数以确保结果安全。"}
+{"id": "2ee38c4e428d", "tip": "toFixed返回文本并对二进制值进行舍入，因此(1.005).toFixed(2)得到'1.00'；对于金钱，请使用Intl.NumberFormat或整数美分。"}
+{"id": "7d8a017f6a86", "tip": "带有时间且无时区的日期文本会按本地时区解析，以Z结尾的则按UTC解析，因此相同的文本在不同的计算机上可能会得出不同的小时数。"}
+{"id": "6502b8acfb16", "tip": "toLocaleString('tr-TR')以土耳其方式格式化数字，用点表示千位分隔符，用逗号表示小数，Intl API对日期和货币也执行相同的操作。"}
+{"id": "e265c870eccd", "tip": "Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul' })会为选定的时区格式化日期，以便服务器和浏览器显示同一天。"}
+{"id": "3df167ef67b4", "tip": "使用localeCompare和一个语言参数对文本排序：['ç','c','d'].sort((a, b) => a.localeCompare(b, 'tr'))将ç排在c后面，而默认排序使用的是代码点。"}
+{"id": "ddc04119d47c", "tip": "toUpperCase和toLowerCase接受一个区域设置：'i'.toLocaleUpperCase('tr')会得到带点的大写İ，这对于土耳其语文本非常重要。"}
+{"id": "19b959df61d2", "tip": "循环内部的var会被所有回调共享，因此闭包会看到最后一个值；let会为每一轮循环创建一个新变量。"}
+{"id": "19e4d9f2538d", "tip": "Promise在定时器之前运行：then回调会在0毫秒的setTimeout之前运行，因为在事件循环中微任务优先。"}
+{"id": "7550b169a6bc", "tip": "异步函数总是返回一个promise，因此忘记写await会得到一个Promise对象而不是实际的值。"}
+{"id": "47950791d10b", "tip": "Promise.allSettled等待每一个promise并报告各自的状态和值，而Promise.all只要有一个失败就会立即拒绝。"}
+{"id": "924e36936d18", "tip": "Promise.race会以第一个已敲定的promise解析，这通常是将超时与定时器promise结合添加到请求中的方法。"}
+{"id": "3b21acdef8cd", "tip": "JSON.stringify会跳过undefined和函数，并将NaN转为null，因此通过JSON的往返转换会改变这些值。"}
+{"id": "7b6a4d566369", "tip": "structuredClone(obj)会进行深拷贝，包括日期、Map和Set，而JSON往返会将日期转为文本并丢弃Map。"}
+{"id": "a9636cbe6e2f", "tip": "[...new Set(array)]可以去除重复项并按顺序保留第一次出现的值，这是针对原始值的一行去代码。"}
+{"id": "97a350badf39", "tip": "Object.fromEntries(Object.entries(obj).map(...))用于转换对象的键或值，而Object.entries提供可排序的键值对。"}
+{"id": "be257f722779", "tip": "Array.from({ length: 3 }, (_, i) => i)创建列表[0, 1, 2]，而单独使用newArray(3)会产生被map和forEach跳过的空槽。"}
+{"id": "e3bb04989d52", "tip": "Array.prototype.at(-1)返回最后一项，String.prototype.at(-1)返回最后一个字符，这比length - 1更简单。"}
+{"id": "46b3dba01104", "tip": "includes能找到NaN而indexOf不能，并且indexOf对找不到的项返回-1，因此请使用=== -1进行测试，切勿使用简单的if。"}
+{"id": "3cd8f2fdeb31", "tip": "看起来像整数的对象键会按升序排在最前面，因此对象中键的顺序并不总是插入顺序；当顺序重要时请使用Map。"}
+{"id": "258276432618", "tip": "Map为任何类型的键保留插入顺序并具有size属性，Set保存唯一值；两者都可以用for...of进行迭代。"}
+{"id": "1df9a7331b6c", "tip": "URL和URLSearchParams能安全地解析和构建地址：new URL(text).searchParams.get('x')读取参数，set()会为你编码值。"}
+{"id": "9301a05d16d1", "tip": "encodeURIComponent对用于查询或路径内部的值进行编码，而encodeURI会保留/和?等字符；混淆它们会破坏地址。"}
+{"id": "a960155a005c", "tip": "crypto.randomUUID() 在安全页面上的浏览器以及 Node 中提供随机标识符，而 crypto.getRandomValues 用安全的随机数填充类型化数组；Math.random 是不安全的。"}
+{"id": "26b7e960c3b7", "tip": "TextEncoder().encode('ş').length 是 2，因为 UTF-8 为许多字母使用一个以上的字节；字符串长度计算的是 UTF-16 单元，而不是字节或可见字符。"}
+{"id": "007c077cd8bd", "tip": "String.prototype.replaceAll 会替换每个匹配项，padEnd 和 padStart 用于制作固定宽度的文本，例如 '5'.padStart(3, '0') 的结果是 '005'。"}
+{"id": "7ca6afda5906", "tip": "带默认值和重命名的解构使选项变得简单：const { a = 1, b: other } = obj; 并且函数参数也可以用相同的方式进行解构。"}
+{"id": "ac7a5bd77203", "tip": "展开运算符可以浅拷贝数组和对象一层：{...a, x: 1} 会得到一个更改后的副本，但嵌套对象仍然是共享的。"}
+{"id": "d2f05d42ef73", "tip": "闭包会记住函数创建时的变量，因此计数器和私有状态不需要类：function make() { let n = 0; return () => ++n; }"}
+{"id": "1f659ab0b19c", "tip": "普通函数内部的 this 取决于它的调用方式，而箭头函数内部的 this 来自周围的代码，这就是为什么回调函数会使用箭头函数。"}
+{"id": "b7f80c1d1539", "tip": "在签名中使用 = 设置默认参数；默认值仅在参数为 undefined 时使用，对 null 或 0 无效。"}
+{"id": "ea6c948f1d43", "tip": "带有 async 函数的 try/catch 需要在 try 块内部使用 await；如果没有 await，promise 会在代码块结束之后拒绝，并且没有任何东西能捕获它。"}
+{"id": "8531cc739371", "tip": "Number.isInteger 和 Number.isFinite 在不转换值的情况下检查它们；全局的 isNaN 和 isFinite 会先进行转换并给出意料之外的答案。"}
+{"id": "b6671d4abec2", "tip": "由于参数限制，Math.max(...array) 在处理非常大的数组时会失败；对于巨大的列表，请使用 array.reduce((a, b) => Math.max(a, b))。"}
+{"id": "c649b57af9cb", "tip": "逗号排序陷阱：['b', 'a', 'C'].sort() 会把 C 排在前面，因为大写字母排在小写字母之前；使用 localeCompare 进行排序以符合人类的阅读顺序。"}
+{"id": "61a357b3c205", "tip": "for...in 循环遍历键（包括继承的键），for...of 循环遍历可迭代对象的值；对于普通对象，请使用 Object.keys 或配合 entries 使用 for...of。"}
+{"id": "5ddf284bde07", "tip": "事件循环绝不会同时运行两段 JavaScript；长循环会冻结页面，因此请使用 setTimeout 将工作拆分为多个块，或者将其移至 Web Worker。"}
+{"id": "82c582326088", "tip": "CSS 自定义属性是可继承的并在使用时解析：元素可以设置 --c: red，子元素可以使用 var(--c)，这是亮色和暗色主题的基础。"}
+{"id": "6b242853f546", "tip": "媒体特性 prefers-color-scheme 遵循系统主题；在测试中，Playwright 可以通过 color_scheme='dark' 或 page.emulate_media 来切换它。"}
+{"id": "4fd46ea1b52f", "tip": "带有 repeat(auto-fit, minmax(100px, 1fr)) 的网格会尽可能多地放满列：在宽 320 像素的容器中，可以放下三列 100 像素的列。"}
+{"id": "2d3085076cc4", "tip": "display: none 会从布局和无障碍树中移除元素，visibility: hidden 会保留其空间；被隐藏的元素不会被测试识别为可见。"}
+{"id": "26966f6ec0e8", "tip": "使用不受信任的文本设置 innerHTML 会运行诸如图像标签中的 onerror 等事件处理程序，而 textContent 会原样显示文本；对于用户数据，请使用 textContent。"}
+{"id": "f841afa673c0", "tip": "事件委托之所以有效是因为事件会冒泡：父级上的一个点击监听器可以使用 event.target.closest('.item') 来处理稍后添加的项目。"}
+{"id": "e895dddbaf31", "tip": "在没有正常来源的页面上，localStorage 可能会抛出 SecurityError，因此请将每次使用都包裹在 try/catch 中，并在变量中保留一个后备方案。"}
+{"id": "2f3ec2319ae2", "tip": "Playwright 定位器会自动等待元素附加并可见，然后再进行点击或键入，因此大多数手动等待代码都是不需要的。"}
+{"id": "56f96965f728", "tip": "page.screenshot(path='x.png', full_page=True) 保存整个页面，locator.screenshot() 只保存一个元素，这是在没有屏幕的服务器上快速检查布局的方法。"}
+{"id": "4db92888c86f", "tip": "Playwright 可以模拟手机：new_page(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True) 会触发移动端布局和触摸事件。"}
+{"id": "df6710137480", "tip": "Playwright 可以通过 page.on('console', handler) 读取页面的控制台，因此你自己的页面中的 JavaScript 错误会显示在测试输出中。"}
+{"id": "2f35d3bee013", "tip": "诸如未捕获异常之类的页面错误会通过 page.on('pageerror', handler) 传入；在测试 Web 应用时，请同时记录 console 和 pageerror。"}
+{"id": "2ab448cc99ac", "tip": "Chromium 可以无头运行以将页面渲染成图片：新的无头模式表现得像一个普通浏览器，在最近的版本中可以通过 --headless=new 来选择。"}
+{"id": "df25b7161d64", "tip": "Playwright 可以通过 launch_persistent_context(user_data_dir) 使用持久配置文件，因此 cookie 和登录状态可以在两次运行之间保留，就像在真实的浏览器配置文件中一样。"}
+{"id": "678ff60d907d", "tip": "storage_state 在登录后保存 cookie 和本地存储：context.storage_state(path='s.json')，然后 new_context(storage_state='s.json') 可以在无需再次输入密码的情况下直接登录启动。"}
+{"id": "27c984e53550", "tip": "Playwright 可以在测试上下文中授予权限：new_context(permissions=['microphone']) 会自动回答权限提示，并且 chromium 标志可以伪造设备。"}
+{"id": "f9fd52732cde", "tip": "命令行标志 --user-data-dir 选择配置文件文件夹，并且两个 Chromium 进程不能同时使用同一个文件夹；第二个进程会在第一个进程中打开一个窗口。"}
+{"id": "a5215201411a", "tip": "崩溃后配置文件中陈旧的 SingletonLock 文件会阻止 Chromium 启动，并提示配置文件正在使用的是错误信息；当没有 Chromium 运行的时候，删除配置文件文件夹中的 SingletonLock、SingletonCookie 和 SingletonSocket。"}
+{"id": "ea79dd8c18d6", "tip": "当 Chromium 在容器中以 root 身份运行时代需要 --no-sandbox，但它去除了重要的保护措施；建议使用普通用户并在桌面上保持沙箱开启。"}
+{"id": "ff352de73302", "tip": "--window-size=1280,720 和 --window-position=0,0 将浏览器窗口放置在固定大小，这对于点击像素位置的自动化操作非常重要。"}
+{"id": "bb0340c8d202", "tip": "--force-device-scale-factor=1 阻止浏览器在高密度显示器上缩放页面，这可以使截图坐标与屏幕坐标保持一致。"}
+{"id": "3fc5ea60f0e6", "tip": "--app=url 在没有标签页或地址栏的窗口中打开页面，这是让 Web 界面看起来像应用程序的最快方法，但它仍然是浏览器。"}
+{"id": "37e9dee28b86", "tip": "Chromium --kiosk 可以全屏启动；使用 Alt+F4 或通过杀死进程来退出，并将其与显示系统的自启动项结合使用。"}
+{"id": "66c8f6f8f0e6", "tip": "Chromium 策略可以作为 JSON 文件放在 /etc/chromium/policies/managed 中，用于为 kiosk 和托管设备设置主页、阻止扩展并关闭密码管理器。"}
+{"id": "c112b23127d2", "tip": "ctrl+shift+delete 打开清除浏览数据页面，ctrl+shift+n 打开隐身窗口，ctrl+shift+t 恢复上一个关闭的标签页。"}
+{"id": "991b4259c264", "tip": "chrome://version 显示确切的版本和配置文件路径，chrome://gpu 显示硬件加速情况，chrome://flags 列出实验性功能。"}
+{"id": "6733527389b2", "tip": "chrome://net-export 将网络事件记录到文件中，开发者工具中的网络标签页显示请求、耗时以及请求失败的原因，例如被 CSP 阻止或混合内容。"}
+{"id": "b01deb7dea9a", "tip": "在正常窗口中工作但在自动化窗口中不工作的页面可能会检查 navigator.webdriver 或需要真实的用户手势；只在您拥有或获得授权的页面上允许脚本。"}
+{"id": "85297505e728", "tip": "Chromium 为每个网站和标签页保留一个进程，因此内存随打开的页面增加；在 Raspberry Pi 上，在自动化期间使用一个窗口、关闭标签页并避免包含视频或繁重脚本的页面。"}
+{"id": "089963fc214d", "tip": "Wayland 上的 Chromium 需要 --ozone-platform=wayland 或自动检测；在 X11 镜像上默认设置即可工作，而诸如 xdotool 之类的工具只能控制 X11 窗口。"}
+{"id": "bca31ad8bbb9", "tip": "Raspberry Pi 上的硬件视频解码需要正确的 Chromium 构建版本；在浏览器中卡顿的视频可以在诸如 mpv 之类的专用播放器中流畅播放。"}
+{"id": "902e35b5a9cf", "tip": "具有广泛权限的扩展可以读取您访问的每个页面；只安装您信任的扩展，并为自动化保留一个没有扩展的独立配置文件。"}
+{"id": "b9f4b35763f6", "tip": "xdotool 需要运行中的 X11 会话；在 Wayland 上它无法向任何地方键入内容，因此请检查 echo $XDG_SESSION_TYPE，并在需要时将 Raspberry Pi 桌面切换到 X11。"}
+{"id": "3c2ad89ee687", "tip": "xdotool key --clearmodifiers ctrl+l 会释放用户可能仍按住的键，这可以防止卡住的 shift 键改变脚本发送的内容。"}
+{"id": "46425780814c", "tip": "xdotool key 接受用空格分隔的多个键：xdotool key ctrl+a BackSpace 在一个命令中键入全选和删除。"}
+{"id": "d9d2cc54cbf6", "tip": "xdotool type --delay 30 --clearmodifiers 'text' 键入速度足够慢，适合网页表单；在负载较重的 Pi 上，非常快的键入会导致浏览器丢字。"}
+{"id": "fd71f71e5314", "tip": "xdotool mousemove --sync x y click 1 会等待指针到达后再点击，而 xdotool click --repeat 2 --delay 100 1 会执行双击。"}
+{"id": "330899f81510", "tip": "xdotool getdisplaygeometry 打印屏幕尺寸，xdotool getwindowgeometry ID 打印窗口的位置和大小，这在将图片位置转换为点击位置时是必需的。"}
+{"id": "6afe880f791d", "tip": "xdotool search --class chromium 列出 Chromium 窗口，xdotool windowfocus ID 在向其键入内容之前将键盘焦点赋予其中一个窗口。"}
+{"id": "4affa6fb62e1", "tip": "xdotool windowsize ID 1280 720 和 windowmove ID 0 0 为窗口赋予已知的大小和位置，以便录制的点击位置保持有效。"}
+{"id": "f7296ddd7029", "tip": "xdotool key super 在某些桌面上打开菜单，Escape 关闭菜单；在发送快捷键之前了解哪个窗口具有焦点，因为按键会发送到具有焦点的窗口。"}
+{"id": "f1374d0f85f2", "tip": "使用 xdotool click 5（向下）和 xdotool click 4（向上）滚动，配合 --repeat 重复；页面滚动键 Page_Down 和空格键在浏览器中也同样适用。"}
+{"id": "9eaf0947ded6", "tip": "xdotool 的行为就像人在打字，因此在其他键盘布局下特殊字母可能会被错误映射；当准确字符很重要时，通过 xclip 通过剪贴板粘贴文本。"}
+{"id": "ac7c05225116", "tip": "xclip -selection clipboard -i < file 将文件的文本放入剪贴板，xdotool key ctrl+v 粘贴它，这可以可靠地处理长文本和非英语字母。"}
+{"id": "a5189ba557f5", "tip": "wmctrl -a name 通过标题提升窗口，wmctrl -r name -b add,maximized_vert,maximized_horz 将其最大化，两者都可以在没有鼠标的 X11桌面上工作。"}
+{"id": "45fbf038f67b", "tip": "scrot -o file.png 在 X11 上截取屏幕截图，import -window root file.png 使用 ImageMagick 执行此操作；grim 在诸如 labwc 之类的 Wayland 合成器上执行此操作。"}
+{"id": "b400736dc477", "tip": "点击前的屏幕截图和鼠标位置检查比盲目坐标更可靠；在键入之前验证指针是否在目标内部。"}
+{"id": "b4cb13929f4b", "tip": "用文字标记每个控件，而不仅仅是图标；图标本身对设计者来说可能很清晰，但对新用户则不然，且屏幕阅读器需要名称。"}
+{"id": "9288ec1b10d4", "tip": "在触摸屏上使可点击区域至少为 44x44 像素，并在相邻按钮之间保持 8 像素的间距。"}
+{"id": "b298813674d9", "tip": "将主要操作放在稳定位置，为其名称使用清晰的动词，并将次要操作样式设为低调；具有三个外观相同的按钮的屏幕会造成混淆。"}
+{"id": "7b582368b0f0", "tip": "为任何耗时超过一秒的操作显示进度：短等待显示微调器，较长等待显示带文本的进度条，并提供取消的方法。"}
+{"id": "c6da31e707fc", "tip": "在错误消息中说明发生了什么以及接下来该做什么：错误密码，请重试或重置它，而不是错误 401。"}
+{"id": "ba7b010fed66", "tip": "空状态是引导的机会：不要显示空列表，而是说明列表将包含的内容，并显示添加第一个项目的那个按钮。"}
+{"id": "abf032699279", "tip": "在所有地方对相同的事物使用相同的词：如果按钮显示保存，则确认信息应显示已保存，而不是已更新或完成。"}
+{"id": "4669497a9b3d", "tip": "不要将重要信息隐藏在工具提示中；触摸设备没有悬停功能，因此请将其放在屏幕上或放在清晰可见的帮助按钮后面。"}
+{"id": "03b71c195257", "tip": "文本与背景的对比度应至少为 4.5 比 1；白底浅灰色看起来很优雅，但在阳光下或对许多老年用户来说无法阅读。"}
+{"id": "5524b2be8cb4", "tip": "提供默认跟随系统的亮色和暗色主题，并允许用户覆盖它；记住选择并在第一次绘制之前应用它以避免闪烁。"}
+{"id": "a7c679afdbb5", "tip": "将语言切换设计为一个可见的控件，用其自己的名称显示每种语言，并将文本保存在一个表中，以便新语言不需要更改代码。"}
+{"id": "4f9362fefb64", "tip": "为长单词和不同的文本长度做好规划：德语和土耳其语翻译通常比英语长 30%，因此按钮和标签必须能够增大或换行。"}
+{"id": "56fa9160f93c", "tip": "用事物的名称和一个说明其功能的按钮（例如删除设备）来确认破坏性操作，并在可能的情况下提供撤销功能。"}
+{"id": "64e692ca488e", "tip": "保持表单简短，将相关字段分组，在手机上将标签放在字段上方，并且在大多数字段都是必填项时仅标记可选字段。"}
+{"id": "6caa547616c0", "tip": "键盘支持是设计的一部分：Tab 键顺序遵循阅读顺序，Enter 提交，Escape 关闭对话框，焦点返回到原来的位置。"}
+{"id": "4e03fd1ba16b", "tip": "带有自定义标题栏的原生窗口必须仍支持拖动、双击最大化、从边缘调整大小以及标准快捷键，否则它会感觉坏掉了。"}
+{"id": "13d959ce913c", "tip": "Use one accent color for actions and keep status colors for status: green for success, red for errors, and add an icon or text so color-blind users understand."}
+{"id": "6071c2d1908a", "tip": "Animations should explain a change, last 150 to 250 milliseconds and respect the reduced motion setting; decoration that moves without a reason distracts."}
+{"id": "727a3c310215", "tip": "On first start show only what is needed to begin and move advanced options into a settings page; every extra choice slows a new user down."}
+{"id": "41a41de1b773", "tip": "Show connection state clearly for devices and remote services: connecting, online and offline with different colors and words, updated while the screen is open."}
+{"id": "046a09002a2a", "tip": "type=email, tel, url and number show the right keyboard on phones, and inputmode=numeric with pattern gives a number pad without the problems of type=number."}
+{"id": "63a347410985", "tip": "The required, minlength, maxlength and pattern attributes give instant checks, but the server must repeat every check because requests can skip the page."}
+{"id": "5b463a512895", "tip": "A form field needs a label element connected with for and id, and the label text should say what to enter; placeholder text disappears and is no label."}
+{"id": "7bade714c1d5", "tip": "Disable the submit button while the request runs and show the result near the button; double submits create duplicate records on slow connections."}
+{"id": "681e8cdee875", "tip": "Keep the typed values when validation fails; clearing a long form because of one wrong field is the fastest way to lose users."}
+{"id": "429a42cb6c0d", "tip": "A hidden CSRF token or a custom header protects cookie based forms from being submitted by other sites; JSON APIs that require a custom header get this protection for free."}
+{"id": "99bb438f5a1b", "tip": "File uploads: check size and type on the server, store files outside the web folder under random names and never trust the file name or type sent by the browser."}
+{"id": "2e689d1d8805", "tip": "Passwords: allow long passphrases and paste, show a visibility toggle and measure strength by length, not by rules that force symbols and capitals."}
+{"id": "a7923d5f243a", "tip": "Sign-in codes by e-mail should be short lived, usable once and limited in attempts, and the message should say which site asked and how long the code works."}
+{"id": "5c4b1d338eee", "tip": "Do not tell which part of a login was wrong; one message such as wrong e-mail or password does not help an attacker find valid accounts."}
+{"id": "24cdf25ad29d", "tip": "Add a clear way back: a cancel or back button on every step of a multi step form, and show the number of steps so users know how much is left."}
+{"id": "b315d808e46b", "tip": "str.split() without an argument splits on any run of whitespace and drops empty parts, while split(' ') keeps empty strings between double spaces."}
+{"id": "ed83617c67bc", "tip": "Late binding in lambdas: a lambda made in a loop sees the final loop value unless you bind it with a default argument, lambda i=i: i."}
+{"id": "0d2f13bb360c", "tip": "round() uses banker's rounding, so round(2.5) is 2 and round(3.5) is 4; use the decimal module with ROUND_HALF_UP when you need school rounding."}
+{"id": "e28ae5eacaa5", "tip": "Decimal('0.1') + Decimal('0.2') equals Decimal('0.3') exactly, so use Decimal built from strings for money instead of float."}
+{"id": "3ad6ed1226ef", "tip": "The walrus operator := assigns inside an expression, which removes a repeated call: if (n := len(items)) > 3: print(n)."}
+{"id": "6a937a22adc8", "tip": "f-strings accept format specs: f'{x:.2f}' for decimals, f'{x:,}' for thousands, f'{x:>8}' for alignment and f'{x=}' for quick debugging."}
+{"id": "9724182dac68", "tip": "collections.Counter counts items and most_common(n) lists the top n, replacing a manual dictionary loop."}
+{"id": "26628e5a4fc0", "tip": "collections.defaultdict(list) creates the list on first access, so grouping needs no if key in dict check."}
+{"id": "6c9f0201b394", "tip": "collections.deque with maxlen keeps only the last n items, a simple log buffer: deque(maxlen=3) drops the oldest on append."}
+{"id": "297f4d8228fa", "tip": "itertools.islice takes a slice from any iterator, such as the first lines of a huge file: list(islice(f, 5))."}
+{"id": "afbcdb5db5f5", "tip": "zip stops at the shortest input; itertools.zip_longest fills the gaps, and zip(strict=True) raises an error when lengths differ."}
+{"id": "daab8a92898e", "tip": "enumerate(items, start=1) gives numbers that begin at one, handy for lists shown to people."}
+{"id": "3fb5e6f98f75", "tip": "sorted(items, key=lambda x: (x.a, -x.b)) sorts by several fields with mixed direction, and sorted is stable, so equal items keep their order."}
+{"id": "87c7fad34fc7", "tip": "dict union with | merges two dictionaries and the right side wins: {'a': 1} | {'a': 2} is {'a': 2}."}
+{"id": "928077356b36", "tip": "List comprehension with a condition filters and transforms at once; use a generator expression inside sum() or any() so no list is built in memory."}
+{"id": "cbe1bd829fc1", "tip": "any() and all() stop at the first deciding item; all([]) is True and any([]) is False, a trap for empty lists."}
+{"id": "301485e1344a", "tip": "A slice copy items[:] makes a shallow copy of a list, and items[::-1] reverses it without changing the original."}
+{"id": "1b03c7dd3dab", "tip": "Negative indexes count from the end and slices never raise IndexError: 'abc'[5:] is an empty string, but 'abc'[5] raises."}
+{"id": "6d2ea481a2b5", "tip": "str.removeprefix and str.removesuffix remove an exact start or end, unlike strip, which removes a set of characters."}
+{"id": "29547a9a5c64", "tip": "str.partition splits at the first separator into three parts and never fails, which is simpler than split for key=value text."}
+{"id": "de86e9471207", "tip": "casefold() is the stronger version of lower() for comparing text in different languages, and unicodedata.normalize('NFC', s) makes composed letters equal."}
+{"id": "d8443a511c44", "tip": "Python 3 reads text files as the locale encoding unless told otherwise, so pass encoding='utf-8' to open() to get the same result on every system."}
+{"id": "cc72dde5aaf5", "tip": "pathlib makes paths readable: Path('a') / 'b.txt' joins, .suffix and .stem split names, .read_text() and .write_text() handle small files."}
+{"id": "e5b95d1f3811", "tip": "Path.glob('**/*.py') searches recursively and rglob('*.py') does the same; both return generators, so wrap them in sorted() for a stable order."}
+{"id": "506b93306953", "tip": "Write files atomically: write to a temporary file in the same folder and call os.replace(tmp, final), so readers never see half a file."}
+{"id": "2809b73ffd71", "tip": "json.dump(data, f, ensure_ascii=False, indent=2) 可以让非英文社群字符保持可读，而 sort_keys=True 则能为 diff 提供稳定的输出结果。"}
+{"id": "3063f3946091", "tip": "json.loads 会抛出带有行号和列号的 json.JSONDecodeError，因此请针对用户提供文本捕获该异常，而不要使用裸的 except。"}
+{"id": "91d0d636fafb", "tip": "JSON Lines 文件每行存储一个对象；通过每次写入一条记录并使用循环读取，其崩溃后的恢复能力比一个巨大的数组更好。"}
+{"id": "d2660a0dcbe3", "tip": "csv.DictReader 将行读取为字典，csv.writer 会给包含逗号的字段加引号；请以 newline='' 打开文件，以保持行尾正确。"}
+{"id": "3a0c6dd3e38e", "tip": "sqlite3 是内置的：请使用 ? 占位符来填入值，切勿使用字符串格式化，并用 with conn: 包裹更改以自动提交或回滚。"}
+{"id": "531e4f70500e", "tip": "sqlite3 row_factory = sqlite3.Row 允许你通过列名读取数据：row['a']，这比使用索引数字更清晰。"}
+{"id": "703dcd0d371b", "tip": "PRAGMA journal_mode=WAL 允许多个读操作和一个写操作在 SQLite 中同时进行，这是小型服务器的良好默认设置。"}
+{"id": "8777c9f4ce06", "tip": "SQLite 的 INSERT OR REPLACE 和 ON CONFLICT DO UPDATE 可以实现 upsert（更新或插入）；第二种形式会保留该行的其他列。"}
+{"id": "7807f80cc4cc", "tip": "datetime.now(timezone.utc) 提供带时区的时间；zoneinfo 模块提供了诸如 ZoneInfo('Europe/Istanbul') 之类的时区，无需额外安装包。"}
+{"id": "51ab7e3e5202", "tip": "datetime.fromisoformat 用于解析 ISO 文本，isoformat() 用于写入；strftime('%Y-%m-%d %H:%M') 则能生成人类可读的文本。"}
+{"id": "ac858397307d", "tip": "timedelta 可以进行日期算术运算：date + timedelta(days=30)，并且相减两个日期会得到一个包含 .days 和 total_seconds() 的 timedelta 对象。"}
+{"id": "09e90346bfcc", "tip": "time.monotonic() 永不倒退，因此请将其用于超时和测量，而 time.time() 仅用于墙钟时间戳。"}
+{"id": "bc3272dcee1e", "tip": "shlex.quote 可以让值在 shell 命令中安全使用，而 shlex.split 则能像 shell 那样分割命令行，同时尊重引号。"}
+{"id": "653e76a3d59c", "tip": "argparse 可以免费构建带有帮助文本的命令行界面：add_argument('--port', type=int, default=8080) 和 parse_args()。"}
+{"id": "5f59176ad975", "tip": "对于运行数天的程序，使用带有 basicConfig(level=..., format=...) 的 logging 比 print 更好；在 except 块中使用 logger.exception 可以包含回溯信息。"}
+{"id": "f82c1b306d91", "tip": "RotatingFileHandler(path, maxBytes, backupCount) 可以防止日志文件填满较小的 SD 卡。"}
+{"id": "d48a9dac7646", "tip": "threading.Event 是一个干净的停止信号：工作线程通过 while not stop.wait(2): 循环，而主线程调用 stop.set() 可以快速将其结束。"}
+{"id": "225d5c0d9689", "tip": "threading.Lock 用于保护多个线程修改的数据；请使用 with lock:，这样即使发生错误也能释放锁。"}
+{"id": "b9205480f9ab", "tip": "queue.Queue 是线程安全的，其 get(timeout=...) 会抛出 queue.Empty，因此消费者线程可以等待而无需进行忙等待循环。"}
+{"id": "d5d4f71814d4", "tip": "守护线程在主程序结束时会停止，而不会完成其工作；请将它们用于后台保活循环，而不是用于保存数据。"}
+{"id": "66eef33c2a6a", "tip": "concurrent.futures.ThreadPoolExecutor 可以并行运行许多缓慢的输入和输出调用；map() 会按原始顺序返回结果。"}
+{"id": "efc06f44c49a", "tip": "asyncio.wait_for 会在协程运行太慢时抛出 TimeoutError，并且它会为你取消该协程。"}
+{"id": "0b8770fab863", "tip": "切勿在异步代码内部调用 time.sleep，因为它会阻塞整个事件循环；请使用 await asyncio.sleep，并通过 asyncio.to_thread 运行阻塞函数。"}
+{"id": "7cf0d506f8ae", "tip": "数据类（dataclasses）可以减少样板代码：@dataclass 提供 __init__、__repr__ 和 ==，field(default_factory=list) 是为列表设置默认值的安全方式。"}
+{"id": "fac81e65e12a", "tip": "enum.Enum 提供了具有一组固定值的命名常量，因此拼写错误会引发错误，而不会作为文本默默通过。"}
+{"id": "55e46a59fd73", "tip": "functools.lru_cache(maxsize=None) 可以记住函数的结果，cache_info() 则显示命中和未命中次数；参数必须是可哈希的。"}
+{"id": "a80cad39b72f", "tip": "functools.partial 可以预先固定函数的某些参数，这对于需要额外数据的回调非常有用。"}
+{"id": "80860e16eed4", "tip": "来自 contextlib.contextmanager 的上下文管理器可以将生成器转换为 with 块；yield 之后的代码即使在块内发生错误也会运行。"}
+{"id": "087a83f643c0", "tip": "contextlib.suppress(FileNotFoundStorage/FileNotFoundError) 可以在单行中忽略指定的错误，比用 try/except/pass 来删除可能不存在的文件更干净。"}
+{"id": "6284838d19ce", "tip": "请捕获特定的异常；裸的 except 还会捕获 KeyboardInterrupt 和 SystemExit，这会导致 Ctrl+C 无法工作。"}
+{"id": "64b67b113512", "tip": "try 的 else 块仅在没有发生错误时运行，而 finally 总是运行；请保持 try 块简短，以免隐藏来自其他行的错误。"}
+{"id": "822138f7361f", "tip": "assert 语句会在 python -O 时被移除，因此切勿用它们来验证用户输入；应改用 raise ValueError。"}
+{"id": "bf51542c2ebb", "tip": "__name__ == '__main__' 可以让文件既是模块又是脚本，因此测试可以在不启动程序的情况下导入它。"}
+{"id": "498a2ffb4075", "tip": "sys.exit(1) 会以错误码结束脚本，shell 脚本和 systemd 可以读取该错误码；退出码 0 表示成功。"}
+{"id": "f79fa85757a9", "tip": "python3 -m venv .venv 可以创建一个隔离的环境；请使用 .venv/bin/pip，这样软件包就不会与系统环境混淆，也不需要 sudo。"}
+{"id": "57cbdd16cc7d", "tip": "python3 -m py_compile file.py 可以在不运行文件的情况下检查语法，这是在远程设备上编辑脚本后的快速测试方法。"}
+{"id": "763ac52596f1", "tip": "python3 -m json.tool file.json 用于验证并美化打印 JSON，而 python3 -m http.server 可以托管当前文件夹以进行快速测试。"}
+{"id": "925c6d7c8c14", "tip": "python3 -m timeit 用于测量小代码段：python3 -m timeit -n 1000 '\"a\".upper()' 会打印每次循环的平均时间。"}
+{"id": "8b949ad9f5c5", "tip": "python3 -X dev 或 PYTHONDEVMODE=1 会开启额外的警告和检查，有助于发现未关闭的文件和错误使用资源的情况。"}
+{"id": "c67f4257df1d", "tip": "python3 -u 或 PYTHONUNBUFFERED=1 会立即写入输出，因此来自服务的日志可以毫无延迟地显示在 journalctl 中。"}
+{"id": "7c594807c563", "tip": "os.environ.get('NAME', 'default') 从环境变量中读取设置，将机密信息保存在那里而不是代码中可以防止它们进入仓库。"}
+{"id": "26350c3405a0", "tip": "secrets.token_urlsafe(32) 生成一个强大的随机令牌，而 secrets.compare_digest 在常数时间内比较机密信息；random 和 == 不适用。"}
+{"id": "0ad7bcb025ec", "tip": "hashlib.sha256(data).hexdigest() 生成一个用于检查文件的指纹；对于密码，请使用慢速函数，例如 hashlib.scrypt 或带有随机盐的 pbkdf2_hmac。"}
+{"id": "6cac9649006a", "tip": "struct.pack 和 struct.unpack 将数字转换为二进制协议的字节：'<H' 是一个小端无符号 16 位数字。"}
+{"id": "e0da185631ee", "tip": "int(text, 16) 读取十六进制，format(n, '08b') 将数字写入为八个二进制位；位操作 & | ^ << >> 对整数起作用。"}
+{"id": "46d61b4a61a0", "tip": "只编译一次 re.compile 并复用模式；使用原始字符串 r'\\d+' 以避免双反斜杠，当整个文本必须匹配时使用 re.fullmatch。"}
+{"id": "97f581ab65d8", "tip": "贪婪模式 .* 会尽可能多地匹配，而 .*? 会尽可能少地匹配，这在提取两个标记之间的文本时非常重要。"}
+{"id": "e63f3a9ca245", "tip": "re.sub 接受一个函数作为替换，因此可以使用代码更改每个匹配项：re.sub(r'\\d+', lambda m: str(int(m.group())*2), text)。"}
+{"id": "4e53fbb9c0fc", "tip": "不要使用正则表达式解析 HTML；来自标准库的 html.parser 或 BeautifulSoup 可以处理损坏的标记。"}
+{"id": "f378c7db55d4", "tip": "urllib.parse.urlparse 将地址拆分为多个部分，quote 和 urlencode 构建安全的查询文本，parse_qs 将其读回。"}
+{"id": "6e2662712f92", "tip": "socket.create_connection((host, port), timeout=3) 是对端口是否开放的快速检查；始终设置超时，以便检查不会挂起。"}
+{"id": "8e6f05cfc66e", "tip": "将服务器绑定到端口 0 让系统选择一个空闲端口，getsockname()[1] 会告诉你是哪一个，这对于测试非常有用。"}
+{"id": "146d10a4afd0", "tip": "SO_REUSEADDR 允许服务器在同一端口上立即重新启动，而不会在 TIME_WAIT 期间出现 Address already in use 失败。"}
+{"id": "6e623d7c2265", "tip": "http.server.ThreadingHTTPServer 在线程中处理请求，因此在一个小型工具中，一个缓慢的客户端不会阻塞其他客户端。"}
+{"id": "0a4326a642c7", "tip": "tempfile.TemporaryDirectory 在 with 块之后进行清理，而 NamedTemporaryFile(delete=False) 保留文件；请使用它们而不是 /tmp 中的固定名称。"}
+{"id": "627bb08db149", "tip": "shutil.copy2 保留时间戳，shutil.move 跨磁盘工作，shutil.rmtree 删除文件夹树，shutil.disk_usage 报告可用空间。"}
+{"id": "fc2d4640bf0c", "tip": "shutil.which('name') 在 PATH 上查找程序或返回 None，因此脚本可以在运行工具之前对其进行检查。"}
+{"id": "a337d54365d8", "tip": "os.walk 遍历文件夹树，你可以就地编辑 dirs 以跳过诸如 .git 或 node_modules 之类的文件夹。"}
+{"id": "76cacfa75189", "tip": "os.stat(path).st_mtime 提供修改时间，os.utime 设置它；将其与 time.time() 进行比较以查找早于指定天数的文件。"}
+{"id": "632c23132543", "tip": "os.chmod(path, 0o600) 将文件限制为其所有者，这对于保存令牌或密码的文件很重要；0o 前缀标志着八进制数。"}
+{"id": "29c2689e7ef4", "tip": "带有 flags 和 mode 0o600 的 os.open 创建了一个从未被其他人读取过的机密文件，避免了先写入再 chmod 的短暂窗口。"}
+{"id": "18640b1bf81e", "tip": "fcntl.flock 在 Linux 上的进程之间提供锁，因此一次只能运行脚本的一个副本；进程结束时锁会释放。"}
+{"id": "dbb1e37fcfc8", "tip": "signal.signal(signal.SIGTERM, handler) 允许脚本在 systemd 停止它时进行清理；systemctl stop 首先发送 SIGTERM，超时后发送 SIGKILL。"}
+{"id": "47b804a2e95c", "tip": "atexit.register(func) 在程序正常结束时运行一个函数，但在 SIGKILL 之后不会运行，因此不要依靠它来进行重要保存。"}
+{"id": "90af94de0cb0", "tip": "platform 和 sys.platform 告诉系统：在树莓派上 sys.platform 是 'linux'，platform.machine() 提供 aarch64 或 armv7l。"}
+{"id": "bbff60e8f52c", "tip": "os.cpu_count() 提供核心数，os.getloadavg() 提供负载；在小型设备上开始繁重的工作之前，请将负载与核心进行比较。"}
+{"id": "b2cedffe310a", "tip": "读取 /proc/meminfo 或 /proc/uptime 不需要额外的包：float(open('/proc/uptime').read().split()[0]) 提供自启动以来的秒数。"}
+{"id": "f3fa41a18d40", "tip": "gc 和内存：一个只增不减的列表（例如没有大小限制的缓存）是长期运行脚本中常见的内存泄漏；请使用 deque(maxlen) 或 lru_cache(maxsize)。"}
+{"id": "88044b1bac71", "tip": "类型提示记录代码并帮助编辑器：def f(x: int, y: str | None = None) -> bool；它们在运行时不会被强制执行。"}
+{"id": "79c2586b28a7", "tip": "typing.TypedDict 和 dataclass 描述了 JSON 对象的形状，使编辑器能够发现键名中的拼写错误。"}
+{"id": "002b9d943465", "tip": "带有 yield 的生成器函数一次产生一个值，因此脚本可以处理非常大的文件而无需将其加载到内存中。"}
+{"id": "cf162bba0c91", "tip": "迭代文件对象每次读取一行并保持低内存；在大型日志上请使用 for line in f 而不是 f.readlines()。"}
+{"id": "2fb78086d095", "tip": "str.splitlines 处理所有换行符（包括 Windows 换行符），而 split('\\n') 会在每个部分的末尾留下回车符。"}
+{"id": "a18f143ef971", "tip": "bytes 和 str 是不同的类型：使用 .decode('utf-8', errors='replace') 解码字节以从损坏的输入中恢复，并在通过套接字发送文本之前对其进行编码。"}
+{"id": "d7a84653b93f", "tip": "对浮点数字符串调用 int() 会失败：int('1.5') 会引发 ValueError，因此请使用 int(float('1.5')) 并记住它会向零取整。"}
+{"id": "66e12b788c01", "tip": "整数除法 // 向负无穷大向下取整，% 遵循除数的符号：-7 // 2 是 -4，-7 % 2 是 1。"}
+{"id": "57f657443c42", "tip": "Python 整数没有大小限制，因此 2**100 在不溢出的情况下可以工作，但非常大的数字会使循环变慢。"}
+{"id": "6263b364eab3", "tip": "statistics.mean、median 和 stdev 为传感器读数提供快速数字，无需安装 numpy。"}
+{"id": "1b91025b5fff", "tip": "random.seed(n) 使随机数可用于测试重复，并且 random.choice、sample 和 shuffle 涵盖了大多数需求；random 不适用于安全性。"}
+{"id": "eaf3e8f99772", "tip": "math.isclose(a, b, rel_tol=1e-9) 可以安全地比较浮点数，而不是使用 ==。"}
+{"id": "1d440805f54a", "tip": "textwrap.shorten 和 textwrap.wrap 可以将文本适配到指定的宽度，非常适合小型显示屏上的消息和日志行。"}
+{"id": "5543ae31e368", "tip": "difflib.unified_diff 用于显示两个文本之间的差异，difflib.get_close_matches 用于为拼写错误推荐最接近的词。"}
+{"id": "a2cb4df9d350", "tip": "configparser 用于读取带节（section）的 INI 文件并过滤注释；使用 getint 和 getboolean 转换数值，并用 fallback= 处理缺失的键。"}
+{"id": "0af1c0c00973", "tip": "Python 3.11 及更新版本中的 tomllib 用于从标准库读取 TOML 文件：tomllib.loads(text) 会返回一个字典。"}
+{"id": "1f4406a91bd7", "tip": "zipfile 可以使用标准库创建和读取压缩包：ZipFile(name, 'w', ZIP_DEFLATED).write(path)，namelist() 用于列出内容。"}
+{"id": "efbd89f48497", "tip": "切勿在不检查名称的情况下使用 extractall 从不受信任的来源提取压缩包；诸如 ../../x 之类的条目可能会写入目标文件夹之外。"}
+{"id": "d5cd7ba2afa3", "tip": "gzip.open(path, 'rt') 可以逐行读取压缩文本文件，gzip.compress(bytes) 可以在内存中缩减数据体积以便发送。"}
+{"id": "a4b48d60bd54", "tip": "pickle 在加载时可能会运行代码，因此切勿反序列化陌生人的文件；请使用 JSON 来交换数据。"}
+{"id": "c10f71ee7dce", "tip": "输入验证：检查从网络或文件接收到的每个值的类型、范围和长度，应当直接拒绝而不是静默修复。"}
+{"id": "e925b8148f4d", "tip": "在 bash 中为变量加引号：\"$file\" 可以保持空格完整，而不加引号的 $file 会被拆分为多个单词。"}
+{"id": "455609ccd223", "tip": "set -euo pipefail 会在遇到第一个错误、未绑定的变量以及管道内部失败时停止脚本，这使得脚本更加安全。"}
+{"id": "c5c28ae0066e", "tip": "如果没有 pipefail，管道只会返回最后一个命令的状态，因此第一个命令失败时不会被察觉。"}
+{"id": "1440b3a71cb5", "tip": "在 bash 4 及更新版本中，${var^^} 将文本转换为大写，${var,,} 转换为小写；${#var} 是其长度。"}
+{"id": "21fb71adb959", "tip": "${var/old/new} 在 bash 变量中替换第一个匹配项，${var//old/new} 替换所有匹配项。"}
+{"id": "05e9cfe64b46", "tip": "bash 中的数组：arr=(a \"b c\"); \"${arr[@]}\" 会扩展为带引号的独立项，${#arr[@]} 是其数量。"}
+{"id": "7737dd27643c", "tip": "在 bash 中使用 [[ ]] 进行测试：不需要给变量加引号，支持模式匹配 [[ $f == *.txt ]] 以及使用 =~ 的正则表达式。"}
+{"id": "948aa87ae53e", "tip": "test -n 检查文本是否非空，-z 检查是否为空；-f 表示常规文件，-d 表示文件夹，-e 表示任何存在的事物，-x 表示可执行文件。"}
+{"id": "038540a539cf", "tip": "$(command) 用于运行命令并插入其输出，比反引号更容易嵌套；尾随的换行符会被移除。"}
+{"id": "f41f0b99fb32", "tip": "$? 保存上一条命令的退出状态；0 表示成功，应立即对其进行测试或使用 if command; then。"}
+{"id": "799972deae2e", "tip": "大于 128 的退出码意味着程序被信号终止：137 代表 SIGKILL，143 代表 SIGTERM，130 代表 Ctrl+C。"}
+{"id": "0778fdabf834", "tip": "&& 运算符仅在成功后运行下一条命令，|| 仅在失败后运行；a && b || c 会在 b 失败时也运行 c，因此真正的分支应使用 if。"}
+{"id": "eaded62ae23e", "tip": "重定向：> 覆盖，>> 追加，2>&1 将错误输出合并到正常输出，&> file 将两者发送到文件，2>/dev/null 隐藏错误。"}
+{"id": "c54cdaea0123", "tip": "重定向中的顺序很重要：cmd >file 2>&1 将两者发送到文件，但 cmd 2>&1 >file 会将错误发送到终端。"}
+{"id": "ba20bd8e9ffd", "tip": "Here 文档向命令输入多行内容：带引号的 cat <<'EOF' 可防止内部变量扩展。"}
+{"id": "a2940d642e56", "tip": "Here 字符串传递单个值作为输入：grep -c a <<< \"banana\" 比 echo 加管道更简短。"}
+{"id": "973d0b62831e", "tip": "进程替换 <(cmd) 将命令输出作为文件名提供：diff <(sort a) <(sort b) 无需临时文件即可比较排序后的文件。"}
+{"id": "3b5a0165aa4a", "tip": "trap 命令在收到信号和 EXIT 时运行；trap '' INT 忽略 Ctrl+C，trap - INT 恢复默认设置。"}
+{"id": "844802a685ec", "tip": "通过管道在循环中读取会在子 shell 中运行，因此在内部设置的变量会丢失；请改用输入重定向或进程替换。"}
+{"id": "e6cb98d03725", "tip": "bash 中的算术运算使用 $(( ))：echo $(( 7 / 2 )) 的结果是 3，因为只支持整数；如需小数请使用 bc 或 awk。"}
+{"id": "e9e9b319eaf3", "tip": "awk 可以处理小数：awk 'BEGIN { printf \"%.2f\\n\", 7/2 }' 会打印 3.50。"}
+{"id": "5a2daf9ba777", "tip": "bash 中的函数将参数接收为 $1、$2 和 $@，使用 return 返回状态，并使用 echo 打印结果以便被 $( ) 捕获。"}
+{"id": "51650633dd70", "tip": "local 使函数变量变为私有；如果没有它，bash 函数中的每个变量都是全局的。"}
+{"id": "657b7790d888", "tip": "shift 会移除第一个参数，\"$#\" 会对其进行计数；带有 shift 的 while 循环无需 getopts 即可解析简单选项。"}
+{"id": "fd0603f92297", "tip": "getopts 用于解析短选项：while getopts \"vf:\" o; do case $o in v) ...;; f) file=$OPTARG;; esac; done。"}
+{"id": "e3690d5e893f", "tip": "printf 比 echo 更可预测：printf '%s\\n' \"$text\" 打印文本时，其中的反斜杠和前导破折号会保持不变。"}
+{"id": "8fb2deec3fc7", "tip": "大括号扩展用于创建列表和范围：echo {a,b}.txt 得到 a.txt b.txt，{1..3} 得到 1 2 3，mkdir -p proj/{src,docs} 同时创建两个文件夹。"}
+{"id": "13b9a1bde1d2", "tip": "像 * 这样的通配符默认不匹配隐藏文件；使用 shopt -s dotglob 将其包含在内，使用 nullglob 确保无匹配时返回空列表。"}
+{"id": "002e0e92feae", "tip": "如果没有 nullglob，未匹配的通配符会保持为字面文本，因此当没有文件存在时，针对 *.log 的循环会把 '*.log' 当作文本运行一次。"}
+{"id": "445cf8549875", "tip": "带有 -print0 和 xargs -0 的 find 可以正确处理带空格和换行符的名称：find . -name '*.tmp' -print0 | xargs -0 ls -l。"}

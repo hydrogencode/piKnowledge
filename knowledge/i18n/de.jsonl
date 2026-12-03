@@ -1764,6 +1764,7 @@
 {"id": "7e7f34905477", "tip": "Der Entwicklungsserver von Flask verarbeitet bei langen Streams standardmäßig eine Anfrage nach der anderen; verwenden Sie threaded=True oder einen echten Server für das Streaming."}
 {"id": "1172ffbf8985", "tip": "Speichern Sie die Konfiguration in Umgebungsvariablen oder einer beim Start gelesenen Konfigurationsdatei; halten Sie eine separate Konfiguration für Tests und Produktion vor."}
 {"id": "a4ac37570e92", "tip": "Verwenden Sie Flask-Limiter oder eine Reverse-Proxy-Begrenzung, um Anmeldeversuche und API-Missbrauch zu verlangsamen; eine einfache Flask-App akzeptiert unbegrenzte Anfragen."}
+{"id": "7ed0ef7def7f", "tip": "CSRF schützt Formulare, die Cookies für die Anmeldung verwenden: Verwende Flask-WTF oder sende einen benutzerdefinierten Header wie X-Requested-With, den Browser nicht cross-site ohne eine Berechtigungsprüfung hinzufügen können."}
 {"id": "dcf07920102b", "tip": "CORS: Setzen Sie Access-Control-Allow-Origin nur für Origins, denen Sie vertrauen; ein Sternchen zusammen mit Cookies wird von Browsern blockiert und ein Sternchen allein setzt Ihre API jeder Website aus."}
 {"id": "d4e67a405d12", "tip": "Platzieren Sie die App hinter einem Proxy und verwenden Sie ProxyFix aus werkzeug.middleware.proxy_fix, damit request.remote_addr und url_for die echte Adresse und das echte Schema verwenden."}
 {"id": "4ae60ab7aa16", "tip": "Behalten Sie keinen globalen Zustand in Modulvariablen, wenn Sie mehrere Gunicorn-Worker ausführen; jeder Worker hat seine eigene Kopie. Verwenden Sie eine Datenbank oder Datei."}
@@ -1859,3 +1860,140 @@
 {"id": "f58632e6a950", "tip": "git add -A fügt neue, geänderte und gelöschte Dateien im gesamten Repository hinzu; git add . hat in älteren Versionen Löschungen außerhalb des Ordners nicht hinzugefügt."}
 {"id": "8f68e767dcf6", "tip": "git commit -m \"nachricht\" -m \"zweiter absatz\" gibt einem Commit einen Betreff und einen Textkörper; der Betreff sollte in etwa 50 Zeichen passen."}
 {"id": "b5ce60ba86b7", "tip": "git commit --amend --no-edit fügt vorgemerkte Änderungen dem letzten Commit hinzu, ohne dessen Nachricht zu ändern; ändern Sie niemals Commits per Amend, die andere bereits gepullt haben."}
+{"id": "23efb1596e66", "tip": "git commit --amend -m \"new message\" korrigiert die Nachricht des letzten Commits."}
+{"id": "a3b5ead5c8f0", "tip": "git commit --allow-empty -m \"text\" erstellt einen Commit ohne Änderungen, was ein einfacher Weg ist, einen Build auszulösen."}
+{"id": "dc2d2efe674d", "tip": "git log --oneline --graph --all zeigt die Historie aller Branches als kleinen Baum im Terminal an."}
+{"id": "c763774f4620", "tip": "git log -n 5 --format='%h %an %ar %s' gibt die letzten fünf Commits in einem benutzerdefinierten einzeiligen Format aus."}
+{"id": "b6f62afa1f1a", "tip": "git log -S\"text\" findet Commits, die ein Stück Text hinzugefügt oder entfernt haben; git log -G\"regex\" gleicht Änderungen über einen regulären Ausdruck ab."}
+{"id": "06f841b04787", "tip": "git log --since=\"2 weeks ago\" --until=\"yesterday\" schränkt die Historie nach Datum ein und --author=\"name\" nach Autor."}
+{"id": "4c9f76a80bf4", "tip": "git shortlog -sn zählt Commits pro Autor und sortiert sie, eine schnelle Ansicht darüber, wer wie viel getan hat."}
+{"id": "3cb5465158a9", "tip": "git diff --name-only listet nur die Namen geänderter Dateien auf, und --name-status fügt einen Buchstaben für hinzugefügte, geänderte oder gelöschte hinzu."}
+{"id": "53f4daddd853", "tip": "git diff --word-diff zeigt Änderungen innerhalb einer Zeile wortweise an, praktisch für Fließtext und lange Konfigurationszeilen."}
+{"id": "c7cd2d8cf31c", "tip": "git diff --check findet Leerzeichenfehler wie nachgestellte Leerzeichen, bevor du committest."}
+{"id": "0b1e5cb1b5c4", "tip": "git show --stat HEAD fasst zusammen, welche Dateien der letzte Commit geändert hat und wie viele Zeilen."}
+{"id": "749e647405e7", "tip": "git blame -L 10,20 file zeigt an, wer die Zeilen zehn bis zwanzig zuletzt geändert hat; füge -w hinzu, um Leerzeichenänderungen zu ignorieren."}
+{"id": "b06df4c29fe6", "tip": "git restore file verwirft nicht committete Änderungen einer Datei und git restore --staged file entfernt sie aus dem Staging-Bereich, beides ohne den Branch zu wechseln."}
+{"id": "ae2ac7ee5ab1", "tip": "git restore --source=HEAD~1 file holt die Version einer Datei aus einem älteren Commit in das Arbeitsverzeichnis zurück."}
+{"id": "920d88c50598", "tip": "git switch -c name erstellt einen neuen Branch und wechselt dorthin, git switch - kehrt zum vorherigen Branch zurück."}
+{"id": "a107ccbe2045", "tip": "git branch --show-current gibt nur den Namen des aktuellen Branches aus, was sich gut für Prompts und Skripte eignet."}
+{"id": "71cd24e35e78", "tip": "git branch -m old new benennt einen Branch um; git branch -d name löscht einen zusammengeführten Branch und -D erzwingt das Löschen eines nicht zusammengeführten."}
+{"id": "9f0aab23672c", "tip": "git branch --merged listet Branches auf, deren Arbeit bereits im aktuellen Branch enthalten ist, die sicheren Kandidaten zum Löschen."}
+{"id": "93cd528d8a95", "tip": "git merge --no-ff branch erstellt immer einen Merge-Commit, wodurch die Tatsache, dass es einen Branch gab, in der Historie sichtbar bleibt."}
+{"id": "5b8ddfbf4dd7", "tip": "git merge --ff-only branch lehnt die Erstellung eines Merge-Commits ab und schlägt fehl, wenn kein Fast-Forward möglich ist; dies ist ein sicherer Weg, einen Branch zu aktualisieren."}
+{"id": "b0b3781cc3fe", "tip": "git merge --abort kehrt zum Zustand vor einem Merge zurück, der in Konflikten endete, falls du diese jetzt nicht lösen möchtest."}
+{"id": "7961a3c10a9c", "tip": "Konfliktmarker sind die Zeilen <<<<<<<, ======= und >>>>>>>; entferne sie, nachdem du den finalen Text gewählt hast, führe dann git add für die Datei aus und committe."}
+{"id": "aeaf993f7a49", "tip": "git checkout --ours file oder git checkout --theirs file wählt eine Seite eines Konflikts für eine ganze Datei; bei einem Rebase ist die Bedeutung der beiden Seiten vertauscht."}
+{"id": "7eb871680c27", "tip": "git rebase main setzt deine Branch-Commits auf den neuesten Stand von main; mache dies nur auf Branches, die niemand sonst nutzt."}
+{"id": "28231a53407d", "tip": "git rebase --abort stoppt einen Rebase und versetzt den Branch in den Zustand davor, der Ausweg, falls etwas schiefgeht."}
+{"id": "731bb6a0f20b", "tip": "git cherry-pick commit kopiert einen Commit in den aktuellen Branch, und git cherry-pick -x fügt eine Zeile hinzu, die den ursprünglichen Commit nennt."}
+{"id": "ca217ed26d52", "tip": "git revert commit erstellt einen neuen Commit, der einen älteren rückgängig macht; dies ist das sichere Rückgängigmachen für Commits, die bereits geteilt wurden."}
+{"id": "6129f74c9717", "tip": "git reset --mixed HEAD~1 macht den letzten Commit rückgängig und nimmt seine Änderungen aus dem Staging, belässt die Dateien aber wie sie sind; dies ist der Standardmodus von git reset."}
+{"id": "c25706099d5d", "tip": "git reset --hard verwirft alle lokalen Änderungen endgültig; prüfe zuerst git status und git stash, da untracked Dateien nicht angerührt werden, aber geänderte Dateien verloren gehen."}
+{"id": "a8dd3f783469", "tip": "git reflog listet auf, wo HEAD war, sodass du selbst nach einem schlechten Reset oder einem gelöschten Branch den verlorenen Commit finden und mit git reset --hard HEAD@{1} zurückkehren kannst."}
+{"id": "15a0ff19fe54", "tip": "git stash push -m \"name\" speichert Änderungen mit einem Label und git stash list zeigt sie an; git stash pop wendet das neueste an und entfernt es."}
+{"id": "d58955890942", "tip": "git stash push -u speichert auch untracked Dateien, und git stash show -p zeigt, was ein Stash enthält."}
+{"id": "904fd6985669", "tip": "git stash apply behält den Stash nach dem Anwenden, git stash pop entfernt ihn; git stash drop löscht einen, den du nicht mehr brauchst."}
+{"id": "0c66574b7fb9", "tip": "git clean -n zeigt, welche untracked Dateien gelöscht würden, git clean -fd löscht sie samt Ordnern; führe immer zuerst die -n-Version aus."}
+{"id": "66697d17a6eb", "tip": "git tag -a v1.0 -m \"text\" erstellt einen annotierten Tag mit Autor und Datum; git tag -l 'v1.*' listet Tags nach Muster auf."}
+{"id": "d9ded8a30934", "tip": "git push origin --tags sendet alle Tags und git push origin :refs/tags/name löscht einen Tag auf dem Remote."}
+{"id": "62ad0a16e10e", "tip": "git remote prune origin oder git fetch --prune entfernt lokale Referenzen auf Branches, die auf dem Remote nicht mehr existieren."}
+{"id": "e0e2b3675725", "tip": "git push --force-with-lease ist ein sichererer Force-Push: er schlägt fehl, wenn jemand anderes in der Zwischenzeit gepusht hat; verwende niemals ein einfaches --force auf geteilten Branches."}
+{"id": "44e37845837b", "tip": "git push -u origin branch setzt das Upstream einmalig, und später funktionieren git push und git pull ohne Argumente."}
+{"id": "ec92547921db", "tip": "git config --global push.autoSetupRemote true setzt das Upstream beim ersten Push eines neuen Branches automatisch (Git 2.37 und neuer)."}
+{"id": "0858e7916c3a", "tip": "git clone --depth 1 url lädt nur den neuesten Commit herunter, was auf einem Raspberry Pi Zeit und Speicherplatz spart; git fetch --unshallow holt später die vollständige Historie."}
+{"id": "b6d8fc36520d", "tip": "git clone --branch name --single-branch url lädt nur einen Branch herunter."}
+{"id": "26bba5b170be", "tip": "git worktree add ../folder branch checkt einen zweiten Branch in einem anderen Ordner aus, sodass du an zwei Branches arbeiten kannst, ohne zu stashen."}
+{"id": "e2e753e05c1e", "tip": "git bisect findet den Commit, der einen Bug eingeführt hat, durch binäre Suche: git bisect start, git bisect bad, git bisect good commit, markiere dann jeden Schritt; git bisect run script automatisiert dies."}
+{"id": "ed23640fc23d", "tip": "git grep \"text\" durchsucht nur getrackte Dateien und ist schneller als grep -r; git grep -n zeigt Zeilennummern und git grep -c zählt Treffer pro Datei."}
+{"id": "2ecee1280ca7", "tip": "git ls-files listet getrackte Dateien auf; git ls-files --others --exclude-standard listet neue Dateien auf, die noch nicht ignoriert werden."}
+{"id": "821fc49f82b4", "tip": "git check-ignore -v file verrät, welche Ignore-Regel eine Datei verbirgt, die Antwort, wenn eine Datei auf mysteriöse Weise nicht hinzugefügt wird."}
+{"id": "14bf3ad79841", "tip": "Ein .gitignore-Muster mit einem Slash am Anfang wie /build greift nur im Hauptordner; ein Slash am Ende wie logs/ passt nur auf Ordner; ! bringt einen ignorierten Namen zurück."}
+{"id": "f8d28186d054", "tip": "Bereits getrackte Dateien werden von .gitignore nicht ignoriert; entferne sie mit git rm --cached file und einem Commit aus dem Tracking."}
+{"id": "b7798ebdc604", "tip": "git rm --cached -r folder beendet das Tracking eines Ordners, behält aber die Dateien auf der Festplatte."}
+{"id": "0a30dcc03654", "tip": "git mv old new benennt eine Datei um und staged das Umbenennen in einem Schritt; git erkennt Umbenennungen danach auch anhand ähnlichen Inhalts."}
+{"id": "d4e7bc79ee9e", "tip": "git config --global user.name und user.email legen den Autor deiner Commits fest; git config user.email ohne --global setzt es nur für ein Repository."}
+{"id": "62fb11647f9d", "tip": "git config --global alias.st \"status -sb\" erstellt eine Abkürzung; danach führt git st den Befehl git status -sb aus."}
+{"id": "152e08e7b17f", "tip": "git config --global core.editor nano setzt den Editor für Commit-Nachrichten, und git config --global core.autocrlf input vermeidet Probleme mit Windows-Zeilenenden unter Linux."}
+{"id": "e5d1566e13a5", "tip": "Eine .gitattributes-Zeile wie * text=auto eol=lf hält die Zeilenenden für alle auf allen Systemen gleich."}
+{"id": "e12549d0c936", "tip": "git config --global credential.helper store speichert ein Token in einer Klartextdatei; verwende auf einem geteilten Computer einen Cache-Helper wie git config --global credential.helper 'cache --timeout=3600'."}
+{"id": "1d8a9b227084", "tip": "Committe niemals Geheimnisse. Falls eines committet wurde, widerrufe es sofort und ersetze es; das Löschen in einem späteren Commit entfernt es nicht aus der Historie."}
+{"id": "0f0f729091fe", "tip": "git commit -S signiert einen Commit mit einem Schlüssel und git log --show-signature zeigt, ob Signaturen gültig sind; ein signierter Tag beweist, dass ein Release von dir stammt."}
+{"id": "80f439d83457", "tip": "git rev-parse --short HEAD liefert den kurzen Hash, der praktisch für Versionszeichenketten und Dateinamen ist."}
+{"id": "0672e998c6f3", "tip": "git rev-list --count HEAD zählt die Commits des aktuellen Branch."}
+{"id": "8ab9c04a7961", "tip": "git cat-file -p HEAD gibt den Inhalt eines Commit-Objekts aus, und git cat-file -t zeigt den Typ eines Objekts an."}
+{"id": "06bff842881e", "tip": "git hash-object file gibt den Hash aus, den git einem File geben würde, identisch für denselben Inhalt auf jedem Computer."}
+{"id": "da2466f9da38", "tip": "git commit --no-verify überspringt die Hooks einmal; verwenden Sie dies nur, wenn Sie wissen, warum der Hook fehlschlägt."}
+{"id": "a1d671a32766", "tip": "git config core.hooksPath .githooks ermöglicht es einem Repository, seine Hooks zu teilen, da der Ordner .githooks committet werden kann, .git/hooks jedoch nicht."}
+{"id": "ebb85da26a8f", "tip": "git sparse-checkout set folder checkt nur ausgewählte Ordner eines großen Repositorys aus."}
+{"id": "fdaaaef4a05a", "tip": "git lfs track \"*.psd\" speichert große Binärdateien außerhalb des normalen Verlaufs; installieren Sie zuerst git-lfs und committen Sie die von ihm geänderte Datei .gitattributes."}
+{"id": "e0e4800ad122", "tip": "Große Binärdateien und generierte Dateien blähen ein Repository für immer auf; halten Sie Modelle, Bilder und Builds aus git heraus oder verwenden Sie Release-Assets und git lfs."}
+{"id": "2c55d7af9a92", "tip": "git filter-repo ist das moderne Tool, um eine Datei aus dem gesamten Verlauf zu entfernen; es schreibt alle Commit-Hashes neu, sodass jeder erneut klonen muss."}
+{"id": "61d60c8977c0", "tip": "git revert -m 1 merge_commit macht einen Merge-Commit rückgängig und behält den ersten Elternteil, normalerweise den main-Branch."}
+{"id": "81f3395514e8", "tip": "git rebase -i HEAD~3 ermöglicht es Ihnen, die letzten drei Commits neu anzuordnen, zu squashen oder umzuformulieren; verwenden Sie fixup, um einen Commit zusammenzufügen, ohne seine Nachricht beizubehalten."}
+{"id": "25cea05de126", "tip": "git commit --fixup=commit und git rebase -i --autosquash verschieben Fix-Commits automatisch neben die, die sie reparieren."}
+{"id": "01e61725d045", "tip": "git config rerere.enabled true sorgt dafür, dass git sich merkt, wie Sie einen Konflikt gelöst haben, und dieselbe Lösung anwendet, wenn er sich wiederholt."}
+{"id": "0402383407e1", "tip": "git log --first-parent --oneline zeigt nur den Verlauf der Hauptlinie, wobei jeder Merge als ein Eintrag dargestellt wird."}
+{"id": "7e6083256ea8", "tip": "git diff --stat main zeigt eine kompakte Zusammenfassung der Unterschiede zu main, gut vor dem Öffnen eines Pull Requests."}
+{"id": "137599132de8", "tip": "git update-index --assume-unchanged file verbirgt lokale Änderungen einer verfolgten Datei wie einer persönlichen Einstellung, und --no-assume-unchanged macht dies rückgängig; ein besserer Weg ist eine Vorlagendatei plus eine lokale ignorierte Kopie."}
+{"id": "5e7861c3e86d", "tip": "Eine Commit-Nachricht sollte sagen warum, nicht nur was: ein kurzer Betreff im Imperativ, eine leere Zeile, dann ein Body für den Grund."}
+{"id": "9ece9c3a5dba", "tip": "Machen Sie kleine Commits, die jeweils eine Sache tun und bauen; sie sind einfacher zu überprüfen, rückgängig zu machen und per Bisect zu untersuchen."}
+{"id": "c8ccc269a8d3", "tip": "Pullen Sie, bevor Sie pushen, und führen Sie Ihre Tests vor jedem Commit aus; ein kaputter main-Branch kostet das ganze Team Zeit."}
+{"id": "55001e03719b", "tip": "Halten Sie Repositories auf einem Raspberry Pi mit git clone --depth 1 klein und bevorzugen Sie git pull --ff-only in Update-Skripten, damit ein fehlgeschlagener Update niemals einen halb gemergten Zustand hinterlässt."}
+{"id": "429fd49af813", "tip": "ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 file gibt nur die Länge einer Mediendatei in Sekunden aus."}
+{"id": "0871295f2593", "tip": "ffmpeg -i in.mp4 -vf scale=-2:720 out.mp4 skaliert auf 720 Pixel Höhe und behält das Verhältnis bei; -2 macht die Breite zu einer geraden Zahl, wie es die meisten Encoder benötigen."}
+{"id": "2cd8917cc483", "tip": "ffmpeg -i in.mp4 -c:v libx264 -crf 23 -preset veryfast out.mp4 balanciert Größe und Geschwindigkeit; ein niedrigerer crf bedeutet bessere Qualität und eine größere Datei, und veryfast hält die Enkodierung auf schwachen Computern kurz."}
+{"id": "aa4e52d0d757", "tip": "ffmpeg -framerate 30 -i frame_%04d.png -c:v libx264 -pix_fmt yuv420p out.mp4 macht aus nummerierten Bildern ein Video, das in jedem Player abgespielt wird."}
+{"id": "133aa6cef019", "tip": "ffmpeg -i in.mp4 -vf fps=1 frame_%03d.png speichert ein Bild pro Sekunde, und -frames:v 1 speichert nur ein einzelnes Bild."}
+{"id": "b36b1d8d9244", "tip": "ffmpeg -i in.wav -ar 16000 -ac 1 out.wav konvertiert Audio in 16 kHz Mono, das Format, das die meisten Spracherkennungstools erwarten."}
+{"id": "f92cd845f1c2", "tip": "ffmpeg -i in.mp3 -b:a 128k out.mp3 legt die Audio-Bitrate fest, und -q:a 2 wählt eine gute variable Bitrate für mp3."}
+{"id": "cd1aca981ef2", "tip": "ffmpeg -f concat -safe 0 -i list.txt -c copy out.mp4 verbindet Dateien mit demselben Codec; list.txt hat eine Zeile file 'name.mp4' pro Datei."}
+{"id": "6bc20ce0ac0c", "tip": "ffmpeg -hide_banner -i file gibt nur die Stream-Informationen einer Datei aus; die Zeile mit Stream zeigt Codec, Größe und Bitrate."}
+{"id": "2f5c8ab43b11", "tip": "ffmpeg -encoders und ffmpeg -decoders listen auf, was Ihr Build unterstützt; greppen Sie nach dem Namen, zum Beispiel ffmpeg -encoders | grep libx264."}
+{"id": "eeb2d58c2fe6", "tip": "ffmpeg -loglevel error -i in out hält die Ausgabe bis auf echte Fehler ruhig, und -y überschreibt ohne Nachfragen, was Skripte benötigen."}
+{"id": "46c3f9bac8e9", "tip": "ffmpeg -f v4l2 -i /dev/video0 -frames:v 1 shot.jpg nimmt ein Bild von einer USB-Kamera unter Linux auf; -video_size 1280x720 wählt die Größe aus."}
+{"id": "34d28a1a6e88", "tip": "ffmpeg -f alsa -i hw:1,0 -t 5 out.wav nimmt fünf Sekunden von einer Soundkarte unter Linux auf; arecord -l zeigt die Kartennummern."}
+{"id": "324214b563b1", "tip": "ImageMagick convert in.png -resize 50% out.png halbiert ein Bild; mogrify -resize 800x *.jpg ändert viele Dateien an Ort und Stelle, arbeiten Sie daher an Kopien."}
+{"id": "fb4daaab6bd3", "tip": "sqlite3 db.sqlite '.tables' listet Tabellen auf, '.schema table' zeigt, wie eine Tabelle aufgebaut ist, und '.mode column' mit '.headers on' macht die Ausgabe lesbar."}
+{"id": "797e0b3693fd", "tip": "JSON in einem Texteditor: ein nachgestelltes Komma, einfache Anführungszeichen oder ein Kommentar machen JSON ungültig; python3 -m json.tool file zeigt die Zeile des ersten Fehlers."}
+{"id": "1b224f815d2c", "tip": "YAML verwendet Leerzeichen zur Einrückung und niemals Tabs; ein Doppelpunkt gefolgt von einem Leerzeichen trennt Schlüssel und Wert, und Werte wie yes, no und on können als Booleans gelesen werden, setzen Sie sie daher in Anführungszeichen."}
+{"id": "d20c80920e34", "tip": "Konfigurationsdateien, die Geheimnisse wie .env enthalten, sollten den Modus 600 haben und dürfen sich nicht im Ordner des Webservers befinden; überprüfen Sie dies mit ls -l."}
+{"id": "000a501703b9", "tip": "Eine .env-Datei entfält KEY=value-Zeilen ohne Leerzeichen um das Gleichheitszeichen; Werte mit Leerzeichen oder Sonderzeichen benötigen Anführungszeichen, und die Datei wird vom Programm oder von systemd gelesen, nicht von der Shell, es sei denn, Sie laden sie mit source."}
+{"id": "f95cd17e5b36", "tip": "ls -ld folder zeigt die Berechtigungen eines Ordners selbst; ein Programm benötigt das Ausführungsbit x auf jedem Ordner im Pfad, um eine Datei darin zu erreichen."}
+{"id": "bcf1fa262614", "tip": "setfacl und getfacl bieten feinere Berechtigungen pro Benutzer, wenn die drei Klassen owner, group und others nicht ausreichen; installieren Sie zuerst das Paket acl."}
+{"id": "d0fab09bf1a2", "tip": "Das Sticky Bit in einem gemeinsamen Ordner, chmod +t, sorgt dafür, dass Benutzer nur ihre eigenen Dateien löschen können; /tmp hat es und zeigt ein t in den Berechtigungen."}
+{"id": "b00822355ee9", "tip": "lsattr und chattr +i file machen eine Datei unveränderlich, sodass selbst root sie erst nach chattr -i ändern kann; nützlich, um eine Konfiguration zu schützen, die ein Tool immer wieder neu schreibt."}
+{"id": "7746f0cd0413", "tip": "du -h --max-depth=1 / 2>/dev/null | sort -h zeigt, welche Ordner auf oberster Ebene den meisten Speicherplatz verbrauchen; fügen Sie -x hinzu, um auf einem Dateisystem zu bleiben."}
+{"id": "d2f974d39779", "tip": "ncdu folder ist ein interaktiver Speicherplatz-Browser im Terminal, in dem Sie durch Ordner navigieren und Größen sofort sehen können; installieren Sie ihn mit apt."}
+{"id": "83b73b910dcd", "tip": "find / -xdev -type f -size +50M 2>/dev/null listet große Dateien nur auf dem Root-Dateisystem auf, ohne in andere Mounts zu wechseln."}
+{"id": "982275cfac42", "tip": "Gelöschte Dateien, die ein Programm noch geöffnet hat, belegen weiterhin Speicherplatz, bis das Programm endet; lsof +L1 listet sie auf, und ein Neustart des Programms gibt den Speicherplatz frei."}
+{"id": "0918a0171bbb", "tip": "Hard Links teilen sich dieselben Daten unter zwei Namen und können keine Dateisysteme überschreiten; ls -i zeigt die Inode-Nummer, die bei Hard Links identisch ist."}
+{"id": "29d8495d17c5", "tip": "Ein symbolischer Link auf ein fehlendes Ziel ist ein hängen gebliebener Link; find -xtype l listet sie auf."}
+{"id": "cb467bed07df", "tip": "mkfifo name erstellt eine benannte Pipe, die es zwei Programmen ermöglicht, Daten über einen Dateinamen auszutauschen, ohne sie auf die Festplatte zu schreiben."}
+{"id": "d473f25d317f", "tip": "mount | grep tmpfs und df -h /tmp zeigen, ob /tmp im RAM liegt; auf einem Raspberry Pi schützen RAM-basierte Ordner die SD-Karte vor Schreibvorgängen."}
+{"id": "33c66c3c75c8", "tip": "/dev/shm ist eine RAM-Disk unter Linux, die immer vorhanden ist; Dateien darin sind schnell und verschwinden beim Neustart."}
+{"id": "093e43bccdf9", "tip": "Verwenden Sie mktemp -d in Skripten für temporäre Ordner und löschen Sie diese mit trap, niemals feste Namen, die andere Benutzer erraten könnten."}
+{"id": "1a8833a12d8a", "tip": "md5sum folder/* | sort > sums.txt und md5sum -c sums.txt prüfen später, dass sich Dateien nicht geändert haben, ein günstiger Integritätstest für Kopien."}
+{"id": "de017613a75c", "tip": "sha256sum -c file.sha256 --ignore-missing prÿcft nur die Dateien, die existieren, nützlich, wenn eine Prüfsummenliste mehr Dateien abdeckt, als Sie heruntergeladen haben."}
+{"id": "2cb51975d841", "tip": "rsync -a --exclude='*.tmp' source/ dest/ überspringt Muster, und --exclude-from=file liest Muster aus einer Datei."}
+{"id": "eea6736830c3", "tip": "rsync --link-dest=previous new/ erstellt Backups im Snapshot-Stil, bei denen unveränderte Dateien Hard Links auf das letzte Backup sind und keinen extra Speicherplatz verbrauchen."}
+{"id": "8ee75ef969b8", "tip": "tar -tvf archive listet Inhalte mit Größen und Daten auf, bevor Sie sie entpacken; das Entpacken in einen leeren Ordner mit -C vermeidet ein Chaos."}
+{"id": "0e5cd8e54e4a", "tip": "zstd ist bei gleicher Größe schneller als gzip: tar -I zstd -cf out.tar.zst folder; xz -9 ergibt die kleinsten Dateien, benötigt jedoch Zeit und Speicher."}
+{"id": "76706f8156a4", "tip": "pigz oder xz -T0 nutzen alle CPU-Kerne für die Komprimierung, was auf Mehrkern-Boards hilft; ein Pi Zero mit einem Kern profitiert davon nicht."}
+{"id": "397aa8b7ee3d", "tip": "7z a -p -mhe=on secret.7z folder erstellt ein Archiv, das sogar die Dateinamen verbirgt; das klassische Passwort von zip ist schwach, bevorzugen Sie daher 7z oder age für Geheimnisse."}
+{"id": "2618e50cd060", "tip": "age -p -o file.age file verschlüsselt eine Datei mit einer Passphrase, und age -d -o file file.age entschlüsselt sie; gpg -c macht dasselbe mit einem komplexeren Tool."}
+{"id": "a9c531d37fd5", "tip": "openssl enc und gpg sind gut für ruhende Dateien, aber erfinden Sie niemals Ihre eigene Verschlüsselung; verwenden Sie ein getestetes Tool mit authentifizierter Verschlüsselung wie age oder AES-GCM aus einer Bibliothek."}
+{"id": "646cdd37b6a5", "tip": "openssl x509 -in cert.pem -noout -dates -subject zeigt, wann ein Zertifikat abläuft; openssl s_client -connect host:443 liest das Zertifikat von einem Live-Server."}
+{"id": "deecb0b8db98", "tip": "file --mime-type -b name gibt den MIME-Typ wie text/plain oder image/png aus, nützlich um Uploads und Downloads zu prüfen."}
+{"id": "72e530e13341", "tip": "exiftool file zeigt Bildmetadaten wie Kamera, Zeit und GPS-Position; exiftool -all= file entfernt diese, bevor Sie ein Foto teilen."}
+{"id": "879995ed33b4", "tip": "Dateinamen sollten Leerzeichen, Akzente und die Zeichen : * ? \" < > | vermeiden, da Windows diese nicht speichern kann, was Kopien zwischen Systemen beschädigt."}
+{"id": "e7bdaedc09ec", "tip": "Windows-Pfade verwenden Backslashes und Laufwerksbuchstaben, Linux-Pfade verwenden Slashes; verwenden Sie im Code Pfadbibliotheken (pathlib in Python, filepath in Go) anstelle von Textverknüpfungen."}
+{"id": "0cca05138ff6", "tip": "Dateinamen unter Windows und macOS unterscheiden nicht zwischen Groß- und Kleinschreibung, unter Linux tun sie das; zwei Dateien namens A.txt und a.txt können unter Linux gleichzeitig existieren und das Kopieren nach Windows beschädigten."}
+{"id": "aa0a6cc13b62", "tip": "Eine CSV-Datei von Excel in Türkischen Einstellungen verwendet häufig Semikolons und ein Komma als Dezimalzeichen, und die Kodierung kann Windows-1254 sein; legen Sie beides explizit fest, wenn Sie sie lesen."}
+{"id": "0122e3cc7518", "tip": "dos2unix file konvertiert Windows-Zeilenenden; verwenden Sie andernfalls sed -i 's/\\r$//' file. Ein Skript mit CRLF schälägt mit der Meldung bad interpreter fehl."}
+{"id": "d119efea1db9", "tip": "Eine Datei mit einer Byterihenfolge-Markierung (Byte Order Mark) am Anfang (EF BB BF) kann Skripte und JSON beschädigen; entfernen Sie diese mit sed -i '1s/^\\xEF\\xBB\\xBF//' file."}
+{"id": "830230f93b53", "tip": "iconv -f UTF-8 -t ASCII//TRANSLIT konvertiert Buchstaben mit Akzent in einfache, wenn ein System sie nicht verarbeiten kann; das türkische ş wird zu s."}
+{"id": "9d895d51ff82", "tip": "Große Protokolldateien werden am besten mit less +F (follow) oder less -S (kein Zeilenumbruch) gelesen; drücken Sie / zum Suchen und n für den nächsten Treffer."}
+{"id": "34afb4e48539", "tip": "logrotate rotiert Protokolle nach Größe oder Zeit: Eine Datei in /etc/logrotate.d mit rotate 4, weekly, compress und missingok behält einen Monat Protokolle; logrotate -d file testet dies, ohne etwas zu verändern."}
+{"id": "c89c46a9abfc", "tip": "Ein Skript, das ein Protokoll schreibt, sollte an einen festen Ort wie /var/log/name oder das Journal schreiben und ein Größenlimit haben; ein Protokoll ohne Limit füllt eines Tages die SD-Karte."}
+{"id": "b102c3a7c9c3", "tip": "inotifywait -m -e modify,create folder überwacht einen Ordner und gibt Ereignisse aus, sobald sie auftreten; installieren Sie inotify-tools; ein Cronjob ist einfacher, wenn eine Verzögerung von einer Minute ausreicht."}
+{"id": "fb19b6397344", "tip": "fswatch auf macOS und inotifywait unter Linux reagieren auf Dateiänderungen; das Abfragen (Polling) mit find -newer ist langsamer, funktioniert aber überall."}
