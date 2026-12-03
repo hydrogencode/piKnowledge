@@ -8493,3 +8493,61 @@
 {"id": "8a9f6bc56048", "cat": "general", "tip": "Check logs right after a failure; they are clearest then.", "n": 0, "a": "seed"}
 {"id": "bf503f88eb4d", "cat": "general", "tip": "Summarize long logs to the relevant lines before showing them to the user.", "n": 0, "a": "seed"}
 {"id": "6738d056d1c0", "cat": "general", "tip": "Keep the final answer short: result, location, verification, any limits.", "n": 0, "a": "seed"}
+{"id": "ee4d8fb51725", "cat": "systemd", "tip": "A timer's service must not have an [Install] section requirement; enable the timer, not the service.", "n": 0, "a": "seed"}
+{"id": "655da3b26d6a", "cat": "systemd", "tip": "systemctl start NAME.service runs a timer's job immediately for testing.", "n": 0, "a": "seed"}
+{"id": "2147a043958b", "cat": "systemd", "tip": "AccuracySec=1s in a timer makes it fire closer to the exact time.", "n": 0, "a": "seed"}
+{"id": "5d1fb03ff456", "cat": "systemd", "tip": "RandomizedDelaySec spreads timer jobs to avoid many running at once.", "n": 0, "a": "seed"}
+{"id": "0139242736e4", "cat": "systemd", "tip": "OnCalendar=Mon..Fri 08:00 runs on weekdays at eight in the morning.", "n": 0, "a": "seed"}
+{"id": "3a9387739113", "cat": "systemd", "tip": "OnCalendar=*:0/15 runs every 15 minutes.", "n": 0, "a": "seed"}
+{"id": "f06abc6f52e9", "cat": "systemd", "tip": "OnCalendar=weekly runs Monday at midnight by default.", "n": 0, "a": "seed"}
+{"id": "ec0a408a5593", "cat": "systemd", "tip": "User timers need loginctl enable-linger to run when the user is logged out.", "n": 0, "a": "seed"}
+{"id": "bdde61e291a9", "cat": "systemd", "tip": "systemd-tmpfiles can clean old files in folders on a schedule with age rules.", "n": 0, "a": "seed"}
+{"id": "ceee8d982f1a", "cat": "systemd", "tip": "Socket activation starts a service only when someone connects to its port.", "n": 0, "a": "seed"}
+{"id": "f601ee4b3339", "cat": "systemd", "tip": "StandardOutput=append:/path/file.log sends a service's output to a file.", "n": 0, "a": "seed"}
+{"id": "da62dfba2292", "cat": "systemd", "tip": "SyslogIdentifier= sets the name shown in journal lines for a service.", "n": 0, "a": "seed"}
+{"id": "8727e92de43d", "cat": "systemd", "tip": "ExecStop= can run a clean shutdown command for programs without signal handling.", "n": 0, "a": "seed"}
+{"id": "f85ea3ffafee", "cat": "systemd", "tip": "Restart=always restarts even after clean exits; use on-failure for most services.", "n": 0, "a": "seed"}
+{"id": "db0832ba4fea", "cat": "systemd", "tip": "WatchdogSec= with sd_notify lets systemd restart a hung service.", "n": 0, "a": "seed"}
+{"id": "eed4876f0c65", "cat": "systemd", "tip": "PrivateTmp=yes gives a service its own /tmp, isolating temp files.", "n": 0, "a": "seed"}
+{"id": "2b86cf2bc42c", "cat": "systemd", "tip": "ReadWritePaths= lists the only folders a hardened service may write.", "n": 0, "a": "seed"}
+{"id": "c3f25875474e", "cat": "systemd", "tip": "DynamicUser=yes runs a service as a temporary unprivileged user.", "n": 0, "a": "seed"}
+{"id": "d0f353069659", "cat": "systemd", "tip": "AmbientCapabilities=CAP_NET_BIND_SERVICE lets a non-root service use port 80.", "n": 0, "a": "seed"}
+{"id": "bf514a89e47f", "cat": "systemd", "tip": "DeviceAllow= limits which devices a service can access.", "n": 0, "a": "seed"}
+{"id": "ecbcf7d1b68e", "cat": "systemd", "tip": "SupplementaryGroups=gpio video adds groups to a service user for hardware access.", "n": 0, "a": "seed"}
+{"id": "907a6bcd25f2", "cat": "systemd", "tip": "Environment=PYTHONUNBUFFERED=1 makes Python prints appear in the journal immediately.", "n": 0, "a": "seed"}
+{"id": "c1498f5c41b8", "cat": "systemd", "tip": "systemd-analyze verify NAME.service checks a unit file for mistakes.", "n": 0, "a": "seed"}
+{"id": "48e41763c5b0", "cat": "systemd", "tip": "systemctl list-dependencies NAME shows what a unit pulls in.", "n": 0, "a": "seed"}
+{"id": "419ce2b637bc", "cat": "systemd", "tip": "journalctl -o cat -u NAME prints only messages without timestamps.", "n": 0, "a": "seed"}
+{"id": "bb9273826d25", "cat": "systemd", "tip": "journalctl -p warning -b shows warnings and worse since boot.", "n": 0, "a": "seed"}
+{"id": "8484871c0b87", "cat": "systemd", "tip": "journalctl _PID=1234 shows messages from one process.", "n": 0, "a": "seed"}
+{"id": "61bfe03a84e0", "cat": "systemd", "tip": "journalctl --since today --until '1 hour ago' narrows a time window.", "n": 0, "a": "seed"}
+{"id": "26ba4c12e403", "cat": "network", "tip": "curl -w '%{time_total}' -o /dev/null -s URL measures how long a page takes.", "n": 0, "a": "seed"}
+{"id": "fa68c116ddf4", "cat": "network", "tip": "curl -v shows the full request and response headers for debugging.", "n": 0, "a": "seed"}
+{"id": "7aeef224d697", "cat": "network", "tip": "curl --data-urlencode 'q=search text' encodes form values safely.", "n": 0, "a": "seed"}
+{"id": "646398669fe8", "cat": "network", "tip": "curl -u user:pass sends basic authentication; avoid it in shared shells.", "n": 0, "a": "seed"}
+{"id": "177874cf2dbe", "cat": "network", "tip": "curl --cacert file uses a custom CA for self-signed servers.", "n": 0, "a": "seed"}
+{"id": "716daba1a95e", "cat": "network", "tip": "wget -q -O - URL prints a page to the terminal.", "n": 0, "a": "seed"}
+{"id": "bf6d3d329b1e", "cat": "network", "tip": "wget --spider URL checks if a link exists without downloading.", "n": 0, "a": "seed"}
+{"id": "eee46d70954b", "cat": "network", "tip": "nc -l 9000 listens on a port for quick connection tests.", "n": 0, "a": "seed"}
+{"id": "d63b0ecd35e3", "cat": "network", "tip": "socat links ports and devices, useful for exposing a serial port over TCP on your LAN.", "n": 0, "a": "seed"}
+{"id": "0b9ac7966fe9", "cat": "network", "tip": "nmap -sn on your own subnet finds active devices; only scan networks you manage.", "n": 0, "a": "seed"}
+{"id": "8cc15759f16d", "cat": "network", "tip": "nmap -p 22,80,443 HOST checks specific ports on your own server.", "n": 0, "a": "seed"}
+{"id": "aeaa7e2f7512", "cat": "network", "tip": "tcpdump -i any port 53 shows DNS queries live.", "n": 0, "a": "seed"}
+{"id": "017ea81929b6", "cat": "network", "tip": "ip -s link shows packet counts and errors per interface.", "n": 0, "a": "seed"}
+{"id": "1492dea8bb75", "cat": "network", "tip": "ethtool -S eth0 shows detailed error counters for Ethernet.", "n": 0, "a": "seed"}
+{"id": "2c9b8fe141af", "cat": "network", "tip": "resolvectl flush-caches clears the local DNS cache on systemd-resolved systems.", "n": 0, "a": "seed"}
+{"id": "cd7a788be7ac", "cat": "network", "tip": "Avahi browse with avahi-browse -a lists mDNS services on the LAN.", "n": 0, "a": "seed"}
+{"id": "34032cba402d", "cat": "network", "tip": "iw dev wlan0 scan | grep SSID lists nearby networks without NetworkManager.", "n": 0, "a": "seed"}
+{"id": "57701a9beb35", "cat": "network", "tip": "rfkill list shows whether Wi-Fi or Bluetooth are blocked.", "n": 0, "a": "seed"}
+{"id": "22249ca70034", "cat": "network", "tip": "nmcli radio wifi off/on turns Wi-Fi off and on.", "n": 0, "a": "seed"}
+{"id": "6b96e1e07b79", "cat": "network", "tip": "nmcli connection export creates a file to back up VPN settings.", "n": 0, "a": "seed"}
+{"id": "4dfbf804f96a", "cat": "network", "tip": "WireGuard config files contain private keys; protect them like passwords.", "n": 0, "a": "seed"}
+{"id": "1af7a0b1f9e6", "cat": "network", "tip": "wg show displays WireGuard peers and last handshake times.", "n": 0, "a": "seed"}
+{"id": "39c2c34e18c6", "cat": "network", "tip": "Tailscale serve shares a local web service to your tailnet without opening ports.", "n": 0, "a": "seed"}
+{"id": "003c9b35fcdc", "cat": "network", "tip": "tailscale status lists devices and their addresses.", "n": 0, "a": "seed"}
+{"id": "43151a7cbe81", "cat": "network", "tip": "cloudflared tunnel list shows configured tunnels.", "n": 0, "a": "seed"}
+{"id": "10d136adfa8b", "cat": "network", "tip": "A reverse proxy should pass the real client IP so apps log correct addresses.", "n": 0, "a": "seed"}
+{"id": "f5c7710c9281", "cat": "network", "tip": "HSTS headers tell browsers to always use HTTPS for your site.", "n": 0, "a": "seed"}
+{"id": "a75e38658598", "cat": "network", "tip": "HTTP/2 needs HTTPS in browsers; enable it in nginx with http2 on the listen line.", "n": 0, "a": "seed"}
+{"id": "e6e72be32557", "cat": "network", "tip": "Brotli or gzip compression speeds up text pages a lot.", "n": 0, "a": "seed"}
+{"id": "73d953575b0e", "cat": "network", "tip": "Cache-Control headers control how long browsers keep files.", "n": 0, "a": "seed"}
