@@ -12,6 +12,17 @@ import time
 ROOT = os.path.join(os.path.dirname(__file__), "..", "knowledge")
 
 
+# Agents before v1.0.7 load only the first 60 entries of index.json, so the most useful books come first.
+CORE = """audio-devices audio-music backups camera charts-data downloads file-organization gameplay-recording gpio-electronics
+gui-apps image-editing minecraft-java-pi minecraft-server minetest network-setup office-documents pygame-games python-project
+remote-access schedules-services static-website system-diagnosis video-short web-app-flask web-research agent-good-practice
+verify-before-done screen-control-tips ask-user-only-when-needed multi-step-plan debugging error-explain video-vertical-short
+video-trim video-concat video-convert video-subtitles yt-dlp-download music-for-video image-convert image-batch-resize
+pdf-generate pdf-merge-split err-no-space disk-space-cleanup wifi-drops ssh-refused permission-denied pip-errors python-venv
+apt-broken service-crash-loop pi-power-supply disk-io-errors overheating chromium-open-page luanti-creative tts-piper
+speech-to-text summarize-web""".split()
+
+
 def playbook_index():
     out = []
     for f in sorted(glob.glob(os.path.join(ROOT, "playbooks", "*.md"))):
@@ -25,6 +36,8 @@ def playbook_index():
         out.append({"slug": os.path.basename(f)[:-3], "title": meta.get("title", ""),
                     "keywords": [k.strip() for k in meta.get("keywords", "").split(",") if k.strip()],
                     "sha": hashlib.sha256(data).hexdigest()[:12], "size": len(data)})
+    rank = {slug: i for i, slug in enumerate(CORE)}
+    out.sort(key=lambda e: (rank.get(e["slug"], len(CORE)), e["slug"]))
     with open(os.path.join(ROOT, "playbooks", "index.json"), "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=1)
     return out
