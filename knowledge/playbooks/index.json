@@ -1558,6 +1558,17 @@
   "size": 207
  },
  {
+  "slug": "aiohttp-concurrent-requests",
+  "title": "Make many HTTP calls efficiently with aiohttp",
+  "keywords": [
+   "aiohttp kullanimi",
+   "eszamanli http istek",
+   "requests yerine async"
+  ],
+  "sha": "299b080325d5",
+  "size": 610
+ },
+ {
   "slug": "airplay-receiver",
   "title": "AirPlay audio receiver",
   "keywords": [
@@ -1582,6 +1593,17 @@
   ],
   "sha": "c2037b370fed",
   "size": 359
+ },
+ {
+  "slug": "alert-threshold-actionable",
+  "title": "Set alert thresholds that stay actionable",
+  "keywords": [
+   "alert threshold ayari",
+   "gereksiz uyari onleme",
+   "anlamli esik degeri"
+  ],
+  "sha": "ba6411154902",
+  "size": 610
  },
  {
   "slug": "android-apk-build",
@@ -1942,6 +1964,83 @@
   ],
   "sha": "394e9aaa7cc0",
   "size": 644
+ },
+ {
+  "slug": "assert-not-for-validation",
+  "title": "Avoid relying on assert for real input validation",
+  "keywords": [
+   "python assert validasyon icin degil",
+   "optimize modda silinme",
+   "gercek kontrol gerekliligi"
+  ],
+  "sha": "cba601eba6d0",
+  "size": 705
+ },
+ {
+  "slug": "async-function-must-be-awaited",
+  "title": "Remember that calling an async function alone doesn't run it",
+  "keywords": [
+   "async function await gerekliligi",
+   "coroutine calistirilmadi",
+   "python asyncio hata"
+  ],
+  "sha": "0cb376cbc1b9",
+  "size": 677
+ },
+ {
+  "slug": "async-generator-basics",
+  "title": "Iterate asynchronously with async generators",
+  "keywords": [
+   "async generator kullanimi",
+   "async for python",
+   "asenkron veri uretimi"
+  ],
+  "sha": "20afd8c2969c",
+  "size": 633
+ },
+ {
+  "slug": "asyncio-blocking-code-stall",
+  "title": "Avoid stalling the event loop with blocking code",
+  "keywords": [
+   "asyncio blocking kod sorunu",
+   "event loop donması",
+   "senkron fonksiyon cagirma hatasi"
+  ],
+  "sha": "890efcf1cc04",
+  "size": 623
+ },
+ {
+  "slug": "asyncio-concurrent-io-basics",
+  "title": "Handle many IO operations concurrently with asyncio",
+  "keywords": [
+   "asyncio temelleri",
+   "eszamanli io islemi",
+   "async await python"
+  ],
+  "sha": "55c156649dbc",
+  "size": 618
+ },
+ {
+  "slug": "asyncio-gather-collect-results",
+  "title": "Run coroutines concurrently with asyncio.gather",
+  "keywords": [
+   "asyncio gather kullanimi",
+   "coklu coroutine calistirma",
+   "sonuclari toplama"
+  ],
+  "sha": "5e90c96c257d",
+  "size": 614
+ },
+ {
+  "slug": "asyncio-queue-coordination",
+  "title": "Coordinate producers and consumers with asyncio.Queue",
+  "keywords": [
+   "asyncio queue kullanimi",
+   "producer consumer coordinasyonu",
+   "kuyruk tabanli is dagitimi"
+  ],
+  "sha": "74e413d39d9a",
+  "size": 608
  },
  {
   "slug": "audio-book",
@@ -2564,6 +2663,17 @@
   "size": 276
  },
  {
+  "slug": "blue-green-deployment-switch",
+  "title": "Deploy without downtime using blue-green switching",
+  "keywords": [
+   "blue green deployment",
+   "kesintisiz gecis",
+   "iki ortam hazir tutma"
+  ],
+  "sha": "51bd613231b8",
+  "size": 605
+ },
+ {
   "slug": "bluetooth-fails",
   "title": "Bluetooth device will not pair or connect",
   "keywords": [
@@ -2814,6 +2924,17 @@
   "size": 469
  },
  {
+  "slug": "cache-cold-load-testing",
+  "title": "Test both warm and cold cache scenarios under load",
+  "keywords": [
+   "cache cold load test",
+   "sicak soguk cache senaryosu",
+   "gercekci yuk testi"
+  ],
+  "sha": "1c8f0525fda5",
+  "size": 622
+ },
+ {
   "slug": "cad-model-units-check",
   "title": "Verify scale and units before printing a shared CAD model",
   "keywords": [
@@ -2969,6 +3090,17 @@
   ],
   "sha": "d128731d83a2",
   "size": 298
+ },
+ {
+  "slug": "canary-deployment-blast-radius",
+  "title": "Limit risk with a canary deployment",
+  "keywords": [
+   "canary deployment kullanimi",
+   "kucuk trafik testi",
+   "hata yayilimini sinirlama"
+  ],
+  "sha": "1fde5ba5a7f5",
+  "size": 584
  },
  {
   "slug": "captive-portal-wifi",
@@ -3461,6 +3593,17 @@
   "size": 190
  },
  {
+  "slug": "code-review-beyond-style",
+  "title": "Look past style in a code review for real logic issues",
+  "keywords": [
+   "code review mantik hatasi",
+   "stil disinda inceleme",
+   "gercek bug yakalama"
+  ],
+  "sha": "5e5d6f8d9bbd",
+  "size": 630
+ },
+ {
   "slug": "code-review-self",
   "title": "Check code before handing it over",
   "keywords": [
@@ -3684,6 +3827,17 @@
   "size": 584
  },
  {
+  "slug": "contextvars-async-state",
+  "title": "Track per-task state safely in async code with contextvars",
+  "keywords": [
+   "contextvars kullanimi",
+   "async gorev bazli durum",
+   "global degisken sorunu asyncio"
+  ],
+  "sha": "b4e528fee2e4",
+  "size": 665
+ },
+ {
   "slug": "cooking-meal-ideas",
   "title": "Meal ideas from ingredients",
   "keywords": [
@@ -3712,6 +3866,17 @@
   ],
   "sha": "8d54d78cec2b",
   "size": 167
+ },
+ {
+  "slug": "coroutine-exception-propagation",
+  "title": "Understand how exceptions propagate from a coroutine",
+  "keywords": [
+   "coroutine exception propagation",
+   "async hata yayilimi",
+   "await ile hata yakalama"
+  ],
+  "sha": "faa6e0df3e34",
+  "size": 644
  },
  {
   "slug": "cors-setup",
@@ -4109,6 +4274,17 @@
   "size": 252
  },
  {
+  "slug": "dataclass-post-init-validation",
+  "title": "Validate data right after creation with __post_init__",
+  "keywords": [
+   "dataclass post_init kullanimi",
+   "olusturma sonrasi dogrulama",
+   "ek hesaplama alan"
+  ],
+  "sha": "ce041a7ff600",
+  "size": 653
+ },
+ {
   "slug": "dataclasses-basics",
   "title": "Simplify Python classes with dataclasses",
   "keywords": [
@@ -4204,6 +4380,17 @@
   ],
   "sha": "00ab14439092",
   "size": 603
+ },
+ {
+  "slug": "deploy-changelog-context",
+  "title": "Capture deployment context in a changelog entry",
+  "keywords": [
+   "deploy changelog yazma",
+   "degisiklik baglami kaydetme",
+   "gelecekteki hata ayiklama"
+  ],
+  "sha": "fc471f353541",
+  "size": 657
  },
  {
   "slug": "desk-accessibility-magnifier",
@@ -5102,6 +5289,17 @@
   ],
   "sha": "95c1017b2cee",
   "size": 285
+ },
+ {
+  "slug": "disable-ssh-password-auth",
+  "title": "Reduce attack surface by disabling SSH password login",
+  "keywords": [
+   "ssh password auth devre disi",
+   "saldiri yuzeyi azaltma",
+   "key only giris"
+  ],
+  "sha": "5adaac7bdfc4",
+  "size": 596
  },
  {
   "slug": "discord-bot",
@@ -6199,6 +6397,17 @@
   "size": 291
  },
  {
+  "slug": "encrypted-container-sensitive-files",
+  "title": "Protect sensitive files with an encrypted container",
+  "keywords": [
+   "encrypted container kullanimi",
+   "sifreli dosya kutusu",
+   "tasinabilir surucu guvenligi"
+  ],
+  "sha": "3ceb12744b5d",
+  "size": 623
+ },
+ {
   "slug": "energy-monitor",
   "title": "Measure power use",
   "keywords": [
@@ -6964,6 +7173,17 @@
   "size": 642
  },
  {
+  "slug": "external-port-scan-check",
+  "title": "Confirm nothing unexpected is exposed with an external port scan",
+  "keywords": [
+   "port scan disaridan kontrol",
+   "acik port tarama",
+   "beklenmedik servis tespiti"
+  ],
+  "sha": "dd9b45a52e60",
+  "size": 634
+ },
+ {
   "slug": "face-detection",
   "title": "Detect faces in images",
   "keywords": [
@@ -6989,6 +7209,17 @@
   ],
   "sha": "b7bf51dd9150",
   "size": 710
+ },
+ {
+  "slug": "fail2ban-brute-force-block",
+  "title": "Block repeated login attempts with Fail2ban",
+  "keywords": [
+   "fail2ban kurulumu",
+   "brute force engelleme",
+   "basarisiz giris takibi"
+  ],
+  "sha": "a91c70b45916",
+  "size": 586
  },
  {
   "slug": "family-calendar",
@@ -7079,6 +7310,17 @@
   ],
   "sha": "8a2afc74ca2e",
   "size": 249
+ },
+ {
+  "slug": "feature-flag-gradual-rollout",
+  "title": "Ship disabled features safely with a feature flag",
+  "keywords": [
+   "feature flag kullanimi",
+   "kademeli ozellik acma",
+   "ayri deploy gerektirmeme"
+  ],
+  "sha": "cc1ee422ec03",
+  "size": 630
  },
  {
   "slug": "ffmpeg-basics",
@@ -7893,6 +8135,17 @@
   "size": 541
  },
  {
+  "slug": "frozen-dataclass-immutability",
+  "title": "Catch accidental mutation with a frozen dataclass",
+  "keywords": [
+   "frozen dataclass kullanimi",
+   "degistirilemez veri sinifi",
+   "yanlissiz mutasyon onleme"
+  ],
+  "sha": "8620c558463b",
+  "size": 688
+ },
+ {
   "slug": "fstring-formatting",
   "title": "Format numbers and text cleanly with f-strings",
   "keywords": [
@@ -7914,6 +8167,17 @@
   ],
   "sha": "f3210c7eb883",
   "size": 692
+ },
+ {
+  "slug": "functools-reduce-combine",
+  "title": "Combine items into one value with functools.reduce",
+  "keywords": [
+   "functools reduce kullanimi",
+   "iterable tek deger birlestirme",
+   "python fonksiyonel"
+  ],
+  "sha": "1e556e9972fc",
+  "size": 618
  },
  {
   "slug": "functools-wraps-decorator",
@@ -10956,6 +11220,17 @@
   "size": 626
  },
  {
+  "slug": "internal-cert-expiry-check",
+  "title": "Catch an expiring internal certificate before it breaks jobs",
+  "keywords": [
+   "internal certificate expiry",
+   "otomatik is kesintisi",
+   "sertifika takibi"
+  ],
+  "sha": "db63740fec7d",
+  "size": 676
+ },
+ {
   "slug": "internet-check",
   "title": "Check whether the internet works",
   "keywords": [
@@ -11002,6 +11277,17 @@
   ],
   "sha": "131ef2c28c36",
   "size": 561
+ },
+ {
+  "slug": "iptables-rule-order-matters",
+  "title": "Understand why iptables rule order matters",
+  "keywords": [
+   "iptables rule sirasi",
+   "kural onceligi",
+   "yanlissira engelleme"
+  ],
+  "sha": "9798e1264308",
+  "size": 645
  },
  {
   "slug": "ipv6-basics",
@@ -13905,6 +14191,17 @@
   "size": 178
  },
  {
+  "slug": "monitoring-historical-graphs",
+  "title": "Spot gradual issues with historical monitoring graphs",
+  "keywords": [
+   "monitoring historical graph",
+   "kademeli sorun tespiti",
+   "zaman serisi izleme"
+  ],
+  "sha": "0629b4ea9adb",
+  "size": 594
+ },
+ {
   "slug": "mosfet-switch",
   "title": "Switch loads with a MOSFET",
   "keywords": [
@@ -15288,6 +15585,17 @@
   "size": 358
  },
  {
+  "slug": "password-manager-unique-per-site",
+  "title": "Limit breach damage with a unique password per site",
+  "keywords": [
+   "password manager essiz sifre",
+   "her site icin ayri parola",
+   "veri ihlali etkisini sinirlama"
+  ],
+  "sha": "51213331eeb6",
+  "size": 692
+ },
+ {
   "slug": "pastebin-local",
   "title": "Local notes or paste service",
   "keywords": [
@@ -15768,6 +16076,28 @@
   "size": 491
  },
  {
+  "slug": "pi-dns-adblocker-network-wide",
+  "title": "Block ads network-wide with a DNS-level blocker on a Pi",
+  "keywords": [
+   "pi dns adblocker",
+   "ag genelinde reklam engelleme",
+   "her cihaz icin filtre"
+  ],
+  "sha": "8d71245e854d",
+  "size": 614
+ },
+ {
+  "slug": "pi-dual-interface-router",
+  "title": "Use a Pi as a dedicated router with two network interfaces",
+  "keywords": [
+   "pi router kurulumu",
+   "iki ag arayuzu",
+   "dahili harici ag ayrimi"
+  ],
+  "sha": "37324246cf6e",
+  "size": 630
+ },
+ {
   "slug": "pi-hdmi-force-resolution",
   "title": "Force a specific HDMI resolution when auto-detection fails",
   "keywords": [
@@ -16110,6 +16440,17 @@
   ],
   "sha": "a5c73ab79f18",
   "size": 446
+ },
+ {
+  "slug": "postmortem-focus-on-change",
+  "title": "Focus a postmortem on what to change, not who to blame",
+  "keywords": [
+   "postmortem yazma",
+   "hata sonrasi analiz",
+   "suclama olmadan ogrenme"
+  ],
+  "sha": "a0d24e8940ae",
+  "size": 619
  },
  {
   "slug": "power-off-safe",
@@ -18096,6 +18437,17 @@
   "size": 434
  },
  {
+  "slug": "reproduce-bug-before-fix",
+  "title": "Write a failing test that reproduces a bug before fixing it",
+  "keywords": [
+   "bug reproduce test",
+   "fix oncesi test yazma",
+   "dogru sorunu cozme garanti"
+  ],
+  "sha": "bfad82d0cce0",
+  "size": 583
+ },
+ {
   "slug": "resin-3d-printing-basics",
   "title": "Get started with resin 3D printing",
   "keywords": [
@@ -18130,6 +18482,17 @@
   ],
   "sha": "5ef9f1023e0f",
   "size": 575
+ },
+ {
+  "slug": "restrict-ssh-by-ip",
+  "title": "Restrict SSH access to specific IP addresses",
+  "keywords": [
+   "ssh ip kisitlama",
+   "firewall seviyesinde erisim sinirlama",
+   "ek guvenlik katmani"
+  ],
+  "sha": "ee5266e4bfcb",
+  "size": 661
  },
  {
   "slug": "resume-cv",
@@ -18307,6 +18670,17 @@
   "size": 401
  },
  {
+  "slug": "rotate-access-credentials",
+  "title": "Limit leaked credential exposure by rotating them periodically",
+  "keywords": [
+   "credential rotation kullanimi",
+   "periyodik sifre degistirme",
+   "eski anahtar riski"
+  ],
+  "sha": "55e539e85c86",
+  "size": 650
+ },
+ {
   "slug": "router-info",
   "title": "Get information from the home router",
   "keywords": [
@@ -18328,6 +18702,17 @@
   ],
   "sha": "36964eea5ed3",
   "size": 657
+ },
+ {
+  "slug": "router-static-ip-reservation",
+  "title": "Keep a server's address stable with a DHCP reservation",
+  "keywords": [
+   "router static ip reservation",
+   "sabit local adres",
+   "dhcp rezervasyon ayari"
+  ],
+  "sha": "093cbe10ff43",
+  "size": 611
  },
  {
   "slug": "rpicam-tools-note",
@@ -18425,6 +18810,17 @@
   ],
   "sha": "30c0648d5ce3",
   "size": 606
+ },
+ {
+  "slug": "runbook-service-recovery",
+  "title": "Write a runbook for recovering a critical service",
+  "keywords": [
+   "runbook yazma",
+   "servis kurtarma adimlari",
+   "kesinti aninda hazir dokuman"
+  ],
+  "sha": "d1266fabb9c7",
+  "size": 620
  },
  {
   "slug": "rust-dev",
@@ -18948,6 +19344,17 @@
   "size": 337
  },
  {
+  "slug": "security-audit-exposed-services",
+  "title": "Audit which services genuinely need external access",
+  "keywords": [
+   "guvenlik denetimi acik servisler",
+   "disaridan erisim gereksinimi",
+   "saldiri yuzeyi kucultme"
+  ],
+  "sha": "13975ac94656",
+  "size": 628
+ },
+ {
   "slug": "security-updates",
   "title": "Keep the Pi secure",
   "keywords": [
@@ -18995,6 +19402,17 @@
   "size": 769
  },
  {
+  "slug": "selinux-apparmor-different",
+  "title": "Understand that SELinux and AppArmor aren't interchangeable",
+  "keywords": [
+   "selinux apparmor farki",
+   "mandatory access control",
+   "policy tasima sorunu"
+  ],
+  "sha": "e02cc84834da",
+  "size": 642
+ },
+ {
   "slug": "sense-hat",
   "title": "Sense HAT sensors and LEDs",
   "keywords": [
@@ -19040,6 +19458,17 @@
   ],
   "sha": "5c47a370395b",
   "size": 393
+ },
+ {
+  "slug": "server-swap-space-signal",
+  "title": "Treat heavy swap usage as a signal, not just a safety net",
+  "keywords": [
+   "server swap kullanimi",
+   "bellek yetersizligi isareti",
+   "ram artirma gerekliligi"
+  ],
+  "sha": "93d54f702cc2",
+  "size": 616
  },
  {
   "slug": "service-exit-code-lookup",
@@ -19148,6 +19577,17 @@
   ],
   "sha": "41daa4bfdac6",
   "size": 286
+ },
+ {
+  "slug": "site-to-site-vpn-basics",
+  "title": "Connect two networks as one with a site-to-site VPN",
+  "keywords": [
+   "site to site vpn kurulumu",
+   "iki ag birlestirme",
+   "uzak ofis baglantisi"
+  ],
+  "sha": "0a2528f719a0",
+  "size": 620
  },
  {
   "slug": "slicer-print-time-accuracy",
@@ -19499,6 +19939,17 @@
   "size": 355
  },
  {
+  "slug": "ssh-key-auth-setup",
+  "title": "Set up SSH key authentication",
+  "keywords": [
+   "ssh key auth kurulumu",
+   "parola yerine anahtar",
+   "guvenli giris sunucu"
+  ],
+  "sha": "4f5d124daa83",
+  "size": 587
+ },
+ {
   "slug": "ssh-keys",
   "title": "SSH key login",
   "keywords": [
@@ -19537,6 +19988,28 @@
   ],
   "sha": "686151625315",
   "size": 530
+ },
+ {
+  "slug": "staging-mirrors-production",
+  "title": "Catch more real issues with a staging environment that mirrors production",
+  "keywords": [
+   "staging environment production benzerligi",
+   "test ortami farki",
+   "gercek hata yakalama"
+  ],
+  "sha": "eff4ea61d345",
+  "size": 696
+ },
+ {
+  "slug": "stale-dependency-check",
+  "title": "Decide whether a stale dependency is stable or abandoned",
+  "keywords": [
+   "eski bagimlilik kontrolu",
+   "stable mi abandoned mi",
+   "guncelleme gerekliligi"
+  ],
+  "sha": "d942d029d3fd",
+  "size": 710
  },
  {
   "slug": "startswith-endswith-tuple",
@@ -20559,6 +21032,17 @@
   "size": 287
  },
  {
+  "slug": "test-restore-backup-validity",
+  "title": "Confirm a backup actually works with a test restore",
+  "keywords": [
+   "backup restore testi",
+   "yedek dogrulama",
+   "gercek geri yukleme denemesi"
+  ],
+  "sha": "db8fa7734eac",
+  "size": 655
+ },
+ {
   "slug": "text-diff-words",
   "title": "Compare two texts word by word",
   "keywords": [
@@ -20704,6 +21188,17 @@
    "performans olcum python"
   ],
   "sha": "ebc09287fa1f",
+  "size": 644
+ },
+ {
+  "slug": "time-sleep-vs-asyncio-sleep",
+  "title": "Use asyncio.sleep instead of time.sleep in async code",
+  "keywords": [
+   "time sleep asyncio sleep farki",
+   "event loop engelleme",
+   "async kod bekleme"
+  ],
+  "sha": "f73b5c42f194",
   "size": 644
  },
  {
@@ -21012,6 +21507,17 @@
   "size": 216
  },
  {
+  "slug": "try-else-clause-pattern",
+  "title": "Use a try block's else clause instead of a flag variable",
+  "keywords": [
+   "try else clause python",
+   "flag degiskeni yerine",
+   "hata yoksa calisan kod"
+  ],
+  "sha": "6c2a2deead66",
+  "size": 632
+ },
+ {
   "slug": "turkish-characters",
   "title": "Fix Turkish character problems",
   "keywords": [
@@ -21034,6 +21540,17 @@
   "size": 594
  },
  {
+  "slug": "two-factor-auth-basics",
+  "title": "Add a second layer of protection with two-factor authentication",
+  "keywords": [
+   "two factor authentication kurulumu",
+   "ikinci dogrulama katmani",
+   "hesap guvenligi"
+  ],
+  "sha": "622e12c024c0",
+  "size": 644
+ },
+ {
   "slug": "uart-serial",
   "title": "Serial communication (UART, USB serial)",
   "keywords": [
@@ -21048,6 +21565,17 @@
   ],
   "sha": "c9a54b0246a5",
   "size": 593
+ },
+ {
+  "slug": "ufw-simple-firewall",
+  "title": "Set up a firewall simply with ufw",
+  "keywords": [
+   "ufw kurulumu",
+   "basit firewall ayari",
+   "port acma kapatma ubuntu"
+  ],
+  "sha": "087600d4f7ef",
+  "size": 572
  },
  {
   "slug": "ultrasonic-distance",
@@ -21885,6 +22413,39 @@
   ],
   "sha": "67c665ecc21e",
   "size": 338
+ },
+ {
+  "slug": "vps-hourly-billing-testing",
+  "title": "Test short-lived projects cheaply with hourly VPS billing",
+  "keywords": [
+   "vps saatlik ucretlendirme",
+   "kisa sureli proje testi",
+   "maliyet kontrolu"
+  ],
+  "sha": "278ab6b4e33e",
+  "size": 607
+ },
+ {
+  "slug": "vps-snapshot-before-change",
+  "title": "Take a VPS snapshot before a risky change",
+  "keywords": [
+   "vps snapshot alma",
+   "riskli degisiklik oncesi yedek",
+   "geri alma noktasi"
+  ],
+  "sha": "edf04cce2dd9",
+  "size": 535
+ },
+ {
+  "slug": "vps-update-fresh-server",
+  "title": "Update a freshly rented VPS before anything else",
+  "keywords": [
+   "vps ilk guncelleme",
+   "yeni sunucu kurulum oncesi",
+   "guvenlik yamasi eksik"
+  ],
+  "sha": "5baf1e429b71",
+  "size": 598
  },
  {
   "slug": "vscode-pi",
