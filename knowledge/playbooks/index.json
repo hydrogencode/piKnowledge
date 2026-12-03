@@ -1660,6 +1660,41 @@
   "size": 249
  },
  {
+  "slug": "apt-list-upgradable",
+  "title": "Check pending updates with apt list --upgradable",
+  "keywords": [
+   "apt list upgradable",
+   "guncellenebilir paketler",
+   "apt guncelleme kontrolu"
+  ],
+  "sha": "9b7e5f4c7c37",
+  "size": 543
+ },
+ {
+  "slug": "apt-mark-hold",
+  "title": "Prevent a specific package from upgrading with apt-mark hold",
+  "keywords": [
+   "apt mark hold",
+   "paket guncellemesini durdurma",
+   "surum sabitleme",
+   "apt hold"
+  ],
+  "sha": "616fd77099ce",
+  "size": 595
+ },
+ {
+  "slug": "apt-update-vs-upgrade",
+  "title": "Understand the difference between apt update and apt upgrade",
+  "keywords": [
+   "apt update upgrade farki",
+   "paket listesi yenileme",
+   "paket yukseltme",
+   "apt temelleri"
+  ],
+  "sha": "0a24d66a1d15",
+  "size": 623
+ },
+ {
   "slug": "archive-old-files",
   "title": "Archive old files",
   "keywords": [
@@ -1728,6 +1763,18 @@
   ],
   "sha": "de9d80aaafc6",
   "size": 259
+ },
+ {
+  "slug": "argparse-cli-tool",
+  "title": "Build a command-line tool with argparse",
+  "keywords": [
+   "argparse kullanimi",
+   "komut satiri arac yapma",
+   "cli argumanlari",
+   "python terminal programi"
+  ],
+  "sha": "f7d1880c83de",
+  "size": 563
  },
  {
   "slug": "audio-book",
@@ -1873,6 +1920,18 @@
   "size": 275
  },
  {
+  "slug": "audiobookshelf-setup",
+  "title": "Organize audiobooks and podcasts with Audiobookshelf",
+  "keywords": [
+   "audiobookshelf",
+   "sesli kitap sunucusu",
+   "podcast arsivi",
+   "dinleme ilerlemesi takip"
+  ],
+  "sha": "0f531cd5ddc9",
+  "size": 569
+ },
+ {
   "slug": "auto-backup-photos",
   "title": "Automatically back up phone photos",
   "keywords": [
@@ -1945,6 +2004,30 @@
   ],
   "sha": "ad53fe5ad4ac",
   "size": 453
+ },
+ {
+  "slug": "bash-strict-mode",
+  "title": "Catch script bugs early with bash strict mode",
+  "keywords": [
+   "set euo pipefail",
+   "bash strict mode",
+   "script hata yakalama",
+   "guvenli bash script"
+  ],
+  "sha": "32eeb8ab1dd0",
+  "size": 579
+ },
+ {
+  "slug": "bash-trap-cleanup",
+  "title": "Run cleanup code on exit with bash's trap",
+  "keywords": [
+   "bash trap komutu",
+   "script temizlik kodu",
+   "sinyal yakalama",
+   "cikis islemi"
+  ],
+  "sha": "df26b43ed94c",
+  "size": 602
  },
  {
   "slug": "battery-power-pi",
@@ -2281,6 +2364,19 @@
   "size": 504
  },
  {
+  "slug": "bookstack-wiki",
+  "title": "Build a documentation wiki with BookStack",
+  "keywords": [
+   "bookstack",
+   "wiki kurulumu",
+   "dokumantasyon sitesi",
+   "bilgi tabani",
+   "proje notlari sitesi"
+  ],
+  "sha": "61228eb6fcbc",
+  "size": 533
+ },
+ {
   "slug": "boot-loop",
   "title": "Pi does not finish booting",
   "keywords": [
@@ -2470,6 +2566,18 @@
   "size": 306
  },
  {
+  "slug": "calibre-web-library",
+  "title": "Read your ebook library from any device with Calibre-Web",
+  "keywords": [
+   "calibre web",
+   "e kitap kutuphanesi",
+   "kitap okuma tarayici",
+   "ebook server"
+  ],
+  "sha": "04602716c6a0",
+  "size": 561
+ },
+ {
   "slug": "camera-ai-accelerator",
   "title": "Use an AI accelerator (Hailo, Coral)",
   "keywords": [
@@ -2548,6 +2656,18 @@
   ],
   "sha": "d128731d83a2",
   "size": 298
+ },
+ {
+  "slug": "captive-portal-wifi",
+  "title": "Understand captive portals on public wifi",
+  "keywords": [
+   "captive portal",
+   "halka acik wifi giris sayfasi",
+   "internet baglandi ama calismiyor",
+   "otel wifi"
+  ],
+  "sha": "a92a98f401c2",
+  "size": 664
  },
  {
   "slug": "car-fuel-log",
@@ -2709,6 +2829,18 @@
   "size": 346
  },
  {
+  "slug": "chromium-disable-gpu",
+  "title": "Diagnose rendering glitches with Chromium's --disable-gpu flag",
+  "keywords": [
+   "chromium disable gpu",
+   "ekran goruntu hatasi",
+   "grafik surucu sorunu",
+   "tarayici gorsel bozukluk"
+  ],
+  "sha": "bbf69d5e0b76",
+  "size": 604
+ },
+ {
   "slug": "chromium-kiosk",
   "title": "Show a web page full screen (kiosk)",
   "keywords": [
@@ -2721,6 +2853,42 @@
   ],
   "sha": "aa4ac196b087",
   "size": 488
+ },
+ {
+  "slug": "chromium-kiosk-mode",
+  "title": "Launch Chromium full-screen for a kiosk display",
+  "keywords": [
+   "chromium kiosk",
+   "tam ekran tarayici",
+   "bilgi ekrani",
+   "kiosk modu acma"
+  ],
+  "sha": "6d07ce16ecb9",
+  "size": 595
+ },
+ {
+  "slug": "chromium-profiles-separate",
+  "title": "Keep kiosk and personal browsing separate with Chromium profiles",
+  "keywords": [
+   "chromium profil ayirma",
+   "kiosk profili",
+   "ayri tarayici oturumu",
+   "bookmark ayirma"
+  ],
+  "sha": "73bb19759493",
+  "size": 618
+ },
+ {
+  "slug": "chromium-task-manager",
+  "title": "Find a heavy tab with Chromium's task manager",
+  "keywords": [
+   "chromium task manager",
+   "agir sekme bulma",
+   "bellek kullanimi tarayici",
+   "yavas tarayici"
+  ],
+  "sha": "428e2d3a284a",
+  "size": 577
  },
  {
   "slug": "ci-github-actions",
@@ -3024,6 +3192,18 @@
   "size": 670
  },
  {
+  "slug": "contextmanager-decorator",
+  "title": "Write context managers quickly with contextmanager",
+  "keywords": [
+   "contextlib contextmanager",
+   "with ifadesi yazma",
+   "kaynak yonetimi python",
+   "generator context"
+  ],
+  "sha": "8c77865e8346",
+  "size": 584
+ },
+ {
   "slug": "cooking-meal-ideas",
   "title": "Meal ideas from ingredients",
   "keywords": [
@@ -3206,6 +3386,18 @@
   ],
   "sha": "4f31ed4def87",
   "size": 307
+ },
+ {
+  "slug": "csv-dictreader",
+  "title": "Read CSV files by column name with DictReader",
+  "keywords": [
+   "csv dictreader",
+   "python csv okuma",
+   "sutun adiyla veri okuma",
+   "tablo dosyasi isleme"
+  ],
+  "sha": "64e20be08d6a",
+  "size": 565
  },
  {
   "slug": "currency-prices",
@@ -3424,6 +3616,18 @@
   ],
   "sha": "3cb15deebd19",
   "size": 252
+ },
+ {
+  "slug": "dataclasses-basics",
+  "title": "Simplify Python classes with dataclasses",
+  "keywords": [
+   "python dataclass",
+   "basit sinif yazma",
+   "otomatik init repr",
+   "veri sinifi"
+  ],
+  "sha": "4899ae4759f0",
+  "size": 549
  },
  {
   "slug": "dc-motor",
@@ -5179,6 +5383,18 @@
   "size": 226
  },
  {
+  "slug": "eeprom-firmware-update",
+  "title": "Update the Raspberry Pi bootloader firmware",
+  "keywords": [
+   "rpi eeprom update",
+   "bootloader guncelleme",
+   "firmware yenileme pi",
+   "boot sorunlari cozme"
+  ],
+  "sha": "ccd81e640ae1",
+  "size": 568
+ },
+ {
   "slug": "eeprom-update",
   "title": "Update the Pi 4 bootloader and boot from USB",
   "keywords": [
@@ -6733,6 +6949,66 @@
   "size": 206
  },
  {
+  "slug": "flask-before-after-request",
+  "title": "Run shared logic with Flask's before_request and after_request",
+  "keywords": [
+   "flask before_request",
+   "after_request",
+   "istek oncesi islem",
+   "ortak flask mantigi"
+  ],
+  "sha": "9c1945576666",
+  "size": 658
+ },
+ {
+  "slug": "flask-secret-key",
+  "title": "Set a proper SECRET_KEY for a Flask app",
+  "keywords": [
+   "flask secret key",
+   "oturum guvenligi",
+   "session cookie imzalama",
+   "flask config"
+  ],
+  "sha": "56bcd94bd49f",
+  "size": 533
+ },
+ {
+  "slug": "flask-send-from-directory",
+  "title": "Serve files safely in Flask with send_from_directory",
+  "keywords": [
+   "flask dosya servisi",
+   "send_from_directory",
+   "guvenli dosya indirme",
+   "path traversal onleme"
+  ],
+  "sha": "c1d5b7209058",
+  "size": 653
+ },
+ {
+  "slug": "flask-url-for",
+  "title": "Build links reliably with Flask's url_for",
+  "keywords": [
+   "flask url_for",
+   "link olusturma",
+   "route degisikligi",
+   "flask template link"
+  ],
+  "sha": "e5dc8d66e53a",
+  "size": 561
+ },
+ {
+  "slug": "flask-wtf-forms",
+  "title": "Validate forms safely with Flask-WTF",
+  "keywords": [
+   "flask wtf",
+   "form dogrulama",
+   "csrf koruma",
+   "flask form kutuphanesi"
+  ],
+  "sha": "9dd5bbd5122a",
+  "size": 524
+ },
+ {
   "slug": "font-install",
   "title": "Install fonts",
   "keywords": [
@@ -6744,6 +7020,18 @@
   "size": 258
  },
  {
+  "slug": "form-autocomplete-off",
+  "title": "Disable browser autofill on sensitive form fields",
+  "keywords": [
+   "form autocomplete off",
+   "otomatik doldurma kapatma",
+   "hassas alan formu",
+   "tarayici hatirlamasin"
+  ],
+  "sha": "f626e093183c",
+  "size": 614
+ },
+ {
   "slug": "frames-to-video",
   "title": "Make a video from images",
   "keywords": [
@@ -6753,6 +7041,30 @@
   ],
   "sha": "0632b609dffe",
   "size": 302
+ },
+ {
+  "slug": "freshrss-reader",
+  "title": "Read news feeds in one place with FreshRSS",
+  "keywords": [
+   "freshrss",
+   "rss okuyucu kurulumu",
+   "haber takibi",
+   "feed aggregator"
+  ],
+  "sha": "c96d138f0b00",
+  "size": 541
+ },
+ {
+  "slug": "fstring-formatting",
+  "title": "Format numbers and text cleanly with f-strings",
+  "keywords": [
+   "python f string",
+   "sayi formatlama",
+   "metin bicimlendirme",
+   "format specifier"
+  ],
+  "sha": "7c474679614c",
+  "size": 580
  },
  {
   "slug": "game-2048",
@@ -7402,6 +7714,18 @@
   "size": 204
  },
  {
+  "slug": "git-bisect-find-bug",
+  "title": "Find the commit that broke something with git bisect",
+  "keywords": [
+   "git bisect kullanimi",
+   "hatali commit bulma",
+   "binary search commit",
+   "regresyon bulma"
+  ],
+  "sha": "b37afcc6e159",
+  "size": 597
+ },
+ {
   "slug": "git-branches-workflow",
   "title": "Branches for features",
   "keywords": [
@@ -7482,6 +7806,18 @@
   ],
   "sha": "7b65d51edd43",
   "size": 402
+ },
+ {
+  "slug": "git-stash-untracked",
+  "title": "Shelve new files too with git stash --include-untracked",
+  "keywords": [
+   "git stash untracked",
+   "yeni dosyalari da sakla",
+   "stash kullanimi",
+   "gecici degisiklik kaydetme"
+  ],
+  "sha": "d0b8f3eed86b",
+  "size": 587
  },
  {
   "slug": "git-submodules-note",
@@ -7638,6 +7974,18 @@
   ],
   "sha": "944c45562bed",
   "size": 490
+ },
+ {
+  "slug": "gtk-theme-switching",
+  "title": "Change GTK themes and icons system-wide",
+  "keywords": [
+   "gtk tema degistirme",
+   "simge paketi",
+   "masaustu gorunumu",
+   "tema ayarlari"
+  ],
+  "sha": "5dd78a604bc9",
+  "size": 577
  },
  {
   "slug": "habit-tracker",
@@ -9331,6 +9679,19 @@
   "size": 247
  },
  {
+  "slug": "immich-photo-backup",
+  "title": "Back up phone photos automatically with Immich",
+  "keywords": [
+   "immich",
+   "foto yedekleme",
+   "telefon fotograf otomatik yedek",
+   "fotograf sunucusu",
+   "self hosted google photos"
+  ],
+  "sha": "fb39f5c54b7e",
+  "size": 616
+ },
+ {
   "slug": "info-dashboard",
   "title": "A home information screen",
   "keywords": [
@@ -9380,6 +9741,18 @@
   "size": 265
  },
  {
+  "slug": "iperf3-throughput-test",
+  "title": "Measure real network throughput with iperf3",
+  "keywords": [
+   "iperf3 kullanimi",
+   "ag hiz testi",
+   "throughput olcme",
+   "yerel ag performans testi"
+  ],
+  "sha": "131ef2c28c36",
+  "size": 561
+ },
+ {
   "slug": "ipv6-basics",
   "title": "IPv6 on the home network",
   "keywords": [
@@ -9404,6 +9777,18 @@
   ],
   "sha": "ed09ce4ed83f",
   "size": 444
+ },
+ {
+  "slug": "itertools-groupby",
+  "title": "Group consecutive items with itertools.groupby",
+  "keywords": [
+   "itertools groupby",
+   "python gruplama",
+   "ardisik eleman gruplama",
+   "veri gruplama"
+  ],
+  "sha": "381278aef252",
+  "size": 575
  },
  {
   "slug": "java-dev",
@@ -9456,6 +9841,18 @@
   ],
   "sha": "f81f5d8fdb2f",
   "size": 335
+ },
+ {
+  "slug": "journalctl-since-today",
+  "title": "Filter logs to today with journalctl --since today",
+  "keywords": [
+   "journalctl since today",
+   "gunluk log filtresi",
+   "bugunun loglari",
+   "sistem gunlugu"
+  ],
+  "sha": "c86b6df0684e",
+  "size": 545
  },
  {
   "slug": "journald-logs",
@@ -10861,6 +11258,18 @@
   "size": 316
  },
  {
+  "slug": "logging-basicconfig",
+  "title": "Replace print statements with the logging module",
+  "keywords": [
+   "python logging",
+   "print yerine log",
+   "log seviyesi ayarlama",
+   "hata kaydi"
+  ],
+  "sha": "e7212bfe007e",
+  "size": 610
+ },
+ {
   "slug": "login-system",
   "title": "Add user login to a web app",
   "keywords": [
@@ -10944,6 +11353,18 @@
   ],
   "sha": "1a174566b986",
   "size": 266
+ },
+ {
+  "slug": "lru-cache-speedup",
+  "title": "Speed up repeated function calls with lru_cache",
+  "keywords": [
+   "python lru_cache",
+   "fonksiyon hizlandirma",
+   "memoization",
+   "tekrar hesaplama onleme"
+  ],
+  "sha": "0d93116b2681",
+  "size": 603
  },
  {
   "slug": "lvm-volumes",
@@ -11784,6 +12205,18 @@
   "size": 463
  },
  {
+  "slug": "minio-object-storage",
+  "title": "Run an S3-compatible storage server with MinIO",
+  "keywords": [
+   "minio",
+   "s3 uyumlu depolama",
+   "object storage kurulumu",
+   "yedekleme hedefi"
+  ],
+  "sha": "79848c2fedcd",
+  "size": 572
+ },
+ {
   "slug": "modbus-device",
   "title": "Read Modbus devices",
   "keywords": [
@@ -11988,6 +12421,18 @@
   "size": 351
  },
  {
+  "slug": "mtr-network-diagnosis",
+  "title": "Diagnose network hops with mtr",
+  "keywords": [
+   "mtr komutu",
+   "ag tanisi",
+   "hop gecikme olcme",
+   "ping traceroute birlesimi"
+  ],
+  "sha": "36962b07a878",
+  "size": 602
+ },
+ {
   "slug": "multimedia-codecs",
   "title": "Play all media formats",
   "keywords": [
@@ -12061,6 +12506,18 @@
   ],
   "sha": "a1a313a7f772",
   "size": 378
+ },
+ {
+  "slug": "navidrome-music-server",
+  "title": "Stream your music library with Navidrome",
+  "keywords": [
+   "navidrome",
+   "muzik sunucusu",
+   "subsonic muzik akisi",
+   "kendi muzik kutuphanem"
+  ],
+  "sha": "257f4e735031",
+  "size": 564
  },
  {
   "slug": "neopixel-ws2812",
@@ -13055,6 +13512,30 @@
   "size": 207
  },
  {
+  "slug": "pathlib-file-paths",
+  "title": "Work with file paths using pathlib",
+  "keywords": [
+   "pathlib kullanimi",
+   "python dosya yolu",
+   "path nesnesi",
+   "dosya islemleri"
+  ],
+  "sha": "07afdcce60f3",
+  "size": 538
+ },
+ {
+  "slug": "pcie-nvme-pi5",
+  "title": "Add an NVMe SSD to a Raspberry Pi 5",
+  "keywords": [
+   "pi 5 nvme",
+   "pcie ssd pi",
+   "hizli depolama raspberry",
+   "m2 ssd kurulumu"
+  ],
+  "sha": "1a0df470bee1",
+  "size": 556
+ },
+ {
   "slug": "pdf-compress",
   "title": "Make a PDF smaller",
   "keywords": [
@@ -13369,6 +13850,18 @@
   ],
   "sha": "dc43c039831f",
   "size": 403
+ },
+ {
+  "slug": "pi-boot-led-codes",
+  "title": "Diagnose a Pi that won't boot using the status LED",
+  "keywords": [
+   "pi acilmiyor led",
+   "boot led kodu",
+   "yesil led yanip sonuyor",
+   "power led hatasi"
+  ],
+  "sha": "446264ab50d1",
+  "size": 603
  },
  {
   "slug": "pi-case-cooling",
@@ -15311,6 +15804,19 @@
   "size": 434
  },
  {
+  "slug": "restic-encrypted-backup",
+  "title": "Take encrypted deduplicated backups with Restic",
+  "keywords": [
+   "restic yedekleme",
+   "sifreli yedek",
+   "backup script",
+   "deduplicated backup",
+   "snapshot yedek"
+  ],
+  "sha": "5ef9f1023e0f",
+  "size": 575
+ },
+ {
   "slug": "resume-cv",
   "title": "Create a CV",
   "keywords": [
@@ -15434,6 +15940,18 @@
   ],
   "sha": "16ad37094dd5",
   "size": 434
+ },
+ {
+  "slug": "rsync-dry-run",
+  "title": "Preview an rsync operation safely with --dry-run",
+  "keywords": [
+   "rsync dry run",
+   "kopyalama onizleme",
+   "silme onizleme",
+   "guvenli rsync kullanimi"
+  ],
+  "sha": "414efae98fc7",
+  "size": 599
  },
  {
   "slug": "rsyslog-remote",
@@ -16476,6 +16994,54 @@
   "size": 717
  },
  {
+  "slug": "systemctl-failed-units",
+  "title": "Find failed services after boot with systemctl --failed",
+  "keywords": [
+   "systemctl failed",
+   "acilista servis hatasi",
+   "basarisiz unit bulma",
+   "boot sorunu"
+  ],
+  "sha": "da7401a02f68",
+  "size": 611
+ },
+ {
+  "slug": "systemd-analyze-blame",
+  "title": "Find slow boot steps with systemd-analyze blame",
+  "keywords": [
+   "systemd analyze blame",
+   "yavas acilis",
+   "boot suresi olcme",
+   "hangi servis yavas"
+  ],
+  "sha": "b3e6804ba08c",
+  "size": 609
+ },
+ {
+  "slug": "systemd-timer-persistent",
+  "title": "Make sure a missed scheduled job still runs with Persistent=true",
+  "keywords": [
+   "systemd timer persistent",
+   "kacirilan gorev calistirma",
+   "zamanlanmis is",
+   "timer unit"
+  ],
+  "sha": "07b44cd1d0f3",
+  "size": 587
+ },
+ {
+  "slug": "systemd-wantedby-target",
+  "title": "Control autostart with a unit's WantedBy target",
+  "keywords": [
+   "systemd wantedby",
+   "otomatik baslatma hedefi",
+   "multi user target",
+   "servis aktif etme"
+  ],
+  "sha": "1036aae02193",
+  "size": 585
+ },
+ {
   "slug": "tailscale",
   "title": "Easy remote access with Tailscale",
   "keywords": [
@@ -17323,6 +17889,18 @@
   "size": 179
  },
  {
+  "slug": "traefik-reverse-proxy",
+  "title": "Route multiple services through one address with Traefik",
+  "keywords": [
+   "traefik",
+   "reverse proxy kurulumu",
+   "tek adresten servisler",
+   "docker etiket yonlendirme"
+  ],
+  "sha": "df4b73902d1a",
+  "size": 634
+ },
+ {
   "slug": "traffic-counter",
   "title": "Count cars or people with a camera",
   "keywords": [
@@ -17357,6 +17935,18 @@
   ],
   "sha": "e6e190db2d34",
   "size": 398
+ },
+ {
+  "slug": "transmission-remote-downloads",
+  "title": "Manage torrent downloads remotely with Transmission",
+  "keywords": [
+   "transmission web arayuz",
+   "uzaktan indirme",
+   "torrent sunucu",
+   "remote download manager"
+  ],
+  "sha": "6bf197238227",
+  "size": 586
  },
  {
   "slug": "travel-currency-budget",
@@ -17561,6 +18151,20 @@
   "size": 403
  },
  {
+  "slug": "uptime-kuma-setup",
+  "title": "Monitor services with Uptime Kuma",
+  "keywords": [
+   "uptime kuma",
+   "servis takip",
+   "site calisiyor mu",
+   "downtime alert",
+   "status page",
+   "hizmet izleme"
+  ],
+  "sha": "a08714d145f0",
+  "size": 599
+ },
+ {
   "slug": "uptime-monitor",
   "title": "Check that websites and services are up",
   "keywords": [
@@ -17656,6 +18260,19 @@
   "size": 256
  },
  {
+  "slug": "vaultwarden-setup",
+  "title": "Run your own password vault with Vaultwarden",
+  "keywords": [
+   "vaultwarden",
+   "bitwarden self hosted",
+   "sifre yoneticisi kur",
+   "parola kasasi",
+   "kendi sunucunda sifre"
+  ],
+  "sha": "07057671b9f6",
+  "size": 638
+ },
+ {
   "slug": "vector-inkscape",
   "title": "Vector graphics with Inkscape",
   "keywords": [
@@ -17667,6 +18284,18 @@
   ],
   "sha": "36d99600c9b4",
   "size": 349
+ },
+ {
+  "slug": "venv-isolated-envs",
+  "title": "Keep project dependencies isolated with venv",
+  "keywords": [
+   "python venv",
+   "sanal ortam kurma",
+   "bagimlilik cakismasi onleme",
+   "proje ortami"
+  ],
+  "sha": "8df1962f0148",
+  "size": 572
  },
  {
   "slug": "video-archive",
@@ -18854,6 +19483,18 @@
   ],
   "sha": "a12304ca638a",
   "size": 316
+ },
+ {
+  "slug": "xrandr-resolution-fix",
+  "title": "Fix display resolution from the command line with xrandr",
+  "keywords": [
+   "xrandr cozunurluk",
+   "ekran ayari komut satiri",
+   "refresh rate degistirme",
+   "cozunurluk sorunu"
+  ],
+  "sha": "4965d079a7ce",
+  "size": 575
  },
  {
   "slug": "youtube-upload-note",

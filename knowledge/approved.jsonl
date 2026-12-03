@@ -8551,3 +8551,66 @@
 {"id": "a75e38658598", "cat": "network", "tip": "HTTP/2 needs HTTPS in browsers; enable it in nginx with http2 on the listen line.", "n": 0, "a": "seed"}
 {"id": "e6e72be32557", "cat": "network", "tip": "Brotli or gzip compression speeds up text pages a lot.", "n": 0, "a": "seed"}
 {"id": "73d953575b0e", "cat": "network", "tip": "Cache-Control headers control how long browsers keep files.", "n": 0, "a": "seed"}
+{"id": "454fb48957d5", "cat": "network", "tip": "Uptime Kuma monitors services with HTTP, ping and TCP checks and sends alerts through many notification providers.", "n": 0, "a": "seed"}
+{"id": "b9a14a7de089", "cat": "network", "tip": "Vaultwarden is a lightweight Bitwarden-compatible server; back up its data folder regularly since it holds all vault secrets.", "n": 0, "a": "seed"}
+{"id": "b707a10020a5", "cat": "network", "tip": "Immich is a self-hosted photo and video backup tool with mobile apps that sync automatically over a local network.", "n": 0, "a": "seed"}
+{"id": "a1167eb8ac3b", "cat": "network", "tip": "Transmission's web interface lets you add torrents and manage downloads remotely from a browser on the same network.", "n": 0, "a": "seed"}
+{"id": "8982bc18a176", "cat": "network", "tip": "qBittorrent's Web UI can be enabled from settings to control downloads without opening the desktop app.", "n": 0, "a": "seed"}
+{"id": "62ae5850ac72", "cat": "network", "tip": "Calibre-web serves an existing Calibre ebook library through a browser, letting other devices read books without syncing files.", "n": 0, "a": "seed"}
+{"id": "9db3f7174fff", "cat": "network", "tip": "BookStack is a wiki platform organized into books, chapters and pages, suited for documentation projects.", "n": 0, "a": "seed"}
+{"id": "f6337fc98a1b", "cat": "network", "tip": "Wiki.js supports Markdown and visual editors and can authenticate against local accounts or external providers.", "n": 0, "a": "seed"}
+{"id": "d9e7fcc37e4c", "cat": "network", "tip": "MinIO provides an S3-compatible object storage server, useful for testing backup scripts without a cloud account.", "n": 0, "a": "seed"}
+{"id": "00003787b51a", "cat": "network", "tip": "Watchtower can automatically pull and restart Docker containers when a newer image is published, so pin versions if you want stability instead.", "n": 0, "a": "seed"}
+{"id": "4aff2ab95d64", "cat": "network", "tip": "Traefik can automatically obtain TLS certificates for Docker containers by reading labels on each service.", "n": 0, "a": "seed"}
+{"id": "ab39aab4c9b6", "cat": "network", "tip": "Restic supports deduplicated, encrypted backups to many backends and can prune old snapshots with a retention policy.", "n": 0, "a": "seed"}
+{"id": "78adfc97f45f", "cat": "network", "tip": "Duplicati schedules encrypted backups with a web UI and can target cloud storage or a local network share.", "n": 0, "a": "seed"}
+{"id": "1c4acf1a8e5e", "cat": "network", "tip": "FreshRSS is a self-hosted RSS reader with an API compatible with several mobile reader apps.", "n": 0, "a": "seed"}
+{"id": "055c63ced0ff", "cat": "network", "tip": "Wallabag saves web articles for offline reading and strips ads and clutter from the page.", "n": 0, "a": "seed"}
+{"id": "e53cbf0ee510", "cat": "network", "tip": "Navidrome serves a local music library using the Subsonic API, compatible with many mobile music apps.", "n": 0, "a": "seed"}
+{"id": "08d0c2db3691", "cat": "network", "tip": "Audiobookshelf organizes audiobooks and podcasts and tracks listening progress across devices.", "n": 0, "a": "seed"}
+{"id": "ab2ca2eeb9ea", "cat": "network", "tip": "Kavita and Komga are self-hosted readers for comics and manga that organize files into series automatically.", "n": 0, "a": "seed"}
+{"id": "2869e27017d0", "cat": "network", "tip": "Gotify is a simple self-hosted push notification server with a small HTTP API for sending messages to subscribed apps.", "n": 0, "a": "seed"}
+{"id": "15062af0ddfc", "cat": "raspberry-pi", "tip": "The Raspberry Pi 5's PCIe slot under the board can run an NVMe SSD with the right adapter hat for much faster storage.", "n": 0, "a": "seed"}
+{"id": "a39d551beb0d", "cat": "raspberry-pi", "tip": "rpi-eeprom-update checks for and applies firmware updates to the Raspberry Pi bootloader.", "n": 0, "a": "seed"}
+{"id": "ee609898b126", "cat": "raspberry-pi", "tip": "The Pi's power LED blinking in a repeating pattern during boot often encodes a specific error, documented by the number of flashes.", "n": 0, "a": "seed"}
+{"id": "e509d805f15d", "cat": "raspberry-pi", "tip": "vcgencmd measure_temp reads the SoC temperature directly without needing a third-party tool.", "n": 0, "a": "seed"}
+{"id": "cdd03ed42f05", "cat": "raspberry-pi", "tip": "A Raspberry Pi Compute Module needs a separate carrier board, which determines which ports and connectors are available.", "n": 0, "a": "seed"}
+{"id": "fd1f2043277a", "cat": "python", "tip": "The dataclasses module can generate init, repr and equality methods for simple classes automatically.", "n": 0, "a": "seed"}
+{"id": "1a360184ef15", "cat": "python", "tip": "functools.lru_cache memoizes a function's results, which speeds up repeated calls with the same arguments.", "n": 0, "a": "seed"}
+{"id": "f104f11e036f", "cat": "python", "tip": "The pathlib module offers an object-oriented alternative to os.path for building and manipulating file paths.", "n": 0, "a": "seed"}
+{"id": "2af8a455bd94", "cat": "python", "tip": "contextlib.contextmanager turns a generator function into a reusable context manager without writing a full class.", "n": 0, "a": "seed"}
+{"id": "b4ee95f00ebc", "cat": "python", "tip": "The argparse module can generate a usage message and help text automatically from the arguments you define.", "n": 0, "a": "seed"}
+{"id": "9deee6f731b7", "cat": "python", "tip": "itertools.groupby groups consecutive matching elements, so sort the input first if you want all equal values grouped together.", "n": 0, "a": "seed"}
+{"id": "96508619504b", "cat": "python", "tip": "Python's venv module creates isolated environments so project dependencies don't conflict with system packages.", "n": 0, "a": "seed"}
+{"id": "ab977c0dfa2f", "cat": "python", "tip": "The csv module's DictReader lets you access rows by column name instead of by numeric index.", "n": 0, "a": "seed"}
+{"id": "ed49b7c7c948", "cat": "python", "tip": "f-strings support format specifiers inside the braces, such as width, precision and alignment for numbers.", "n": 0, "a": "seed"}
+{"id": "fd8b11827086", "cat": "python", "tip": "The logging module's basicConfig sets a format and level once, instead of repeating print statements across a script.", "n": 0, "a": "seed"}
+{"id": "9b8fe29d8062", "cat": "flask", "tip": "Flask's send_from_directory serves files safely from a folder while preventing path traversal outside it.", "n": 0, "a": "seed"}
+{"id": "f848ccd7b5b7", "cat": "flask", "tip": "Flask-WTF integrates form validation and CSRF protection cleanly into Flask routes.", "n": 0, "a": "seed"}
+{"id": "66299ea187d5", "cat": "flask", "tip": "A Flask app's SECRET_KEY should be a long random value, since it signs session cookies.", "n": 0, "a": "seed"}
+{"id": "702a22e29854", "cat": "flask", "tip": "Flask's before_request and after_request decorators run code around every view without modifying each one.", "n": 0, "a": "seed"}
+{"id": "368a085ac4f2", "cat": "flask", "tip": "Using Flask's url_for instead of hardcoded paths keeps links correct if routes change later.", "n": 0, "a": "seed"}
+{"id": "8dca9459edd4", "cat": "chromium", "tip": "Chromium's --kiosk flag launches full-screen with no address bar, suited for a dedicated display.", "n": 0, "a": "seed"}
+{"id": "b2144bf12d6d", "cat": "chromium", "tip": "Chromium's task manager, opened from the menu, shows which open tab or extension is using the most memory.", "n": 0, "a": "seed"}
+{"id": "bd2ccecc0725", "cat": "chromium", "tip": "Chromium profiles keep separate bookmarks, extensions and logins, useful for separating personal and kiosk use.", "n": 0, "a": "seed"}
+{"id": "d14a3da44d05", "cat": "chromium", "tip": "Chromium's --disable-gpu flag can help diagnose rendering glitches on systems with limited graphics drivers.", "n": 0, "a": "seed"}
+{"id": "9d0feedf4e61", "cat": "systemd", "tip": "systemctl --failed lists every unit that failed to start, useful after a boot with missing services.", "n": 0, "a": "seed"}
+{"id": "2d6c2cc47d37", "cat": "systemd", "tip": "A systemd timer with Persistent=true will run a missed job once the system is back up, rather than skipping it.", "n": 0, "a": "seed"}
+{"id": "d9f289dd96cf", "cat": "systemd", "tip": "journalctl --since today filters logs to only the entries written since midnight.", "n": 0, "a": "seed"}
+{"id": "19d89f14f38c", "cat": "systemd", "tip": "systemd-analyze blame lists services ranked by how long each took to start during boot.", "n": 0, "a": "seed"}
+{"id": "41b550762701", "cat": "systemd", "tip": "A unit's WantedBy=multi-user.target line decides whether it starts automatically at normal boot.", "n": 0, "a": "seed"}
+{"id": "2cb6641d7610", "cat": "network", "tip": "mtr combines ping and traceroute into one continuously updating view of each hop's loss and latency.", "n": 0, "a": "seed"}
+{"id": "accfd4ecd30a", "cat": "network", "tip": "iperf3 measures achievable network throughput between two hosts, useful for diagnosing a slow local network.", "n": 0, "a": "seed"}
+{"id": "f7a3f3da2915", "cat": "network", "tip": "A captive portal on public wifi can block most traffic until you open a browser and accept its terms.", "n": 0, "a": "seed"}
+{"id": "0ec787414cd8", "cat": "apt", "tip": "apt list --upgradable shows which installed packages have newer versions available without installing them.", "n": 0, "a": "seed"}
+{"id": "ec18806b5e07", "cat": "apt", "tip": "apt-mark hold prevents a specific package from being upgraded, useful when a newer version breaks something.", "n": 0, "a": "seed"}
+{"id": "12fd114e0b23", "cat": "apt", "tip": "Running apt update refreshes package lists; apt upgrade then installs the newer versions it found.", "n": 0, "a": "seed"}
+{"id": "c1f3eeba014f", "cat": "gui", "tip": "GTK themes and icon packs can be changed system-wide through a settings app without rebuilding the desktop.", "n": 0, "a": "seed"}
+{"id": "af716b00f499", "cat": "gui", "tip": "xrandr can set a display's resolution and refresh rate from the command line when a GUI settings panel misbehaves.", "n": 0, "a": "seed"}
+{"id": "e2d998576f1d", "cat": "shell", "tip": "The trap command lets a shell script run cleanup code when it receives a signal like SIGINT.", "n": 0, "a": "seed"}
+{"id": "99797064e2d6", "cat": "shell", "tip": "set -euo pipefail at the top of a bash script makes it stop on errors and unset variables instead of continuing silently.", "n": 0, "a": "seed"}
+{"id": "5225135c7058", "cat": "git", "tip": "git bisect automates binary-searching through commits to find which one introduced a bug.", "n": 0, "a": "seed"}
+{"id": "674f2331e2be", "cat": "git", "tip": "git stash --include-untracked also shelves new files, not just changes to tracked ones.", "n": 0, "a": "seed"}
+{"id": "e20afcafd6e0", "cat": "files", "tip": "rsync's --dry-run flag previews exactly what would be copied or deleted before it actually happens.", "n": 0, "a": "seed"}
+{"id": "6ad06b448f9a", "cat": "forms", "tip": "A web form's autocomplete attribute can be set to off for fields that shouldn't be remembered by the browser.", "n": 0, "a": "seed"}
+{"id": "3d5d4fbe5627", "cat": "general", "tip": "Labeling cables and ports with small tags saves time when troubleshooting a tangle of similar wires.", "n": 0, "a": "seed"}
