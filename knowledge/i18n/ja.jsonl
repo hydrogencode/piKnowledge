@@ -2684,7 +2684,11 @@
 {"id": "46bf24790641", "tip": "Chromeでは、chrome://inspectを使用すると、USB経由でAndroid WebViewのページやスマートフォンのChromeタブをデバッグできます。アプリでWebViewのデバッグを有効にする必要があります。"}
 {"id": "3c722c7a4a05", "tip": "開発者ツールのLighthouseは、速度、アクセシビリティ、ベストプラクティスを監査し、具体的な修正のリストを提供します。拡張機能のないプライベートウィンドウで実行してください。"}
 {"id": "611b6f99abcd", "tip": "Flaskのrequest.formにはフォームフィールドが、request.filesにはアップロードファイルが、request.jsonにはパースされたJSONボディが格納されます。署名の検証などで生バイトが必要な場合はrequest.get_data()を使用してください。"}
+<<<<<<< Updated upstream
 {"id": "99d8fef5c2ec", "tip": "Flask 2以降では @app.get('/') および @app.post('/') を使用してメソッドを制限できるため、methods=['GET', 'POST'] よりも短く記述できます。"}
+=======
+{"id": "99d8fef5c2ec", "tip": "Flask 2以降では、@app.get('/') および @app.post('/') を使用してルートのメソッドを制限できます。これは methods=['GET', 'POST'] よりも簡潔です。"}
+>>>>>>> Stashed changes
 {"id": "a8fe57656c1e", "tip": "末尾のスラッシュによってリダイレクトが決まります。/about/として定義されたルートは/aboutをそこへリダイレクトし、/aboutとして定義されたルートは/about/に対して404を返します。公開したい形式を定義してください。"}
 {"id": "508d4de6bb2c", "tip": "make_response(body, 201)は変更可能なレスポンスを構築します。たとえば、返す前にresp.headers['X-Name'] = 'v'やresp.set_cookie(...)を設定できます。"}
 {"id": "ceb08e539353", "tip": "ビューはタプル (body, status, headers) を返すことができます。return 'x', 202, {'X-A': '1'}はmake_responseの短縮形です。"}
@@ -2738,6 +2742,7 @@
 {"id": "182e958b5b2a", "tip": "PythonAnywhereではアプリがWSGIファイルから実行されます。コードを変更した後はWebタブの「Reload」を押し、エラーログは同じページにリンクされています。"}
 {"id": "eac1b14be7fe", "tip": "アイドル状態のアプリをスリープさせる無料のWebホストは、復帰に1分かかります。常時稼働しているデバイスから数分おきに小さなリクエストを送ることで、スリープを防ぐことができます。"}
 {"id": "8b0a116d565d", "tip": "アップロードされたファイルはコードフォルダの外側かつバージョン管理の外に置いてください。ほとんどのホストでの再デプロイはファイルシステムを置き換えてしまうためです。保持する必要があるデータにはオブジェクトストレージやマウントされたディスクを使用してください。"}
+<<<<<<< Updated upstream
 {"id": "c6a26280771d", "tip": "logging モジュールを使用してログを記録し、リクエストIDやユーザーを含めます。ホスト上では標準出力がログになるため、stdout や stderr への出力で十分です。"}
 {"id": "d607cce2d28e", "tip": "Flaskのデバッグモードはファイルの変更時にリロードし、インタラクティブなデバッガーを表示します。コンソールのPINで保護されますが、サーバーにアクセス可能な状態では絶対に有効にしたままにしないでください。"}
 {"id": "9481ccbd0297", "tip": "Flaskでのpytest: app.test_client()をyieldするフィクスチャを使用すると、各テストでルートを呼び出すことができます。status_code と response.get_json() をアサートし、動作ごとにアサートは1つにします。"}
@@ -2778,6 +2783,47 @@
 {"id": "b51de736a904", "tip": "/var/log 内の dpkg.log には各パッケージのインストール、アップグレード、削除が時刻とともに記録されます。grep ' install ' /var/log/dpkg.log は最近インストールされたものを表示します。"}
 {"id": "8f632a0eb831", "tip": "Could not get lock /var/lib/dpkg/lock-frontend などのロックエラーは、別のパッケージ管理プログラムが実行中であることを意味します。ロックファイルを削除する代わりに、ps aux | grep -E 'apt|dpkg' で完了を待ってください。"}
 {"id": "631e8d2661d5", "tip": "クリーンなRaspberry Pi OSでは、初回起動時にバックグラウンドでアップグレードやキーのセットアップが実行されることがあります。起動直後にaptがロックを報告した場合は、数分待ってください。"}
+=======
+{"id": "c6a26280771d", "tip": "loggingモジュールを使用してログを記録し、リクエストIDやユーザーを含めてください。ホスト上の標準出力がログになるため、stdoutやstderrへの出力で十分です。"}
+{"id": "d607cce2d28e", "tip": "Flaskのデバッグモードはファイル変更時に自動リロードし、インタラクティブなデバッガを表示します。コンソールのPINが保護しますが、サーバーがアクセス可能な状態では絶対に有効にしないでください。"}
+{"id": "9481ccbd0297", "tip": "Flaskでのpytest: app.test_client()をyieldするフィクスチャにより、各テストでルートを呼び出せます。status_code と response.get_json() をアサートし、1つの振る舞いにつき1つのアサートを維持してください。"}
+{"id": "d79f95586dc5", "tip": "Flaskのルートが None を返すと TypeError が発生します。if の else 分岐を含め、すべてのコードパスがレスポンスを返すようにしてください。"}
+{"id": "920e3f07ca1d", "tip": "apt-cache show name は Depends、Size、Description を含むパッケージの完全な制御レコードを表示し、apt-cache depends name はその依存関係を一覧表示します。"}
+{"id": "41578f6ac246", "tip": "apt-cache search --names-only word はパッケージ名のみを検索するため、すべての説明を検索するよりも短くクリーンなリストが得られます。"}
+{"id": "2f8b4baa4fb2", "tip": "apt-cache rdepends name は name に依存しているパッケージを一覧表示し、削除した場合に影響を受けるものを示します。"}
+{"id": "13e514a4ff71", "tip": "apt-cache madison name は利用可能なすべてのバージョンとそれが由来するリポジトリを表示し、パッケージのピン留めやダウングレードの前に役立ちます。"}
+{"id": "7b6c71264f93", "tip": "apt-get install --reinstall name は、設定を削除せずに、削除または破損したパッケージのファイルを復元します。"}
+{"id": "6f1349a98809", "tip": "dpkg -c file.deb はインストール前にパッケージ内のファイルを一覧表示し、dpkg -I file.deb はその制御情報を表示します。"}
+{"id": "70f9f5edf511", "tip": "dpkg -s name はパッケージがインストールされているかどうかとそのステータスを表示し、dpkg -s name | grep Status は正常な場合に install ok installed と表示します。"}
+{"id": "75742253524c", "tip": "dpkg -V name は保存されたチェックサムと照合してパッケージのインストール済みファイルを検証し、すべてがインストール時のままであれば何も出力しません。"}
+{"id": "1647fe52b6fe", "tip": "dpkg --get-selections は、dpkg --set-selections および apt-get dselect-upgrade が別のシステムで復元できる形式でインストール済みパッケージを一覧表示します。"}
+{"id": "8c5d378cb07a", "tip": "dpkg-divert はパッケージのアップグレードによって独自のバージョンが上書きされないように、パッケージ化されたファイルを永続的に脇に移動します。ダイバージョンを一覧表示するには dpkg-divert --list を使用します。"}
+{"id": "5cc21948ef55", "tip": "dpkg --add-architecture armhf を使用すると、apt update の後に64ビットシステムで32ビットパッケージをインストールできるようになります。dpkg --print-foreign-architectures は有効になっているものを表示します。"}
+{"id": "ae6f549ef364", "tip": "apt list --upgradable は新しいバージョンを持つパッケージを表示し、apt list --installed | grep name はインストール済みパッケージを名前で検索します。"}
+{"id": "6c209d8390e4", "tip": "apt-mark showhold は保留されているパッケージを一覧表示し、apt-mark showauto は依存関係としてインストールされ autoremove によって削除される可能性のあるパッケージを一覧表示します。"}
+{"id": "ae4e2134a46d", "tip": "apt autoremove --purge は、未使用の依存関係を設定とともに削除します。意図せず使用したツールも削除される可能性があるため、表示されるリストを確認してください。"}
+{"id": "2d2da819f922", "tip": "apt-get --purge remove name は設定ファイルを含めてパッケージを削除します。dpkg -l | grep '^rc' は削除されたものの設定ファイルが残っているパッケージを一覧表示します。"}
+{"id": "bb0a0435cda7", "tip": "/etc/apt/apt.conf.d/ ディレクトリには apt の設定が保持されます。例えば、小型システムで推奨パッケージのインストールを停止するには APT::Install-Recommends \"false\"; を記述します。"}
+{"id": "c460f3fedee0", "tip": "apt-config dump はすべてのアクティブな apt 設定を表示し、apt-config dump | grep Install-Recommends は推奨パッケージがインストールされるかどうかを示します。"}
+{"id": "3e86f2953376", "tip": "Debianのリリースを安易に混ぜないでください。testingから1つのパッケージをインストールすると、新しい libc が引き込まれてシステムが破損する可能性があります。代わりにバックポートやコンテナを使用してください。"}
+{"id": "319a448fed3a", "tip": "apt show name | grep -E 'Depends|Installed-Size' は、小型のSDカードで役立つ依存関係とパッケージに必要なディスク容量を表示します。"}
+{"id": "8c79dca5afda", "tip": "apt-get clean はパッケージキャッシュを空にし、apt-get autoclean はダウンロードできなくなったバージョンのみを削除します。どちらも安全です。"}
+{"id": "3bdc82580ead", "tip": "du -sh /var/cache/apt と /var/lib/apt/lists は、ダウンロードしたパッケージとパッケージリストに apt が使用している容量を示します。リストは削除しても apt update で再度取得できます。"}
+{"id": "309c636d5a7b", "tip": "apt update がリポジトリの Release 情報が変更されたと告げた場合、信頼できるリポジトリに対して一度だけ apt update --allow-releaseinfo-change を実行してください。"}
+{"id": "fedf05d3dd43", "tip": "ハッシュサム不一致エラーは通常、不良なミラーやプロキシが原因です。注意して /var/lib/apt/lists/* を削除するか、apt update を再度実行するか、別のミラーに切り替えてください。"}
+{"id": "67322eaa7620", "tip": "信頼できるリポジトリのみを維持してください。追加されたリポジトリはシステムパッケージを置き換える可能性があります。これは、ピン留めしない限り、apt が見つかった最も高いバージョンをインストールするためです。"}
+{"id": "4f4a7d1650de", "tip": "add-apt-repository は Ubuntu PPA 専用です。Debian および Raspberry Pi OS ではソースファイルを手動で記述してください。また、PPA は Ubuntu ライブラリ向けにビルドされていることに注意してください。"}
+{"id": "958bf086c454", "tip": "Flatpak や snap は独自のライブラリを持ち込みます。メモリの少ない Raspberry Pi では apt パッケージを優先し、異なるベースシステムを必要とするソフトウェアにのみコンテナを使用してください。"}
+{"id": "f730a12e1408", "tip": "Debian 12 および Raspberry Pi OS Bookworm では、pip はシステム Python（外部管理環境）へのインストールを拒否します。venv、pipx、または apt パッケージの python3-name を使用してください。"}
+{"id": "6250f9b078bc", "tip": "pipx install name はコマンドラインツールを専用の仮想環境に配置し、~/.local/bin にリンクを作成します。apt で pipx をインストールし、一度 pipx ensurepath を実行してください。"}
+{"id": "d2badc74d163", "tip": "aptからインストールできるNode.jsは古い場合があります。apt-cache policy nodejsで確認し、プロジェクトで新しいバージョンが必要な場合は公式リポジトリまたはnvmを使用してください。"}
+{"id": "938f1be51fc0", "tip": "apt install name=1.2.3-1で特定のバージョンをインストールできます。apt-cache madison nameは利用可能な正確なバージョン文字列を表示します。"}
+{"id": "f70de729649c", "tip": "アップグレード後にサービスの再起動を要求するパッケージはneedrestartやcheckrestartを使用します。リストされたサービスを再起動するか再起動を行って新しいライブラリを有効化してください。"}
+{"id": "193671b42b81", "tip": "/var/log/apt/history.logで最後のアップグレードの日付を確認し、/var/log/apt/term.logで各コマンドの詳細を確認できます。問題が発生する前に何が変更されたかを確認するのに役立ちます。"}
+{"id": "b51de736a904", "tip": "/var/log内のdpkg.logには、各パッケージのインストール、アップグレード、削除が時刻とともに記録されます。grep ' install ' /var/log/dpkg.logを実行すると、最近インストールされたものがわかります。"}
+{"id": "8f632a0eb831", "tip": "Could not get lock /var/lib/dpkg/lock-frontendなどのロックエラーは、別のパッケージプログラムが実行中であることを意味します。ロックファイルを削除する代わりに、ps aux | grep -E 'apt|dpkg'を実行して終了を待ってください。"}
+{"id": "631e8d2661d5", "tip": "クリーンなRaspberry Pi OSでは、最初の起動時にバックグラウンドでアップグレードやキー設定が実行されることがあります。初回の起動直後にaptがロックを報告した場合は、数分待ってください。"}
+>>>>>>> Stashed changes
 {"id": "a8c771f33a12", "tip": "オフラインインストール: 同じアーキテクチャとリリースを持つ接続されたコンピュータで apt-get download を使ってパッケージとその依存関係をすべてダウンロードし、.deb ファイルをコピーして dpkg -i *.deb を実行します。"}
 {"id": "09b8e602103a", "tip": ".deb ファイルのフォルダからローカルリポジトリを作成するには dpkg-scanpackages または apt-ftparchive を使用します。これにより、複数のデバイスでインターネットなしに同じセットをインストールできるようになります。"}
 {"id": "031bdf40dd66", "tip": "自動アップグレードは /etc/apt/apt.conf.d/50unattended-upgrades で設定します。自動的に再起動してはならないデバイスでは、Unattended-Upgrade::Automatic-Reboot を false に設定してください。"}
@@ -2896,6 +2942,7 @@
 {"id": "aa5d08c090b7", "tip": "機密情報はバージョン管理に入れないようにしますが、変数名と無害なサンプル値を含む.env.exampleなどのテンプレートファイルを追跡します。"}
 {"id": "fd29e747f085", "tip": "README、開始スクリプト、要件ファイル、サンプル設定が含まれるプロジェクトフォルダーは、他の人や、しばらくぶりに作業を再開した自分自身にとってすぐに使える状態になっています。"}
 {"id": "3a3b19bb6192", "tip": "start、test、deployなどの一般的なコマンドには、Makefileまたは小さな実行スクリプトを使用します。これにより、コマンドが一度記述され、記憶から再入力する必要がなくなります。"}
+<<<<<<< Updated upstream
 {"id": "c6f868176fc2", "tip": "デプロイスクリプトの各ステップの終了コードと出力を確認し、最初のエラーで停止してください。エラー後も継続するスクリプトは被害を広げます。"}
 {"id": "e6957f2c6ffd", "tip": "新しいフォルダーにコピーしてシンボリックリンクを切り替えることでデプロイすれば、失敗したリリースはリンクを古いフォルダーに戻すだけで元に戻せます。"}
 {"id": "dffb1e1fe609", "tip": "最後に動作したバージョンを利用可能な状態に保ちます。プログラムやイメージを置き換える前に、名前の日付をつけて古いものを脇にコピーしておいてください。"}
@@ -3122,6 +3169,194 @@
 {"id": "bbff60e8f52c", "tip": "os.cpu_count()はコア数を返し、os.getloadavg()は負荷を返します。小さなデバイスで重い作業を始める前に、負荷とコアを比較してください。"}
 {"id": "b2cedffe310a", "tip": "/proc/meminfoや/proc/uptimeの読み取りに追加のパッケージは不要です。float(open('/proc/uptime').read().split()[0])は起動からの秒数を返します。"}
 {"id": "f3fa41a18d40", "tip": "gcとメモリ：サイズ制限のないキャッシュなど、肥大化し続けるリストは長期実行スクリプトにおける通常のメモリリークです。deque(maxlen)またはlru_cache(maxsize)を使用してください。"}
+=======
+{"id": "c6f868176fc2", "tip": "デプロイ スクリプトでは各ステップの終了コードと出力を確認し、最初のエラーで停止してください。エラー後も継続するスクリプトは被害を拡大させます。"}
+{"id": "e6957f2c6ffd", "tip": "新しいフォルダにコピーしてシンボリックリンクを切り替えることでデプロイを行い、失敗したリリースはリンクを古いフォルダに戻すことで元に戻せるようにしてください。"}
+{"id": "dffb1e1fe609", "tip": "最後に動作したバージョンを利用可能な状態に維持してください。プログラムやイメージを置き換える前に、名前に日付を付けて古いものを別の場所にコピーしてください。"}
+{"id": "7dc4ab809000", "tip": "開始時にログにバージョンを出力します。プログラムのバージョン、Pythonのバージョン、オペレーティングシステム、デバイスモデルを含めると、他のマシンからのバグ報告が非常に簡単になります。"}
+{"id": "8d89b55ab10e", "tip": "ハングしたプログラムを再起動するウォッチドッグは応急処置に過ぎません。ハングの原因を見つけて修正し、発生頻度を把握するために各再起動をログに記録してください。"}
+{"id": "93958340290f", "tip": "メモリリークは、topコマンドで数日間かけてメモリがゆっくり増加していく現象として現れます。再起動ポリシーはそれらを隠してしまいますが、メモリ使用量のグラフは増加原因となっているコードを示します。"}
+{"id": "3a93154181f1", "tip": "システムが重いと感じたときは、推測する前に、top、free、iostat、ssを使用してその順番でCPU、メモリ、スワップ、ディスク、ネットワークを確認してください。"}
+{"id": "bd54c7c007ad", "tip": "容量がほぼ一杯になったSDカードや非常に古いSDカードは、システム全体を遅くします。df -hで確認し、書き込みが頻繁に行われる用途にはSSDの導入を検討してください。"}
+{"id": "33ea97290556", "tip": "スクロールするよりもフィルター（grep、journalctl -p）を使用してログを読むことを優先してください。問題が発生した時刻から開始し、その1分前を確認してください。"}
+{"id": "495e0467f1e0", "tip": "優れたエラーレポートには、実行したこと、期待したこと、実際に起きたこと、エラーの正確なテキスト、バージョン、時刻が含まれます。これらがあれば問題は半分解決したようなものです。"}
+{"id": "0e8eae5404e5", "tip": "質問して解決した問題については、お礼を述べて修正内容を共有してください。同じエラーに直面した次の人が答えを見つけることができ、コミュニティが有益な状態を保たれます。"}
+{"id": "fc515332940c", "tip": "JavaScriptでは数値がバイナリ浮動小数点数であるため、0.1 + 0.2は0.3になりません。小さな許容誤差で比較するか、セント単位などの整数で処理してください。"}
+{"id": "7698fe7fc8d8", "tip": "緩い比較演算子 == は型を変換するため、'0' == false は true になります。変換せずに比較するには === と !== を使用してください。"}
+{"id": "003d17abb4ff", "tip": "関数を指定しない Array.prototype.sort() はテキストとしてソートするため、[10, 9, 1] は [1, 10, 9] になります。(a, b) => a - b を渡して数値をソートしてください。"}
+{"id": "82378513879b", "tip": "nullish合体演算子 ?? は null と undefined のみを置き換えますが、|| は 0 や空テキストも置き換えるため、0 になる可能性がある数値には ?? を使用してください。"}
+{"id": "538c95aeb257", "tip": "オプショナルチェイニング a?.b?.c は、パーツが欠落している場合に例外をスローする代わりに undefined を返します。また、a?.[0] や a?.() も同様に動作します。"}
+{"id": "046353186fdb", "tip": "JavaScriptでは2の53乗を超える数値は精度が失われます。IDやバイト数などの大きな整数には、123nのように記述するBigIntを使用してください。"}
+{"id": "68fe13207914", "tip": "歴史的な理由により typeof null は 'object' になり、NaN は自分自身と等しくありません。これらのチェックには value === null と Number.isNaN(value) を使用してください。"}
+{"id": "7e46688c5933", "tip": "parseInt('12px') は 12 を返しますが、Number('12px') は NaN を返します。Number の方が厳密であり、安全な結果を得るためには parseInt の第2引数に基数を指定する必要があります。"}
+{"id": "2ee38c4e428d", "tip": "toFixed はテキストを返し、バイナリ値を丸めるため、(1.005).toFixed(2) は '1.00' を返します。金額には Intl.NumberFormat または整数セントを使用してください。"}
+{"id": "7d8a017f6a86", "tip": "タイムゾーンなしで時刻が含まれる日付テキストはローカルタイムゾーンで解析され、Zで終わるものはUTCで解析されるため、同じテキストでもコンピューターによって異なる時間が表示される場合があります。"}
+{"id": "6502b8acfb16", "tip": "toLocaleString('tr-TR') は、数値をトルコ方式でフォーマットし、千の位にドット、小数の区切りにカンマを使用します。Intl APIも日付と通貨に対して同様の処理を行います。"}
+{"id": "e265c870eccd", "tip": "Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul' }) は選択したタイムゾーンに合わせて日付をフォーマットするため、サーバーとブラウザで同じ日が表示されます。"}
+{"id": "3df167ef67b4", "tip": "localeCompareと言語を使用してテキストをソートします。['ç','c','d'].sort((a, b) => a.localeCompare(b, 'tr')) は ç を c の後ろに配置しますが、デフォルトのソートではコードポイントが使用されます。"}
+{"id": "ddc04119d47c", "tip": "toUpperCase と toLowerCase はロケールを受け付けます。'i'.toLocaleUpperCase('tr') はドット付きの大文字 İ を返します。これはトルコ語のテキストで重要です。"}
+{"id": "19b959df61d2", "tip": "ループ内の var はすべてのコールバックで共有されるため、クロージャは最後の値を参照します。let は各ラウンドで新しい変数を作成します。"}
+{"id": "19e4d9f2538d", "tip": "プロミスはタイマーよりも先に実行されます。イベントループにおいてマイクロタスクが最初に処理されるため、then コールバックは 0 ミリ秒の setTimeout よりも先に実行されます。"}
+{"id": "7550b169a6bc", "tip": "非同期関数（async function）は常にプロミスを返すため、await を忘れると値ではなく Promise オブジェクトが得られます。"}
+{"id": "47950791d10b", "tip": "Promise.allSettled はすべてのプロミスを待ち、それぞれのステータスと値を報告します。一方、Promise.all は1つでも失敗すると即座に拒否されます。"}
+{"id": "924e36936d18", "tip": "Promise.race は最初に完了したプロミスで解決します。これは通常、タイマープロミスと一緒にリクエストにタイムアウトを追加する方法です。"}
+{"id": "3b21acdef8cd", "tip": "JSON.stringifyはundefinedと関数をスキップし、NaNをnullに変換するため、JSON経由のラウンドトリップでそのような値が変化します。"}
+{"id": "7b6a4d566369", "tip": "structuredClone(obj)は日付、Map、Setを含むディープコピーを作成しますが、JSONのラウンドトリップでは日付がテキストに変換され、Mapが失われます。"}
+{"id": "a9636cbe6e2f", "tip": "[...new Set(array)]は重複を削除し、最初に出現した順序を維持します。プリミティブ値の1行での重複排除です。"}
+{"id": "97a350badf39", "tip": "Object.fromEntries(Object.entries(obj).map(...))はオブジェクトの値やキーを変換し、Object.entriesはソート可能なペアを提供します。"}
+{"id": "be257f722779", "tip": "Array.from({ length: 3 }, (_, i) => i)はリスト[0, 1, 2]を作成し、new Array(3)単体ではmapやforEachがスキップする空のスロットを作成します。"}
+{"id": "e3bb04989d52", "tip": "Array.prototype.at(-1)は最後のアイテムを返し、String.prototype.at(-1)は最後の文字を返します。length - 1よりも簡単です。"}
+{"id": "46b3dba01104", "tip": "includesはNaNを見つけますがindexOfは見つけず、indexOfは存在しないアイテムに対して-1を返すため、単純なifではなく=== -1でテストしてください。"}
+{"id": "3cd8f2fdeb31", "tip": "整数のように見えるオブジェクトのキーは昇順で最初に来るため、オブジェクト内のキーの順序は常に挿入順とは限らないため、順序が重要な場合はMapを使用してください。"}
+{"id": "258276432618", "tip": "Mapは任意のキーのタイプに対して挿入順序を保持し、sizeプロパティを持ち、Setは一意の値を保持します。両方ともfor...ofで反復処理できます。"}
+{"id": "1df9a7331b6c", "tip": "URLとURLSearchParamsはアドレスを安全に解析・構築します: new URL(text).searchParams.get('x')はパラメータを読み取り、set()は値をエンコードします。"}
+{"id": "9301a05d16d1", "tip": "encodeURIComponentはクエリやパス内で使用するために値をエンコードし、encodeURIは/や?などの文字をそのまま残します。これらを混同するとアドレスが壊れます。"}
+{"id": "a960155a005c", "tip": "crypto.randomUUID()は安全なページのブラウザとNodeでランダムな識別子を渡し、crypto.getRandomValuesは型付き配列に安全な乱数を格納します。Math.randomは安全ではありません。"}
+{"id": "26b7e960c3b7", "tip": "TextEncoder().encode('ş').lengthは2です。これはUTF-8が多くの文字に複数のバイトを使用するためです。文字列の長さはバイトや目に見える文字ではなく、UTF-16の単位をカウントします。"}
+{"id": "007c077cd8bd", "tip": "String.prototype.replaceAllはすべての一致を置換し、padStartとpadEndは固定幅のテキストを作成します。例えば、'5'.padStart(3, '0')は'005'です。"}
+{"id": "7ca6afda5906", "tip": "デフォルト値とリネームを使用した分割代入によりオプションが簡単になります: const { a = 1, b: other } = obj; また、関数の引数も同様に分割代入できます。"}
+{"id": "ac7a5bd77203", "tip": "スプレッド演算子は配列とオブジェクトを1階層深くコピーします: {...a, x: 1}は変更されたコピーを返しますが、ネストされたオブジェクトは依然として共有されます。"}
+{"id": "d2f05d42ef73", "tip": "クロージャは関数が作成された場所の変数を記憶するため、カウンターやプライベート状態にクラスは不要です: function make() { let n = 0; return () => ++n; }"}
+{"id": "1f659ab0b19c", "tip": "通常関数内のthisはその呼び出し方法に依存し、アロー関数内では周囲のコードから取得されます。これが、コールバックがアロー関数を使用する理由です。"}
+{"id": "b7f80c1d1539", "tip": "シグネチャ内で=を使用してデフォルトパラメータを設定します。デフォルトは引数がundefinedの場合にのみ使用され、nullや0には使用されません。"}
+{"id": "ea6c948f1d43", "tip": "非同期関数を持つtry/catchはtryブロック内でawaitを必要とします。awaitがない場合、プロミスはブロックの終了後に拒否され、何もそれをキャッチしません。"}
+{"id": "8531cc739371", "tip": "Number.isIntegerとNumber.isFiniteは値を変換せずにチェックします。グローバルなisNaNとisFiniteは最初に変換し、驚くべき答えを出します。"}
+{"id": "b6671d4abec2", "tip": "Math.max(...array)は引数の制限のため、非常に大きな配列では失敗します。巨大なリストにはarray.reduce((a, b) => Math.max(a, b))を使用してください。"}
+{"id": "c649b57af9cb", "tip": "カンマソートの罠: ['b', 'a', 'C'].sort()は大文字が小文字の前にあるためCを最初に置きます。人間の順序のためにlocaleCompareでソートしてください。"}
+{"id": "61a357b3c205", "tip": "for...inループは継承されたものを含むキーを走査し、for...ofループは反復可能オブジェクトの値を走査します。プレーンオブジェクトにはObject.keysまたはエントリ付きのfor...ofを使用してください。"}
+{"id": "5ddf284bde07", "tip": "イベントループは2つのJavaScriptの断片を同時に実行することはありません。長いループはページをフリーズさせるため、setTimeoutで作業をチャンクに分割するか、Web Workerに移動してください。"}
+{"id": "82c582326088", "tip": "CSSカスタムプロパティは継承され、使用時に解決されます: 要素は--c: redを設定でき、子要素はvar(--c)を使用できます。ライトテーマとダークテーマの基本です。"}
+{"id": "6b242853f546", "tip": "メディア機能のprefers-color-schemeはシステムテーマに従います。テストではPlaywrightがcolor_scheme='dark'またはpage.emulate_mediaでそれを切り替えることができます。"}
+{"id": "4fd46ea1b52f", "tip": "repeat(auto-fit, minmax(100px, 1fr))を持つグリッドは、収まるだけの列を配置します: 幅320ピクセルのコンテナには100ピクセルの3つの列が収まります。"}
+{"id": "2d3085076cc4", "tip": "display: noneは要素をレイアウトおよびアクセシビリティツリーから削除し、visibility: hiddenはそのスペースを保持します。非表示の要素はテストによって表示されていると見なされません。"}
+{"id": "26966f6ec0e8", "tip": "信頼できないテキストでinnerHTMLを設定すると、画像タグ内のonerrorなどのイベントハンドラーが実行されますが、textContentはテキストをそのまま表示します。ユーザーデータにはtextContentを使用してください。"}
+{"id": "f841afa673c0", "tip": "イベント委譲はイベントがバブルするため機能します: 親の1つのクリックリスナーが、event.target.closest('.item')を使用して後で追加されたアイテムを処理できます。"}
+{"id": "e895dddbaf31", "tip": "localStorageは通常のオリジンを持たないページでSecurityErrorをスローする可能性があるため、すべての使用をtry/catchでラップし、変数にフォールバックを保持してください。"}
+{"id": "2f3ec2319ae2", "tip": "Playwrightのロケーターは、クリックや入力の前に要素がアタッチされ表示されるのを自動的に待機するため、ほとんどの手動待機コードは不要です。"}
+{"id": "56f96965f728", "tip": "page.screenshot(path='x.png', full_page=True)はページ全体を保存し、locator.screenshot()は1つの要素だけを保存します。画面のないサーバー上でレイアウトを確認する手早い方法です。"}
+{"id": "4db92888c86f", "tip": "Playwrightは電話をエミュレートできます: new_path(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)はモバイルレイアウトとタッチイベントをトリガーします。"}
+{"id": "df6710137480", "tip": "Playwrightはpage.on('console', handler)でページのコンソールを読み取ることができるため、独自のページ内のJavaScriptエラーがテスト出力に表示されます。"}
+{"id": "2f35d3bee013", "tip": "未捕捉例外などのページエラーはpage.on('pageerror', handler)を介して届きます。Webアプリをテストする際は、consoleとpageerrorの両方をログに記録してください。"}
+{"id": "2ab448cc99ac", "tip": "Chromiumはページを画像にレンダリングするためにヘッドレスで実行できます: 新しいヘッドレスモードは通常のブラウザのように動作し、最近のバージョンでは--headless=newで選択されます。"}
+{"id": "df25b7161d64", "tip": "Playwrightはlaunch_persistent_context(user_data_dir)で永続プロファイルを使用できるため、実際のブラウザプロファイルのように、実行間でもクッキーやログイン状態が維持されます。"}
+{"id": "678ff60d907d", "tip": "storage_stateはログイン後にクッキーとローカルストレージを保存します: context.storage_state(path='s.json')。また、new_context(storage_state='s.json')を使用すると、パスワードを再度入力することなくログイン済みの状態で開始できます。"}
+{"id": "27c984e53550", "tip": "Playwrightはテストコンテキストで権限を付与できます: new_context(permissions=['microphone'])は権限のプロンプトに自動的に応答し、Chromiumのフラグでデバイスを偽装できます。"}
+{"id": "f9fd52732cde", "tip": "コマンドラインフラグ --user-data-dirはプロファイルフォルダを選択しますが、2つのChromiumプロセスが同時に同じフォルダを使用することはできません。2つ目のプロセスは、1つ目のプロセス内でウィンドウを開きます。"}
+{"id": "a5215201411a", "tip": "クラッシュ後にプロファイル内に古いSingletonLockファイルが存在すると、プロファイルが使用中であるというメッセージが表示され、Chromiumの起動が妨げられます。Chromiumが実行されていない時に、プロファイルフォルダ内のSingletonLock、SingletonCookie、SingletonSocketを削除してください。"}
+{"id": "ea79dd8c18d6", "tip": "コンテナ内でChromiumをrootとして実行する場合は --no-sandbox が必要ですが、重要な保護機能が無効になります。デスクトップでは通常のユーザーを使用し、サンドボックスを有効に維持することを推奨します。"}
+{"id": "ff352de73302", "tip": "--window-size=1280,720 と --window-position=0,0 はブラウザウィンドウを固定サイズに配置します。これはピクセル位置をクリックする自動化において重要です。"}
+{"id": "bb0340c8d202", "tip": "--force-device-scale-factor=1 は、高密度ディスプレイでのブラウザによるページのスケーリングを停止し、スクリーンショットの座標を画面の座標と一致させます。"}
+{"id": "3fc5ea60f0e6", "tip": "--app=url はタブやアドレスバーのないウィンドウでページを開きます。これはWebインターフェースをアプリケーションのように見せる最も早い方法ですが、中身は依然としてブラウザです。"}
+{"id": "37e9dee28b86", "tip": "Chromiumの --kiosk はフルスクリーンで起動します。終了するには Alt+F4 を使うかプロセスを強制終了します。ディスプレイシステム用の自動起動エントリと組み合わせて使用します。"}
+{"id": "66c8f6f8f0e6", "tip": "/etc/chromium/policies/managed 内にあるJSONファイル形式のChromiumポリシーを使用すると、キオスク端末や管理対象デバイス向けにホームページの設定、拡張機能のブロック、パスワードマネージャーの無効化を行うことができます。"}
+{"id": "c112b23127d2", "tip": "ctrl+shift+delete は閲覧履歴データの削除ページを開き、ctrl+shift+n はプライベートウィンドウを開き、ctrl+shift+t は最後に閉じたタブを復元します。"}
+{"id": "991b4259c264", "tip": "chrome://version は正確なバージョンとプロファイルパスを表示し、chrome://gpu はハードウェアアクセラレーションを表示し、chrome://flags は試験的な機能の一覧を表示します。"}
+{"id": "6733527389b2", "tip": "chrome://net-export はネットワークイベントをファイルに記録し、開発者ツールのネットワークタブはリクエスト、タイミング、およびCSPによるブロックや混入コンテンツなどの失敗理由を表示します。"}
+{"id": "b01deb7dea9a", "tip": "通常のウィンドウでは動作するのに自動化されたウィンドウでは動作しないページは、navigator.webdriverをチェックしているか、実際のユーザー操作を必要としている可能性があります。自分が所有しているか、許可を得ているページでのみスクリプトを許可してください。"}
+{"id": "85297505e728", "tip": "Chromiumはサイトおよびタブごとに1つのプロセスを維持するため、開いているページが増えるとメモリが増加します。Raspberry Piでは、自動化の際には1つのウィンドウを使用し、タブを閉じ、動画や重いスクリプトが含まれるページを避けてください。"}
+{"id": "089963fc214d", "tip": "Wayland上のChromiumには --ozone-platform=wayland または自動検出が必要です。X11イメージではデフォルトが機能し、xdotoolなどのツールはX11ウィンドウのみを制御します。"}
+{"id": "bca31ad8bbb9", "tip": "Raspberry Piでのハードウェア動画デコードには適切なChromiumビルドが必要です。ブラウザでカクつく動画は、mpvなどの専用プレイヤーではスムーズに再生される場合があります。"}
+{"id": "902e35b5a9cf", "tip": "幅広い権限を持つ拡張機能は、訪れたすべてのページを読み取ることができます。信頼できるもののみをインストールし、自動化用には拡張機能のない別のプロファイルを使用してください。"}
+{"id": "b9f4b35763f6", "tip": "xdotoolには実行中のX11セッションが必要です。Wayland上では何も入力されないため、echo $XDG_SESSION_TYPE を確認し、必要な場合はRaspberry PiのデスクトップをX11に切り替えてください。"}
+{"id": "3c2ad89ee687", "tip": "xdotool key --clearmodifiers ctrl+l はユーザーが押し続けている可能性のあるキーを解放し、Shiftキーが押されたままになってスクリプトの送信内容が変わるのを防ぎます。"}
+{"id": "46425780814c", "tip": "xdotool keyはスペースで区切ることで、1回の呼び出しで複数のキーを受け入れます。xdotool key ctrl+a BackSpace は、全選択と削除を1つのコマンドで入力します。"}
+{"id": "d9d2cc54cbf6", "tip": "xdotool type --delay 30 --clearmodifiers 'text' は、Webフォームに対して十分ゆっくり入力します。非常に高速な入力は、負荷の高いPi上のブラウザで文字落ちを引き起こします。"}
+{"id": "fd71f71e5314", "tip": "xdotool mousemove --sync x y click 1 はポインタが到着するのを待ってからクリックし、xdotool click --repeat 2 --delay 100 1 はダブルクリックを行います。"}
+{"id": "330899f81510", "tip": "xdotool getdisplaygeometry は画面サイズを出力し、xdotool getwindowgeometry ID はウィンドウの位置とサイズを出力します。これらは画像内の位置をクリック位置に変換するために必要です。"}
+{"id": "6afe880f791d", "tip": "xdotool search --class chromium はChromiumのウィンドウの一覧を表示し、xdotool windowfocus ID はキーボード入力を行う前にウィンドウにフォーカスを与えます。"}
+{"id": "4affa6fb62e1", "tip": "xdotool windowsize ID 1280 720 と windowmove ID 0 0 はウィンドウに既知のサイズと配置を与え、記録されたクリック位置が有効な状態を維持できるようにします。"}
+{"id": "f7296ddd7029", "tip": "xdotool key super は一部のデスクトップでメニューを開き、Escapeはそれらを閉じます。キーはフォーカスされたウィンドウに送信されるため、ショートカットを送信する前にどのウィンドウにフォーカスがあるかを把握してください。"}
+{"id": "f1374d0f85f2", "tip": "xdotool click 5（下）および xdotool click 4（上）でスクロールし、--repeatで繰り返します。ページスクロールキーのPage_Downやスペースもブラウザ内で機能します。"}
+{"id": "9eaf0947ded6", "tip": "xdotoolは人がタイピングするように動作するため、他のキーボードレイアウトでは特殊文字が誤ってマッピングされる可能性があります。正確な文字が重要な場合は、xclipを使用してクリップボード経由でテキストを貼り付けてください。"}
+{"id": "ac7c05225116", "tip": "xclip -selection clipboard -i < file はファイルのテキストをクリップボードに入れ、xdotool key ctrl+v はそれを貼り付けます。これにより、長文や英語以外の文字を確実に対処できます。"}
+{"id": "a5189ba557f5", "tip": "wmctrl -a name はタイトルでウィンドウを手前に持ち上げ、wmctrl -r name -b add,maximized_vert,maximized_horz はそれを最大化します。どちらもマウスなしでX11デスクトップ上で機能します。"}
+{"id": "45fbf038f67b", "tip": "scrot -o file.png はX11でスクリーンショットを撮影し、import -window root file.png はImageMagickでそれを実行します。labwcなどのWaylandコンポジタではgrimを使用します。"}
+{"id": "b400736dc477", "tip": "画面のスクリーンショット撮影とクリック前のマウス位置確認は、盲目的な座標指定よりも確実です。タイピングする前に、ポインタがターゲット内にあることを確認してください。"}
+{"id": "b4cb13929f4b", "tip": "アイコンだけでなく、テキストを伴うラベルをすべてのコントロールに付与してください。アイコン単体ではデザイナーには明確でも新しいユーザーにはわかりにくく、スクリーンリーダーにも名前が必要です。"}
+{"id": "9288ec1b10d4", "tip": "タッチスクリーンではクリック可能な領域を最低44×44ピクセルにし、隣接するボタンの間に8ピクセルのスペースを確保してください。"}
+{"id": "b298813674d9", "tip": "主要なアクションは安定した場所に配置し、その名前には明確な動詞を使用し、二次的なアクションは控えめにスタイル設定してください。見た目が同じ3つのボタンがある画面はユーザーを混乱させます。"}
+{"id": "7b582368b0f0", "tip": "1秒以上かかるものには進捗を表示してください。短い待ち時間にはスピナーを、より長い時間にはテキスト付きのプログレスバーを、そしてキャンセルする手段を提供します。"}
+{"id": "c6da31e707fc", "tip": "エラーメッセージでは、エラー401のような表現ではなく、「パスワードが違います。もう一度試すかリセットしてください」のように、何が起きて次に行うべきことは何かを伝えてください。"}
+{"id": "928077356b36", "tip": "リスト内包表記の条件式はフィルタリングと変換を同時に行います。sum()やany()の中でジェネレータ式を使えば、メモリ上にリストを構築せずに済みます。"}
+{"id": "cbe1bd829fc1", "tip": "any()とall()は判定が確定した時点で停止します。all([])はTrue、any([])はFalseを返しますが、空のリストを扱う際の落とし穴です。"}
+{"id": "301485e1344a", "tip": "スライスコピーitems[:]はリストのシャローコピーを作成し、items[::-1]は元のリストを変更せずに反転させます。"}
+{"id": "1b03c7dd3dab", "tip": "負のインデックスは末尾から数え、スライスはIndexErrorを発生させません。'abc'[5:]は空文字列になりますが、'abc'[5]はエラーになります。"}
+{"id": "6d2ea481a2b5", "tip": "str.removeprefixとstr.removesuffixは指定した文字列を正確に先頭または末尾から削除します。stripと異なり、文字セットではなく文字列全体を対象にします。"}
+{"id": "29547a9a5c64", "tip": "str.partitionは最初のセパレータで3つの部分に分割し、失敗しません。key=value形式のテキスト処理ではsplitより簡単です。"}
+{"id": "de86e9471207", "tip": "casefold()はlower()よりも強力な比較用メソッドです。異なる言語のテキスト比較や、unicodedata.normalize('NFC', s)による合成文字の正規化に役立ちます。"}
+{"id": "d8443a511c44", "tip": "Python 3はデフォルトでロケールエンコーディングを使用します。どのシステムでも同じ結果を得るには、open()にencoding='utf-8'を渡してください。"}
+{"id": "cc72dde5aaf5", "tip": "pathlibはパスを読みやすくします。Path('a') / 'b.txt'で結合、.suffixや.stemで分割、.read_text()や.write_text()で小さなファイルを扱えます。"}
+{"id": "e5b95d1f3811", "tip": "Path.glob('**/*.py')は再帰的に検索し、rglob('*.py')も同様です。どちらもジェネレータを返すため、順序を安定させるにはsorted()で囲んでください。"}
+{"id": "506b93306953", "tip": "ファイルをアトミックに書き込むには、同じフォルダ内のテンポラリファイルに書き込み、os.replace(tmp, final)を呼び出します。これにより、書き込み途中のファイルが読み込まれるのを防げます。"}
+{"id": "2809b73ffd71", "tip": "json.dump(data, f, ensure_ascii=False, indent=2)は非英語文字を可読な状態で保持し、sort_keys=Trueはdiff用に安定した出力を生成します。"}
+{"id": "3063f3946091", "tip": "json.loadsは行と列を含むjson.JSONDecodeErrorを発生させます。ユーザー入力テキストを扱う際は、bare exceptではなくこの例外をキャッチしてください。"}
+{"id": "91d0d636fafb", "tip": "JSON Linesファイルは1行に1オブジェクトを格納します。レコードごとに追記し、ループで読み込むことで、巨大な配列を一度に読み込むよりもクラッシュに強くなります。"}
+{"id": "d2660a0dcbe3", "tip": "csv.DictReaderは行を辞書として読み込み、csv.writerはカンマを含むフィールドをクォートします。ファイルを開く際はnewline=''を指定して改行を正しく扱ってください。"}
+{"id": "3a0c6dd3e38e", "tip": "sqlite3は標準ライブラリです。値には?プレースホルダーを使い、文字列フォーマットは避け、変更はwith conn:で囲んで自動的にコミットまたはロールバックしてください。"}
+{"id": "531e4f70500e", "tip": "sqlite3 row_factory = sqlite3.Rowを使うと、インデックス番号ではなくrow['a']のように列名でデータにアクセスでき、コードが明確になります。"}
+{"id": "703dcd0d371b", "tip": "PRAGMA journal_mode=WALを使うと、SQLiteで読み取りと書き込みを同時に行えるようになります。小規模サーバーには適したデフォルト設定です。"}
+{"id": "8777c9f4ce06", "tip": "SQLiteのINSERT OR REPLACEやON CONFLICT DO UPDATEでアップサートが可能です。後者は既存の行の他の列を保持できます。"}
+{"id": "7807f80cc4cc", "tip": "datetime.now(timezone.utc)はタイムゾーン認識型の時刻を返します。zoneinfoモジュールを使えば、追加パッケージなしでZoneInfo('Europe/Istanbul')のようなタイムゾーンを指定できます。"}
+{"id": "51ab7e3e5202", "tip": "datetime.fromisoformatはISO形式のテキストを解析し、isoformat()はそれを書き出します。strftime('%Y-%m-%d %H:%M')で人間が読みやすい形式に変換できます。"}
+{"id": "ac858397307d", "tip": "timedeltaは日付計算を行います。date + timedelta(days=30)のように使い、2つの日付の差分から.daysやtotal_seconds()を取得できます。"}
+{"id": "09e90346bfcc", "tip": "time.monotonic()は決して逆転しないため、タイムアウトや計測に使用してください。time.time()は壁時計のタイムスタンプ用です。"}
+{"id": "bc3272dcee1e", "tip": "shlex.quoteはシェルコマンド内で値を安全にし、shlex.splitはクォートを考慮してコマンドラインをシェルと同じように分割します。"}
+{"id": "653e76a3d59c", "tip": "argparseはヘルプテキスト付きのコマンドラインインターフェースを簡単に構築できます。add_argument('--port', type=int, default=8080)とparse_args()を使用します。"}
+{"id": "5f59176ad975", "tip": "長時間実行されるプログラムではprintよりloggingのbasicConfig(level=..., format=...)が適しています。exceptブロックでlogger.exceptionを使うとトレースバックを含められます。"}
+{"id": "f82c1b306d91", "tip": "RotatingFileHandler(path, maxBytes, backupCount)を使えば、ログファイルでSDカードが一杯になるのを防げます。"}
+{"id": "d48a9dac7646", "tip": "threading.Eventはクリーンな停止信号です。ワーカーはwhile not stop.wait(2):でループし、メインスレッドがstop.set()を呼ぶことで素早く終了させられます。"}
+{"id": "225d5c0d9689", "tip": "threading.Lockは複数のスレッドが変更するデータを保護します。with lock:を使うことで、エラー発生時でも確実にロックが解放されます。"}
+{"id": "b9205480f9ab", "tip": "queue.Queueはスレッドセーフで、get(timeout=...)はqueue.Emptyを発生させるため、コンシューマスレッドはビジーループなしで待機できます。"}
+{"id": "d5d4f71814d4", "tip": "デーモンスレッドはメインプログラム終了時に処理を完了せずに停止します。バックグラウンドの生存確認ループには適していますが、データ保存には使わないでください。"}
+{"id": "66eef33c2a6a", "tip": "concurrent.futures.ThreadPoolExecutorは低速な入出力処理を並列実行します。map()は元の順序で結果を返します。"}
+{"id": "efc06f44c49a", "tip": "asyncio.wait_forはコルーチンが遅すぎる場合にTimeoutErrorを発生させ、自動的にコルーチンをキャンセルします。"}
+{"id": "0b8770fab863", "tip": "asyncコード内でtime.sleepを呼ぶとループ全体がブロックされるため、await asyncio.sleepを使い、ブロッキング関数はasyncio.to_threadで実行してください。"}
+{"id": "7cf0d506f8ae", "tip": "@dataclassはボイラープレートを削減し、__init__、__repr__、==を自動生成します。field(default_factory=list)はリストのデフォルト値を設定する安全な方法です。"}
+{"id": "fac81e65e12a", "tip": "enum.Enumは固定値の定数を提供します。テキストとして渡す場合と異なり、タイプミスがあればエラーが発生するため安全です。"}
+{"id": "55e46a59fd73", "tip": "functools.lru_cache(maxsize=None)は関数結果をキャッシュし、cache_info()でヒット率を確認できます。引数はハッシュ可能である必要があります。"}
+{"id": "a80cad39b72f", "tip": "functools.partialは関数の引数を事前に固定します。追加データが必要なコールバック関数に便利です。"}
+{"id": "80860e16eed4", "tip": "contextlib.contextmanagerはジェネレータをwithブロックに変換します。yield後のコードはブロック内でエラーが発生しても実行されます。"}
+{"id": "087a83f643c0", "tip": "contextlib.suppress(FileNotFoundError)は指定したエラーを1行で無視します。存在しないファイルを削除する際、try/except/passよりも簡潔です。"}
+{"id": "6284838d19ce", "tip": "特定の例外をキャッチしてください。例外を指定しない except は KeyboardInterrupt や SystemExit もキャッチするため、Ctrl+C が機能しなくなります。"}
+{"id": "64b67b113512", "tip": "try の else ブロックはエラーが発生しなかった場合にのみ実行され、finally は常に実行されます。他の行のエラーを隠さないよう、try ブロックは短く保ちます。"}
+{"id": "822138f7361f", "tip": "assert 文は python -O で削除されるため、ユーザー入力の検証には絶対に使用せず、代わりに ValueError を発生させてください。"}
+{"id": "bf51542c2ebb", "tip": "__name__ == '__main__' を使うと、ファイルをモジュールとしてもスクリプトとしても扱えるため、テストでプログラムを起動せずにインポートできます。"}
+{"id": "498a2ffb4075", "tip": "sys.exit(1) は、シェルスクリプトや systemd が読み取れるエラーコードでスクリプトを終了させます。終了コード 0 は成功を意味します。"}
+{"id": "f79fa85757a9", "tip": "python3 -m venv .venv は独立した環境を作成します。.venv/bin/pip を使用すれば、パッケージがシステムと混ざらず、sudo も不要になります。"}
+{"id": "57cbdd16cc7d", "tip": "python3 -m py_compile file.py は、ファイルを実行せずに構文をチェックします。リモートデバイスでスクリプトを編集した後の簡単なテストに便利です。"}
+{"id": "763ac52596f1", "tip": "python3 -m json.tool file.json は JSON を検証して見やすく整形し、python3 -m http.server は現在のフォルダを公開して簡単なテストを行うことができます。"}
+{"id": "925c6d7c8c14", "tip": "python3 -m timeit は小さなコード片を測定します。python3 -m timeit -n 1000 '\"a\".upper()' は、ループあたりの平均実行時間を表示します。"}
+{"id": "8b949ad9f5c5", "tip": "python3 -X dev または PYTHONDEVMODE=1 を有効にすると、閉じられていないファイルや不適切なリソースの使用を見つけるのに役立つ追加の警告とチェックが有効になります。"}
+{"id": "c67f4257df1d", "tip": "python3 -u または PYTHONUNBUFFERED=1 は出力を即座に書き込むため、サービスのログが遅延なく journalctl に表示されます。"}
+{"id": "7c594807c563", "tip": "os.environ.get('NAME', 'default') は環境変数から設定を読み込みます。コード内ではなく環境変数に機密情報を保持することで、リポジトリへの混入を防げます。"}
+{"id": "26350c3405a0", "tip": "secrets.token_urlsafe(32) は強力なランダムトークンを作成し、secrets.compare_digest はタイミング攻撃を防ぐ一定時間で機密情報を比較します。random や == は適していません。"}
+{"id": "0ad7bcb025ec", "tip": "hashlib.sha256(data).hexdigest() はファイルをチェックするためのフィンガープリントを作成します。パスワードには、ランダムなソルトを使用した hashlib.scrypt や pbkdf2_hmac などの低速な関数を使用してください。"}
+{"id": "6cac9649006a", "tip": "struct.pack と struct.unpack は、バイナリプロトコルのために数値をバイト列に変換します。'<H' はリトルエンディアンの符号なし 16 ビット数値を表します。"}
+{"id": "e0da185631ee", "tip": "int(text, 16) は16進数を読み込み、format(n, '08b') は数値を8桁の2進数として書き出します。ビット演算の & | ^ << >> は整数に対して機能します。"}
+{"id": "46d61b4a61a0", "tip": "re.compile で一度コンパイルしたパターンを再利用します。バックスラッシュの重複を避けるために生文字列 r'\\d+' を使用し、テキスト全体が一致する必要がある場合は re.fullmatch を使用します。"}
+{"id": "97f581ab65d8", "tip": "貪欲なパターン .* は可能な限り多く一致させ、.*? は可能な限り少なく一致させます。これは2つのマーカーの間のテキストを抽出する際に重要です。"}
+{"id": "e63f3a9ca245", "tip": "re.sub は置換引数として関数を受け入れるため、各一致をコードで変更できます: re.sub(r'\\d+', lambda m: str(int(m.group())*2), text)"}
+{"id": "4e53fbb9c0fc", "tip": "正規表現で HTML を解析しないでください。標準ライブラリの html.parser や BeautifulSoup を使えば、不正なマークアップにも対応できます。"}
+{"id": "f378c7db55d4", "tip": "urllib.parse.urlparse はアドレスをパーツに分割し、quote と urlencode は安全なクエリテキストを構築し、parse_qs はそれを読み戻します。"}
+{"id": "6e2662712f92", "tip": "socket.create_connection((host, port), timeout=3) はポートが開いているかどうかの簡単なチェックです。チェックがフリーズしないよう、必ずタイムアウトを設定してください。"}
+{"id": "8e6f05cfc66e", "tip": "サーバーをポート 0 にバインドするとシステムが空きポートを選択し、getsockname()[1] でどれが選ばれたかを知ることができます。これはテストに便利です。"}
+{"id": "146d10a4afd0", "tip": "SO_REUSEADDR を使用すると、TIME_WAIT 期間中に Address already in use エラーで失敗する代わりに、サーバーを同じポートで即座に再起動できます。"}
+{"id": "6e623d7c2265", "tip": "http.server.ThreadingHTTPServer はリクエストをスレッドで処理するため、小さなツールにおいて1つの遅いクライアントが他のクライアントをブロックしません。"}
+{"id": "0a4326a642c7", "tip": "tempfile.TemporaryDirectory は with ブロックの終了後にクリーンアップを行い、NamedTemporaryFile(delete=False) はファイルを保持します。/tmp 内の固定名の代わりにこれらを使用してください。"}
+{"id": "627bb08db149", "tip": "shutil.copy2 はタイムスタンプを保持し、shutil.move はディスク間での移動を行い、shutil.rmtree はフォルダツリーを削除し、shutil.disk_usage は空き容量を報告します。"}
+{"id": "fc2d4640bf0c", "tip": "shutil.which('name') は PATH からプログラムを探すか None を返すため、スクリプトを実行する前にツールが存在するかどうかを確認できます。"}
+{"id": "a337d54365d8", "tip": "os.walk はフォルダツリーを走査します。.git や node_modules などのフォルダをスキップするために、dirs をその場で編集できます。"}
+{"id": "76cacfa75189", "tip": "os.stat(path).st_mtime は更新日時を返し、os.utime はそれを設定します。time.time() と比較することで、指定した日数より古いファイルを見つけることができます。"}
+{"id": "632c23132543", "tip": "os.chmod(path, 0o600) はファイルのアクセス権を所有者のみに制限します。これはトークンやパスワードを保持するファイルにとって重要であり、0o プレフィックスは8進数を表します。"}
+{"id": "29c2689e7ef4", "tip": "フラグとモード 0o600 を指定した os.open は、他人から一度も読み取り可能にならない秘密のファイルを作成し、書き込みから chmod までの短い隙を回避します。"}
+{"id": "18640b1bf81e", "tip": "fcntl.flock は Linux 上のプロセス間でロックを提供するため、一度に実行されるスクリプトのコピーは1つだけになります。ロックはプロセス終了時に解放されます。"}
+{"id": "dbb1e37fcfc8", "tip": "signal.signal(signal.SIGTERM, handler) を使用すると、systemd が停止する際にスクリプトがクリーンアップを実行できます。systemctl stop は最初に SIGTERM を送信し、タイムアウト後に SIGKILL を送信します。"}
+{"id": "47b804a2e95c", "tip": "atexit.register(func) はプログラムが正常終了する時に関数を実行しますが、SIGKILL の後には実行されないため、重要な保存処理をこれに依存しないでください。"}
+{"id": "90af94de0cb0", "tip": "platform と sys.platform はシステム情報を伝えます。sys.platform は Raspberry Pi では 'linux' であり、platform.machine() は aarch64 または armv7l を返します。"}
+{"id": "bbff60e8f52c", "tip": "os.cpu_count() はコア数を返し、os.getloadavg() は負荷を返します。小型デバイスで重い処理を開始する前に、負荷とコア数を比較してください。"}
+{"id": "b2cedffe310a", "tip": "/proc/meminfo や /proc/uptime の読み取りに追加のパッケージは不要です。float(open('/proc/uptime').read().split()[0]) で起動からの秒数が得られます。"}
+{"id": "f3fa41a18d40", "tip": "ガベージコレクションとメモリ管理: サイズ制限のないキャッシュのように肥大化し続けるリストは、長時間実行されるスクリプトにおける典型的なメモリリークです。deque(maxlen) や lru_cache(maxsize) を使用してください。"}
+>>>>>>> Stashed changes
 {"id": "88044b1bac71", "tip": "Type hints document code and help editors: def f(x: int, y: str | None = None) -> bool; they are not enforced at run time."}
 {"id": "79c2586b28a7", "tip": "typing.TypedDict and dataclass describe the shape of a JSON object, making typos in key names visible to the editor."}
 {"id": "002b9d943465", "tip": "A generator function with yield produces values one at a time, so a script can process a very large file without loading it into memory."}
@@ -3162,6 +3397,7 @@
 {"id": "973d0b62831e", "tip": "Process substitution <(cmd) gives a command output as a file name: diff <(sort a) <(sort b) compares sorted files without temporary files."}
 {"id": "3b5a0165aa4a", "tip": "trap commands run on signals and on EXIT; trap '' INT ignores Ctrl+C and trap - INT restores the default."}
 {"id": "844802a685ec", "tip": "Reading in a loop through a pipe runs in a subshell, so variables set inside are lost; use input redirection or process substitution instead."}
+<<<<<<< Updated upstream
 {"id": "e6cb98d03725", "tip": "bashでの算術演算には $(( )) を使います: echo $(( 7 / 2 )) は整数のみがサポートされているため 3 になります。小数の場合は bc や awk を使ってください。"}
 {"id": "e9e9b319eaf3", "tip": "awk は小数を処理できます: awk 'BEGIN { printf \"%.2f\\n\", 7/2 }' は 3.50 を出力します。"}
 {"id": "5a2daf9ba777", "tip": "bash の関数は引数を $1、$2、$@ として受け取り、return でステータスを返し、結果を echo で出力して $( ) でキャプチャさせます。"}
@@ -3242,3 +3478,124 @@
 {"id": "cb8d6b7b9395", "tip": "IFS=, read -ra parts <<< \"a,b,c\" は、外部ツールを使わずにカンマ区切りのテキストを配列に分割します。"}
 {"id": "33812ee38a9d", "tip": "mapfile -t lines < file は、末尾の改行なしで、1行を1アイテムとしてファイルを配列に読み込みます。"}
 {"id": "a39f7477bade", "tip": "数値には [ \"$a\" -eq \"$b\" ] を使用し、テキストには [ \"$a\" = \"$b\" ] を使用します。数値をテキストとして比較すると、9の前に10が来るなど、誤った結果になります。"}
+=======
+{"id": "e6cb98d03725", "tip": "bashの算術演算では $(( )) を使います: echo $(( 7 / 2 )) は3になります。これは整数のみがサポートされているためです。小数の場合は bc や awk を使用してください。"}
+{"id": "e9e9b319eaf3", "tip": "awk は小数を処理できます: awk 'BEGIN { printf \"%.2f\\n\", 7/2 }' は 3.50 を出力します。"}
+{"id": "5a2daf9ba777", "tip": "bash の関数は引数を $1、$2、@ として受け取り、return でステータスを返し、結果を echo で出力して $( ) でキャプチャします。"}
+{"id": "51650633dd70", "tip": "local は関数の変数をプライベートにします。これがないと、bash 関数のすべての変数はグローバルになります。"}
+{"id": "657b7790d888", "tip": "shift は最初の引数を削除し、「\"$#\"」は引数の数を数えます。shift を使った while ループは getopts なしでシンプルなオプションを解析します。"}
+{"id": "fd0603f92297", "tip": "getopts は短いオプションを解析します: while getopts \"vf:\" o; do case $o in v) ...;; f) file=$OPTARG;; esac; done。"}
+{"id": "e3690d5e893f", "tip": "printf は echo よりも予測可能です: printf '%s\\n' \"$text\" はバックスラッシュや先頭のダッシュを変更せずにテキストを出力します。"}
+{"id": "8fb2deec3fc7", "tip": "ブレース展開はリストと範囲を作成します: echo {a,b}.txt は a.txt b.txt を返し、{1..3} は 1 2 3 を返し、mkdir -p proj/{src,docs} は両方のフォルダーを作成します。"}
+{"id": "002e0e92feae", "tip": "nullglob がないと、一致しないグローブはリテラルテキストのままになるため、ファイルが存在しない場合、*.log に対するループはテキスト '*.log' で1回実行されます。"}
+{"id": "445cf8549875", "tip": "find の -print0 と xargs -0 は、スペースや改行を含む名前を処理します: find . -name '*.tmp' -print0 | xargs -0 ls -l。"}
+{"id": "ea82209c6868", "tip": "find -mtime +7 は7日より古いファイルを検索し、-mmin -10 は過去10分以内に変更されたファイル、-size +10M は10メガバイトより大きいファイル、-type f はファイルのみを検索します。"}
+{"id": "5c005268e506", "tip": "find -maxdepth 1 は現在のフォルダーにとどまり、-name は引用符内のグローブを使用するため、シェルは最初にそれを展開しません。"}
+{"id": "0f449d85f4a8", "tip": "grep -r はフォルダーを検索し、-n は行番号を表示し、-i は大文字小文字を無視し、-l は名前のみをリストし、-v は反転し、--include='*.py' はファイルの種類を制限します。"}
+{"id": "f60e0c3122eb", "tip": "grep -E は拡張正規表現を使用し、-F はパターンをプレーンテキストとして扱います。これは、ドットや括弧を含む文字列に対してより安全で高速です。"}
+{"id": "06ea787302c6", "tip": "grep -w は完全一致の単語のみに一致し、-x は完全一致の行に一致します。grep -c は一致した数ではなく、一致した行数を数えます。"}
+{"id": "538c0457f0b9", "tip": "grep -q は静かで終了ステータスのみを設定するため、if 文の中での使用に最適です: if grep -q word file; then ..."}
+{"id": "e4cfccd4a8d1", "tip": "grep -A 2 -B 1 は一致の前後の行を表示し、-C 2 は両方を表示します。エラーの周辺のログを読むのに便利です。"}
+{"id": "55c5ab7e411c", "tip": "sed -i はファイルをその場で編集します。sed -i.bak はバックアップコピーを保持し、sed -n '5,10p' は指定した範囲の行のみを出力します。"}
+{"id": "861c61bb2ad2", "tip": "sed 's/old/new/g' は行のすべての一致を置き換えます。テキストにスラッシュが含まれている場合は、| などの別の区切り文字を使用してください: sed 's|/a|/b|'。"}
+{"id": "80683ba7fdff", "tip": "sed '/pattern/d' は一致する行を削除し、sed '/^$/d' は空行を削除します。sed '1d' は最初の行を削除します。"}
+{"id": "a2dbe2ce238a", "tip": "awk '{print $1}' は最初の列を出力し、-F, はカンマを区切り文字として設定し、NR は行番号を与えます。"}
+{"id": "f29a6fcf8e7e", "tip": "awk はスクリプトなしで列の合計を計算できます: awk '{s+=$1} END {print s}' file。NF は行内のフィールドの数です。"}
+{"id": "cb66c3658499", "tip": "sort -u は重複を削除し、sort -n は数値を比較し、sort -h は 2K や 1M などのサイズを理解し、sort -k2 は2番目の列でソートします。"}
+{"id": "041421fa78a1", "tip": "uniq は隣接する重複のみを削除するため、最初に sort を実行してください。sort | uniq -c | sort -rn は行をカウントしてランク付けします。"}
+{"id": "a2e4046b12b6", "tip": "cut -d: -f1 は最初のフィールドを取得し、cut -c1-3 は最初の3文字を取得します。固定の区切り文字の場合、awk よりも高速です。"}
+{"id": "0d6df1a63879", "tip": "tr は文字を変換または削除します: tr a-z A-Z は大文字にし、tr -d '\\r' は Windows の改行を削除し、tr -s ' ' は連続するスペースを圧縮します。"}
+{"id": "6e4548093539", "tip": "wc -l は行数、wc -w は単語数、wc -c はバイト数をカウントします。最後の改行がないファイルは、予想よりも1行少なくなります。"}
+{"id": "a91b94652938", "tip": "tee はファイルと画面の両方に一度に書き込み、tee -a は追加します: command | tee log.txt は出力を表示し保存します。"}
+{"id": "5e0db145e8bd", "tip": "xargs -n1 はアイテムごとに1つのコマンドを実行し、-P4 は4つを並列で実行します。多数のホストをチェックしたり、多数のファイルを変換したりするのに便利です。"}
+{"id": "f33175fcf2a4", "tip": "リダイレクト付きの sudo はリダイレクトを昇格させません: sudo echo x > /etc/f は失敗します。代わりに echo x | sudo tee /etc/f を使用してください。"}
+{"id": "6edd2d5c28a5", "tip": "timeout 5 cmd は終了コード 124 で5秒後にコマンドを停止します。これはハングアップするスクリプトに対する保護です。"}
+{"id": "2b6c4858240c", "tip": "GNU coreutils では sleep は小数を受け付けます。sleep 0.5 は半秒待ちます。サービスを待つときは、1つの長い sleep の代わりに、チェックと制限付きのループを使用してください。"}
+{"id": "5c196569be94", "tip": "date +%s は Unix時間を返し、date -d @1700000000 はそれを元に戻し、date -u は UTC を使用し、date +%F_%H%M%S はソート可能なファイル名を作成します。"}
+{"id": "ac5fb6975d3b", "tip": "date -d 'yesterday' と date -d '+1 month' は GNU date で日付の計算を行います。別のゾーンを表示するには TZ=Europe/Istanbul date を使用してください。"}
+{"id": "9d0d0bb30379", "tip": "GNU stat の stat -c '%s %a %U' file はサイズ、権限、所有者を出力します。これは ls の解析に代わるスクリプトに優しい方法です。"}
+{"id": "a7c97292b0ad", "tip": "ls -lt は時間でソートし、-S はサイズでソートし、-h はサイズを読みやすくし、-d は内容ではなくフォルダー自体をリストします。"}
+{"id": "b54a920aa6db", "tip": "du -sh folder はフォルダーの合計サイズを与え、du -h --max-depth=1 | sort -h はどのサブフォルダーが大きいかを示します。"}
+{"id": "0840a115abd3", "tip": "chmod +x はスクリプトを実行可能にし、chmod 600 はファイルをプライベートに保ち、chmod -R はツリー全体を変更します。数値は読み取り、書き込み、実行を 4、2、1 として読み取ります。"}
+{"id": "ae517dc8cd77", "tip": "umask は新しいファイルのデフォルトの権限を設定します: umask 077 を使用すると、新しいファイルは所有者のみが読み取り可能になります。"}
+{"id": "8e98e3e2a876", "tip": "ln -s target link はシンボリックリンクを作成し、readlink -f link は実際のパスを表示します。リンクを削除してもターゲットは削除されません。"}
+{"id": "7ad8f97a7211", "tip": "cp -a は権限、時刻、リンクを保持し、rsync -a は進捗と再開機能付きで同様の処理を行います。コンテンツをコピーするには、ソースフォルダーの末尾にスラッシュを追加します。"}
+{"id": "54f3111964b0", "tip": "同一ディスク内での mv は即時かつアトミックですが、ディスク間ではコピーと削除を行うため、移動に失敗すると両方のコピーが残る可能性があります。"}
+{"id": "ae95154cecb9", "tip": "mkdir -p はすべての親フォルダーを作成し、フォルダーが存在していても失敗しないため、スクリプト内で安全に再実行できます。"}
+{"id": "8a1c38eda442", "tip": "cat -A は隠し文字を表示します：$ は行末、^M はWindowsのキャリッジリターン、^I はタブを示し、スクリプト内の目に見えない問題を見つけるための手早い方法です。"}
+{"id": "04d9cc54a47d", "tip": "file name はファイルのタイプを表示し、head -c 4 は最初のバイトを表示します。スクリプトは #! とそれに続くインタープリターのパスで始まります。"}
+{"id": "504f77f61f48", "tip": "PATH は左から右へと検索されるため、コマンドを上書きするには自身のフォルダーを先頭に配置します。command -v name は実行されるコマンドを表示します。"}
+{"id": "c01162073ed6", "tip": "set -x は実行されるコマンドを表示し、PS4='+ ${LINENO}: ' はトレースに行番号を追加します。"}
+{"id": "8e3d75eb360e", "tip": "case文ではパターンをクォートし、各分岐を ;; で終了します。デフォルトの分岐には * を使用します。"}
+{"id": "8e158180b39b", "tip": "丸括弧内のサブシェルは、フォルダーの変更や変数をローカルに保持します：(cd /tmp && command) は現在のフォルダーを変更せずに実行します。"}
+{"id": "d9b20bf906f0", "tip": "exec を使用してシェルをプログラムに置き換え、exec >file を使用してスクリプトの以降のすべての出力をファイルにリダイレクトします。"}
+{"id": "67f8e1a5f3fc", "tip": "バックグラウンドでのジョブは & で始まり、$! はそのプロセス番号を保持します。wait $! はその終了を待ち、終了ステータスを返します。"}
+{"id": "b7ec7800efb7", "tip": "引数なしの wait はすべてのバックグラウンドジョブの終了を待つため、スクリプトで複数のタスクを同時に開始し、すべてが完了したときに続行させることができます。"}
+{"id": "56916f5a9a52", "tip": "kill -0 PID はシグナルを送信せず、プロセスが存在するかどうか、またシグナルを受信できる状態かを報告するシンプルな生存確認です。"}
+{"id": "003351692a6b", "tip": "pgrep -f は完全なコマンドラインに一致し、スクリプト内で自分自身に一致する可能性があります。pgrep -x は正確なプロセス名のみに一致します。"}
+{"id": "559c0304962f", "tip": "nohup command & は端末が閉じられた後もプログラムを実行し続け、出力を nohup.out に書き込みます。サービスには systemd を推奨します。"}
+{"id": "267736d6a685", "tip": "nproc は処理ユニット数を表示し、free -m はメガバイト単位のメモリを表示します。Raspberry Pi では重いジョブを開始する前に両方を確認してください。"}
+{"id": "c4b8f5c2e588", "tip": "uptime -p はシステムの稼働時間を言葉で表示し、who -b は最後の起動時間を表示します。"}
+{"id": "7d1c8fa406cd", "tip": "sort -h を使用したコマンド出力は du と組み合わせると便利です：du -sh * | sort -h は最も大きいフォルダーを最後に表示します。"}
+{"id": "8683d895b2e3", "tip": "jq はコマンドラインで JSON を読み取ります：jq -r '.name' file はクォートなしでフィールドを表示し、jq '.[] | select(.a > 1)' はリストをフィルターします。"}
+{"id": "2dfbc658cbb1", "tip": "jq -e は結果から終了ステータスを設定するため、スクリプト内で jq -e '.ok' file のように動作します。jq --arg はシェル値を安全に渡します。"}
+{"id": "e64054d9261f", "tip": "curl -fsS はHTTPエラー時に失敗しつつエラーテキストを表示し、-L はリダイレクトに従い、-m 10 は制限時間を設定し、-o file は出力を保存します。"}
+{"id": "f1060fe6bab2", "tip": "curl -w '%{http_code}' -o /dev/null -s url はステータスコードのみを表示します。サービスの1行のヘルスチェックです。"}
+{"id": "c958e004f037", "tip": "curl --retry 3 --retry-delay 2 は一時的な障害の後にリクエストを繰り返し、--connect-timeout は応答しないホストの待機を停止します。"}
+{"id": "5d276de99f41", "tip": "シェルスクリプトでは、使用する前にコマンドが存在することを確認します：command -v jq >/dev/null || { echo \"jq missing\" >&2; exit 1; }。"}
+{"id": "442743a3b593", "tip": "人間向けのメッセージは >&2 で標準エラー出力に送信し、スクリプトの出力にエラーテキストが混ざることなくパイプ処理や保存ができるようにします。"}
+{"id": "0ebc735ec936", "tip": "ロックディレクトリはシェルにおけるアトミックなロックです：mkdir /tmp/x.lock は一度に1つのプロセスでのみ成功し、2つ目のプロセスはエラーを取得します。"}
+{"id": "e8d7454cac41", "tip": "flock -n file command は、他のプロセスがロックを保持していない場合にのみコマンドを実行し、重複してはならない cron ジョブを保護します。"}
+{"id": "963be5aa929c", "tip": "大規模なコピーの前にディスク容量を確認します：df --output=avail -k . | tail -1 は空きキロバイト数を1つの数値として出力します。"}
+{"id": "673a57238e40", "tip": "cmp -s a b はファイルを静かに比較し終了ステータスを設定します。cmp は最初の一致しない部分を報告し、diff はすべてを表示します。"}
+{"id": "97242bfd1fa7", "tip": "sha256sum file はチェックサムを表示し、sha256sum -c list.txt は一度に多くのファイルを検証して、ダウンロードやコピーが完全であるかを確認します。"}
+{"id": "b12f1d46b014", "tip": "seq 1 5 は数値を生成し、seq -w はゼロ埋めし、seq 0 5 20 は5ずつ増加させます。スクリプト内のループに便利です。"}
+{"id": "39aa7b2ddf8b", "tip": "yes は行を永遠に出力し、head がそれを止めます：yes ok | head -3。パイプは読み手側が終了すると閉じられます。"}
+{"id": "19c821b179f8", "tip": "paste -sd, は行をカンマで結合し、coulmn -t はテキストを列に揃えます。出力をフォーマットする簡単な方法です。"}
+{"id": "ccbffe88c65d", "tip": "comm はソートされた2つのファイルを3つの列で比較します。comm -12 は両方にある行を表示し、comm -23 は最初のファイルにのみある行を表示します。"}
+{"id": "a7e985b8e8bd", "tip": "basename と dirname はパスを分割します。basename file .txt は拡張子も削除し、realpath は絶対的なクリーンなパスを作成します。"}
+{"id": "b8c708d84d3b", "tip": "printf '%s\\n' \"${arr[@]}\" | sort は配列の各要素を1行ずつ出力します。Bash配列に保持されたアイテムをソートするクリーンな方法です。"}
+{"id": "cb8d6b7b9395", "tip": "IFS=, read -ra parts <<< \"a,b,c\" は外部ツールを使用せずに、カンマ区切りのテキストを配列に分割します。"}
+{"id": "33812ee38a9d", "tip": "mapfile -t lines < file は、末尾の改行なしで、1行を1要素としてファイルを配列に読み込みます。"}
+{"id": "a39f7477bade", "tip": "数値には [ \"$a\" -eq \"$b\" ] を使用し、テキストには [ \"$a\" = \"$b\" ] を使用します。数値をテキストとして比較すると、10が9より前に来るといった誤った結果になります。"}
+{"id": "05a4b71e04dc", "tip": "数値をテキストとしてソートすると9の前に10が来てしまいます。sort -n または sort -V を使うと解決します。また、sort -V は 1.10 や 1.9 などのバージョン番号もうまく処理します。"}
+{"id": "9581faf52287", "tip": "tar --exclude='*.log' を使うと一致するファイルがアーカイブから除外され、tar -C /path . を使うと最初にフォルダを移動するためアーカイブに絶対パスが含まれません。"}
+{"id": "d943ba60d215", "tip": "gzip -k は元のファイルを保持し、gunzip -c は解凍データを書き込まずに出力し、zcat は cat のように圧縮ファイルを読み取ります。"}
+{"id": "157b87d05816", "tip": "xz は gzip よりも圧縮率が高いですが低速であり、Raspberry Pi では大きなファイルの低速な圧縮に数分かかることがあります。ログには gzip が無難なデフォルトです。"}
+{"id": "0bef67e77e25", "tip": "od -c や xxd はファイルのバイトを表示します。hexdump -C も同様で、不可視文字の検出やエンコーディングの確認に便利です。"}
+{"id": "2779e82adbdf", "tip": "/etc/environment やサービスファイルで設定された環境変数は、通常ユーザーのシェルでは同じようには読み込まれません。systemctl show -p Environment service で確認してください。"}
+{"id": "1dd6fb77c126", "tip": "git status -s は変更の短いリストを表示し、git diff --stat は変更された行のサマリーを表示し、git diff --staged は次回のコミットに含まれる内容を表示します。"}
+{"id": "a62d86e75387", "tip": "git restore file は1つのファイルの未コミットの変更を破棄するため、元に戻す方法はないので、まず git diff を確認してください。"}
+{"id": "cd1cc4211e28", "tip": "git commit --amend は最後のコミットメッセージを変更するか、忘れられたファイルを追加しますが、プッシュされる前のみ実行してください。"}
+{"id": "f62dd80ecfe3", "tip": "git log --oneline --graph --decorate は履歴をブランチ名付きのツリーとして表示し、git log -n 5 はコミット数を制限します。"}
+{"id": "2d9c54d34842", "tip": "git log --format=%s はコミットメッセージのみを表示し、git log --author=name は作者で絞り込みます。リリースノートに便利です。"}
+{"id": "11a752331d6d", "tip": "git branch name はブランチを作成し、git switch name はそこに移動します。git switch -c name は両方を1ステップで行います。"}
+{"id": "2277a383c591", "tip": "git branch -d name はマージ済みブランチを削除し、未マージの作業がある場合は削除を拒否します。-D は強制し、失われたコミットは git reflog でのみ見つけることができます。"}
+{"id": "bbef39fd432b", "tip": "git merge --no-ff はファストフォワードが可能な場合でもマージコミットを維持するため、機能がどこで始まりどこで終わったかが履歴に表示されます。"}
+{"id": "136d3d8511db", "tip": "git stash は未コミットの作業を退避させ、git stash pop はそれを元に戻し、git stash list は保存されている内容を表示します。"}
+{"id": "d418b7e1f88e", "tip": "git reset --soft HEAD~1 は最後のコミットを取り消して変更をステージされた状態に維持し、git reset --hard HEAD~1 はそれらを完全に破棄します。"}
+{"id": "bd0cbf2a4534", "tip": "git reflog は HEAD の以前の位置を一覧表示するため、reset --hard で失われたコミットを見つけて git reset --hard HEAD@{1} で復元できます。"}
+{"id": "23b962312cc8", "tip": "git tag -a v1.0 -m text はメッセージ付きの注釈付きタグを作成し、git tag -l はタグの一覧を表示します。git push --tags でタグをプッシュします。"}
+{"id": "a2e8366ba5ee", "tip": "git diff branch1..branch2 は2つのブランチを比較し、git diff HEAD~1 は前のコミットと比較し、git diff -- path はパスに制限します。"}
+{"id": "ac8fc3d4065b", "tip": "git show commit:path は古いコミット時点のファイルを表示し、git checkout commit -- path はそこから1つのファイルを復元します。"}
+{"id": "55f3dea9f688", "tip": "git blame file は各行を最後に変更した人を示し、git log -L start,end:file は行範囲の履歴を示します。"}
+{"id": "42d90d6f808a", "tip": "git bisect は二分探索で何がバグを引き起こしたかというコミットを見つけます。コミットを正常（good）と異常（bad）にマークし、git は毎回中間をチェックアウトします。"}
+{"id": "b8b66a1e57c3", "tip": "git grep pattern は追跡されているファイルのみを検索するため、ビルドフォルダや .git をスキップするため、リポジトリ内の grep -r よりも高速です。"}
+{"id": "38b736a969b9", "tip": ".gitignore は git が追跡すべきでないファイルのパターンをリストします。すでに追跡されているファイルは削除されません。削除するには git rm --cached file を実行してください。"}
+{"id": "7f4c2b6d6696", "tip": "git check-ignore -v file はどのルールがファイルを無視しているかを伝えます。新しいファイルが表示されない理由を調べるための手早い方法です。"}
+{"id": "93c4cf62171f", "tip": "git rm --cached file はファイルの追跡を停止しますがディスク上に残します。無視すべきファイルを誤ってコミットした後の正しい修正方法です。"}
+{"id": "50e8849ab9ad", "tip": "git config --global user.name と user.email はアイデンティティを設定します。git config --list --show-origin は各値の由来を表示します。"}
+{"id": "db6af3893667", "tip": "git config pull.rebase true は、リモートのコミットの上に自身のコミットをリベースするように git pull を設定するため、マージコミットなしの線形な履歴を維持できます。"}
+{"id": "0dbe1ecc51c7", "tip": "git push の前に git pull --rebase を実行すると、他の誰かが先にプッシュした場合のマージコミットを回避できます。これは拒否された非ファストフォワードプッシュの通常の修正方法です。"}
+{"id": "296f4a085ffb", "tip": "git push --force-with-lease は、確認していないコミットの上書きを拒否するため、リベース後の --force よりもはるかに安全です。"}
+{"id": "cbe5cbe35ab0", "tip": "git remote -v はリモートを一覧表示し、git remote set-url origin address はリポジトリの名前変更や移動後にアドレスを変更します。"}
+{"id": "38c6996dccc8", "tip": "git clone --depth 1 は最新のコミットのみをダウンロードするため、Raspberry Pi でははるかに高速かつ軽量です。git fetch --unshallow で残りを後から取得できます。"}
+{"id": "0421b22ce54b", "tip": "git clean -n は削除される未追跡ファイルを表示し、git clean -fd はそれらを実際に削除します。常に最初にドライランを実行してください。"}
+{"id": "39d294aa0ecb", "tip": "git rebase -i は対話式でありスクリプト用ではありません。自動化では、エディタを必要としない git pull --rebase またはマージを使用してください。"}
+{"id": "d865b9c0a1a9", "tip": "git commit -am は追跡されているファイルのみを追加するため、新しいファイルには最初に git add が必要です。git add -A は新しく追加、変更、および削除されたファイルをステージします。"}
+{"id": "1a7e4b12bb4f", "tip": "git diff --check は、コミットする前に末尾のスペースや残されたコンフリクトマーカーを見つけます。"}
+{"id": "4f355b98978a", "tip": "git merge --abort はうまくいかなかったマージの前の状態に戻り、git rebase --abort はリベースに対しても同様に行います。"}
+{"id": "a898da424ff3", "tip": "git submodule add と git clone --recurse-submodules はリポジトリ内のリポジトリを処理します。フラグがない場合、サブモジュールフォルダは空のままになります。"}
+{"id": "c930dab2690f", "tip": "git worktree add ../folder branch は同じリポジトリの2つ目の作業フォルダを提供するため、スタッシュせずに別のブランチをテストできます。"}
+{"id": "976af408e703", "tip": "git rev-parse --short HEAD は短いコミット ID を表示し、git describe --tags は最も近いタグでコミットに名前を付けます。バージョン文字列に便利です。"}
+>>>>>>> Stashed changes
