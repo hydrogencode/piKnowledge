@@ -1233,11 +1233,7 @@
 {"id": "99d7522d8977", "tip": "statistics.mean, median und stdev liefern schnelle Zusammenfassungswerte für eine Liste von Zahlen, ohne dass etwas installiert werden muss."}
 {"id": "a75319f66bf6", "tip": "Verwenden Sie shlex.quote(text), wenn Sie einen Shell-Befehlsstring erstellen müssen; shlex.split(line) teilt eine Befehlszeile so, wie es eine Shell tut."}
 {"id": "74b3b2772baa", "tip": "Verwenden Sie ipaddress.ip_address(text), um Netzwerkadressen zu validieren und zu vergleichen, anstatt handgeschriebene reguläre Ausdrücke zu verwenden."}
-<<<<<<< Updated upstream
-{"id": "2d60e300474e", "tip": "Verwende platform.machine() und platform.system(), um Raspberry Pi-Hardware zu erkennen, zum Beispiel aarch64 auf 64-bit Pi OS."}
-=======
 {"id": "2d60e300474e", "tip": "Verwende platform.machine() und platform.system(), um Raspberry-Pi-Hardware zu erkennen, zum Beispiel aarch64 auf 64-bit Pi OS."}
->>>>>>> Stashed changes
 {"id": "47d06432acf3", "tip": "Verwenden Sie os.cpu_count(), um Worker-Pools zu dimensionieren, und os.getloadavg() für die durchschnittliche Systemlast unter Linux."}
 {"id": "8ee2c4129ad0", "tip": "Verwenden Sie weakref und gc nur, wenn Sie wirklich Speicherprobleme haben; messen Sie zuerst mit tracemalloc.start() und tracemalloc.take_snapshot()."}
 {"id": "c07c9a809362", "tip": "systemd-analyze calendar hourly zeigt, dass hourly die nullte Minute jeder Stunde bedeutet; verwenden Sie *:0/15 für alle fünfzehn Minuten."}
@@ -1769,11 +1765,7 @@
 {"id": "7e7f34905477", "tip": "Der Entwicklungsserver von Flask verarbeitet bei langen Streams standardmäßig eine Anfrage nach der anderen; verwenden Sie threaded=True oder einen echten Server für das Streaming."}
 {"id": "1172ffbf8985", "tip": "Speichern Sie die Konfiguration in Umgebungsvariablen oder einer beim Start gelesenen Konfigurationsdatei; halten Sie eine separate Konfiguration für Tests und Produktion vor."}
 {"id": "a4ac37570e92", "tip": "Verwenden Sie Flask-Limiter oder eine Reverse-Proxy-Begrenzung, um Anmeldeversuche und API-Missbrauch zu verlangsamen; eine einfache Flask-App akzeptiert unbegrenzte Anfragen."}
-<<<<<<< Updated upstream
-{"id": "7ed0ef7def7f", "tip": "CSRF schützt Formulare, die Cookies für die Anmeldung verwenden: Verwende Flask-WTF oder sende einen benutzerdefinierten Header wie X-Requested-With, den Browser nicht cross-site ohne eine Berechtigungsprüfung hinzufügen können."}
-=======
 {"id": "7ed0ef7def7f", "tip": "CSRF schützt Formulare, die Cookies für den Login verwenden: Verwende Flask-WTF oder sende einen benutzerdefinierten Header wie X-Requested-With, den Browser nicht cross-site ohne eine Berechtigungsprüfung hinzufügen können."}
->>>>>>> Stashed changes
 {"id": "dcf07920102b", "tip": "CORS: Setzen Sie Access-Control-Allow-Origin nur für Origins, denen Sie vertrauen; ein Sternchen zusammen mit Cookies wird von Browsern blockiert und ein Sternchen allein setzt Ihre API jeder Website aus."}
 {"id": "d4e67a405d12", "tip": "Platzieren Sie die App hinter einem Proxy und verwenden Sie ProxyFix aus werkzeug.middleware.proxy_fix, damit request.remote_addr und url_for die echte Adresse und das echte Schema verwenden."}
 {"id": "4ae60ab7aa16", "tip": "Behalten Sie keinen globalen Zustand in Modulvariablen, wenn Sie mehrere Gunicorn-Worker ausführen; jeder Worker hat seine eigene Kopie. Verwenden Sie eine Datenbank oder Datei."}
@@ -1871,15 +1863,6 @@
 {"id": "b5ce60ba86b7", "tip": "git commit --amend --no-edit fügt vorgemerkte Änderungen dem letzten Commit hinzu, ohne dessen Nachricht zu ändern; ändern Sie niemals Commits per Amend, die andere bereits gepullt haben."}
 {"id": "23efb1596e66", "tip": "git commit --amend -m \"new message\" korrigiert die Nachricht des letzten Commits."}
 {"id": "a3b5ead5c8f0", "tip": "git commit --allow-empty -m \"text\" erstellt einen Commit ohne Änderungen, was ein einfacher Weg ist, einen Build auszulösen."}
-<<<<<<< Updated upstream
-{"id": "dc2d2efe674d", "tip": "git log --oneline --graph --all zeigt die Historie aller Branches als kleinen Baum im Terminal an."}
-{"id": "c763774f4620", "tip": "git log -n 5 --format='%h %an %ar %s' gibt die letzten fünf Commits in einem benutzerdefinierten einzeiligen Format aus."}
-{"id": "b6f62afa1f1a", "tip": "git log -S\"text\" findet Commits, die ein Stück Text hinzugefügt oder entfernt haben; git log -G\"regex\" gleicht Änderungen über einen regulären Ausdruck ab."}
-{"id": "06f841b04787", "tip": "git log --since=\"2 weeks ago\" --until=\"yesterday\" schränkt die Historie nach Datum ein und --author=\"name\" nach Autor."}
-{"id": "4c9f76a80bf4", "tip": "git shortlog -sn zählt Commits pro Autor und sortiert sie, eine schnelle Ansicht darüber, wer wie viel getan hat."}
-{"id": "3cb5465158a9", "tip": "git diff --name-only listet nur die Namen geänderter Dateien auf, und --name-status fügt einen Buchstaben für hinzugefügte, geänderte oder gelöschte hinzu."}
-{"id": "53f4daddd853", "tip": "git diff --word-diff zeigt Änderungen innerhalb einer Zeile wortweise an, praktisch für Fließtext und lange Konfigurationszeilen."}
-=======
 {"id": "dc2d2efe674d", "tip": "git log --oneline --graph --all zeigt die Historie aller Branches als kleinen Baum im Terminal."}
 {"id": "c763774f4620", "tip": "git log -n 5 --format='%h %an %ar %s' gibt die letzten fünf Commits in einem benutzerdefinierten Einzeilenformat aus."}
 {"id": "b6f62afa1f1a", "tip": "git log -S\"text\" findet Commits, die ein Stück Text hinzugefügt oder entfernt haben; git log -G\"regex\" gleicht Änderungen über einen regulären Ausdruck ab."}
@@ -1887,67 +1870,56 @@
 {"id": "4c9f76a80bf4", "tip": "git shortlog -sn zählt Commits pro Autor und sortiert sie, eine schnelle Ansicht darüber, wer wie viel getan hat."}
 {"id": "3cb5465158a9", "tip": "git diff --name-only listet nur die Namen geänderter Dateien auf, und --name-status fügt einen Buchstaben für hinzugefügt, geändert oder gelöscht hinzu."}
 {"id": "53f4daddd853", "tip": "git diff --word-diff zeigt Änderungen innerhalb einer Zeile wortbasiert an, praktisch für Prosa und lange Konfigurationszeilen."}
->>>>>>> Stashed changes
 {"id": "c7cd2d8cf31c", "tip": "git diff --check findet Leerzeichenfehler wie nachgestellte Leerzeichen, bevor du committest."}
 {"id": "0b1e5cb1b5c4", "tip": "git show --stat HEAD fasst zusammen, welche Dateien der letzte Commit geändert hat und wie viele Zeilen."}
 {"id": "749e647405e7", "tip": "git blame -L 10,20 file zeigt an, wer die Zeilen zehn bis zwanzig zuletzt geändert hat; füge -w hinzu, um Leerzeichenänderungen zu ignorieren."}
 {"id": "b06df4c29fe6", "tip": "git restore file verwirft nicht committete Änderungen einer Datei und git restore --staged file entfernt sie aus dem Staging-Bereich, beides ohne den Branch zu wechseln."}
 {"id": "ae2ac7ee5ab1", "tip": "git restore --source=HEAD~1 file holt die Version einer Datei aus einem älteren Commit in das Arbeitsverzeichnis zurück."}
-<<<<<<< Updated upstream
-{"id": "920d88c50598", "tip": "git switch -c name erstellt einen neuen Branch und wechselt dorthin, git switch - kehrt zum vorherigen Branch zurück."}
-{"id": "a107ccbe2045", "tip": "git branch --show-current gibt nur den Namen des aktuellen Branches aus, was sich gut für Prompts und Skripte eignet."}
-{"id": "71cd24e35e78", "tip": "git branch -m old new benennt einen Branch um; git branch -d name löscht einen zusammengeführten Branch und -D erzwingt das Löschen eines nicht zusammengeführten."}
-{"id": "9f0aab23672c", "tip": "git branch --merged listet Branches auf, deren Arbeit bereits im aktuellen Branch enthalten ist, die sicheren Kandidaten zum Löschen."}
-{"id": "93cd528d8a95", "tip": "git merge --no-ff branch erstellt immer einen Merge-Commit, wodurch die Tatsache, dass es einen Branch gab, in der Historie sichtbar bleibt."}
-{"id": "5b8ddfbf4dd7", "tip": "git merge --ff-only branch lehnt die Erstellung eines Merge-Commits ab und schlägt fehl, wenn kein Fast-Forward möglich ist; dies ist ein sicherer Weg, einen Branch zu aktualisieren."}
-=======
 {"id": "920d88c50598", "tip": "git switch -c name erstellt einen neuen Branch und wechselt zu ihm, git switch - kehrt zum vorherigen Branch zurück."}
 {"id": "a107ccbe2045", "tip": "git branch --show-current gibt nur den Namen des aktuellen Branches aus, was gut zu Prompts und Skripten passt."}
 {"id": "71cd24e35e78", "tip": "git branch -m old new benennt einen Branch um; git branch -d name löscht einen zusammengeführten Branch und -D erzwingt das Löschen eines nicht zusammengeführten."}
 {"id": "9f0aab23672c", "tip": "git branch --merged listet Branches auf, deren Arbeit bereits im aktuellen Branch enthalten ist, die sicheren Kandidaten zum Löschen."}
 {"id": "93cd528d8a95", "tip": "git merge --no-ff branch erstellt immer einen Merge-Commit, wodurch die Tatsache sichtbar bleibt, dass es in der Historie einen Branch gab."}
 {"id": "5b8ddfbf4dd7", "tip": "git merge --ff-only branch weigert sich, einen Merge-Commit zu erstellen, und schlägt fehl, wenn ein Fast-Forward nicht möglich ist; dies ist ein sicherer Weg, einen Branch zu aktualisieren."}
->>>>>>> Stashed changes
 {"id": "b0b3781cc3fe", "tip": "git merge --abort kehrt zum Zustand vor einem Merge zurück, der in Konflikten endete, falls du diese jetzt nicht lösen möchtest."}
 {"id": "7961a3c10a9c", "tip": "Konfliktmarker sind die Zeilen <<<<<<<, ======= und >>>>>>>; entferne sie, nachdem du den finalen Text gewählt hast, führe dann git add für die Datei aus und committe."}
 {"id": "aeaf993f7a49", "tip": "git checkout --ours file oder git checkout --theirs file wählt eine Seite eines Konflikts für eine ganze Datei; bei einem Rebase ist die Bedeutung der beiden Seiten vertauscht."}
 {"id": "7eb871680c27", "tip": "git rebase main setzt deine Branch-Commits auf den neuesten Stand von main; mache dies nur auf Branches, die niemand sonst nutzt."}
 {"id": "28231a53407d", "tip": "git rebase --abort stoppt einen Rebase und versetzt den Branch in den Zustand davor, der Ausweg, falls etwas schiefgeht."}
 {"id": "731bb6a0f20b", "tip": "git cherry-pick commit kopiert einen Commit in den aktuellen Branch, und git cherry-pick -x fügt eine Zeile hinzu, die den ursprünglichen Commit nennt."}
-<<<<<<< Updated upstream
-{"id": "ca217ed26d52", "tip": "git revert commit erstellt einen neuen Commit, der einen älteren rückgängig macht; dies ist das sichere Rückgängigmachen für Commits, die bereits geteilt wurden."}
-{"id": "6129f74c9717", "tip": "git reset --mixed HEAD~1 macht den letzten Commit rückgängig und nimmt seine Änderungen aus dem Staging, belässt die Dateien aber wie sie sind; dies ist der Standardmodus von git reset."}
-{"id": "c25706099d5d", "tip": "git reset --hard verwirft alle lokalen Änderungen endgültig; prüfe zuerst git status und git stash, da untracked Dateien nicht angerührt werden, aber geänderte Dateien verloren gehen."}
-{"id": "a8dd3f783469", "tip": "git reflog listet auf, wo HEAD war, sodass du selbst nach einem schlechten Reset oder einem gelöschten Branch den verlorenen Commit finden und mit git reset --hard HEAD@{1} zurückkehren kannst."}
+{"id": "ca217ed26d52", "tip": "git revert commit erstellt einen neuen Commit, der einen älteren rückgängig macht; das ist das sichere Rückgängigmachen für bereits geteilte Commits."}
+{"id": "6129f74c9717", "tip": "git reset --mixed HEAD~1 macht den letzten Commit rückgängig und nimmt seine Änderungen aus dem Staging, belässt die Dateien aber so wie sie sind; dies ist der Standardmodus von git reset."}
+{"id": "c25706099d5d", "tip": "git reset --hard verwirft alle lokalen Änderungen endgültig; prüfe zuerst git status und git stash, da untracked Dateien nicht angetastet, geänderte Dateien aber verloren gehen."}
+{"id": "a8dd3f783469", "tip": "git reflog listet auf, wo HEAD sich befunden hat, sodass du selbst nach einem schlechten Reset oder einem gelöschten Branch den verlorenen Commit finden und mit git reset --hard HEAD@{1} zurückkehren kannst."}
 {"id": "15a0ff19fe54", "tip": "git stash push -m \"name\" speichert Änderungen mit einem Label und git stash list zeigt sie an; git stash pop wendet das neueste an und entfernt es."}
-{"id": "d58955890942", "tip": "git stash push -u speichert auch untracked Dateien, und git stash show -p zeigt, was ein Stash enthält."}
+{"id": "d58955890942", "tip": "git stash push -u speichert zusätzlich untracked Dateien, und git stash show -p zeigt, was ein Stash enthält."}
 {"id": "904fd6985669", "tip": "git stash apply behält den Stash nach dem Anwenden, git stash pop entfernt ihn; git stash drop löscht einen, den du nicht mehr brauchst."}
 {"id": "0c66574b7fb9", "tip": "git clean -n zeigt, welche untracked Dateien gelöscht würden, git clean -fd löscht sie samt Ordnern; führe immer zuerst die -n-Version aus."}
-{"id": "66697d17a6eb", "tip": "git tag -a v1.0 -m \"text\" erstellt einen annotierten Tag mit Autor und Datum; git tag -l 'v1.*' listet Tags nach Muster auf."}
-{"id": "d9ded8a30934", "tip": "git push origin --tags sendet alle Tags und git push origin :refs/tags/name löscht einen Tag auf dem Remote."}
+{"id": "66697d17a6eb", "tip": "git tag -a v1.0 -m \"text\" erstellt ein annotiertes Tag mit Autor und Datum; git tag -l 'v1.*' listet Tags nach Muster auf."}
+{"id": "d9ded8a30934", "tip": "git push origin --tags sendet alle Tags und git push origin :refs/tags/name löscht ein Tag auf dem Remote."}
 {"id": "62ad0a16e10e", "tip": "git remote prune origin oder git fetch --prune entfernt lokale Referenzen auf Branches, die auf dem Remote nicht mehr existieren."}
-{"id": "e0e2b3675725", "tip": "git push --force-with-lease ist ein sichererer Force-Push: er schlägt fehl, wenn jemand anderes in der Zwischenzeit gepusht hat; verwende niemals ein einfaches --force auf geteilten Branches."}
+{"id": "e0e2b3675725", "tip": "git push --force-with-lease ist ein sichereres Force-Push: es schlägt fehl, wenn jemand anderes in der Zwischenzeit gepusht hat; verwende niemals ein einfaches --force auf geteilten Branches."}
 {"id": "44e37845837b", "tip": "git push -u origin branch setzt das Upstream einmalig, und später funktionieren git push und git pull ohne Argumente."}
-{"id": "ec92547921db", "tip": "git config --global push.autoSetupRemote true setzt das Upstream beim ersten Push eines neuen Branches automatisch (Git 2.37 und neuer)."}
-{"id": "0858e7916c3a", "tip": "git clone --depth 1 url lädt nur den neuesten Commit herunter, was auf einem Raspberry Pi Zeit und Speicherplatz spart; git fetch --unshallow holt später die vollständige Historie."}
-{"id": "b6d8fc36520d", "tip": "git clone --branch name --single-branch url lädt nur einen Branch herunter."}
+{"id": "ec92547921db", "tip": "git config --global push.autoSetupRemote true setzt das Upstream automatisch beim ersten Push eines neuen Branches (Git 2.37 und neuer)."}
+{"id": "0858e7916c3a", "tip": "git clone --depth 1 url lädt nur den neuesten Commit herunter, was Zeit und Speicherplatz auf einem Raspberry Pi spart; git fetch --unshallow holt später die vollständige Historie."}
+{"id": "b6d8fc36520d", "tip": "git clone --branch name --single-branch url lädt nur einen einzigen Branch herunter."}
 {"id": "26bba5b170be", "tip": "git worktree add ../folder branch checkt einen zweiten Branch in einem anderen Ordner aus, sodass du an zwei Branches arbeiten kannst, ohne zu stashen."}
-{"id": "e2e753e05c1e", "tip": "git bisect findet den Commit, der einen Bug eingeführt hat, durch binäre Suche: git bisect start, git bisect bad, git bisect good commit, markiere dann jeden Schritt; git bisect run script automatisiert dies."}
+{"id": "e2e753e05c1e", "tip": "git bisect findet den Commit, der einen Bug eingeführt hat, durch binäre Suche: git bisect start, git bisect bad, git bisect good commit, markiere dann jeden Schritt; git bisect run script automatisiert es."}
 {"id": "ed23640fc23d", "tip": "git grep \"text\" durchsucht nur getrackte Dateien und ist schneller als grep -r; git grep -n zeigt Zeilennummern und git grep -c zählt Treffer pro Datei."}
 {"id": "2ecee1280ca7", "tip": "git ls-files listet getrackte Dateien auf; git ls-files --others --exclude-standard listet neue Dateien auf, die noch nicht ignoriert werden."}
-{"id": "821fc49f82b4", "tip": "git check-ignore -v file verrät, welche Ignore-Regel eine Datei verbirgt, die Antwort, wenn eine Datei auf mysteriöse Weise nicht hinzugefügt wird."}
-{"id": "14bf3ad79841", "tip": "Ein .gitignore-Muster mit einem Slash am Anfang wie /build greift nur im Hauptordner; ein Slash am Ende wie logs/ passt nur auf Ordner; ! bringt einen ignorierten Namen zurück."}
+{"id": "821fc49f82b4", "tip": "git check-ignore -v file verrät, welche Ignore-Regel eine Datei verbirgt, die Antwort, wenn eine Datei mysteriöserweise nicht hinzugefügt wird."}
+{"id": "14bf3ad79841", "tip": "Ein .gitignore-Muster mit einem Slash am Anfang wie /build greift nur im Hauptordner; ein Slash am Ende wie logs/ matcht nur Ordner; ! holt einen ignorierten Namen zurück."}
 {"id": "f8d28186d054", "tip": "Bereits getrackte Dateien werden von .gitignore nicht ignoriert; entferne sie mit git rm --cached file und einem Commit aus dem Tracking."}
-{"id": "b7798ebdc604", "tip": "git rm --cached -r folder beendet das Tracking eines Ordners, behält aber die Dateien auf der Festplatte."}
-{"id": "0a30dcc03654", "tip": "git mv old new benennt eine Datei um und staged das Umbenennen in einem Schritt; git erkennt Umbenennungen danach auch anhand ähnlichen Inhalts."}
-{"id": "d4e7bc79ee9e", "tip": "git config --global user.name und user.email legen den Autor deiner Commits fest; git config user.email ohne --global setzt es nur für ein Repository."}
+{"id": "b7798ebdc604", "tip": "git rm --cached -r folder stoppt das Tracking eines Ordners, behält aber die Dateien auf der Festplatte."}
+{"id": "0a30dcc03654", "tip": "git mv old new benennt eine Datei um und staged die Umbenennung in einem Schritt; git erkennt Umbenennungen danach auch anhand ähnlichen Inhalts."}
+{"id": "d4e7bc79ee9e", "tip": "git config --global user.name und user.email setzen den Autor deiner Commits; git config user.email ohne --global setzt es nur für ein Repository."}
 {"id": "62fb11647f9d", "tip": "git config --global alias.st \"status -sb\" erstellt eine Abkürzung; danach führt git st den Befehl git status -sb aus."}
 {"id": "152e08e7b17f", "tip": "git config --global core.editor nano setzt den Editor für Commit-Nachrichten, und git config --global core.autocrlf input vermeidet Probleme mit Windows-Zeilenenden unter Linux."}
-{"id": "e5d1566e13a5", "tip": "Eine .gitattributes-Zeile wie * text=auto eol=lf hält die Zeilenenden für alle auf allen Systemen gleich."}
-{"id": "e12549d0c936", "tip": "git config --global credential.helper store speichert ein Token in einer Klartextdatei; verwende auf einem geteilten Computer einen Cache-Helper wie git config --global credential.helper 'cache --timeout=3600'."}
+{"id": "e5d1566e13a5", "tip": "Eine .gitattributes-Zeile wie * text=auto eol=lf hält die Zeilenenden für alle auf allen Systemen einheitlich."}
+{"id": "e12549d0c936", "tip": "git config --global credential.helper store speichert ein Token in einer Klartextdatei; verwende auf einem geteilten Computer einen Cache-Helfer wie git config --global credential.helper 'cache --timeout=3600'."}
 {"id": "1d8a9b227084", "tip": "Committe niemals Geheimnisse. Falls eines committet wurde, widerrufe es sofort und ersetze es; das Löschen in einem späteren Commit entfernt es nicht aus der Historie."}
-{"id": "0f0f729091fe", "tip": "git commit -S signiert einen Commit mit einem Schlüssel und git log --show-signature zeigt, ob Signaturen gültig sind; ein signierter Tag beweist, dass ein Release von dir stammt."}
-{"id": "80f439d83457", "tip": "git rev-parse --short HEAD liefert den kurzen Hash, der praktisch für Versionszeichenketten und Dateinamen ist."}
+{"id": "0f0f729091fe", "tip": "git commit -S signiert einen Commit mit einem Schlüssel und git log --show-signature zeigt, ob Signaturen gültig sind; ein signiertes Tag beweist, dass ein Release von dir stammt."}
+{"id": "80f439d83457", "tip": "git rev-parse --short HEAD liefert den kurzen Hash, der praktisch für Versionsstrings und Dateinamen ist."}
 {"id": "0672e998c6f3", "tip": "git rev-list --count HEAD zählt die Commits des aktuellen Branch."}
 {"id": "8ab9c04a7961", "tip": "git cat-file -p HEAD gibt den Inhalt eines Commit-Objekts aus, und git cat-file -t zeigt den Typ eines Objekts an."}
 {"id": "06bff842881e", "tip": "git hash-object file gibt den Hash aus, den git einem File geben würde, identisch für denselben Inhalt auf jedem Computer."}
@@ -2026,43 +1998,6 @@
 {"id": "c89c46a9abfc", "tip": "Ein Skript, das ein Protokoll schreibt, sollte an einen festen Ort wie /var/log/name oder das Journal schreiben und ein Größenlimit haben; ein Protokoll ohne Limit füllt eines Tages die SD-Karte."}
 {"id": "b102c3a7c9c3", "tip": "inotifywait -m -e modify,create folder überwacht einen Ordner und gibt Ereignisse aus, sobald sie auftreten; installieren Sie inotify-tools; ein Cronjob ist einfacher, wenn eine Verzögerung von einer Minute ausreicht."}
 {"id": "fb19b6397344", "tip": "fswatch auf macOS und inotifywait unter Linux reagieren auf Dateiänderungen; das Abfragen (Polling) mit find -newer ist langsamer, funktioniert aber überall."}
-<<<<<<< Updated upstream
-=======
-{"id": "ca217ed26d52", "tip": "git revert commit erstellt einen neuen Commit, der einen älteren rückgängig macht; das ist das sichere Rückgängigmachen für bereits geteilte Commits."}
-{"id": "6129f74c9717", "tip": "git reset --mixed HEAD~1 macht den letzten Commit rückgängig und nimmt seine Änderungen aus dem Staging, belässt die Dateien aber so wie sie sind; dies ist der Standardmodus von git reset."}
-{"id": "c25706099d5d", "tip": "git reset --hard verwirft alle lokalen Änderungen endgültig; prüfe zuerst git status und git stash, da untracked Dateien nicht angetastet, geänderte Dateien aber verloren gehen."}
-{"id": "a8dd3f783469", "tip": "git reflog listet auf, wo HEAD sich befunden hat, sodass du selbst nach einem schlechten Reset oder einem gelöschten Branch den verlorenen Commit finden und mit git reset --hard HEAD@{1} zurückkehren kannst."}
-{"id": "15a0ff19fe54", "tip": "git stash push -m \"name\" speichert Änderungen mit einem Label und git stash list zeigt sie an; git stash pop wendet das neueste an und entfernt es."}
-{"id": "d58955890942", "tip": "git stash push -u speichert zusätzlich untracked Dateien, und git stash show -p zeigt, was ein Stash enthält."}
-{"id": "904fd6985669", "tip": "git stash apply behält den Stash nach dem Anwenden, git stash pop entfernt ihn; git stash drop löscht einen, den du nicht mehr brauchst."}
-{"id": "0c66574b7fb9", "tip": "git clean -n zeigt, welche untracked Dateien gelöscht würden, git clean -fd löscht sie samt Ordnern; führe immer zuerst die -n-Version aus."}
-{"id": "66697d17a6eb", "tip": "git tag -a v1.0 -m \"text\" erstellt ein annotiertes Tag mit Autor und Datum; git tag -l 'v1.*' listet Tags nach Muster auf."}
-{"id": "d9ded8a30934", "tip": "git push origin --tags sendet alle Tags und git push origin :refs/tags/name löscht ein Tag auf dem Remote."}
-{"id": "62ad0a16e10e", "tip": "git remote prune origin oder git fetch --prune entfernt lokale Referenzen auf Branches, die auf dem Remote nicht mehr existieren."}
-{"id": "e0e2b3675725", "tip": "git push --force-with-lease ist ein sichereres Force-Push: es schlägt fehl, wenn jemand anderes in der Zwischenzeit gepusht hat; verwende niemals ein einfaches --force auf geteilten Branches."}
-{"id": "44e37845837b", "tip": "git push -u origin branch setzt das Upstream einmalig, und später funktionieren git push und git pull ohne Argumente."}
-{"id": "ec92547921db", "tip": "git config --global push.autoSetupRemote true setzt das Upstream automatisch beim ersten Push eines neuen Branches (Git 2.37 und neuer)."}
-{"id": "0858e7916c3a", "tip": "git clone --depth 1 url lädt nur den neuesten Commit herunter, was Zeit und Speicherplatz auf einem Raspberry Pi spart; git fetch --unshallow holt später die vollständige Historie."}
-{"id": "b6d8fc36520d", "tip": "git clone --branch name --single-branch url lädt nur einen einzigen Branch herunter."}
-{"id": "26bba5b170be", "tip": "git worktree add ../folder branch checkt einen zweiten Branch in einem anderen Ordner aus, sodass du an zwei Branches arbeiten kannst, ohne zu stashen."}
-{"id": "e2e753e05c1e", "tip": "git bisect findet den Commit, der einen Bug eingeführt hat, durch binäre Suche: git bisect start, git bisect bad, git bisect good commit, markiere dann jeden Schritt; git bisect run script automatisiert es."}
-{"id": "ed23640fc23d", "tip": "git grep \"text\" durchsucht nur getrackte Dateien und ist schneller als grep -r; git grep -n zeigt Zeilennummern und git grep -c zählt Treffer pro Datei."}
-{"id": "2ecee1280ca7", "tip": "git ls-files listet getrackte Dateien auf; git ls-files --others --exclude-standard listet neue Dateien auf, die noch nicht ignoriert werden."}
-{"id": "821fc49f82b4", "tip": "git check-ignore -v file verrät, welche Ignore-Regel eine Datei verbirgt, die Antwort, wenn eine Datei mysteriöserweise nicht hinzugefügt wird."}
-{"id": "14bf3ad79841", "tip": "Ein .gitignore-Muster mit einem Slash am Anfang wie /build greift nur im Hauptordner; ein Slash am Ende wie logs/ matcht nur Ordner; ! holt einen ignorierten Namen zurück."}
-{"id": "f8d28186d054", "tip": "Bereits getrackte Dateien werden von .gitignore nicht ignoriert; entferne sie mit git rm --cached file und einem Commit aus dem Tracking."}
-{"id": "b7798ebdc604", "tip": "git rm --cached -r folder stoppt das Tracking eines Ordners, behält aber die Dateien auf der Festplatte."}
-{"id": "0a30dcc03654", "tip": "git mv old new benennt eine Datei um und staged die Umbenennung in einem Schritt; git erkennt Umbenennungen danach auch anhand ähnlichen Inhalts."}
-{"id": "d4e7bc79ee9e", "tip": "git config --global user.name und user.email setzen den Autor deiner Commits; git config user.email ohne --global setzt es nur für ein Repository."}
-{"id": "62fb11647f9d", "tip": "git config --global alias.st \"status -sb\" erstellt eine Abkürzung; danach führt git st den Befehl git status -sb aus."}
-{"id": "152e08e7b17f", "tip": "git config --global core.editor nano setzt den Editor für Commit-Nachrichten, und git config --global core.autocrlf input vermeidet Probleme mit Windows-Zeilenenden unter Linux."}
-{"id": "e5d1566e13a5", "tip": "Eine .gitattributes-Zeile wie * text=auto eol=lf hält die Zeilenenden für alle auf allen Systemen einheitlich."}
-{"id": "e12549d0c936", "tip": "git config --global credential.helper store speichert ein Token in einer Klartextdatei; verwende auf einem geteilten Computer einen Cache-Helfer wie git config --global credential.helper 'cache --timeout=3600'."}
-{"id": "1d8a9b227084", "tip": "Committe niemals Geheimnisse. Falls eines committet wurde, widerrufe es sofort und ersetze es; das Löschen in einem späteren Commit entfernt es nicht aus der Historie."}
-{"id": "0f0f729091fe", "tip": "git commit -S signiert einen Commit mit einem Schlüssel und git log --show-signature zeigt, ob Signaturen gültig sind; ein signiertes Tag beweist, dass ein Release von dir stammt."}
-{"id": "80f439d83457", "tip": "git rev-parse --short HEAD liefert den kurzen Hash, der praktisch für Versionsstrings und Dateinamen ist."}
->>>>>>> Stashed changes
-=======
 {"id": "65b1e3cd594a", "tip": "Eine Textdatei sollte mit einem Zeilenumbruch enden; viele Tools wie wc, diff und git warnen vor fehlendem Zeilenumbruch am Dateiende, weil Zeilen durch Zeilenumbruchzeichen gezählt werden."}
 {"id": "a529f1a466e6", "tip": "Sortiere Dateinamen natürlich mit sort -V, sodass file2 vor file10 kommt; ls -v macht dasselbe."}
 {"id": "9106d35d13f6", "tip": "rename 's/old/new/' *.txt benennt viele Dateien auf einmal mit einem Perl-Muster um (das perl-rename-Paket); rename -n zeigt zuerst das Ergebnis."}
@@ -2256,6 +2191,7 @@
 {"id": "d0e4f286129a", "tip": "TasksMax=100 begrenzt die Anzahl der Prozesse und Threads eines Dienstes, ein Schutz gegen ausufernde Forks."}
 {"id": "1beb767300c2", "tip": "MemoryHigh=200M verlangsamt einen Dienst, bevor MemoryMax ihn tötet, ein weicheres Limit für kleine Computer."}
 {"id": "4603069a1ca7", "tip": "Slice=name.slice gruppiert Dienste unter einem gemeinsamen Ressourcenlimit; systemd-cgtop zeigt CPU, Speicher und IO pro Gruppe live an."}
+{"id": "db61501dee66", "tip": "systemctl set-property name MemoryMax=500M ändert ein Limit eines laufenden Dienstes sofort und behält es in einem Drop-in bei; fügen Sie --runtime hinzu, um es temporär zu machen."}
 {"id": "21c3a9f055be", "tip": "Ein Benutzedienst lebt in ~/.config/systemd/user und startet mit systemctl --user enable --now name; er benötigt loginctl enable-linger, um ohne Login zu laufen."}
 {"id": "c7501d1be228", "tip": "journalctl --user -u name zeigt das Protokoll eines Benutzedienstes und systemctl --user daemon-reload wendet Unit-Änderungen an."}
 {"id": "352388d12c75", "tip": "graphical-session.target ist die richtige Abhängigkeit für einen Benutzedienst, der den Desktop benötigt: PartOf=graphical-session.target und After=graphical-session.target."}
@@ -2273,4 +2209,14 @@
 {"id": "f67a379cb580", "tip": "systemd-run --pty command startet einen Befehl in einem transienten Dienst mit einem Terminal, und --property=MemoryMax=100M begrenzt ihn wie einen Dienst."}
 {"id": "27f675857003", "tip": "systemd-run --on-calendar=\"*-*-* 03:00\" command erstellt einen transienten Timer, ohne Dateien zu schreiben; systemctl list-timers zeigt ihn an."}
 {"id": "4dd9a6405d8c", "tip": "systemctl --state=failed --no-legend gibt nur die Namen der fehlgeschlagenen Units aus, einfach zu zählen in einem Überwachungsskript."}
->>>>>>> Stashed changes
+{"id": "cc01796d736e", "tip": "systemctl status zeigt die letzten Logzeilen eines Dienstes; fügen Sie -n 50 für mehr hinzu oder verwenden Sie journalctl -u name -n 50 --no-pager."}
+{"id": "4406b4276e83", "tip": "After= und Requires= sind unterschiedlich: After= ordnet nur, Requires= erstellt die Abhängigkeit; verwenden Sie beides, wenn ein Dienst einen anderen zuerst laufend benötigt."}
+{"id": "436ef1f943fe", "tip": "Wants= ist eine schwache Abhängigkeit, die Ihren Dienst nicht stoppt, wenn der andere fehlschlägt; BindsTo= stoppt ihn, wenn der andere endet."}
+{"id": "114a15468ea7", "tip": "Before= und After= in einem Drop-in ändern die Startreihenfolge, ohne die Originaldatei zu bearbeiten; denken Sie daran, daemon-reload auszuführen."}
+{"id": "095893025feb", "tip": "Eine Unit in /etc/systemd/system überschreibt eine mit demselben Namen in /lib/systemd/system, und systemctl cat zeigt, welche Datei verwendet wird."}
+{"id": "7961ecf8fab0", "tip": "systemctl revert name entfernt alle Ihre Überschreibungen einer Unit und kehrt zur Paketversion zurück."}
+{"id": "a77b6717b742", "tip": "Reload existiert für viele Dienste nicht; ExecReload=/bin/kill -HUP $MAINPID definiert es und ist der Standardweg, um einen Dienst dazu zu bringen, seine Konfiguration neu einzulesen."}
+{"id": "30f9d3c467c8", "tip": "$MAINPID in ExecReload und ExecStop wird durch die Hauptprozessnummer ersetzt, sodass eine Unit ihr eigenes Programm signalisieren kann."}
+{"id": "3d65fbe97900", "tip": "Verwenden Sie ExecStart=/bin/bash -c 'exec python3 /path/app.py', wenn Sie Shell-Funktionen benötigen, aber das Programm trotzdem der Hauptprozess sein soll."}
+{"id": "31ab5faeb59a", "tip": "Restart=on-abnormal startet nach Signalen, Timeouts und Watchdog-Fehlern neu, aber nicht nach einem normalen Fehler-Exit, ein Mittelweg zwischen on-failure und always."}
+{"id": "a661605065af", "tip": "TimeoutStartSec=infinity lässt einen langsamen Dienst wie eine große Datenbank starten, ohne durch das Standardlimit von 90 Sekunden beendet zu werden."}
