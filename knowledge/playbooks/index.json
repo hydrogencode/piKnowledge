@@ -1966,6 +1966,28 @@
   "size": 644
  },
  {
+  "slug": "array-from-nodelist-convert",
+  "title": "Convert a NodeList into a real array with Array.from",
+  "keywords": [
+   "array from nodelist",
+   "dom listesi array donusumu",
+   "tam array metodu erisimi"
+  ],
+  "sha": "78c9a080c51f",
+  "size": 603
+ },
+ {
+  "slug": "array-map-vs-foreach",
+  "title": "Choose map or forEach based on whether you need a new array",
+  "keywords": [
+   "javascript map foreach farki",
+   "yeni array dondurme",
+   "side effect kullanimi"
+  ],
+  "sha": "df1ec3e5053c",
+  "size": 674
+ },
+ {
   "slug": "assert-not-for-validation",
   "title": "Avoid relying on assert for real input validation",
   "keywords": [
@@ -1975,6 +1997,17 @@
   ],
   "sha": "cba601eba6d0",
   "size": 705
+ },
+ {
+  "slug": "async-await-over-promises",
+  "title": "Write cleaner async code with async/await",
+  "keywords": [
+   "async await kullanimi",
+   "promise okunabilirlik",
+   "javascript asenkron yazim"
+  ],
+  "sha": "31484778071d",
+  "size": 644
  },
  {
   "slug": "async-function-must-be-awaited",
@@ -2781,6 +2814,17 @@
   ],
   "sha": "1c42dc9f372d",
   "size": 528
+ },
+ {
+  "slug": "box-sizing-border-box",
+  "title": "Make width calculations intuitive with box-sizing",
+  "keywords": [
+   "box sizing border box",
+   "padding border width hesabi",
+   "css layout tuzagi"
+  ],
+  "sha": "fe6493c5fb2a",
+  "size": 649
  },
  {
   "slug": "box86-note",
@@ -3815,6 +3859,17 @@
   "size": 675
  },
  {
+  "slug": "console-table-readable-output",
+  "title": "Read array data more easily with console.table",
+  "keywords": [
+   "console table kullanimi",
+   "okunakli dizi cikisi",
+   "debug araci tarayici"
+  ],
+  "sha": "325c3eec5fa2",
+  "size": 568
+ },
+ {
   "slug": "contextmanager-decorator",
   "title": "Write context managers quickly with contextmanager",
   "keywords": [
@@ -3986,6 +4041,28 @@
   "size": 386
  },
  {
+  "slug": "css-clamp-responsive-font",
+  "title": "Scale font size responsively with CSS clamp",
+  "keywords": [
+   "css clamp kullanimi",
+   "responsive font boyutu",
+   "media query olmadan olcekleme"
+  ],
+  "sha": "8b02fb857898",
+  "size": 651
+ },
+ {
+  "slug": "css-custom-property-theming",
+  "title": "Centralize values with CSS custom properties",
+  "keywords": [
+   "css custom property kullanimi",
+   "tek yerden tema degeri",
+   "css variable"
+  ],
+  "sha": "68c871fa2d34",
+  "size": 618
+ },
+ {
   "slug": "css-dark-mode",
   "title": "Dark mode for a page",
   "keywords": [
@@ -3995,6 +4072,17 @@
   ],
   "sha": "8ec3e1686af1",
   "size": 211
+ },
+ {
+  "slug": "css-grid-vs-flexbox",
+  "title": "Choose between CSS Grid and Flexbox correctly",
+  "keywords": [
+   "css grid flexbox farki",
+   "iki boyutlu tek boyutlu duzen",
+   "dogru layout secimi"
+  ],
+  "sha": "a10681b618ef",
+  "size": 608
  },
  {
   "slug": "css-layout",
@@ -4009,6 +4097,17 @@
   "size": 249
  },
  {
+  "slug": "css-media-query-responsive",
+  "title": "Build responsive layouts with CSS media queries",
+  "keywords": [
+   "css media query kullanimi",
+   "responsive tasarim temeli",
+   "viewport genislik kurali"
+  ],
+  "sha": "8c6484b72633",
+  "size": 624
+ },
+ {
   "slug": "css-responsive",
   "title": "Mobile-friendly pages",
   "keywords": [
@@ -4018,6 +4117,39 @@
   ],
   "sha": "cdd8dd19425b",
   "size": 239
+ },
+ {
+  "slug": "css-specificity-rule-wins",
+  "title": "Understand CSS specificity to predict which rule wins",
+  "keywords": [
+   "css specificity hesaplama",
+   "hangi kural kazanir",
+   "stil cakismasi cozme"
+  ],
+  "sha": "24c91a7f8c3e",
+  "size": 671
+ },
+ {
+  "slug": "css-transition-vs-animation",
+  "title": "Choose between a CSS transition and a full animation",
+  "keywords": [
+   "css transition animation farki",
+   "basit gecis karmasik sekans",
+   "dogru arac secimi"
+  ],
+  "sha": "a1be095edf56",
+  "size": 658
+ },
+ {
+  "slug": "css-zindex-position-requirement",
+  "title": "Understand why z-index needs a position value to work",
+  "keywords": [
+   "css z-index position gereksinimi",
+   "static eleman etkisizligi",
+   "katman sirasi"
+  ],
+  "sha": "1c764cacd481",
+  "size": 691
  },
  {
   "slug": "csv-cleanup",
@@ -4347,6 +4479,17 @@
   ],
   "sha": "9f6a3b2b92c8",
   "size": 494
+ },
+ {
+  "slug": "debounce-search-input",
+  "title": "Avoid firing on every keystroke with a debounced search",
+  "keywords": [
+   "debounce search input",
+   "her tus basisinda calismama",
+   "performansli arama kutusu"
+  ],
+  "sha": "a0c6c352e7df",
+  "size": 640
  },
  {
   "slug": "decorator-with-arguments",
@@ -5229,6 +5372,39 @@
   ],
   "sha": "9d46a6960134",
   "size": 203
+ },
+ {
+  "slug": "devtools-application-tab-storage",
+  "title": "Inspect stored data with the Application tab",
+  "keywords": [
+   "devtools application tab",
+   "cookie local storage inceleme",
+   "saklanan veri gorme"
+  ],
+  "sha": "981c3d022bca",
+  "size": 569
+ },
+ {
+  "slug": "devtools-network-throttle",
+  "title": "Test slow connections with the network tab's throttling",
+  "keywords": [
+   "devtools network throttle",
+   "yavas baglanti simulasyonu",
+   "performans testi tarayici"
+  ],
+  "sha": "64e189852c77",
+  "size": 607
+ },
+ {
+  "slug": "devtools-performance-tab",
+  "title": "Find slow functions with the Performance tab",
+  "keywords": [
+   "devtools performance tab",
+   "yavas fonksiyon bulma",
+   "render script sureleri"
+  ],
+  "sha": "51474206dd28",
+  "size": 590
  },
  {
   "slug": "dhcp-server",
@@ -7323,6 +7499,17 @@
   "size": 630
  },
  {
+  "slug": "fetch-api-json-parsing",
+  "title": "Parse a fetch response body explicitly",
+  "keywords": [
+   "fetch api json parse",
+   "response body okuma",
+   "javascript http istek"
+  ],
+  "sha": "4f2ed478bea1",
+  "size": 624
+ },
+ {
   "slug": "ffmpeg-basics",
   "title": "Core ffmpeg patterns",
   "keywords": [
@@ -8065,6 +8252,17 @@
   ],
   "sha": "9dd5bbd5122a",
   "size": 524
+ },
+ {
+  "slug": "flexbox-gap-spacing",
+  "title": "Space flex items cleanly with the gap property",
+  "keywords": [
+   "flexbox gap kullanimi",
+   "margin yerine bosluk",
+   "flex item araligi"
+  ],
+  "sha": "35753ad5e723",
+  "size": 582
  },
  {
   "slug": "flowchart-decision-diamonds",
@@ -10372,6 +10570,17 @@
   "size": 533
  },
  {
+  "slug": "hover-touch-accessibility",
+  "title": "Don't rely only on hover for touch-friendly design",
+  "keywords": [
+   "css hover touch cihaz",
+   "dokunmatik erisilebilirlik",
+   "hover disi alternatif"
+  ],
+  "sha": "6e5266204786",
+  "size": 658
+ },
+ {
   "slug": "html-forms",
   "title": "Build HTML forms",
   "keywords": [
@@ -11243,6 +11452,17 @@
   "size": 296
  },
  {
+  "slug": "intersection-observer-lazy-load",
+  "title": "Lazy-load images with the Intersection Observer API",
+  "keywords": [
+   "intersection observer lazy load",
+   "gorunur alana girince yukleme",
+   "performans gorsel"
+  ],
+  "sha": "553008d580f0",
+  "size": 666
+ },
+ {
   "slug": "inventory-tracker",
   "title": "Track items or stock",
   "keywords": [
@@ -11430,6 +11650,28 @@
   "size": 249
  },
  {
+  "slug": "js-const-mutable-contents",
+  "title": "Understand why const doesn't make objects immutable",
+  "keywords": [
+   "javascript const nesne degisimi",
+   "const ama mutable",
+   "array icerik degistirme"
+  ],
+  "sha": "8cd5fbae3340",
+  "size": 594
+ },
+ {
+  "slug": "js-date-month-zero-indexed",
+  "title": "Remember JavaScript's Date month is zero-indexed",
+  "keywords": [
+   "javascript date month zero index",
+   "ocak ayi sifir",
+   "tarih hesaplama hatasi"
+  ],
+  "sha": "ef570d78e650",
+  "size": 661
+ },
+ {
   "slug": "js-dom-basics",
   "title": "Make a web page interactive",
   "keywords": [
@@ -11439,6 +11681,17 @@
   ],
   "sha": "54b72b89d54a",
   "size": 267
+ },
+ {
+  "slug": "js-dynamic-css-variable",
+  "title": "Bridge styling and scripting with a dynamic CSS variable",
+  "keywords": [
+   "javascript css variable degistirme",
+   "inline style yerine custom property",
+   "dinamik tema"
+  ],
+  "sha": "0523bfa10b95",
+  "size": 596
  },
  {
   "slug": "js-local-storage",
@@ -11451,6 +11704,17 @@
   "size": 217
  },
  {
+  "slug": "js-module-export-conventions",
+  "title": "Keep a consistent export convention in JavaScript modules",
+  "keywords": [
+   "javascript module export tutarliligi",
+   "default named export",
+   "import kolaylastirma"
+  ],
+  "sha": "904de4f7d1a8",
+  "size": 681
+ },
+ {
   "slug": "js-node-script",
   "title": "Small scripts with Node.js",
   "keywords": [
@@ -11460,6 +11724,17 @@
   ],
   "sha": "5c02f1bc53c1",
   "size": 228
+ },
+ {
+  "slug": "js-set-deduplicate-array",
+  "title": "Deduplicate an array in one line with Set",
+  "keywords": [
+   "javascript set deduplicate",
+   "tekil deger array",
+   "tekrar eleman temizleme"
+  ],
+  "sha": "a3004a92ef6e",
+  "size": 652
  },
  {
   "slug": "json-api-client-js",
@@ -12969,6 +13244,17 @@
   ],
   "sha": "f20e1ddac318",
   "size": 293
+ },
+ {
+  "slug": "localstorage-vs-sessionstorage",
+  "title": "Choose between localStorage and sessionStorage correctly",
+  "keywords": [
+   "localstorage sessionstorage farki",
+   "veri kalicilik tarayici",
+   "dogru depolama secimi"
+  ],
+  "sha": "f475e94c504d",
+  "size": 715
  },
  {
   "slug": "log2ram",
@@ -14704,6 +14990,17 @@
   "size": 488
  },
  {
+  "slug": "nodejs-event-loop-blocking",
+  "title": "Avoid blocking Node's single event loop",
+  "keywords": [
+   "nodejs event loop engelleme",
+   "senkron hesaplama sorunu",
+   "performans tuzagi"
+  ],
+  "sha": "2fe75a429dc1",
+  "size": 624
+ },
+ {
   "slug": "nodejs-install",
   "title": "Install Node.js on a Pi",
   "keywords": [
@@ -14753,6 +15050,28 @@
   "size": 323
  },
  {
+  "slug": "npm-audit-vulnerability-check",
+  "title": "Check for known vulnerabilities with npm audit",
+  "keywords": [
+   "npm audit kullanimi",
+   "bilinen guvenlik acigi kontrolu",
+   "bagimlilik tarama"
+  ],
+  "sha": "56c81e896459",
+  "size": 628
+ },
+ {
+  "slug": "npm-package-lock-consistency",
+  "title": "Keep installs consistent with package-lock.json",
+  "keywords": [
+   "npm package-lock kullanimi",
+   "bagimlilik tutarliligi",
+   "ekip arasinda ayni versiyon"
+  ],
+  "sha": "7433e40cc632",
+  "size": 647
+ },
+ {
   "slug": "ntfy-notifications",
   "title": "Phone notifications from scripts",
   "keywords": [
@@ -14776,6 +15095,17 @@
   ],
   "sha": "37fa51a832f2",
   "size": 249
+ },
+ {
+  "slug": "nullish-coalescing-vs-or",
+  "title": "Use nullish coalescing instead of OR for real fallbacks",
+  "keywords": [
+   "nullish coalescing or operator farki",
+   "sifir falsy deger sorunu",
+   "dogru varsayilan"
+  ],
+  "sha": "2616e85cea9d",
+  "size": 690
  },
  {
   "slug": "numpy-array-basics",
@@ -15477,6 +15807,17 @@
   ],
   "sha": "2326da21dc90",
   "size": 685
+ },
+ {
+  "slug": "optional-chaining-nullish",
+  "title": "Avoid errors on missing properties with optional chaining",
+  "keywords": [
+   "optional chaining kullanimi",
+   "null undefined guvenli erisim",
+   "javascript hata onleme"
+  ],
+  "sha": "cbf08d2a945c",
+  "size": 664
  },
  {
   "slug": "os-walk-recursive-listing",
@@ -16613,6 +16954,17 @@
   ],
   "sha": "f16e098e5090",
   "size": 234
+ },
+ {
+  "slug": "promise-unhandled-rejection",
+  "title": "Catch unhandled promise rejections before they're silently missed",
+  "keywords": [
+   "promise unhandled rejection",
+   "yakalanmayan hata uyarisi",
+   "javascript async hata"
+  ],
+  "sha": "85876f537e82",
+  "size": 643
  },
  {
   "slug": "property-decorator-basics",
@@ -18192,6 +18544,17 @@
   "size": 262
  },
  {
+  "slug": "queryselector-css-syntax",
+  "title": "Reuse CSS selector syntax with querySelector",
+  "keywords": [
+   "queryselector kullanimi",
+   "css selector dom",
+   "javascript eleman secme"
+  ],
+  "sha": "5b452bef3ccb",
+  "size": 654
+ },
+ {
   "slug": "quiz-game",
   "title": "Make a quiz game",
   "keywords": [
@@ -18299,6 +18662,50 @@
   ],
   "sha": "78ad9e784aaa",
   "size": 249
+ },
+ {
+  "slug": "react-controlled-vs-uncontrolled",
+  "title": "Choose controlled or uncontrolled React form inputs deliberately",
+  "keywords": [
+   "react controlled uncontrolled input",
+   "form state yonetimi",
+   "dogru yaklasimi secme"
+  ],
+  "sha": "30c1686cb825",
+  "size": 746
+ },
+ {
+  "slug": "react-key-prop-lists",
+  "title": "Help React track list items correctly with the key prop",
+  "keywords": [
+   "react key prop kullanimi",
+   "liste render optimizasyonu",
+   "ogeleri takip etme"
+  ],
+  "sha": "a53a102885f5",
+  "size": 644
+ },
+ {
+  "slug": "react-memo-skip-rerender",
+  "title": "Skip unnecessary re-renders with React's memo",
+  "keywords": [
+   "react memo kullanimi",
+   "gereksiz render atlama",
+   "performans optimizasyonu react"
+  ],
+  "sha": "ca3c6a25369b",
+  "size": 697
+ },
+ {
+  "slug": "react-useeffect-cleanup",
+  "title": "Clean up side effects with useEffect's return function",
+  "keywords": [
+   "react useeffect cleanup",
+   "component unmount temizlik",
+   "side effect yonetimi"
+  ],
+  "sha": "257b5f902d92",
+  "size": 656
  },
  {
   "slug": "read-only-fs",
@@ -19505,6 +19912,17 @@
   "size": 346
  },
  {
+  "slug": "service-worker-offline-cache",
+  "title": "Enable offline functionality with a service worker",
+  "keywords": [
+   "service worker offline cache",
+   "pwa temel ozellik",
+   "cevrimdisi destek web"
+  ],
+  "sha": "a5074f23b437",
+  "size": 624
+ },
+ {
   "slug": "servo-motor",
   "title": "Move a servo motor",
   "keywords": [
@@ -19755,6 +20173,17 @@
   "size": 654
  },
  {
+  "slug": "spa-routing-server-fallback",
+  "title": "Fix 404s on direct links with SPA server fallback",
+  "keywords": [
+   "spa routing server config",
+   "direct link 404 sorunu",
+   "fallback index html"
+  ],
+  "sha": "0eac4186f93c",
+  "size": 689
+ },
+ {
   "slug": "spaced-repetition-card-design",
   "title": "Design effective spaced repetition flashcards",
   "keywords": [
@@ -19861,6 +20290,17 @@
   ],
   "sha": "8403986a72bd",
   "size": 295
+ },
+ {
+  "slug": "spread-operator-copy-safely",
+  "title": "Avoid mutating originals with the spread operator",
+  "keywords": [
+   "spread operator kopyalama",
+   "orijinali degistirmeme",
+   "javascript immutability"
+  ],
+  "sha": "eb88f0d9a37d",
+  "size": 657
  },
  {
   "slug": "sqlalchemy-orm-basics",
@@ -20153,6 +20593,17 @@
   ],
   "sha": "c818837036fc",
   "size": 327
+ },
+ {
+  "slug": "svelte-compile-time-basics",
+  "title": "Understand Svelte's compile-time approach",
+  "keywords": [
+   "svelte compile time",
+   "runtime overhead azaltma",
+   "derleme zamaninda framework"
+  ],
+  "sha": "7d6d33809feb",
+  "size": 626
  },
  {
   "slug": "swap-zram",
@@ -21169,6 +21620,17 @@
   "size": 646
  },
  {
+  "slug": "throttle-scroll-handler",
+  "title": "Limit scroll handler frequency with throttling",
+  "keywords": [
+   "throttle scroll handler",
+   "scroll event performans",
+   "sik tetiklenen olay sinirlama"
+  ],
+  "sha": "5826272119f8",
+  "size": 621
+ },
+ {
   "slug": "time-limits-kids",
   "title": "Screen time limits",
   "keywords": [
@@ -21549,6 +22011,17 @@
   ],
   "sha": "622e12c024c0",
   "size": 644
+ },
+ {
+  "slug": "typescript-compile-time-only",
+  "title": "Remember TypeScript's type checks don't exist at runtime",
+  "keywords": [
+   "typescript compile time check",
+   "runtime tip kontrolu yok",
+   "derlenmis javascript"
+  ],
+  "sha": "99e438bca190",
+  "size": 679
  },
  {
   "slug": "uart-serial",
@@ -22316,6 +22789,17 @@
   "size": 201
  },
  {
+  "slug": "vite-dev-server-speed",
+  "title": "Get faster development startup with Vite",
+  "keywords": [
+   "vite dev server hizi",
+   "native es module",
+   "hizli gelistirme ortami"
+  ],
+  "sha": "1031d3ea8dd0",
+  "size": 702
+ },
+ {
   "slug": "vlan-basics-note",
   "title": "Understand VLANs for network segmentation",
   "keywords": [
@@ -22460,6 +22944,17 @@
   ],
   "sha": "e3414a749bea",
   "size": 343
+ },
+ {
+  "slug": "vue-reactivity-basics",
+  "title": "Understand Vue's automatic reactivity",
+  "keywords": [
+   "vue reactivity sistemi",
+   "otomatik dom guncelleme",
+   "data property takibi"
+  ],
+  "sha": "e1a4332cdecf",
+  "size": 616
  },
  {
   "slug": "wake-on-lan",
@@ -23011,6 +23506,17 @@
   ],
   "sha": "3b48b4a00d67",
   "size": 651
+ },
+ {
+  "slug": "webpack-bundle-basics",
+  "title": "Reduce page requests by bundling with Webpack",
+  "keywords": [
+   "webpack bundle temelleri",
+   "dosya birlestirme",
+   "az istekle sayfa yukleme"
+  ],
+  "sha": "e41d0fa2d04d",
+  "size": 627
  },
  {
   "slug": "website-portfolio",
