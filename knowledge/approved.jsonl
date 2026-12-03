@@ -8176,3 +8176,80 @@
 {"id": "1e3f8e1928fa", "cat": "shell", "tip": "last reboot lists recent reboots with times.", "n": 0, "a": "seed"}
 {"id": "e073ed995361", "cat": "shell", "tip": "who and w show logged-in users and what they run.", "n": 0, "a": "seed"}
 {"id": "88f273f87860", "cat": "shell", "tip": "sudo -l lists what the current user may run with sudo.", "n": 0, "a": "seed"}
+{"id": "c45f7c85fc6a", "cat": "python", "tip": "Tkinter: use root.after(ms, func) for timers instead of time.sleep, which freezes the window.", "n": 0, "a": "seed"}
+{"id": "14fbbefb8395", "cat": "python", "tip": "Tkinter: ttk widgets look more modern than classic tk widgets.", "n": 0, "a": "seed"}
+{"id": "7748429e9cc9", "cat": "python", "tip": "Tkinter: grid with sticky='nsew' and rowconfigure/columnconfigure weight makes layouts resize.", "n": 0, "a": "seed"}
+{"id": "475520704d47", "cat": "python", "tip": "Tkinter: StringVar and IntVar keep widget values in sync with code.", "n": 0, "a": "seed"}
+{"id": "b4067144b9ae", "cat": "python", "tip": "Tkinter: filedialog.askopenfilename opens a file picker; messagebox shows simple alerts.", "n": 0, "a": "seed"}
+{"id": "ebcb5117d22a", "cat": "python", "tip": "Tkinter: run long tasks in a thread and update widgets via root.after to stay thread-safe.", "n": 0, "a": "seed"}
+{"id": "e222fb4e80df", "cat": "python", "tip": "Tkinter: root.attributes('-fullscreen', True) makes kiosk-style apps.", "n": 0, "a": "seed"}
+{"id": "c8f1cb1af0b6", "cat": "python", "tip": "Tkinter: PhotoImage only reads PNG and GIF; use Pillow's ImageTk for JPEG.", "n": 0, "a": "seed"}
+{"id": "63fbbffe066b", "cat": "python", "tip": "Tkinter: keep a reference to images or they disappear due to garbage collection.", "n": 0, "a": "seed"}
+{"id": "97229d8e263f", "cat": "python", "tip": "pygame: call pygame.init() and create the window with pygame.display.set_mode((w, h)).", "n": 0, "a": "seed"}
+{"id": "a82481a67ec4", "cat": "python", "tip": "pygame: handle pygame.QUIT events or the window cannot be closed.", "n": 0, "a": "seed"}
+{"id": "57a01156dd9a", "cat": "python", "tip": "pygame: blit images then call pygame.display.flip() once per frame.", "n": 0, "a": "seed"}
+{"id": "095ab005606e", "cat": "python", "tip": "pygame: convert() or convert_alpha() loaded images for much faster drawing.", "n": 0, "a": "seed"}
+{"id": "4fab6bfaa1e5", "cat": "python", "tip": "pygame: pygame.Rect.colliderect checks simple collisions between rectangles.", "n": 0, "a": "seed"}
+{"id": "edee44f28f61", "cat": "python", "tip": "pygame: use pygame.mixer.Sound for short effects and pygame.mixer.music for background music.", "n": 0, "a": "seed"}
+{"id": "df835b3c83db", "cat": "python", "tip": "pygame: fonts with pygame.font.Font(path, size); None uses the default font.", "n": 0, "a": "seed"}
+{"id": "1f91de62e2d9", "cat": "python", "tip": "pygame: pygame.key.get_pressed() gives held keys for smooth movement.", "n": 0, "a": "seed"}
+{"id": "86d775d1ab46", "cat": "python", "tip": "pygame: pygame.time.get_ticks() returns milliseconds since start for timers.", "n": 0, "a": "seed"}
+{"id": "5d1bc661af55", "cat": "python", "tip": "pygame: SDL_VIDEODRIVER settings may be needed when running without a desktop.", "n": 0, "a": "seed"}
+{"id": "00ec7ed271ff", "cat": "python", "tip": "OpenCV: cv2.imwrite returns False silently if the folder does not exist; check the result.", "n": 0, "a": "seed"}
+{"id": "86ae27c51fa6", "cat": "python", "tip": "OpenCV: cv2.resize(img, None, fx=0.5, fy=0.5) halves the size.", "n": 0, "a": "seed"}
+{"id": "79df2dd1cb0c", "cat": "python", "tip": "OpenCV: cv2.GaussianBlur then cv2.Canny finds edges for shape detection.", "n": 0, "a": "seed"}
+{"id": "80ec1a092694", "cat": "python", "tip": "OpenCV: cv2.findContours plus cv2.contourArea filters objects by size.", "n": 0, "a": "seed"}
+{"id": "591605fb83f2", "cat": "python", "tip": "OpenCV: cv2.absdiff between frames is a simple motion detector.", "n": 0, "a": "seed"}
+{"id": "8abdf61237cc", "cat": "python", "tip": "OpenCV: cv2.putText draws text on frames; it does not support Turkish letters, use Pillow for those.", "n": 0, "a": "seed"}
+{"id": "ef1f6b1ff872", "cat": "python", "tip": "OpenCV: release VideoCapture and VideoWriter at the end or files may be broken.", "n": 0, "a": "seed"}
+{"id": "e4daec1a6bd7", "cat": "python", "tip": "OpenCV: VideoWriter_fourcc('m','p','4','v') writes MP4 files that most players open.", "n": 0, "a": "seed"}
+{"id": "29dcf110a914", "cat": "python", "tip": "OpenCV: cv2.CascadeClassifier with haarcascade_frontalface_default.xml detects faces quickly on a Pi.", "n": 0, "a": "seed"}
+{"id": "7fdd53c68e33", "cat": "python", "tip": "OpenCV: the cv2.data.haarcascades path points to bundled cascade files.", "n": 0, "a": "seed"}
+{"id": "7d3d8b57c5e2", "cat": "python", "tip": "numpy: arr.astype(np.uint8) is needed before saving computed images.", "n": 0, "a": "seed"}
+{"id": "d0ae845da339", "cat": "python", "tip": "numpy: np.clip keeps values within a range, avoiding overflow in image math.", "n": 0, "a": "seed"}
+{"id": "7853eb852848", "cat": "python", "tip": "numpy: np.fft.rfft on audio samples gives the frequency spectrum.", "n": 0, "a": "seed"}
+{"id": "1063ba1d7a40", "cat": "python", "tip": "numpy: np.convolve with np.ones(n)/n makes a moving average.", "n": 0, "a": "seed"}
+{"id": "b90d68fcbf19", "cat": "python", "tip": "numpy: np.save and np.load store arrays quickly in .npy files.", "n": 0, "a": "seed"}
+{"id": "b81a435038d8", "cat": "python", "tip": "librosa loads audio and finds tempo and pitch but is heavy on a Pi.", "n": 0, "a": "seed"}
+{"id": "98d7541e76e3", "cat": "python", "tip": "pydub makes audio editing simple but relies on ffmpeg being installed.", "n": 0, "a": "seed"}
+{"id": "1ceeb4408dfc", "cat": "python", "tip": "mutagen reads durations and tags of MP3, FLAC and M4A files.", "n": 0, "a": "seed"}
+{"id": "beaf52e7fd8f", "cat": "python", "tip": "vosk gives offline speech recognition with small models suitable for a Pi.", "n": 0, "a": "seed"}
+{"id": "65b2d86a98d7", "cat": "python", "tip": "faster-whisper runs Whisper models with less memory; use int8 on CPU.", "n": 0, "a": "seed"}
+{"id": "858e3cbbbe83", "cat": "python", "tip": "piper-tts can be called as a command; feed text on stdin and save WAV output.", "n": 0, "a": "seed"}
+{"id": "7decaa589da2", "cat": "python", "tip": "google-genai is the current Python SDK for Gemini; older google-generativeai is deprecated.", "n": 0, "a": "seed"}
+{"id": "baa537d59c49", "cat": "python", "tip": "Gemini API: keep the key in an environment variable and never print it.", "n": 0, "a": "seed"}
+{"id": "7f55e9974052", "cat": "python", "tip": "Gemini API: set a timeout and retry on 429 and 503 errors with backoff.", "n": 0, "a": "seed"}
+{"id": "99f5e4f952a4", "cat": "python", "tip": "Gemini API: request JSON output with a response schema for reliable parsing.", "n": 0, "a": "seed"}
+{"id": "58e2d53db904", "cat": "python", "tip": "Gemini API: function declarations let the model call tools you define.", "n": 0, "a": "seed"}
+{"id": "bf61f9682060", "cat": "python", "tip": "Gemini API: keep conversation history short or summarize it to save tokens.", "n": 0, "a": "seed"}
+{"id": "c4ecdeeac647", "cat": "python", "tip": "Gemini API: images can be passed as bytes with a MIME type for vision tasks.", "n": 0, "a": "seed"}
+{"id": "eb221d7d01cf", "cat": "python", "tip": "Gemini API: count tokens before sending very large documents.", "n": 0, "a": "seed"}
+{"id": "62293c9812a5", "cat": "python", "tip": "requests-cache adds transparent caching to requests for repeated API calls.", "n": 0, "a": "seed"}
+{"id": "80296d45bf32", "cat": "python", "tip": "tenacity adds retry decorators with backoff to any function.", "n": 0, "a": "seed"}
+{"id": "6f857ff2f00a", "cat": "python", "tip": "loguru gives simple, colored logging with rotation in one import.", "n": 0, "a": "seed"}
+{"id": "953379e67061", "cat": "python", "tip": "click and typer make command-line tools with subcommands and help text.", "n": 0, "a": "seed"}
+{"id": "1533bea4bc75", "cat": "python", "tip": "pydantic validates data structures and gives clear errors for bad input.", "n": 0, "a": "seed"}
+{"id": "a0464ba119e5", "cat": "python", "tip": "httpx.AsyncClient handles many API calls concurrently.", "n": 0, "a": "seed"}
+{"id": "0db69bc7a0c4", "cat": "python", "tip": "playwright for Python automates browsers; install browsers with playwright install chromium.", "n": 0, "a": "seed"}
+{"id": "a124f85216ba", "cat": "python", "tip": "selenium needs a matching chromedriver; the chromium-driver apt package matches the system Chromium.", "n": 0, "a": "seed"}
+{"id": "933a9bd935af", "cat": "python", "tip": "pyautogui works on X11 only; it fails on Wayland sessions.", "n": 0, "a": "seed"}
+{"id": "d7cd08a6d6ad", "cat": "python", "tip": "pynput can listen to keyboard and mouse events on X11.", "n": 0, "a": "seed"}
+{"id": "3411cba8ef50", "cat": "python", "tip": "evdev reads input devices directly, working without a desktop session.", "n": 0, "a": "seed"}
+{"id": "c0f541fd4b06", "cat": "python", "tip": "psutil.sensors_battery returns battery status on laptops; None on a Pi.", "n": 0, "a": "seed"}
+{"id": "9dc47251289c", "cat": "python", "tip": "netifaces or psutil.net_if_addrs lists network interfaces and addresses.", "n": 0, "a": "seed"}
+{"id": "9fb3060676c9", "cat": "python", "tip": "zeroconf discovers mDNS services on the local network from Python.", "n": 0, "a": "seed"}
+{"id": "f0ba264ee86b", "cat": "python", "tip": "paramiko runs SSH commands and file transfers from Python.", "n": 0, "a": "seed"}
+{"id": "18ea8aed9e2c", "cat": "python", "tip": "fabric builds on paramiko for running commands on several servers.", "n": 0, "a": "seed"}
+{"id": "49bb3b6c9ba7", "cat": "python", "tip": "watchfiles is a fast file change watcher with a simple API.", "n": 0, "a": "seed"}
+{"id": "d979709e7c1d", "cat": "python", "tip": "apscheduler schedules jobs with cron-like rules inside a Python app.", "n": 0, "a": "seed"}
+{"id": "b49d44a675cf", "cat": "python", "tip": "humanize turns numbers and dates into friendly text like '3 minutes ago' or '1.2 MB'.", "n": 0, "a": "seed"}
+{"id": "50a712bb6a59", "cat": "python", "tip": "python-slugify makes URL-safe names from titles, handling Turkish letters.", "n": 0, "a": "seed"}
+{"id": "ba5bba60db6b", "cat": "python", "tip": "unidecode converts Turkish and other letters to plain ASCII approximations.", "n": 0, "a": "seed"}
+{"id": "2286160eb13d", "cat": "python", "tip": "arrow and pendulum make date and time zone handling easier than datetime alone.", "n": 0, "a": "seed"}
+{"id": "b83c8075f5d2", "cat": "python", "tip": "tabulate prints lists as neat tables in the terminal or Markdown.", "n": 0, "a": "seed"}
+{"id": "ea47056490a5", "cat": "python", "tip": "openpyxl conditional formatting can color cells based on values.", "n": 0, "a": "seed"}
+{"id": "25e5ebc90baa", "cat": "python", "tip": "xlsxwriter writes Excel files with charts and formatting quickly (write-only).", "n": 0, "a": "seed"}
+{"id": "1631b6ba65e5", "cat": "python", "tip": "matplotlib can save SVG for sharp charts in documents.", "n": 0, "a": "seed"}
+{"id": "387b2e777486", "cat": "python", "tip": "plotly makes interactive HTML charts that open in the browser.", "n": 0, "a": "seed"}
+{"id": "0e133ad227f5", "cat": "python", "tip": "seaborn makes statistical plots on top of matplotlib with less code.", "n": 0, "a": "seed"}
+{"id": "835c02a1bc66", "cat": "python", "tip": "wordcloud creates word cloud images from text frequencies.", "n": 0, "a": "seed"}
