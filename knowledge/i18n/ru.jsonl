@@ -1529,8 +1529,10 @@
 {"id": "b99591639fa5", "tip": "collections.defaultdict(list) создает недостающий список при первом доступе, поэтому вы можете добавлять элементы через append без проверки существования ключа."}
 {"id": "21c569615c50", "tip": "collections.deque(maxlen=100) хранит только последние 100 элементов и автоматически удаляет самые старые, что отлично подходит для буфера логов фиксированного размера."}
 {"id": "754e88989dee", "tip": "str.partition('=') выполняет разбивку только по первому разделителю и всегда возвращает три части, что безопасно для строк key=value, где значение содержит знак равенства."}
+{"id": "b3472d402c98", "tip": "f-strings can format numbers: f\"{x:.2f}\" gives two decimals, f\"{x:,}\" adds thousands separators and f\"{x:>8}\" right-aligns."}
 {"id": "f988f961ba02", "tip": "pathlib.Path('a') / 'b' объединяет пути на любой системе, а Path.read_text() и write_text() заменяют open на чтение."}
 {"id": "d55a7ff60431", "tip": "Path.glob('*.txt') выводит список подходящих файлов, а rglob ищет также и в подпапках."}
+{"id": "7f2bb41a7fae", "tip": "json.dumps(obj, ensure_ascii=False, indent=2) keeps non-English letters readable and formats the output for humans."}
 {"id": "363cf4b403e4", "tip": "json.dumps(obj, separators=(',', ':')) дает самый компактный JSON без пробелов."}
 {"id": "fd7114224235", "tip": "Читайте JSON-файл с помощью json.load(open(path, encoding='utf-8')) и всегда указывайте кодировку; значение по умолчанию зависит от системы."}
 {"id": "2640a8de0c4a", "tip": "datetime.now(timezone.utc) дает осведомленное о часовом поясе время; обычный datetime.now() не имеет зоны и приводит к ошибкам при сравнении времени."}
@@ -1743,6 +1745,7 @@
 {"id": "9ba4780b4b0f", "tip": "Используйте printf '%s\\n' \"${array[@]}\" | sort для сортировки элементов массива, по одному на строку."}
 {"id": "66b7350b2818", "tip": "mapfile -t lines < file читает файл в массив без цикла, по одной строке на элемент."}
 {"id": "02eb9bd428e9", "tip": "Используйте readonly для констант и declare -r в скриптах; попытка изменить их останавливает скрипт и помогает найти опечатки."}
+{"id": "ce20933bf745", "tip": "[ -f file ], [ -d dir ], [ -s file ] and [ -x file ] test for a file, a folder, a non-empty file and an executable; [ -z \"$v\" ] tests for an empty value."}
 {"id": "b22532ddde84", "tip": "$RANDOM дает случайное число от 0 до 32767 в bash; это подходит для джиттера и тестов, но не для секретов."}
 {"id": "87cb29878446", "tip": "Раскрытие фигурных скобок создает файлы массово: touch file_{a,b,c}.txt, а mv file.{txt,bak} переименовывает за одну короткую команду."}
 {"id": "dc829614c487", "tip": "Глобы: ** сопоставляет папки рекурсивно после shopt -s globstar, а shopt -s nullglob делает так, что несоответствующий шаблон превращается в ничто, а не в самого себя."}
@@ -1773,6 +1776,7 @@
 {"id": "7e7f34905477", "tip": "Сервер разработки Flask по умолчанию обрабатывает один запрос за раз для длинных потоков; используйте threaded=True или реальный сервер для потоковой передачи."}
 {"id": "1172ffbf8985", "tip": "Храните конфигурацию в переменных окружения или файле конфигурации, считываемом при запуске; держите отдельную конфигурацию для тестирования и производства."}
 {"id": "a4ac37570e92", "tip": "Используйте Flask-Limiter или ограничение обратного прокси для замедления попыток входа и злоупотреблений API; обычное приложение Flask принимает неограниченное количество запросов."}
+{"id": "7ed0ef7def7f", "tip": "CSRF protects forms that use cookies for login: use Flask-WTF or send a custom header such as X-Requested-With, which browsers cannot add cross-site without a permission check."}
 {"id": "dcf07920102b", "tip": "CORS: устанавливайте Access-Control-Allow-Origin только для доверенных источников; звездочка вместе с куки блокируется браузерами, а одна звездочка подвергает ваш API риску с любого сайта."}
 {"id": "d4e67a405d12", "tip": "Поместите приложение за прокси и используйте ProxyFix из werkzeug.middleware.proxy_fix, чтобы request.remote_addr и url_for использовали реальный адрес и схему."}
 {"id": "4ae60ab7aa16", "tip": "Не храните глобальное состояние в переменных модуля при запуске нескольких воркеров gunicorn; у каждого воркера своя копия. Используйте базу данных или файл."}
@@ -1793,6 +1797,7 @@
 {"id": "e4cabe6c579c", "tip": "Для API микрофона и камеры необходимы безопасный контекст и разрешение пользователя; разрешение сохраняется для каждого источнике, поэтому при изменении адреса запрос появится снова."}
 {"id": "253c885f1748", "tip": "Странице внутри iframe требуется allow=\"microphone; camera\" в теге iframe для использования этих устройств, а родительской странице также должно быть выдано разрешение."}
 {"id": "81896941a223", "tip": "Content-Security-Policy ограничивает источники загрузки скриптов, фреймов и соединений; прочитайте сообщение в консоли, чтобы узнать, какая директива что-то заблокировала."}
+{"id": "6a9acc34fff7", "tip": "SameSite cookies are not sent in cross-site frames by default; a login inside an iframe on another site needs SameSite=None and Secure, or a different design."}
 {"id": "f166ea185abc", "tip": "localStorage хранит данные для каждого источника (около 5 МБ) без срока действия; sessionStorage живет до закрытия вкладки; оба варианта небезопасны для секретов."}
 {"id": "07dbb7940245", "tip": "IndexedDB хранит большие структурированные данные в браузере и работает с файлами; используйте ее вместо localStorage, если требуется больше нескольких мегабайт."}
 {"id": "f06b25328cf6", "tip": "fetch не возвращает ошибку (reject) при HTTP-ошибках вроде 404 или 500; проверяйте response.ok самостоятельно и обрабатывайте сетевые ошибки в catch."}
@@ -1824,6 +1829,7 @@
 {"id": "ec21642a510c", "tip": "Используйте --disable-features=Translate, чтобы скрыть всплывающее окно перевода, и --password-store=basic, чтобы избежать запроса связки ключей в киоске."}
 {"id": "54644618b93b", "tip": "Сообщение об аварийном завершении \"Chromium didn't shut down correctly\" после сбоя питания можно убрать, установив exit_type в Normal в файле Preferences профиля перед следующим запуском."}
 {"id": "85cc96a62d0f", "tip": "Playwright может управлять Chromium из Python или Node.js: page.goto, page.click, page.screenshot; запускайте его в безголовом режиме (headless) на сервере."}
+{"id": "d21a341a1c6f", "tip": "With Playwright use page.wait_for_selector or expect-style waits instead of fixed sleeps; tests become faster and less flaky."}
 {"id": "0b478960e2a2", "tip": "Playwright может эмулировать телефон: browser.new_context(**playwright.devices['Pixel 5']) задает размер, пользовательский агент (user agent) и поддержку сенсорного ввода."}
 {"id": "cd2d19328882", "tip": "Playwright предоставляет разрешения с помощью context.grant_permissions(['microphone']) и может подделывать устройства с помощью флагов фиктивного медиапотока."}
 {"id": "9b6fd955bd91", "tip": "Используйте context.storage_state(path='state.json') в Playwright, чтобы сохранить сеанс входа и повторно использовать его без повторной авторизации."}
@@ -1833,6 +1839,7 @@
 {"id": "eecb57fbfd25", "tip": "xdotool mousemove 100 200 click 1 перемещает указатель и выполняет левый клик; xdotool getmouselocation выводит текущую позицию."}
 {"id": "4e81b0e1651c", "tip": "xdotool search --name 'title' находит номера окон, а xdotool windowactivate ID выводит окно на передний план перед вводом текста в него."}
 {"id": "b10807d3320f", "tip": "xdotool getactivewindow getwindowname выводит заголовок активного окна, что полезно проверить перед отправкой клавиш в нужную программу."}
+{"id": "06256dd90ac3", "tip": "xdotool does not type some non-English letters reliably; for such text put it on the clipboard with xclip and send ctrl+v instead."}
 {"id": "8c4a69b590bb", "tip": "xclip -selection clipboard устанавливает буфер обмена из стандартного ввода, а xclip -o читает его, что является надежным способом вставки текста на любом языке."}
 {"id": "81cd296aa3e5", "tip": "wmctrl -l выводит список окон, а wmctrl -a title поднимает одно из них по имени; xprop показывает свойства окна после клика по нему."}
 {"id": "627c63d6ce64", "tip": "xrandr выводит список экранов и разрешений, а xrandr --output HDMI-1 --mode 1920x1080 изменяет режим работы вывода."}
@@ -1844,11 +1851,13 @@
 {"id": "df228c05fd84", "tip": "Используйте правильный тип ввода: email, tel, number, url, date и password дают телефонам лучшую клавиатуру и бесплатную валидацию."}
 {"id": "8bc49ede40b8", "tip": "Значения autocomplete вроде username, current-password, new-password и one-time-code позволяют менеджерам паролей и телефонам правильно заполнять поля."}
 {"id": "9997bcb5ceed", "tip": "inputmode=\"numeric\" с pattern=\"[0-9]*\" показывает цифровую клавиатуру на телефонах для кодов без проблем типа number."}
+{"id": "f9eb773ddd72", "tip": "For a six digit sign-in code use autocomplete=\"one-time-code\" so phones can offer the code from a message."}
 {"id": "f76966dc9d01", "tip": "Отключайте кнопку отправки только на время выполнения запроса и показывайте сообщение об ошибке рядом с полем, когда сервер отказывает, понятными словами объясняя, что нужно изменить."}
 {"id": "8e4a24162769", "tip": "Никогда не доверяйте только валидации на стороне браузера; повторяйте каждую проверку на сервере, так как запросы могут быть отправлены в обход страницы."}
 {"id": "6c5bfbe0e288", "tip": "Показывайте требования к паролю до того, как пользователь начнет ввод, и разрешайте вставку в поля пароля, чтобы работали менеджеры паролей."}
 {"id": "a81ad3ffdd64", "tip": "Делайте формы короткими; каждое лишнее поле теряет людей. Запрашивайте адрес электронной почты вместо имени пользователя, когда все равно отправляете коды."}
 {"id": "a133e2057762", "tip": "После неудачного входа выдавайте одно общее сообщение, например о неверном email или пароле; сообщения, указывающие, какая часть неверна, помогают злоумышленникам."}
+{"id": "d339b67e5552", "tip": "Limit attempts for sign-in codes and make them expire quickly, for example after ten minutes, with a few tries per code."}
 {"id": "50a9ad7925c2", "tip": "Сохраняйте естественный порядок фокуса и устанавливайте autofocus только на первое поле короткой формы; пользователи скринридеров зависят от логического порядка."}
 {"id": "7f2f43db0db1", "tip": "Нажатие Enter в форме должно отправлять ее; используйте настоящий элемент form и кнопку submit вместо обработчиков клавиш на полях ввода."}
 {"id": "08238852229a", "tip": "Используйте button type=\"button\" для кнопок, которые не должны отправлять форму; типом по умолчанию внутри формы является submit."}
@@ -1857,7 +1866,9 @@
 {"id": "65d29e609664", "tip": "Показывайте понятные состояния для загрузки, пустоты, ошибки и успеха; интерфейс без обратной связи ощущается сломанным, даже когда он работает."}
 {"id": "5db6c4c2e590", "tip": "Используйте язык пользователя в метках и сообщениях, а тексты вынесите в один файл, чтобы добавление нового языка не требовало изменения кода."}
 {"id": "4c51383973c0", "tip": "Оставляйте одно основное действие на экран, сделайте его заметным и назовите глаголом, который говорит о том, что происходит, например Сохранить изменения или Отправить код."}
+{"id": "aba55522689e", "tip": "Respect prefers-reduced-motion by turning off non-essential animations; it matters for users with motion sensitivity."}
 {"id": "995afb7a914b", "tip": "Делайте текст в темном режиме чуть менее ярким, чем чисто белый на чисто черном, и проверяйте обе темы на контраст; тени плохо работают на темных фонах, используйте границы."}
+{"id": "0f47c8bdfe1a", "tip": "Do not rely on color alone to show a state; add an icon or text so color-blind users see the difference."}
 {"id": "f58166d7956d", "tip": "Подтверждайте деструктивные действия понятным сообщением с указанием того, что будет удалено, и предлагайте отмену действия, когда это возможно."}
 {"id": "292dc4ad471e", "tip": "Используйте нативные десктопные окна через WebView2, Qt или Tauri для приложений, которые не должны зависеть от браузера; они запускаются быстрее Electron и потребляют меньше памяти."}
 {"id": "9bb40156a0ce", "tip": "Тестируйте сначала на самом маленьком экране; если макет работает при ширине 360 пикселей, он обычно хорошо масштабируется."}
@@ -1931,6 +1942,7 @@
 {"id": "0672e998c6f3", "tip": "git rev-list --count HEAD считает количество коммитов текущей ветки."}
 {"id": "8ab9c04a7961", "tip": "git cat-file -p HEAD выводит содержимое объекта коммита, а git cat-file -t показывает тип объекта."}
 {"id": "06bff842881e", "tip": "git hash-object file выводит хеш, который git присвоил бы файлу, он одинаков для одинакового содержимого на любом компьютере."}
+{"id": "b674fb3e73c9", "tip": "A pre-commit hook is an executable file named pre-commit in .git/hooks; if it exits with a non-zero code the commit is stopped, a good place for syntax checks."}
 {"id": "da2466f9da38", "tip": "git commit --no-verify пропускает хуки один раз; используйте это только тогда, когда вы точно знаете, почему хук завершается с ошибкой."}
 {"id": "a1d671a32766", "tip": "git config core.hooksPath .githooks позволяет репозиторию делиться своими хуками, поскольку папку .githooks можно закоммитить, в отличие от .git/hooks."}
 {"id": "ebb85da26a8f", "tip": "git sparse-checkout set folder извлекает только выбранные папки большого репозитория."}
@@ -1949,6 +1961,7 @@
 {"id": "c8ccc269a8d3", "tip": "Делайте pull перед push и запускайте тесты перед каждым коммитом; сломанная ветка main отнимает время у всей команды."}
 {"id": "55001e03719b", "tip": "На Raspberry Pi держите репозитории компактными с помощью git clone --depth 1 и предпочитайте git pull --ff-only в скриптах обновления, чтобы сбой обновления никогда не оставлял состояние полуслияния."}
 {"id": "429fd49af813", "tip": "ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 file выводит только длительность медиафайла в секундах."}
+{"id": "f1316a94bc19", "tip": "ffmpeg -i input.mp4 -vn -c:a copy audio.m4a copies the audio track without re-encoding, which is instant and lossless."}
 {"id": "0871295f2593", "tip": "ffmpeg -i in.mp4 -vf scale=-2:720 out.mp4 изменяет высоту до 720 пикселей с сохранением пропорций; -2 делает ширину четным числом, как требуется большинству кодировщиков."}
 {"id": "2cd8917cc483", "tip": "ffmpeg -i in.mp4 -c:v libx264 -crf 23 -preset veryfast out.mp4 балансирует размер и скорость; меньшее значение crf означает лучше качество и больший файл, а veryfast сокращает время кодирования на слабых компьютерах."}
 {"id": "aa4e52d0d757", "tip": "ffmpeg -framerate 30 -i frame_%04d.png -c:v libx264 -pix_fmt yuv420p out.mp4 превращает пронумерованные картинки в видео, которое воспроизводится в любом плеере."}
@@ -2014,6 +2027,7 @@
 {"id": "c6f5aa933ca6", "tip": "Перед удалением с помощью подстановочного знака запустите ls с тем же шаблоном и прочитайте список; rm -i запрашивает подтверждение для каждого файла, и это стоит потраченных секунд в незнакомой папке."}
 {"id": "90dc7228f8e1", "tip": "Перемещайте удаленные файлы в корзину вместо их удаления: установите trash-cli и используйте trash-put file, trash-list и trash-restore."}
 {"id": "7ed839fa117b", "tip": "Поместите часто запускаемые скрипты в ~/bin или /usr/local/bin и сделайте их исполняемыми; проверьте, что папка находится в PATH с помощью echo $PATH."}
+{"id": "1a74e5abfbee", "tip": "cron fields are minute hour day-of-month month day-of-week; */5 * * * * means every five minutes and 0 3 * * 1 means Mondays at 03:00."}
 {"id": "29f16e42d441", "tip": "Cron использует системный часовой пояс; проверьте его с помощью timedatectl и помните, что задание в 02:30 может быть пропущено или повторено в день перехода часов."}
 {"id": "48119beb0db0", "tip": "Задание cron, которое что-то выводит, отправляет это по почте в большинстве систем; добавьте >/dev/null 2>&1 или файл лога к заданию, которое запускается часто."}
 {"id": "b58194b504de", "tip": "Таймеры systemd — это современная замена cron: они пишут в журнал, могут догонять пропущенное после простоев с помощью Persistent=true и показывают следующий запуск через systemctl list-timers."}
@@ -2155,6 +2169,7 @@
 {"id": "ea0e6cc58733", "tip": "StateDirectory=name создает /var/lib/name для постоянных данных, а CacheDirectory=name создает /var/cache/name; LogsDirectory=name создает /var/log/name, и все они имеют правильного владельца."}
 {"id": "bc5238348043", "tip": "ConditionPathExists=/path в секции Unit тихо пропускает службу, если файл отсутствует; AssertPathExists вместо этого приводит к сбою запуска."}
 {"id": "ea7ce196cfd4", "tip": "ConditionACPower=true запускает службу только при питании от сети, а ConditionHost=name — только на одном компьютере; строки Condition никогда не вызывают сбой юнита, они его пропускают."}
+{"id": "cf1023ab2844", "tip": "ExecCondition=/path/test runs before ExecStart and a non-zero exit below 255 skips the service without marking it as failed."}
 {"id": "c26c315f861d", "tip": "ExecStopPost=/path запускается после завершения службы по любой причине — это место для очистки, которая должна происходить всегда."}
 {"id": "b26d1ddcc176", "tip": "SuccessExitStatus=143 рассматривает код выхода 143 (остановлено по SIGTERM) как успешный, поэтому systemctl stop не оставляет состояние сбоя для программ, которые его возвращают."}
 {"id": "683a8775337c", "tip": "RestartPreventExitStatus=2 останавливает циклы перезапуска для кода выхода, означающего ошибку конфигурации, чтобы сломанная служба не повторяла попытки бесконечно."}
@@ -2172,6 +2187,7 @@
 {"id": "82e83f313699", "tip": "systemctl get-default показывает целевой уровень загрузки по умолчанию, а systemctl isolate multi-user.target немедленно переключается в текстовый режим без перезагрузки."}
 {"id": "3e42fbab71e8", "tip": "systemctl rescue и systemctl emergency запускают режимы восстановления с оболочкой root; им нужен пароль root, и они останавливают большинство служб."}
 {"id": "57f1e632838f", "tip": "Добавьте systemd.unit=rescue.target в командную строку ядра в cmdline.txt на Raspberry Pi для загрузки в ремонтную оболочку при сбое обычного запуска."}
+{"id": "d49240f8b97b", "tip": "Add init=/bin/sh to the Pi's cmdline.txt only as a last resort to reset a password; remount the root file system read-write first with mount -o remount,rw /."}
 {"id": "9b8ad9ef6602", "tip": "systemd-analyze plot > boot.svg создает график времени загрузки, который можно открыть в браузере."}
 {"id": "13064c1d2a06", "tip": "Заблокируйте службы, которые вам никогда не понадобятся (например, bluetooth.service или ModemManager.service на Raspberry Pi без монитора) с помощью systemctl mask; это экономит память и время загрузки."}
 {"id": "06a5b297005b", "tip": "Службы ModemManager и wpa_supplicant не нужны на Raspberry Pi без монитора, подключенном по проводу; остановка неиспользуемых служб — самый дешевый способ ускорения."}
@@ -2195,6 +2211,7 @@
 {"id": "e727625a1c45", "tip": "localectl set-locale LANG=tr_TR.UTF-8 устанавливает системный язык, а localectl set-keymap tr задает раскладку клавиатуры консоли."}
 {"id": "2ca2eebc2195", "tip": "timedatectl show -p Timezone --value выводит только название часового пояса, что удобно в скриптах."}
 {"id": "4470f6460355", "tip": "systemd-analyze security --no-pager name показывает оценку незащищенности от 0 до 10; чем ниже балл, тем лучше, и каждая строка объясняет одну из возможных настроек изоляции."}
+{"id": "d0b7ff95c819", "tip": "ProtectHome=true hides /home from a service, ProtectKernelTunables=true makes /proc/sys read-only and PrivateDevices=true hides most device files."}
 {"id": "1fa83a6638cc", "tip": "DynamicUser=yes позволяет systemd создавать временного пользователя для сервиса, благодаря чему учетную запись не нужно создавать вручную."}
 {"id": "d1df287dcfaa", "tip": "CapabilityBoundingSet= с пустым значением удаляет все возможности Linux у сервиса; добавьте AmbientCapabilities=CAP_NET_BIND_SERVICE, чтобы разрешить использование только непривилегированных портов."}
 {"id": "b55c95e7d79f", "tip": "RestrictAddressFamilies=AF_INET AF_INET6 позволяет сервису использовать только IP-сокеты, а IPAddressDeny=any вместе с IPAddressAllow=localhost блокирует весь остальной сетевой трафик сервиса."}
@@ -2271,6 +2288,8 @@
 {"id": "6d05c6558cd7", "tip": "Команда pinout выводит изображение разъема GPIO в терминале, если установлен gpiozero, поэтому вам не нужна распечатанная схема."}
 {"id": "900766cbced6", "tip": "Используйте преобразователь уровней между 5-вольтовым устройством и выводом GPIO Pi или делитель напряжения на двух резисторах для входа; никогда не подключайте 5 В напрямую."}
 {"id": "9b4825891143", "tip": "Подтягивающие (pull-up) и стягивающие (pull-down) резисторы удерживают входной пин на определенном уровне; gpiozero Button по умолчанию использует внутренний подтягивающий резистор, поэтому кнопка соединяет пин с землей."}
+{"id": "e495cc3b16a5", "tip": "A relay board often needs 5 V power and an active-low signal; test with a multimeter or an LED first, and use a board with optocouplers to protect the Pi."}
+{"id": "748e8bb149eb", "tip": "A DHT22 temperature sensor needs a pull-up resistor on the data line and a delay of two seconds between readings; the adafruit-circuitpython-dht library is the maintained choice."}
 {"id": "974a1402b48c", "tip": "Датчик температуры DS18B20 использует шину 1-Wire: добавьте dtoverlay=w1-gpio в config.txt и читайте файлы в каталоге /sys/bus/w1/devices/."}
 {"id": "1fda2fc00eda", "tip": "Устройства I2C используют общие две провода и каждое имеет адрес; i2cdetect -y 1 показывает их, а два устройства с одинаковым адресом требуют мультиплексор или изменение адреса."}
 {"id": "c1055cfe585a", "tip": "Устройствам SPI требуется включенная шина SPI в raspi-config и отдельный вывод выбора чипа для каждого; spidev предоставляет доступ из Python с помощью spidev.SpiDev()."}
@@ -2290,6 +2309,9 @@
 {"id": "1cca1ae3eb99", "tip": "Делайте резервную копию работающего Pi с помощью rsync каталогов /etc, /home и /opt и сохраняйте список установленных пакетов с помощью dpkg --get-selections > packages.txt для быстрого восстановления."}
 {"id": "7c0ded52cdd7", "tip": "Лучшая резервная копия Pi — это полный образ SD-карты после того, как настройка заработала; сохраните его на другом компьютере и подпишите дату."}
 {"id": "eba8b2742baa", "tip": "Используйте две SD-карты: одну для тестов, а другую для рабочей системы; замена карт происходит быстрее, чем отмена неудачного эксперимента."}
+{"id": "a541c6d225ee", "tip": "Label SD cards and keep the card in the Pi's slot with the contacts facing the board; a loose card gives read errors and a filesystem that turns read-only."}
+{"id": "88e8bf37e9ca", "tip": "If the root file system turns read-only, dmesg shows I/O errors; the card or power is failing, so back up what you can and replace the card."}
+{"id": "ebec17570cc1", "tip": "A Pi that boots with a read-only file system after a crash may need fsck from another computer; ext4 partitions of the card can be checked with e2fsck on Linux."}
 {"id": "a1fde77c9b45", "tip": "Используйте f3 или badblocks на Linux для проверки новой SD-карты на фейковую емкость, прежде чем доверять ей; поддельные карты теряют данные при заполнении."}
 {"id": "276b10de5b7f", "tip": "Записывайте образ ОС с помощью Raspberry Pi Imager или balenaEtcher и используйте опцию проверки (verify); неудачная запись — частая причина случайных ошибок."}
 {"id": "16794429c5e4", "tip": "Включите аппаратный сторожевой таймер с помощью dtparam=watchdog=on и RuntimeWatchdogSec=15 в /etc/systemd/system.conf, чтобы Pi перезагружался самостоятельно при зависании."}
@@ -2316,9 +2338,11 @@
 {"id": "a0703a7bbd43", "tip": "str.split(None, 1) разделяет по любому пробелу только один раз, str.rsplit(',', 1) разделяет один раз справа, что удобно для имени файла и его расширения."}
 {"id": "c3e86ededfbf", "tip": "str.splitlines() разделяет по любым типам переносов строк и не оставляет пустой последний элемент, в отличие от split('\\n')."}
 {"id": "9e2d8110d72c", "tip": "str.zfill(5) дописывает нули слева до длины текста с числом и сохраняет знак: '42'.zfill(5) дает 00042."}
+{"id": "93c1373e5a2f", "tip": "str.center, ljust and rjust align text in a fixed width; f\"{text:^20}\" and f\"{text:<20}\" do the same in an f-string."}
 {"id": "0fd3a7b4eab3", "tip": "str.isdigit() возвращает True для таких символов, как надстрочная двойка; используйте str.isdecimal() или регулярное выражение, когда нужны настоящие цифры."}
 {"id": "26c641ca1298", "tip": "str.translate с str.maketrans заменяет множество отдельных символов за раз и работает быстрее, чем многократные вызовы replace."}
 {"id": "e9f32938fb79", "tip": "str.format_map(dict) заполняет подстановки из словаря и работает с defaultdict для отсутствующих ключей, что удобно для шаблонов."}
+{"id": "81c987e14cdd", "tip": "'%s' % tuple needs a tuple, so '%s' % (value,) is safe when the value itself may be a tuple; f-strings avoid the problem."}
 {"id": "ea481d3ed7ee", "tip": "int('0x1f', 16) и int('1f', 16) оба дают 31, int('0b101', 0) определяет систему счисления по префиксу, а hex(), bin() и oct() работают в обратную сторону."}
 {"id": "ce40ba78e1c0", "tip": "Целые числа в Python не имеют ограничений по размеру, поэтому 2**1000 работает; но приведение огромных целых чисел к float вызывает OverflowError."}
 {"id": "b60315970444", "tip": "Числа с плавающей точкой: 0.1 + 0.2 не равно 0.3; используйте round для вывода, math.isclose для сравнения и decimal.Decimal для денег."}
@@ -2343,6 +2367,7 @@
 {"id": "cb93ce51c083", "tip": "Словари сохраняют порядок вставки начиная с Python 3.7; sorted(d.items(), key=lambda kv: kv[1]) дает отсортированное представление, а dict(sorted(...)) — отсортированную копию."}
 {"id": "6350c960acd2", "tip": "dict.fromkeys(items) удаляет дубликаты и сохраняет порядок: list(dict.fromkeys([3,1,3,2])) дает [3, 1, 2], в то время как set() теряет порядок."}
 {"id": "61d4539ff3eb", "tip": "collections.ChainMap(a, b) ищет ключ в нескольких словарях по порядку без их копирования, что является аккуратным способом наслоения настроек."}
+{"id": "aff2b7eb8ad7", "tip": "collections.namedtuple('P', 'x y') makes light read-only records with names; typing.NamedTuple adds type hints, and dataclasses add mutability."}
 {"id": "a27b53df367a", "tip": "Кортеж с одним элементом требует запятую: (1,) — это кортеж, а (1) — просто число один в круглых скобках."}
 {"id": "127eeb97794d", "tip": "Распаковка со звездочкой забирает остаток: first, *rest = [1, 2, 3] дает rest как [2, 3], а a, b = b, a меняет местами две переменные."}
 {"id": "cacd1e896c0f", "tip": "Нижнее подчеркивание — обычное имя для игнорируемого значения: а, _ = pair, а в цикле for _ in range(3) повторит действие три раза."}
@@ -2398,6 +2423,7 @@
 {"id": "a793b9c080f8", "tip": "hmac.new(key, msg, 'sha256').hexdigest() подписывает сообщение общим секретом, а hmac.compare_digest проверяет его без утечек по времени."}
 {"id": "dda84297b0d3", "tip": "secrets.choice(alphabet) и secrets.token_hex(16) — правильные инструменты для паролей и токенов, поскольку random предсказуем."}
 {"id": "b30e328a34c8", "tip": "Пароли должны храниться в виде медленных хешей с солью: hashlib.scrypt или pbkdf2_hmac со случайной солью и высокими затратами, никогда не используйте простой sha256 от одного пароля."}
+{"id": "148327818b94", "tip": "ssl.create_default_context() gives a client context that checks certificates and host names; never turn verification off with CERT_NONE except in a throw-away test."}
 {"id": "8efa6047768f", "tip": "importlib.import_module('name') загружает модуль по текстовому имени, а importlib.util.find_spec('name') сообщает, установлен ли модуль, без его импорта."}
 {"id": "bfc0dc5b1018", "tip": "sys.version_info >= (3, 9) проверяет версию Python в коде, а sys.platform начинается с linux, win32 или darwin."}
 {"id": "20a3224c0beb", "tip": "python3 -m site показывает папки, куда установлены пакеты, а python3 -m pip --version показывает, какому Python принадлежит pip, что является решением проблемы пакетов, установленных не для того Python."}
@@ -2439,6 +2465,7 @@
 {"id": "aa97a10ff90a", "tip": "Напишите собственный контекстный менеджер с @contextlib.contextmanager и yield; код после yield выполняется при выходе, а также после ошибок, если вы используете try/finally."}
 {"id": "0ee75ad40477", "tip": "tempfile.TemporaryDirectory() создает папку, которая удаляется при завершении блока with, что идеально для тестов."}
 {"id": "007d19322efd", "tip": "csv.writer(f).writerow(row) корректно экранирует поля кавычками; никогда не собирайте строки CSV с помощью join, так как запятые в данных нарушат формат."}
+{"id": "391f60953693", "tip": "sqlite3 is part of Python: connect, execute with ? placeholders and commit. Never format values into SQL text with f-strings."}
 {"id": "25a294646a9a", "tip": "sqlite3.Row в качестве row_factory позволяет читать столбцы по имени: row['name'] вместо row[0]."}
 {"id": "378e5da67093", "tip": "PRAGMA journal_mode=WAL в SQLite разрешает чтение во время записи и работает быстрее на большинстве систем; это хороший выбор по умолчанию для небольших серверов."}
 {"id": "1330d0c037da", "tip": "Используйте with conn: в sqlite3 для фиксации при успехе и отката при исключении; это не закрывает соединение."}
@@ -2467,6 +2494,7 @@
 {"id": "da801a7e197f", "tip": "fcntl.flock для файла блокировки предотвращает одновременный запуск двух копий скрипта в Linux."}
 {"id": "afc71fba758c", "tip": "memoryview и bytearray позволяют избежать создания копий при работе с большими бинарными буферами и их срезами."}
 {"id": "dfb7f0b7bb27", "tip": "enum.Enum создает именованные константы с безопасным сравнением; используйте auto(), чтобы не нумеровать значения вручную."}
+{"id": "03d1e7dd0177", "tip": "__slots__ in a class removes the per-object dictionary and saves memory when you create very many small objects."}
 {"id": "64c0f8cd10f8", "tip": "@property превращает метод в атрибут, который может вычислять или проверять значения, в то время как вызывающий код по-прежнему пишет obj.name."}
 {"id": "7f893550ff5d", "tip": "@staticmethod и @classmethod: используйте classmethod для альтернативных конструкторов, таких как Config.from_file(path)."}
 {"id": "7d5e821de786", "tip": "sqlite3 db.sqlite '.backup copy.sqlite' создает согласованную копию используемой базы данных; копирование файла с помощью cp может привести к повреждению копии."}
@@ -2574,6 +2602,7 @@
 {"id": "0167eec5a082", "tip": "Запрос long polling ждет на сервере прибытия данных и затем возвращается; он работает через любой прокси и является запасным вариантом при блокировке WebSocket."}
 {"id": "3f62fb248ecd", "tip": "Соединения keep-alive используют одно TCP-соединение повторно для нескольких запросов; клиенты, открывающие новое соединение на каждый запрос, тратят время на рукопожатие, поэтому используйте объект сеанса."}
 {"id": "a001b1aae194", "tip": "Сертификаты истекают не позднее чем через 398 дней для публичных сайтов, а Let's Encrypt выдает 90-дневные сертификаты, которые автоматически обновляются с помощью certbot или caddy."}
+{"id": "93edaafa0cbd", "tip": "A self-signed certificate encrypts but proves nothing; browsers warn, and apps must pin or import it deliberately instead of switching verification off."}
 {"id": "fe7fe39a51e2", "tip": "HSTS указывает браузерам использовать только HTTPS для сайта в течение заданного времени (Strict-Transport-Security: max-age=31536000); устанавливайте его только тогда, когда HTTPS работает везде для этого имени."}
 {"id": "4429b6c43677", "tip": "Заголовок Host позволяет одному серверу отвечать на запросы для множества имен; запрос на адрес без правильного заголовка Host попадает на сайт по умолчанию."}
 {"id": "fa47c2bc8d16", "tip": "X-Forwarded-For и X-Forwarded-Proto устанавливаются обратными прокси и могут подделываться клиентами, поэтому доверяйте им только от собственного прокси и настраивайте его явно."}
@@ -2673,6 +2702,7 @@
 {"id": "89f01cb2f8f5", "tip": "Манифест веб-приложения с полями name, icons, start_url и display: standalone делает сайт устанавливаемым; для Android требуются иконки размером 192 и 512 пикселей."}
 {"id": "e4bd2d8ef9d0", "tip": "Метатег viewport с параметрами viewport-fit=cover и env(safe-area-inset-bottom) удерживает элементы управления вне зоны выреза и панели навигации на телефонах."}
 {"id": "7013f3dfb5ea", "tip": "touch-action: manipulation убирает задержку двойного нажатия для зума на кнопках, а поля ввода с размером шрифта менее 16 пикселей заставляют iOS увеличивать страницу при фокусе."}
+{"id": "b0dd389278e3", "tip": "Test pages with the browser's device mode and on a real phone; hover states, fixed positions and the on-screen keyboard behave differently on touch devices."}
 {"id": "38b6e147e2c6", "tip": "Content Security Policy: default-src 'self' блокирует встроенные скрипты и другие источники; добавляйте nonce или хэш для встроенного кода, который действительно необходим, вместо unsafe-inline."}
 {"id": "134e0fe5d0e5", "tip": "Устанавливайте куки с флагами HttpOnly (нет доступа из скриптов), Secure (только HTTPS) и SameSite=Lax; сессионные куки без этих флагов легче украсть или использовать не по назначению."}
 {"id": "6d247d67f08c", "tip": "Никогда не размещайте секреты в коде фронтенда, локальном хранилище или URL; все, что получает браузер, может быть прочитано пользователем и другими скриптами на странице."}
@@ -2729,6 +2759,7 @@
 {"id": "b1db51b4f721", "tip": "request.headers.get('X-Name') читает заголовок запроса без учета регистра, request.cookies хранит файлы cookie, а request.remote_addr — адрес клиента, который является адресом прокси-сервера, если не установлен ProxyFix."}
 {"id": "5187ad76c978", "tip": "request.is_json имеет значение True, когда Content-Type равен JSON, а request.get_json(force=True) анализирует тело запроса даже без этого заголовка, что полезно при работе с небрежными клиентами."}
 {"id": "fbaa6c0026cd", "tip": "Файлы cookie: resp.set_cookie('n', 'v', max_age=3600, httponly=True, secure=True, samesite='Lax') и resp.delete_cookie('n') удаляют их; безопасные файлы cookie не отправляются по незащищенному протоколу HTTP."}
+{"id": "18778d22cf18", "tip": "Use itsdangerous.URLSafeTimedSerializer(secret).dumps(data) to make signed, expiring tokens for e-mail links, and loads(token, max_age=3600) checks the signature and the age."}
 {"id": "7f7e9d2ed2ee", "tip": "secrets.compare_digest или hmac.compare_digest должны сравнивать токены в представлениях; обычное сравнение через == утекает информацию о времени выполнения и является плохой привычкой для секретов."}
 {"id": "c1d3e23ab470", "tip": "werkzeug.security.generate_password_hash(password) добавляет случайную соль и префикс метода; check_password_hash(hash, password) проверяет его, а хэш может храниться как текст."}
 {"id": "c0fecf1b62d0", "tip": "Flask-Login хранит пользователя в сеансе; защищайте представления с помощью @login_required и всегда проверяйте принадлежность объекта в представлении, а не только то, что кто-то вошел в систему."}
@@ -2821,6 +2852,7 @@
 {"id": "3945e8a6e043", "tip": "Менеджер паролей с длинной мастер-фразой и двухфакторной аутентификацией защищает лучше, чем повторное использование одного умного пароля везде."}
 {"id": "1a82993468d2", "tip": "Двухфакторная аутентификация с помощью приложения или аппаратного ключа намного безопаснее SMS; сохраните коды восстановления при ее включении."}
 {"id": "5eda46f8bfd6", "tip": "Фишинговые сообщения создают срочность и требуют войти в аккаунт или ввести код; открывайте сайт, самостоятельно вводя адрес, и никогда никому, кто с вами связывается, не давайте проверочный код."}
+{"id": "2d4a6880b580", "tip": "Check the address bar before you type a password, and prefer bookmarks for banks and accounts; look-alike domains use small spelling changes."}
 {"id": "32b64614c1e1", "tip": "Поддерживайте в актуальном состоянии операционную систему, браузер и прошивку роутера; большинство реальных атак используют известные уязвимости, для которых уже есть исправление."}
 {"id": "44198cfd9ff6", "tip": "Используйте раздельные учетные записи: обычную для повседневной работы и права администратора только при необходимости; тогда у вредоносного ПО будет меньше возможностей."}
 {"id": "fd12ee04c958", "tip": "Не запускайте программы из ненадежных источников и никогда не передавайте скачанный файл в оболочку через пайп без предварительного чтения; скачайте, проверьте, затем запуск."}
@@ -2890,6 +2922,7 @@
 {"id": "f80690450e21", "tip": "Экономящие время сочетания клавиш Windows: Win+E открывает файлы, Win+V показывает историю буфера обмена, Win+Shift+S делает снимок области, а Win+Ctrl+D добавляет виртуальный рабочий стол."}
 {"id": "64e6406c8ee6", "tip": "Комбинация клавиш Windows Ctrl+Shift+Esc открывает диспетчер задач напрямую, а Win+R открывает окно «Выполнить», где можно ввести cmd, powershell или путь к папке."}
 {"id": "c26479150286", "tip": "В PowerShell команда Get-Help command -Examples показывает примеры для любой команды, а Get-Command *word* ищет команды по имени."}
+{"id": "644dfe945f61", "tip": "PowerShell can run Linux-like tasks: Get-ChildItem lists files, Select-String searches text and Get-Content -Wait follows a file like tail -f."}
 {"id": "3303a57a0ab6", "tip": "Windows Terminal с подсистемой Windows Subsystem for Linux предоставляет настоящую оболочку Linux в Windows; wsl --install настраивает её, а файлы обеих систем можно использовать по общему пути."}
 {"id": "63a211eb1752", "tip": "В Windows длинные пути и зарезервированные имена вроде CON, NUL и COM1 нельзя использовать в качестве имен файлов, а ограничение длины папки в 260 символов может сломать глубокие древовидные структуры проектов."}
 {"id": "5fde083ad5c0", "tip": "Имена файлов в Windows нечувствительны к регистру и используют обратные слэши; код на Git и Python, запускаемый на обеих системах, должен использовать прямые слэши или библиотеки путей."}
@@ -2931,6 +2964,7 @@
 {"id": "68fe13207914", "tip": "typeof null возвращает 'object' по историческим причинам, а NaN не равен самому себе; используйте value === null и Number.isNaN(value) для таких проверок."}
 {"id": "7e46688c5933", "tip": "parseInt('12px') дает 12, а Number('12px') дает NaN; Number строже, а parseInt требует указания системы счисления в качестве второго аргумента для надежных результатов."}
 {"id": "2ee38c4e428d", "tip": "toFixed возвращает текст и округляет двоичные значения, поэтому (1.005).toFixed(2) дает '1.00'; используйте Intl.NumberFormat или целые центы для денежных сумм."}
+{"id": "d0d5389738d9", "tip": "In the Date constructor months start at 0, so new Date(2026, 0, 1) is January 1; a date-only text such as 2026-01-01 is read as UTC, a text with time and no zone as local time."}
 {"id": "7d8a017f6a86", "tip": "Текстовое представление даты со временем и без зоны парсится в часовом поясе локальной системы, а заканчивающееся на Z — в UTC, поэтому один и тот же текст может давать разные часы на разных компьютерах."}
 {"id": "6502b8acfb16", "tip": "toLocaleString('tr-TR') форматирует числа по-турецки, с точками для тысяч и запятой для десятичных знаков, а API Intl делает то же самое для дат и валют."}
 {"id": "e265c870eccd", "tip": "Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul' }) форматирует дату для выбранного часового пояса, поэтому сервер и браузер показывают один и тот же день."}
@@ -2954,6 +2988,7 @@
 {"id": "9301a05d16d1", "tip": "encodeURIComponent кодирует значение для использования внутри запроса или пути, а encodeURI оставляет такие символы, как / и ?, без изменений; их смешивание ломает адреса."}
 {"id": "a960155a005c", "tip": "crypto.randomUUID() выдает случайный идентификатор в браузерах на защищенных страницах и в Node, а crypto.getRandomValues заполняет типизированные массивы криптостойкими случайными числами; Math.random ненадежен."}
 {"id": "26b7e960c3b7", "tip": "TextEncoder().encode('ş').length равен 2, потому что UTF-8 использует более одного байта для многих букв; длина строки считает юниты UTF-16, а не байты или видимые символы."}
+{"id": "baed1b2e312a", "tip": "Template literals with backticks allow multi-line text and ${expression}; tagged templates and String.raw keep backslashes unchanged."}
 {"id": "007c077cd8bd", "tip": "String.prototype.replaceAll заменяет каждое совпадение, а padStart и padEnd делают текст фиксированной ширины, например '5'.padStart(3, '0') дает '005'."}
 {"id": "7ca6afda5906", "tip": "Деструктуризация со значениями по умолчанию и переименованием упрощает работу с опциями: const { a = 1, b: other } = obj; аналогично можно деструктурировать аргументы функций."}
 {"id": "ac7a5bd77203", "tip": "Оператор spread копирует массивы и объекты на один уровень вглубь: {...a, x: 1} дает измененную копию, но вложенные объекты остаются общими."}
@@ -2973,6 +3008,7 @@
 {"id": "26966f6ec0e8", "tip": "Присваивание innerHTML ненадежного текста запускает обработчики событий вроде onerror в теге изображения, в то время как textContent показывает текст как есть; используйте textContent для пользовательских данных."}
 {"id": "f841afa673c0", "tip": "Делегирование событий работает благодаря всплытию: один обработчик клика на родителе может обслуживать добавленные позже элементы с помощью event.target.closest('.item')."}
 {"id": "e895dddbaf31", "tip": "localStorage может вызывать SecurityError на страницах без нормального происхождения, поэтому оборачивайте каждое использование в try/catch и сохраняйте запасной вариант в переменной."}
+{"id": "1914634e9195", "tip": "Playwright can wait for what the user sees: page.get_by_text('Save').click() and expect-style waits such as page.wait_for_selector replace fixed sleeps in tests."}
 {"id": "2f3ec2319ae2", "tip": "Локаторы Playwright автоматически ждут, пока элемент будет прикреплен и виден перед кликом или вводом текста, поэтому большая часть ручного кода ожидания не нужна."}
 {"id": "56f96965f728", "tip": "page.screenshot(path='x.png', full_page=True) сохраняет всю страницу, а locator.screenshot() только один элемент — быстрый способ проверить макет на сервере без экрана."}
 {"id": "4db92888c86f", "tip": "Playwright может эмулировать телефон: new_page(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True) включает мобильный макет и события касания."}
@@ -3030,6 +3066,7 @@
 {"id": "64e692ca488e", "tip": "Содержите формы короткими, группируйте связанные поля, размещайте метки над полями на телефонах и отмечайте только необязательные поля, когда большинство полей обязательны."}
 {"id": "6caa547616c0", "tip": "Поддержка клавиатуры является частью дизайна: порядок Tab следует порядку чтения, Enter отправляет, Escape закрывает диалоги, а фокус возвращается туда, где он был."}
 {"id": "4e03fd1ba16b", "tip": "Нативное окно с пользовательской строкой заголовка должно поддерживать перетаскивание, двойной клик для развертывания, изменение размера за края и стандартные сочетания клавиш, иначе оно ощущается сломанным."}
+{"id": "13d959ce913c", "tip": "Use one accent color for actions and keep status colors for status: green for success, red for errors, and add an icon or text so color-blind users understand."}
 {"id": "6071c2d1908a", "tip": "Анимации должны объяснять изменение, длиться от 150 до 250 миллисекунд и уважать настройку уменьшения движения; декор, который движется без причины, отвлекает."}
 {"id": "727a3c310215", "tip": "При первом запуске показывайте только то, что необходимо для начала, и переместите расширенные опции на страницу настроек; каждый лишний выбор замедляет нового пользователя."}
 {"id": "41a41de1b773", "tip": "Четко показывайте состояние подключения для устройств и удаленных служб: подключено, в сети и вне сети с разными цветами и словами, обновляемое, пока экран открыт."}
@@ -3042,6 +3079,10 @@
 {"id": "99bb438f5a1b", "tip": "Загрузка файлов: проверяйте размер и тип на сервере, храните файлы вне веб-папки под случайными именами и никогда не доверяйте имени файла или типу, отправляемому браузером."}
 {"id": "2e689d1d8805", "tip": "Пароли: разрешайте длинные кодовые фразы и вставку, показывайте переключатель видимости и измеряйте надежность по длине, а не по правилам, принуждающим использовать символы и заглавные буквы."}
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
+=======
+{"id": "a7923d5f243a", "tip": "Sign-in codes by e-mail should be short lived, usable once and limited in attempts, and the message should say which site asked and how long the code works."}
+>>>>>>> Stashed changes
 {"id": "5c4b1d338eee", "tip": "Не сообщайте, какая часть данных для входа была неверной; одно сообщение, например, о неверном e-mail или пароле, не помогает злоумышленнику найти существующие учетные записи."}
 =======
 {"id": "5c4b1d338eee", "tip": "Не сообщайте, какая именно часть входа была неверной; одно сообщение, например о неверном e-mail или пароле, не помогает злоумышленнику находить действительные аккаунты."}
@@ -3121,6 +3162,7 @@
 {"id": "97f581ab65d8", "tip": "Жадный паттерн .* захватывает как можно больше, а .*? — как можно меньше, что важно при извлечении текста между двумя маркерами."}
 {"id": "e63f3a9ca245", "tip": "re.sub принимает функцию в качестве замены, поэтому каждое совпадение можно изменить с помощью кода: re.sub(r'\\d+', lambda m: str(int(m.group())*2), text)."}
 {"id": "4e53fbb9c0fc", "tip": "Не парсите HTML с помощью регулярных выражений; html.parser из стандартной библиотеки или BeautifulSoup справляется с поврежденной разметкой."}
+{"id": "6d72337e46a4", "tip": "html.escape(text) makes user text safe inside HTML and html.unescape reverses it, which protects pages and e-mails built from user input."}
 {"id": "f378c7db55d4", "tip": "urllib.parse.urlparse разбивает адрес на части, quote и urlencode создают безопасный текст запроса, а parse_qs считывает его обратно."}
 {"id": "6e2662712f92", "tip": "socket.create_connection((host, port), timeout=3) — это быстрая проверка открытости порта; всегда задавайте таймаут, чтобы проверка не зависла."}
 {"id": "8e6f05cfc66e", "tip": "Привязка сервера к порту 0 позволяет системе выбрать свободный порт, а getsockname()[1] сообщает, какой именно порт был выбран, что полезно для тестов."}
@@ -3431,6 +3473,7 @@
 {"id": "04da1bb6de90", "tip": "Полнотекстовый поиск с модулем fts5 обеспечивает быстрый поиск слов: создайте виртуальную таблицу docs с помощью fts5(title, body) и выполняйте запросы с помощью MATCH."}
 {"id": "99a439bd565a", "tip": "sqlite3.connect(path, check_same_thread=False) позволяет другим потокам использовать соединение, но вы должны добавить собственную блокировку вокруг каждого использования."}
 {"id": "46354dae2238", "tip": "Без check_same_thread=False соединение, используемое в другом потоке, вызывает ProgrammingError, что является частой ошибкой в веб-серверах, использующих потоки."}
+{"id": "9df4718cdbad", "tip": "Parameters with ? stop SQL injection; a value joined into the SQL text with an f-string can change the query, so only table names from a fixed list may be formatted in."}
 {"id": "037637583914", "tip": "executemany вставляет множество строк за один вызов, а iterdump() записывает базу данных в виде SQL-текста, представляя собой простой переносной бэкап."}
 {"id": "eda38f14eb80", "tip": "sqlite3 Connection.backup(target) безопасно копирует живую базу данных постранично, что лучше, чем копирование файла во время записи в него программы."}
 {"id": "a3d883b98cd8", "tip": "PRAGMA synchronous=NORMAL в режиме WAL работает быстрее и при этом безопасна при сбоях программы, являясь хорошей настройкой для небольших серверов на SD-карте."}
@@ -3488,6 +3531,7 @@
 {"id": "e22247fae365", "tip": "Используйте sudo raspi-config nonint do_boot_behaviour B4 для загрузки на рабочий стол с авто входом, и B2 для консоли; скрипты могут использовать режим nonint без меню."}
 {"id": "c1b9190268da", "tip": "Файл /boot/firmware/config.txt содержит настройки оборудования в текущих образах, а /boot/config.txt — в старых; ошибка там может остановить загрузку, поэтому делайте копию перед редактированием."}
 {"id": "925e4a910a51", "tip": "Сохраняйте копию каждого системного файла перед изменением: sudo cp file file.bak позволяет легко откатить изменения, если Pi не загружается или служба не запускается."}
+{"id": "9fa1238c4634", "tip": "Если Pi не загружается после изменений, вставьте карту в другой компьютер и отмените изменения в загрузочном разделе; этот раздел читается на Windows и Mac."}
 {"id": "3f5ea01a66e7", "tip": "hdmi_force_hotplug=1, hdmi_group и hdmi_mode в config.txt принудительно задают разрешение экрана на старых образах, если дисплей не определяется при загрузке."}
 {"id": "2801491f2d89", "tip": "Гашение экрана через несколько минут можно отключить в raspi-config в параметрах дисплея или с помощью xset s off и xset -dpms в X11 для киосков."}
 {"id": "7cdd17c9aec4", "tip": "На рабочих столах Wayland заставка настраивается в композиторе; проверьте тип запущенной сеансовой оболочки перед изменением настроек экрана, так как команды X11 не действуют в Wayland."}
@@ -3539,6 +3583,7 @@
 {"id": "5aec3dab3f6d", "tip": "Жара в закрытом корпусе быстро повышает температуру летом; оставьте вентиляционные отверстия, добавьте небольшой вентилятор или металлический корпус, работающий как радиатор."}
 {"id": "56af965b3543", "tip": "Pi Zero работает медленно для браузеров, но отлично подходит для агентов, датчиков и небольших серверов; его одноядерность делает pip install и компиляцию очень долгими, поэтому отдавайте предпочтение готовым пакетам."}
 {"id": "9a04e8610316", "tip": "Используйте пакеты apt вроде python3-numpy вместо сборки из исходников с помощью pip на Pi, так как компиляция занимает часы и может привести к исчерпанию памяти."}
+<<<<<<< Updated upstream
 =======
 {"id": "13b9a1bde1d2", "tip": "Шаблоны вроде * по умолчанию не соответствуют скрытым файлам; используйте shopt -s dotglob для их включения и nullglob для получения пустого списка, если ничего не найдено."}
 {"id": "002e0e92feae", "tip": "Без nullglob несовпавший шаблон остается буквальным текстом, поэтому цикл по *.log выполнится один раз с текстом '*.log', когда ни один файл не существует."}
@@ -3968,4 +4013,233 @@
 {"id": "535a64234492", "tip": "Сообщение «held back» означает, что для обновления нужно добавить или удалить пакеты; apt full-upgrade решает это, или посмотрите apt-mark showhold для пакетов, которые вы закрепили ранее."}
 {"id": "9eb6b72ba9d6", "tip": "Если apt не может связаться с зеркалом, сначала проверьте часы, DNS и настройки прокси; apt -o Debug::Acquire::http=true update выводит свои действия."}
 {"id": "2ba0e440560e", "tip": "ip addr показывает адреса, а ip route показывает шлюз по умолчанию; ifconfig и route — старые инструменты, и они могут быть не установлены."}
+>>>>>>> Stashed changes
+=======
+{"id": "d39fe9cea27c", "tip": "pip на новых образах Python отказывается от установки в систему с ошибкой externally managed environment error; используйте виртуальное окружение, pipx или пакеты apt вместо принудительной установки."}
+{"id": "f02f125f18ef", "tip": "python3 -m venv --system-site-packages env создает виртуальное окружение, которое видит установленные через apt пакеты, такие как библиотеки камеры и GPIO."}
+{"id": "a95a3ea748b9", "tip": "Службы, запускающиеся с виртуальным окружением, должны вызывать env/bin/python в ExecStart, чтобы они использовали правильные пакеты без активации чего-либо."}
+{"id": "d2b5edc686a7", "tip": "Инструменты Bluetooth: bluetoothctl сканирует и сопрягает, а у Pi, который не видит устройства, Bluetooth может быть заблокирован через rfkill или требовать правильный пакет прошивки."}
+{"id": "9b41b15e20be", "tip": "Поворот экрана на Wayland настраивается через wlr-randr или настройки экрана, на X11 — через xrandr или строку display_rotate в старых файлах конфигурации."}
+{"id": "34c5730d31ab", "tip": "Повернутому сенсорному экрану также требуется поворот матрицы ввода, иначе касания попадают не туда; настройки композитора или матрица калибровки libinput исправляют это."}
+{"id": "7699336270b3", "tip": "На Pi без дисплея VNC требуется виртуальный экран: установите фиксированное разрешение в raspi-config, иначе окно VNC будет крошечным или черным без подключенного монитора."}
+{"id": "0f556eccf52a", "tip": "Приложениям удаленного рабочего стола вроде RealVNC нужна графическая сессия; сначала проверьте systemctl status vncserver-x11-serviced и тип сессии, если при подключении черный экран."}
+{"id": "aa5c5fd1c290", "tip": "Печать и сканирование с Pi работают через CUPS и SANE; веб-страница CUPS на порту 631 по умолчанию доступна только локально, оставляйте это так в публичных сетях."}
+{"id": "d580423ccba2", "tip": "Если обновление завершается с ошибкой блокировки, запущен другой процесс apt; дождитесь его окончания и никогда не удаляйте файлы блокировки, предварительно не проверив через ps отсутствие процессов apt."}
+{"id": "ba9f4f0ba74e", "tip": "Если загрузка из apt завершается с ошибкой hash sum mismatch, подождите и повторите попытку или смените зеркало; причина часто в обновляющемся зеркале или неверных часах."}
+{"id": "2804e62fbe09", "tip": "Когда хранилище заполнено, du -xh --max-depth=1 / | sort -h показывает самые большие папки, а apt clean, journalctl --vacuum-size=50M и старые логи — это первое, что нужно удалить."}
+{"id": "1fa6f4d00b61", "tip": "Храните крупные медиафайлы на внешнем диске, а не на карте; забитая карта делает систему доступной только для чтения или ломает ее при записи и обновлениях."}
+{"id": "e61a797a2417", "tip": "Разгон может сделать Pi нестабильным и привести к перегреву; сохраняйте стандартную скорость для устройств, которые должны работать месяцами, и увеличивайте ее только при наличии надлежащего охлаждения."}
+{"id": "4efbb610899c", "tip": "В официальной документации и на форуме есть решения для большинства проблем Pi; ищите точный текст ошибки и указывайте модель и версию ОС при вопросе."}
+{"id": "e6908c11a20f", "tip": "Файл юнита находится в /etc/systemd/system, и systemctl daemon-reload должен запускаться после каждого изменения, иначе systemd продолжает использовать старую копию."}
+{"id": "7a6f313f4570", "tip": "systemctl edit name создает файл переопределения, который сохраняется при обновлениях пакетов, что лучше, чем напрямую редактировать юнит из пакета."}
+{"id": "f2984a234566", "tip": "systemctl cat name выводит юнит со всеми переопределениями, а systemctl show name -p ExecStart выводит одно свойство; первое проверяется, когда служба использует неожиданную настройку."}
+{"id": "ccd64e132949", "tip": "systemctl status name показывает состояние, последние строки логов и главный процесс; Active: failed с результатом вроде exit-code указывает на ошибку в строках ниже."}
+{"id": "a9b73ed49628", "tip": "systemctl enable --now name включает автозагрузку и запускает сразу; просто enable не запускает службу до следующей перезагрузки."}
+{"id": "69f6bff88969", "tip": "systemctl is-active name и is-enabled name выводят одно слово и устанавливают код возврата, что делает их удобными для использования в скриптах."}
+{"id": "6f6d4845bdab", "tip": "Type=simple используется по умолчанию для программ на переднем плане; Type=forking — для старых демонов с отсоединением, а Type=oneshot — для скриптов, которые выполняются и завершаются."}
+{"id": "6af0473e8bcf", "tip": "Служба, уходящая в фон с Type=simple, выглядит для systemd завершенной и уничтожается или перезапускается; держите программы на переднем плане под управлением systemd."}
+{"id": "a0730c1b411a", "tip": "After= задает только порядок, а не зависимость; используйте Wants= или Requires= для запуска другого юнита и комбинируйте оба, когда это необходимо вашей службе."}
+{"id": "62a8ce71d1fb", "tip": "network-online.target означает, что сеть настроена, в то время как network.target означает лишь запуск сетевого ПО; службам, подключающимся при старте, нужны Wants=network-online.target и After=network-online.target."}
+{"id": "e72ea18c4cad", "tip": "WorkingDirectory задает папку, в которой запускается служба; относительные пути в скрипте тогда разрешаются корректно, а пропущенная настройка — частая причина ошибок file not found."}
+{"id": "e3f65ad6b6ac", "tip": "ExecStart требует абсолютный путь к программе, а пайпы, перенаправления и переменные вроде $HOME не интерпретируются; используйте /bin/sh -c '...', когда нужна оболочка."}
+{"id": "a1f95d25d659", "tip": "Environment=NAME=value и EnvironmentFile=/path задают переменные для службы; файл с ведущим дефисом в EnvironmentFile=-/path является необязательным и не вызывает сбой при отсутствии."}
+{"id": "2099f3018800", "tip": "User= и Group= запускают службу как обычный пользователь, а пользовательская служба systemd в ~/.config/systemd/user требует loginctl enable-linger для работы без сеанса входа."}
+{"id": "062170210cd3", "tip": "systemctl --user работает для служб вошедшего в систему пользователя и требует XDG_RUNTIME_DIR; по SSH используйте loginctl enable-linger user и сеанс входа, если появляется жалоба на шину."}
+{"id": "9f8402c6f14c", "tip": "Restart=on-failure перезапускает только после сбоев, Restart=always — также после нормального выхода; RestartSec задерживает перезапуск, чтобы цикл сбоев не нагружал весь CPU."}
+{"id": "40f45f93e540", "tip": "StartLimitBurst и StartLimitIntervalSec останавливают юнит, который сбоит слишком часто; после лимита требуются systemctl reset-failed и start, прежде чем он запустится снова."}
+{"id": "8b15de1143a8", "tip": "TimeoutStopSec задает, сколько systemd ждет после SIGTERM перед отправкой SIGKILL; службе, которой нужно время на сохранение, следует обрабатывать SIGTERM и быстро завершаться."}
+{"id": "e47301f3482b", "tip": "KillMode=control-group используется по умолчанию и останавливает каждый процесс службы, включая дочерние; используйте KillMode=process только для служб, которые должны оставлять дочерние процессы живыми."}
+{"id": "e0a80eebbce2", "tip": "ProtectSystem=strict, ProtectHome=yes, PrivateTmp=yes и NoNewPrivileges=yes в unit-файле ограничивают то, к чему может обращаться служба; это простая защита для программ, смотрящих в сеть."}
+{"id": "d1752bd1ecf4", "tip": "ReadWritePaths= перечисляет папки, в которые защищенная служба все еще может записывать данные; это необходимо после ProtectSystem=strict, чтобы программа могла сохранять свои файлы."}
+{"id": "3f61548ccac4", "tip": "systemd timers заменяют cron: unit-файл .timer с OnCalendar или OnBootSec запускает unit-файл .service, а systemctl list-timers показывает следующий и последний запуск."}
+{"id": "98a6a6a02be6", "tip": "systemd-analyze calendar 'Mon *-*-* 09:00' проверяет выражение таймера и выводит следующее время его срабатывания, чтобы вы могли протестировать его перед включением."}
+{"id": "7135389d1568", "tip": "systemd-analyze verify unit.service сообщает об ошибках синтаксиса и отсутствующих программах в unit-файле до его запуска."}
+{"id": "595607d631cb", "tip": "journalctl -p err -b показывает только ошибки с момента загрузки, а journalctl -k показывает сообщения ядра — это быстрый способ обнаружить проблемы с железом и драйверами."}
+{"id": "47f1bbf7acd0", "tip": "journalctl --disk-usage показывает, сколько места использует журнал, а journalctl --vacuum-time=7d удаляет записи старше недели."}
+{"id": "83d5cd845396", "tip": "Логи службы, выводящей данные в стандартный вывод, появляются в журнале автоматически, поэтому код работы с файлами логов не нужен; используйте python3 -u или flush, чтобы видеть строки немедленно."}
+{"id": "c81dccb11182", "tip": "Используйте SyslogIdentifier=name в unit-файле, чтобы дать строкам логов четкую метку, что упрощает использование journalctl -t name."}
+{"id": "58289f23aa71", "tip": "systemctl mask name предотвращает запуск юнита вообще, даже по зависимостям, а systemctl unmask отменяет это."}
+{"id": "f4ea2187f712", "tip": "systemctl daemon-reexec и reboot нужны редко; daemon-reload плюс перезапуск службы обрабатывают практически любые изменения в юните."}
+{"id": "86812509db03", "tip": "Патч-юниты systemd (path units) запускают службу при изменении файла или папки — это альтернатива опросу в цикле в скриптах."}
+{"id": "ba424ace77ee", "tip": "Сокет-юнит позволяет systemd прослушивать порт и запускать службу при первом соединении, экономя память для редко используемых утилит."}
+{"id": "9be39e147291", "tip": "systemd-run --user --scope command запускает команду в собственной области видимости с ограничениями, такими как MemoryMax, а systemd-run --on-active=30s command запускает что-то один раз позже."}
+{"id": "5d3d57b69e55", "tip": "MemoryMax= и CPUQuota= в юните защищают остальную часть системы от вышедшей из-под контроля службы, что полезно на маленьком Pi."}
+{"id": "1e7efe059bb2", "tip": "Nice= и IOSchedulingClass=idle понижают приоритет фоновых задач, чтобы резервное копирование не замедляло веб-сервер."}
+{"id": "e6192f6af164", "tip": "Строка ConditionPathExists= тихо пропускает службу, если файл отсутствует, что чище, чем скрипт, который проверяет и завершается с ошибкой."}
+{"id": "0011b8a39fd5", "tip": "ExecStartPre запускает команды перед основной программой, а минус перед путем игнорирует его ошибку; используйте это для коротких проверок или очистки, а не для долгих задач."}
+{"id": "2d9858973485", "tip": "Юнит типа oneshot с RemainAfterExit=yes считается активным после выполнения скрипта, что позволяет другим юнитам зависеть от него."}
+{"id": "0f5652f9fc50", "tip": "Циклы зависимостей фиксируются в журнале как Found ordering cycle; journalctl -b | grep -i cycle показывает, какие юниты были вовлечены и какую задачу systemd удалил."}
+{"id": "b7c90b0e78bd", "tip": "Используйте systemctl list-dependencies name, чтобы увидеть, что подтягивает юнит, и systemctl list-dependencies --reverse name, чтобы увидеть, что зависит от него."}
+{"id": "85462fe83b0d", "tip": "hostnamectl set-hostname name изменяет имя хоста, а тот же инструмент показывает тип машины, ядро и операционную систему в одном представлении."}
+{"id": "979f8d773b9d", "tip": "loginctl list-sessions показывает, кто вошел в систему и является ли сеанс x11, wayland или tty, что важно для программ, которым нужен экран."}
+{"id": "ba24614dea7e", "tip": "timedatectl set-ntp true включає синхронизацию времени, а timedatectl timesync-status показывает используемый сервер и задержку."}
+{"id": "796a2219b9e7", "tip": "networkctl и resolvectl показывают интерфейсы и настройки DNS в системах, использующих systemd-networkd и systemd-resolved; resolvectl query name тестирует DNS."}
+{"id": "01011611836a", "tip": "coredumpctl перечисляет аварийные завершения программ с дампами памяти, а journalctl показывает сигнал — хорошее начало для программы, которая исчезает без сообщения об ошибке."}
+{"id": "59d0232b3d9a", "tip": "apt update скачивает списки пакетов, а apt upgrade устанавливает более новые версии; apt full-upgrade может также удалять пакеты при изменении зависимостей, что является правильной командой для обновлений ядра."}
+{"id": "e4a775bb2420", "tip": "apt search word находит пакеты, apt show name выводит подробную информацию, а apt policy name показывает установленные и доступные версии и откуда они взялись."}
+{"id": "2930bd236947", "tip": "apt install --no-install-recommends name устанавливает только то, что требуется, что экономит место на небольших системах и позволяет не тянуть графическую оболочку для серверной утилиты."}
+{"id": "b2364581e9a3", "tip": "apt remove сохраняет файлы конфигурации, apt purge удаляет и их, а apt autoremove удаляет пакеты, которые больше никому не нужны."}
+{"id": "caa50cb53f8d", "tip": "dpkg -l name показывает, установлен ли пакет, dpkg -L name перечисляет его файлы, а dpkg -S /path/file говорит, какому пакету принадлежит файл."}
+{"id": "59e9f51581f4", "tip": "apt list --installed | grep name находит установленные пакеты, а apt list --upgradable показывает, что изменит обновление перед его запуском."}
+{"id": "0539a6b8553b", "tip": "apt-mark hold name запрещает обновление пакета, что полезно, когда новая версия ломает вашу настройку; apt-mark unhold снимает этот запрет."}
+{"id": "fa993b3a1c53", "tip": "apt clean удаляет скачанные файлы пакетов в /var/cache/apt, а apt autoclean удаляет только старые — оба варианта освобождают место на маленькой карте."}
+{"id": "c7cf5c44436c", "tip": "Файл .deb устанавливается с помощью sudo apt install ./file.deb, что также устанавливает его зависимости, в отличие от dpkg -i, который падает, если чего-то не хватает."}
+{"id": "8fd9bf4acb05", "tip": "Сторонние репозитории размещаются в /etc/apt/sources.list.d с файлом ключа в /etc/apt/keyrings; старая команда apt-key устарела и выдает предупреждение."}
+{"id": "35273f84f942", "tip": "Добавляйте только те репозитории, которым доверяете, так как пакеты из них запускают скрипты от пользователя root во время установки и могут изменить всю систему."}
+{"id": "584e04043a6b", "tip": "apt-cache rdepends name перечисляет пакеты, которые зависят от данного пакета — хорошая проверка перед его удалением."}
+{"id": "b78b51e097d6", "tip": "unattended-upgrades устанавливает обновления безопасности автоматически; проверьте /var/log/unattended-upgrades, чтобы увидеть, что было сделано, и решить, допустимы ли автоматические перезагрузки."}
+{"id": "49d8447290a5", "tip": "needrestart или checkrestart показывают службы, которые все еще используют старые библиотеки после обновления, а перезапуск этих служб применяет исправление без полной перезагрузки."}
+{"id": "d18301875922", "tip": "Версии пакетов имеют эпоху, версию разработчика (upstream) и ревизию; apt policy показывает кандидаты, а dpkg --compare-versions a lt b проверяет, какая версия новее."}
+{"id": "1798d453dd8b", "tip": "Команда apt-get стабильнее для скриптов, чем apt, а -y отвечает yes; export DEBIAN_FRONTEND=noninteractive запрещает установщикам задавать вопросы."}
+{"id": "9e02bd499a2e", "tip": "apt-get -o Dpkg::Options::=--force-confold сохраняет файлы конфигурации при автоматическом обновлении вместо вопросов об их замене."}
+{"id": "535a64234492", "tip": "Сообщение о задержанных пакетах означает, что для обновления нужно добавить или удалить пакеты; apt full-upgrade решает эту проблему, либо используйте apt-mark showhold для ранее зафиксированных пакетов."}
+{"id": "9eb6b72ba9d6", "tip": "Если apt не может связаться с зеркалом, сначала проверьте системные часы, DNS и настройки прокси; apt -o Debug::Acquire::http=true update выводит подробности своей работы."}
+{"id": "2ba0e440560e", "tip": "ip addr показывает адреса, а ip route — шлюз по умолчанию; ifconfig и route устарели и могут быть не установлены."}
+{"id": "a295d8e09cd5", "tip": "ip -br addr выводит краткую таблицу интерфейсов и адресов, а ip -br link показывает, какие из них активны."}
+{"id": "b6d905579730", "tip": "ping -c 3 host проверяет базовую доступность, но многие хосты блокируют ping, поэтому один лишь сбой ping не доказывает, что хост недоступен."}
+{"id": "c93651e8cbd6", "tip": "traceroute или mtr показывает маршрут к хосту и место потери пакетов, что позволяет понять, где проблема: в вашей сети или далеко за ее пределами."}
+{"id": "49aa45fa7aee", "tip": "curl -v показывает весь HTTP-обмен, включая TLS и заголовки, что делает его лучшим инструментом для выяснения причин сбоя веб-запроса."}
+{"id": "f29da77a38f5", "tip": "dig +short name показывает ответ DNS от системного резолвера, а dig @server name запрашивает конкретный сервер, что позволяет отделить локальные проблемы DNS от реальных."}
+{"id": "8397a7f08c02", "tip": "Если имя разрешается через dig, но не в программах, проверьте /etc/resolv.conf, /etc/nsswitch.conf и файл hosts, поскольку программы используют системный резолвер."}
+{"id": "85c5fcfb7d72", "tip": "nc -zv host port проверяет, открыт ли TCP-порт, а nc -l port прослушивает порт для тестирования соединений с другого компьютера."}
+{"id": "32f050fe3953", "tip": "Брандмауэр может блокировать порт, даже если служба его слушает; сначала протестируйте локально с помощью curl, а затем с другого устройства, чтобы найти место блокировки."}
+{"id": "233585ccb89c", "tip": "Два адреса в одной сети не могут быть одинаковыми; если устройство постоянно теряет связь, ищите конфликт адресов с помощью arp-scan или списка клиентов роутера."}
+{"id": "66736ff3412a", "tip": "Проблемы с MTU проявляются в том, что страницы начинают загружаться и зависают; ping -M do -s 1472 host проверяет максимальный размер пакета, проходящего без фрагментации."}
+{"id": "2f8d9efa9e87", "tip": "Wi-Fi на частоте 2.4 ГГц бьет дальше и сильнее зашумлен, 5 ГГц — быстрее и имеет меньший радиус действия; используйте фиксированный канал вдали от соседей для устройств, которым требуется стабильное подключение."}
+{"id": "af2797be9ffb", "tip": "iwconfig и iw dev wlan0 link показывают уровень сигнала и скорость передачи данных; значения хуже минус 70 dBm делают соединения ненадежными."}
+{"id": "6b5771229a69", "tip": "Капитантивный портал (captive portal) блокирует доступ в интернет до прохождения веб-авторизации; устройства без браузера пройти его не могут, поэтому для серверов и агентов используйте сеть без портала."}
+{"id": "9539ead93016", "tip": "Динамический DNS и проброс портов делают домашние устройства уязвимыми из интернета; отдавайте предпочтение исходящему соединению с сервером (как у агентов с WebSocket), что не требует открытых портов."}
+{"id": "b4f32d52aa1a", "tip": "Исходящие соединения работают через NAT без какой-либо настройки, поэтому устройство может подключиться к облачному серверу, в то время как облако не может подключиться обратно к устройству."}
+{"id": "3a1c966d3cbf", "tip": "Мобильный интернет и некоторые офисные сети закрывают неактивные соединения через минуту; пинг активности (heartbeat) каждые 15–30 секунд поддерживает WebSocket открытым."}
+{"id": "de4d790f66fd", "tip": "HTTP-прокси задается через переменные http_proxy и https_proxy для curl и многих других утилит, а no_proxy перечисляет адреса, которые их обходят."}
+{"id": "f7b0ec4a8680", "tip": "Проверяйте сертификаты с помощью openssl s_client -connect host:443 -servername host, которая выводит цепочку, дату истечения срока действия и согласованный протокол."}
+{"id": "17c3726b5fc2", "tip": "Ошибка сертификата для корректного адреса часто вызвана неверным системным временем, отсутствием промежуточного сертификата или устарвшим хранилищем CA на старом устройстве."}
+{"id": "e8c44d6739c0", "tip": "Сертификаты Let's Encrypt действительны 90 дней и автоматически продлеваются через certbot или caddy; тихое обновление, завершившееся с ошибкой, проявится в виде предупреждения браузера три месяца спустя."}
+{"id": "b60b02d126cd", "tip": "HSTS указывает браузерам использовать только HTTPS; тестируйте его с осторожностью, так как большой max-age на сайте, который позже лишится сертификата, заблокирует доступ посетителям."}
+{"id": "2f9bb80dd1c2", "tip": "nginx proxy_pass для WebSocket требует proxy_http_version 1.1, заголовков Upgrade и Connection, а также большого proxy_read_timeout, чтобы не обрывать неактивные соединения."}
+{"id": "ea02f262aa03", "tip": "Сжатие, кэширование и keep-alive в обратном прокси важнее для скорости, чем язык программирования приложения; измеряйте показатели с помощью curl -w перед изменением кода."}
+{"id": "5d292f45146a", "tip": "Бесплатные тарифные планы хостинга могут засыпать при бездействии и «просыпаться» около минуты; запрос keep-alive каждые несколько минут или платный тариф позволяют избежать холодного старта."}
+{"id": "d276e3495a81", "tip": "Ограничивайте частоту запросов (rate limit) для эндпоинтов входа и почты отдельно от остального сайта, выполняя подсчет как по аккаунту, так и по адресу, чтобы один злоумышленник с разных адресов все равно замедлялся."}
+{"id": "c5f770777498", "tip": "UDP не имеет соединения и гарантии доставки; для всего, что должно приходить строго по порядку, используйте TCP или надстройки над ним, такие как WebSocket или HTTP."}
+{"id": "9a8ce8e828aa", "tip": "Имена mDNS, заканчивающиеся на .local, работают только внутри одного сетевого сегмента; гостевые сети и VPN часто блокируют их, поэтому при сбое имени используйте IP-адрес."}
+{"id": "c7b99a0f42dd", "tip": "Тесты скорости с помощью iperf3 измеряют канал между двумя машинами: запустите iperf3 -s на одной и iperf3 -c host на другой."}
+{"id": "3d49b357c202", "tip": "tcpdump -i any port 8000 -nn выводит пакеты конкретного порта на самом устройстве — это крайняя мера, когда логи не объясняют проблемы с соединением."}
+{"id": "44f6d9897d7e", "tip": "Для киоска браузер должен запускаться после рабочего стола с ключами --kiosk, --noerrdialogs, --disable-infobars и --incognito, чтобы сообщения о сбоях и предупреждения никогда не перекрывали страницу."}
+{"id": "a560801e0560", "tip": "Используйте --autoplay-policy=no-user-gesture-required в киосках и тестах, иначе видео и аудио на странице будут ждать клика, которого никто не сделает."}
+{"id": "3e86c656abec", "tip": "Страница, которой нужен микрофон в киоске, должна работать по HTTPS или localhost; браузеры отклоняют getUserMedia на обычных HTTP-адресах других машин."}
+{"id": "42e906f29d3d", "tip": "Chromium сохраняет отдельный профиль для каждого параметра --user-data-dir, поэтому профиль киоска не смешивается с обычным и его можно удалить для сброса состояния."}
+{"id": "ab64feb4b467", "tip": "Установите масштаб для киоска с помощью --force-device-scale-factor=1.25 или через CSS на странице вместо нажатия клавиш после запуска."}
+{"id": "b1ac505cc900", "tip": "Отключите перевод и запросы паролей для киосков с помощью управляемой политики или флагов, так как эти всплывающие окна закрывают страницы и блокируют клики."}
+{"id": "5f4bc2420c51", "tip": "Проблемы с кэшем после обновления: жесткая перезагрузка с помощью Ctrl+Shift+R игнорирует кэш для одной загрузки, а имена файлов с версиями (app.js?v=3) решают эту проблему для всех."}
+{"id": "f0366d38e15b", "tip": "Сервис-воркер старой версии страницы может продолжать отдавать старые файлы; в инструментах разработчика во вкладке Application выберите Unregister или измените имя файла воркера."}
+{"id": "350b680fdb38", "tip": "Инструменты разработчика остаются открытыми на удаленном устройстве с помощью --remote-debugging-port, а ssh -L перенаправляет этот порт, поэтому вы можете отлаживать страницу киоска со своего ноутбука."}
+{"id": "c00459a4f814", "tip": "Chromium выводит логи в терминал при запуске с --enable-logging=stderr --v=1, что помогает, когда он сразу закрывается при старте."}
+{"id": "780746bd2b7d", "tip": "Проблемы с аппаратным ускорением проявляются в виде черного или мерцающего экрана на некоторых настройках Pi; --disable-gpu или другой параметр --use-gl часто исправляют это."}
+{"id": "f3442d517131", "tip": "Если Chromium говорит, что профиль используется другим процессом, найдите оставшийся файл блокировки в папке профиля после сбоя и убедитесь, что не запущен второй экземпляр."}
+{"id": "edcc61046b35", "tip": "Сайт, которому нужны файлы cookie в автоматизированном браузере, должен использовать постоянный профиль, чтобы авторизация сохранялась после перезапуска и не приходилось снова вводить пароль."}
+{"id": "52bb3886e909", "tip": "Не автоматизируйте вход с реальным паролем, вводимым скриптом на общих машинах; используйте выделенную учетную запись с ограниченными правами."}
+{"id": "789115dfaeee", "tip": "xdotool требует, чтобы у окна был фокус клавиатуры; xdotool getactivewindow показывает, какое окно получит клавиши, а windowfocus --sync ждет, пока произойдет переключение."}
+{"id": "e86673daacc3", "tip": "Позиции мыши от xdotool задаются в пикселях экрана, и масштабируемый дисплей или разница в разрешении между записью и воспроизведением смещает каждый клик относительно цели."}
+{"id": "b18b2f501a1a", "tip": "Дождитесь загрузки страницы перед кликом: фиксированная пауза приводит к сбоям на медленном Pi, поэтому проверяйте экран или заголовок окна с помощью xdotool getwindowname перед отправкой следующего шага."}
+{"id": "7558dac533fc", "tip": "Если xdotool key ничего не делает внутри браузера, окно может находиться на Wayland, фокус может быть в другом месте или страница все еще загружается; сначала протестируйте на окне простого текстового редактора."}
+{"id": "0425ae7f65f7", "tip": "xdotool type с длинным текстом может столкнуться с правилами квотирования оболочки; поместите текст в файл и используйте xdotool type --file для точного содержимого."}
+{"id": "cd2de6d84947", "tip": "Используйте xdotool search --name или --class с --onlyvisible, чтобы найти правильный ID окна, иначе скрытые вспомогательные окна с тем же классом совпадут первыми."}
+{"id": "22eee327082d", "tip": "Сохраняйте одинаковую верстку на любом размере экрана, начиная тестирование с наименьшей ширины; дизайн, который работает на телефоне, почти всегда работает и на большом экране."}
+{"id": "2bbfe0355c86", "tip": "Кнопка, запускающая долгую задачу, должна сразу переходить в состояние занятости, чтобы пользователи не нажимали ее трижды и не запускали три задачи."}
+{"id": "f1130bea3aca", "tip": "Показывайте реальные имена в списках, такие как выбранное пользователем имя устройства, а не внутренние ID; ID нужны в окне сведений для поддержки."}
+{"id": "e8463573ab86", "tip": "Группируйте настройки по тому, что хочет сделать пользователь (например, учетная запись, устройства или язык), а не по тому, как устроена программа."}
+{"id": "747e52ceb226", "tip": "Задайте для каждого списка разумный порядок: сначала самые свежие для активности, по алфавиту для имен и онлайн-устройства перед оффлайновыми."}
+{"id": "7ed380a7404b", "tip": "Обновляйте индикаторы статуса в реальном времени и без перезагрузки страницы; зеленая точка многочасовой давности хуже, чем полное отсутствие точки."}
+{"id": "90ecd031b173", "tip": "Дайте пользователям выход из любого состояния: кнопку отмены на долгих экранах загрузки и кнопку повтора при ошибках вместо пустой страницы."}
+{"id": "09750ee58c5a", "tip": "Не смешивайте языки на одном экране; если перевод отсутствует, покажите язык по умолчанию для этого конкретного текста, но никогда не имя ключа вроде btn_save."}
+{"id": "04363a75206c", "tip": "Тестируйте с текстами реальной длины, пустыми списками, 500 элементами, сбоем сети и медленной сетью; большинство ошибок интерфейса проявляются только в этих состояниях."}
+{"id": "6291dee6725e", "tip": "Поле пароля должно иметь autocomplete=\"current-password\" для входа и autocomplete=\"new-password\" для регистрации, чтобы менеджеры паролей заполняли и предлагали их правильно."}
+{"id": "1757be226958", "tip": "Показывайте понятное сообщение для каждой проблемы валидации рядом с соответствующим полем и переводите фокус на первое ошибочное поле."}
+{"id": "190313bbb973", "tip": "Никогда не блокируйте вставку в полях пароля; менеджеры паролей используют вставку, а ее блокировка подталкивает людей к более слабым паролям."}
+{"id": "ddc1c06c36bc", "tip": "Режим отладки Flask никогда не должен быть включен в продакшене, так как интерактивный отладчик позволяет любому дошедшему до него пользователю выполнять код на сервере."}
+{"id": "b5d1d0ae676e", "tip": "Секретный ключ для сессий должен храниться в переменной окружения, а новый случайный ключ при каждом запуске разлогинивает всех, поэтому сохраняйте его постоянным."}
+{"id": "e33284674d6c", "tip": "Сервер разработки Flask не предназначен для продакшена; запускайте приложение с gunicorn или waitress за обратным прокси-сервером с несколькими рабочими процессами."}
+{"id": "1534e4a29d87", "tip": "request.get_json(silent=True) возвращает None для некорректного JSON вместо вызова ошибки, а jsonify формирует JSON-ответы с правильным типом содержимого."}
+{"id": "55e040847371", "tip": "Используйте abort(404) и функции errorhandler для возврата единообразных страниц ошибок или JSON и никогда не показывайте пользователям трассировку стека."}
+{"id": "703bba0244e8", "tip": "Установите MAX_CONTENT_LENGTH для ограничения размера загрузки, иначе один большой запрос может забить память или диск маленького сервера."}
+{"id": "6c0fbecbd05f", "tip": "Используйте send_from_directory и secure_filename для скачивания и загрузки и никогда не формируйте пути к файлам из сырого ввода пользователя."}
+{"id": "d7e690c22a1c", "tip": "Храните сессии в подписанных файлах cookie только для небольших данных; установите SESSION_COOKIE_HTTPONLY, SESSION_COOKIE_SECURE и SESSION_COOKIE_SAMESITE для авторизации."}
+{"id": "55b0c3776deb", "tip": "Для фоновой работы на небольшом сервере используйте thread или queue и держите запросы короткими; запрос, занимающий минуту, сбрасывается прокси."}
+{"id": "64daafe20d32", "tip": "При одновременном сбое множества вещей сначала проверьте часы, дисковое пространство и сеть; эти три простые причины объясняют большую часть странных ошибок."}
+{"id": "d944f293dab3", "tip": "Меняйте по одному параметру за раз и записывайте изменения, чтобы можно было откатить их, если они не помогли."}
+{"id": "b4abfd59e20e", "tip": "Читайте первую ошибку, а не последнюю; последующие ошибки часто являются лишь следствием первой."}
+{"id": "ca6fc12ed644", "tip": "Ищите точный текст ошибки в кавычках вместе с названием программы и версией; старые ответы для старых версий часто не подходят."}
+{"id": "90570c21e8be", "tip": "Ведите небольшой файл заметок для каждого устройства: адрес, пользователь, установленные службы и команды для настройки, что сэкономит часы после сбоя карты памяти."}
+{"id": "21ca1a645013", "tip": "Автоматизируйте задачу только после того, как сделали ее вручную дважды, и делайте скрипт достаточно простым, чтобы прочитать его через год."}
+{"id": "eaa62d334933", "tip": "Сделайте скрипты безопасными для повторного запуска: проверяйте существование объекта перед созданием или добавлением, чтобы повтор не сломал настройку."}
+{"id": "4adf49724d0e", "tip": "Предпочитайте скучные и хорошо известные инструменты на устройстве, которое должно работать годами; каждый лишний сервис — это еще одна вещь для обновления, защиты и отладки."}
+{"id": "7dfb32bb3f03", "tip": "Используйте виртуальное окружение для каждого проекта и храните requirements.txt с точными версиями; pip freeze > requirements.txt записывает их, а pip install -r requirements.txt восстанавливает настройку на другой машине."}
+{"id": "941d9bde81b3", "tip": "Выполняйте pip install --upgrade pip внутри виртуального окружения, а не глобально в системе, чтобы старые версии pip не падали на новых форматах пакетов."}
+{"id": "308a81be445c", "tip": "pip list --outdated показывает пакеты с более новыми версиями, а их обновление по одному позволяет легко найти обновление, которое что-то сломало."}
+{"id": "54580ece4af4", "tip": "pip check сообщает об установленных пакетах с нарушенными или конфликтующими зависимостями — это быстрая проверка после установки чего-то нового."}
+{"id": "5d72484a1357", "tip": "Закрепляйте версии с помощью == в сервисах, которые должны продолжать работать, и используйте диапазоны вроде >=2,<3 для библиотек, чтобы новый мажорный релиз неожиданно не сломал приложение."}
+{"id": "05f53cfc9c52", "tip": "Устанавливайте с помощью pip install --no-cache-dir на маленьких устройствах, чтобы не забивать карту кешированными wheels, или очищайте их с помощью pip cache purge."}
+{"id": "d85057b45ae7", "tip": "Если pip собирает пакет из исходников и падает из-за отсутствия заголовочных файлов, установите соответствующий dev-пакет через apt, например python3-dev или libffi-dev, либо выберите версию с готовым wheel."}
+{"id": "ea7b4502d43f", "tip": "python3 -m pip безопаснее, чем обычная команда pip, так как она всегда устанавливает пакеты для того Python, который вы вызвали, а не для другого в PATH."}
+{"id": "938f11fc6031", "tip": "Используйте пакеты из apt для системных утилит и виртуальное окружение для собственных приложений, чтобы обновление системы не заменило библиотеки, необходимые вашему сервису."}
+{"id": "826c550cc09d", "tip": "Скрипт без строки shebang нужно запускать как python3 script.py; с #!/usr/bin/env python3 и chmod +x он запускается напрямую и находит правильный интерпретатор."}
+{"id": "a3475b6855fe", "tip": "Используйте if __name__ == '__main__': main(), чтобы файл можно было импортировать в тестах без запуска программы."}
+{"id": "8e9277a29c83", "tip": "Выносите конфигурацию из кода: читайте настройки из переменных окружения или файла, задавайте для каждой настройки безопасное значение по умолчанию и четкую ошибку при отсутствии обязательного значения."}
+{"id": "93b85afddadc", "tip": "Падайте на раннем этапе при неверной конфигурации: проверяйте настройки при запуске и завершайте работу с сообщением о том, какое значение указано неверно, вместо того чтобы аварийно завершаться позже посреди работы."}
+{"id": "6d5f40bcc7e6", "tip": "Используйте логирование вместо print в сервисах, с уровнем для каждого сообщения, чтобы можно было выводить детали при поиске проблемы и держать логи тихими во время обычной работы."}
+{"id": "6f173d1e6b14", "tip": "Логируйте исключения с помощью logger.exception внутри блоков except, что добавляет трассировку стека; логирование только str(e) скрывает место возникновения ошибки."}
+{"id": "2ed6cfc33af2", "tip": "Никогда не логируйте пароли, токены или полные персональные данные; логируйте ID и тип события, так как логи копируются, пересылаются и читаются большим количеством людей, чем база данных."}
+{"id": "9cf1ec2a8b40", "tip": "Перехватывайте ошибки, с которыми можете справиться, и позволяйте остальным громко останавливать программу; пустой except, который продолжает работу, скрывает баги неделями."}
+{"id": "9f49ae6d0580", "tip": "В долго выполняющихся циклах перехватывайте исключения на одну итерацию, логируйте их и продолжайте после паузы, чтобы один сбойный элемент не останавливал весь сервис."}
+{"id": "157c86dc81b8", "tip": "Добавляйте паузу с увеличивающейся задержкой в циклах повтора и максимальное число попыток, иначе падающий сервер будет забронирован запросами, а ваши логи заполнятся за секунды."}
+{"id": "88fd816b9f1e", "tip": "Таймаут необходим для каждого сетевого вызова: requests.get(url, timeout=10) и таймауты сокетов, поскольку по умолчанию ожидание длится вечно."}
+{"id": "3e7b3aafe076", "tip": "requests.Session повторно использует соединения и сохраняет куки и заголовки, поэтому повторяющиеся вызовы к одному серверу происходят быстрее и пишутся короче."}
+{"id": "a0117f27411f", "tip": "requests вызывает исключения при сетевых ошибках, но не при HTTP-ошибках, если вы не вызвали response.raise_for_status(); проверяйте статус перед использованием тела ответа."}
+{"id": "671cac27b7f8", "tip": "response.json() вызывает исключение, когда тело не является JSON, поэтому перехватывайте ValueError, когда может вернуться страница ошибки, например страница прокси спящего сервера."}
+{"id": "76efc749e2ef", "tip": "Отправляйте JSON с помощью requests.post(url, json=data), что устанавливает тип контента и кодирует тело за вас; data= отправляет поля формы."}
+{"id": "2cb227b36b96", "tip": "Используйте urllib из стандартной библиотеки для крошечных скриптов на устройствах, где установка пакетов вызывает проблемы; urllib.request.urlopen(url, timeout=10) покрывает простые запросы."}
+{"id": "b2e7a205ee66", "tip": "aiohttp и websockets хороши для множества соединений в одном процессе; агенту, который держит один WebSocket открытым и переподключается после сбоев, нужен лишь небольшой цикл asyncio."}
+{"id": "f4a1844ca261", "tip": "Задачи asyncio, которые никогда не ожидаются и на которые нет ссылок, могут быть собраны сборщиком мусора; храните ссылки в множестве и используйте add_done_callback для логирования их ошибок."}
+{"id": "bf94aa5dbfe9", "tip": "Обрабатывайте отмену в асинхронном коде: перехватывайте asyncio.CancelledError только для очистки и вызывайте заново, иначе задача никогда не завершится."}
+{"id": "178f3896a65d", "tip": "Поток, блокирующийся на вводе-выводе, подходит для небольших утилит, но обменивайтесь данными через очередь вместо глобальных переменных, чтобы два потока не изменяли один и тот же список одновременно."}
+{"id": "7536c69863e2", "tip": "Глобальная блокировка интерпретатора делает потоки хорошими для ожидания ввода-вывода, но не для тяжелых вычислений; используйте для них multiprocessing или нативную библиотеку."}
+{"id": "c7109a00e8fa", "tip": "multiprocessing.Pool(processes=2) использует несколько ядер; на маленьком Pi ограничьте число процессов количеством ядер, иначе память и ЦП исчерпаются одновременно."}
+{"id": "9cf2221f736b", "tip": "Потребление памяти большими списками можно сократить с помощью генераторов, массивов или построчного чтения файла; проверяйте с помощью tracemalloc, прежде чем угадывать, куда уходит память."}
+{"id": "314936c79d75", "tip": "Используйте __slots__ в классах с миллионами маленьких объектов для экономии памяти, а также кортежи и namedtuple для записей только для чтения."}
+{"id": "36c538b9fea4", "tip": "Конкатенация строк в цикле квадратична для очень большого текста; объединяйте список в конце или пишите сразу в файл по мере работы."}
+{"id": "9754d6ea83bc", "tip": "Множества и словари проверяют принадлежность за константное время, в то время как списки ищут медленно; преобразуйте список во множество перед циклом и проверкой множества элементов."}
+{"id": "977def9dbf6a", "tip": "Используйте sorted с key вместо функций сравнения, heapq.nsmallest для нескольких верхних элементов и bisect для отсортированных списков, что работает быстрее полной сортировки каждый раз."}
+{"id": "b0a0c51acf95", "tip": "Профилируйте перед оптимизацией: python3 -m cProfile -s cumtime script.py показывает, куда уходит время, а большинство программ тратят его на две или три функции."}
+{"id": "dddd40ce9a8b", "tip": "Кэшируйте ресурсоемкие результаты с помощью functools.lru_cache или словаря с временной меткой и убедитесь, что кэш не может расти бесконечно на маленьком устройстве."}
+{"id": "d7908a8a79ea", "tip": "Используйте pathlib вместо строковых путей и открывайте файлы с помощью менеджера контекста with, чтобы они закрывались даже при возникновении ошибки."}
+{"id": "b08a1903fcae", "tip": "Открывайте текстовые файлы с явным указанием кодировки, обработки перевода строк и параметров ошибок; файл с турецкой буквой, записанный на Windows, может отличаться от записанного на Pi без этого."}
+{"id": "db0e98762d54", "tip": "Обращайтесь со всеми внешними данными как с ненадежными: проверяйте типы и диапазоны полей JSON перед их использованием, так как отсутствующий ключ или неверный тип — частая причина сбоев в сервисах."}
+{"id": "15dd626b8e4d", "tip": "Используйте dict.get и значения по умолчанию для необязательных полей JSON, а для обязательных вызывайте понятную ошибку, чтобы баг клиента не приводил к трассировке KeyError в логе."}
+{"id": "d7f5e968a760", "tip": "Используйте dataclasses или TypedDict для сообщений между агентом и сервером, чтобы имена полей определялись в одном месте, а опечатки выявлялись в редакторе."}
+{"id": "4ec774d369c4", "tip": "Протокол между программами должен иметь поле версии и игнорировать неизвестные поля, чтобы старые агенты и новые серверы продолжали работать во время обновлений."}
+{"id": "a4e15e8adae4", "tip": "Используйте time.monotonic для тайм-аутов и time.time для меток времени; изменение системного времени по сети может привести к скачку time.time назад или вперед."}
+{"id": "02e4b324136f", "tip": "Используйте datetime с часовыми поясами: сохраняйте UTC, показывайте местное время в интерфейсе и никогда не сравнивайте наивные и осведомленные объекты datetime, так как это вызывает ошибку."}
+{"id": "839db65d331b", "tip": "Используйте zoneinfo для часовых поясов в Python 3.9 и новее; на минимальной системе пакет tzdata может отсутствовать, и ZoneInfo вызовет ошибку, поэтому установите его."}
+{"id": "1af9c75793bf", "tip": "Системная локаль изменяет сортировку и формат чисел; используйте явные форматы в логах и файлах, а локаль — только для текста, показываемого пользователю."}
+{"id": "10e95eb618fd", "tip": "Используйте secrets для токенов и паролей, никогда не используйте random; secrets.token_urlsafe(32) достаточно длинный для сессионных и аппаратных токенов."}
+{"id": "dc0efe4da1b2", "tip": "Храните пароли только в виде медленных соленых хэшей с помощью hashlib.scrypt, argon2 или bcrypt, никогда не в виде открытого текста, md5 или несоленого sha256."}
+{"id": "c44700d9f1aa", "tip": "Сравнивайте токены с помощью hmac.compare_digest, чтобы затраченное время не выдавало, сколько символов было правильным."}
+{"id": "b36f2c394556", "tip": "Держите секреты вне репозитория: используйте переменные окружения или файл с режимом 600 вне проекта и добавьте имя этого файла в .gitignore с первого дня."}
+{"id": "c89bf76ff743", "tip": "Меняйте токен, который когда-либо попадал в лог, чат или коммит, потому что логи и история широко распространяются и их нельзя отозвать."}
+{"id": "b3f9b9a31bc0", "tip": "Проверяйте имена файлов от пользователей с помощью pathlib: разрешайте путь и проверяйте is_relative_to для разрешенной папки, чтобы имена вроде ../../etc не могли выходить за ее пределы."}
+{"id": "489e9fcc49fd", "tip": "Используйте обработчики сигналов для SIGTERM и SIGINT в службах, чтобы завершить текущую работу и выйти с кодом 0, чтобы systemd видел чистую остановку."}
+{"id": "e66c323c009e", "tip": "Проверяйте при запуске, что другая копия не запущенна, с помощью файла блокировки и fcntl.flock или каталога блокировки, чтобы избежать борьбы двух агентов за один порт или одно устройство."}
+{"id": "c2f0034beb4a", "tip": "Пишите PID-файл только если он действительно нужен; в systemd менеджер служб уже знает основной процесс и корректно останавливает его."}
+{"id": "fd97db797199", "tip": "Используйте argparse для параметров с текстом справки, типами и значениями по умолчанию, чтобы python3 script.py --help документировал инструмент без отдельного файла."}
+{"id": "b1fc25261b24", "tip": "Используйте коды выхода последовательно: 0 для успеха, 1 для общих ошибок и 2 для неправильного использования; скрипты оболочки и systemd читают их, чтобы решить, что делать."}
+{"id": "07e5312ea03d", "tip": "Пишите тесты для частей, которые ломаются чаще всего: разбора, вычислений и обработки протоколов; несколько небольших функций pytest выявляют регрессии после каждого изменения."}
+{"id": "d5c2d9c7ee3f", "tip": "pytest находит файлы с именем test_*.py, показывает строку и значение с ошибкой, а tmp_path предоставляет каждому тесту чистую временную папку."}
+{"id": "6968055b2729", "tip": "Используйте monkeypatch и небольшие заглушки для тестирования кода, который взаимодействует с оборудованием, сетью или часами, чтобы тесты запускались на ноутбуке без самого устройства."}
+{"id": "a09dc2b64d9e", "tip": "Тестируйте пути ошибок тоже: сервер, возвращающий 500, отсутствующий файл, тайм-аут; путь успешного выполнения редко содержит баги, с которыми сталкиваются пользователи."}
+{"id": "dbd8993f47f1", "tip": "python3 -m compileall folder компилирует все файлы и сообщает об ошибках синтаксиса за один пропуск, что является дешевой проверкой перед перезапуском службы на удаленном устройстве."}
+{"id": "4cbfc0da17fc", "tip": "python3 -m pyflakes или flake8 находит неиспользуемые импорты и неопределенные имена без запуска кода, а ruff делает то же самое намного быстрее."}
+{"id": "c5bfc0bc9240", "tip": "Форматируйте код с помощью black или ruff format, чтобы код-ревью касались логики, а не пробелов и переносов строк."}
+{"id": "f46b3c5e918b", "tip": "Используйте подсказки типов в сигнатурах функций; mypy или pyright находит вызовы с неправильным типом до того, как программа запустится на устройстве."}
+{"id": "372214d2f844", "tip": "Док-строки должны в одной-двух строках описывать, что делает функция и что она возвращает; комментарии должны объяснять почему, так как код уже показывает как."}
+{"id": "061f1df72b94", "tip": "Держите функции короткими и давайте им одну задачу; функцию, которую можно описать одним предложением, легко тестировать и использовать повторно."}
 >>>>>>> Stashed changes

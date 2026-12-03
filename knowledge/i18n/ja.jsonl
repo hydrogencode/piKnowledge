@@ -3478,6 +3478,7 @@
 {"id": "cb8d6b7b9395", "tip": "IFS=, read -ra parts <<< \"a,b,c\" は、外部ツールを使わずにカンマ区切りのテキストを配列に分割します。"}
 {"id": "33812ee38a9d", "tip": "mapfile -t lines < file は、末尾の改行なしで、1行を1アイテムとしてファイルを配列に読み込みます。"}
 {"id": "a39f7477bade", "tip": "数値には [ \"$a\" -eq \"$b\" ] を使用し、テキストには [ \"$a\" = \"$b\" ] を使用します。数値をテキストとして比較すると、9の前に10が来るなど、誤った結果になります。"}
+<<<<<<< Updated upstream
 =======
 {"id": "e6cb98d03725", "tip": "bashの算術演算では $(( )) を使います: echo $(( 7 / 2 )) は3になります。これは整数のみがサポートされているためです。小数の場合は bc や awk を使用してください。"}
 {"id": "e9e9b319eaf3", "tip": "awk は小数を処理できます: awk 'BEGIN { printf \"%.2f\\n\", 7/2 }' は 3.50 を出力します。"}
@@ -3598,4 +3599,463 @@
 {"id": "a898da424ff3", "tip": "git submodule add と git clone --recurse-submodules はリポジトリ内のリポジトリを処理します。フラグがない場合、サブモジュールフォルダは空のままになります。"}
 {"id": "c930dab2690f", "tip": "git worktree add ../folder branch は同じリポジトリの2つ目の作業フォルダを提供するため、スタッシュせずに別のブランチをテストできます。"}
 {"id": "976af408e703", "tip": "git rev-parse --short HEAD は短いコミット ID を表示し、git describe --tags は最も近いタグでコミットに名前を付けます。バージョン文字列に便利です。"}
+>>>>>>> Stashed changes
+=======
+{"id": "05a4b71e04dc", "tip": "数値をテキストとしてソートすると 10 が 9 の前に来ますが、sort -n または sort -V で解決できます。また、sort -V は 1.10 や 1.9 などのバージョン番号も処理します。"}
+{"id": "9581faf52287", "tip": "tar --exclude='*.log' は一致するファイルを除外してアーカイブを作成し、tar -C /path . は最初にフォルダを移動するためアーカイブに絶対パスが含まれません。"}
+{"id": "d943ba60d215", "tip": "gzip -k は元のファイルを保持し、gunzip -c は書き込まずに展開されたデータを表示し、zcat は cat のように圧縮ファイルを読み込みます。"}
+{"id": "157b87d05816", "tip": "xz は gzip よりも圧縮率は高いですが低速です。Raspberry Piでは大きなファイルの圧縮に数分かかることがあるため、ログには gzip が適したデフォルトです。"}
+{"id": "0bef67e77e25", "tip": "od -c と xxd はファイルのバイトを表示します。hexdump -C も同様で、不可視文字の発見やエンコーディングの確認に便利です。"}
+{"id": "2779e82adbdf", "tip": "/etc/environment やサービスファイルで設定された環境変数は、通常のエザーシェルとは同じ方法で読み込まれません。systemctl show -p Environment service で確認してください。"}
+{"id": "1dd6fb77c126", "tip": "git status -s は変更の短いリストを表示し、git diff --stat は変更された行のサマリーを表示し、git diff --staged は次のコミットに含まれる内容を表示します。"}
+{"id": "a62d86e75387", "tip": "git restore file は1つのファイルの未コミットの変更を破棄します。元に戻す方法はないため、必ず事前に git diff を確認してください。"}
+{"id": "cd1cc4211e28", "tip": "git commit --amend は最後のコミットメッセージを変更するか、忘れたファイルを追加しますが、これはコミットがプッシュされる前のみに行ってください。"}
+{"id": "f62dd80ecfe3", "tip": "git log --oneline --graph --decorate は履歴をブランチ名付きのツリーとして表示し、git log -n 5 はコミット数を制限します。"}
+{"id": "2d9c54d34842", "tip": "git log --format=%s はコミットメッセージのみを表示し、git log --author=name は作者でフィルタリングします。リリースノートに便利です。"}
+{"id": "11a752331d6d", "tip": "git branch name はブランチを作成し、git switch name はそこに移動します。git switch -c name は両方を1ステップで行います。"}
+{"id": "2277a383c591", "tip": "git branch -d name はマージされたブランチを削除し、マージされていない作業の削除を拒否します。-D はそれを強制しますが、失われたコミットは git reflog でのみ見つけることができます。"}
+{"id": "bbef39fd432b", "tip": "git merge --no-ff は早送り可能な場合でもマージコミットを保持するため、機能がどこで開始され終了したかが履歴に表示されます。"}
+{"id": "136d3d8511db", "tip": "git stash は未コミットの作業を一時退避させ、git stash pop はそれを復元し、git stash list は保存されている内容を表示します。"}
+{"id": "d418b7e1f88e", "tip": "git reset --soft HEAD~1 は最後のコミットを取り消して変更をステージングされた状態に保ち、git reset --hard HEAD~1 はそれらを完全に破棄します。"}
+{"id": "bd0cbf2a4534", "tip": "git reflog はHEADの以前の位置をリスト表示するため、reset --hard で失われたコミットを見つけて git reset --hard HEAD@{1} で復元できます。"}
+{"id": "23b962312cc8", "tip": "git tag -a v1.0 -m text はメッセージ付きの注釈付きタグを作成し、git tag -l はタグをリスト表示します。git push --tags でタグをプッシュします。"}
+{"id": "a2e8366ba5ee", "tip": "git diff branch1..branch2 は2つのブランチを比較し、git diff HEAD~1 は前のコミットと比較し、git diff -- path はパスに限定します。"}
+{"id": "ac8fc3d4065b", "tip": "git show commit:path は古いコミット時点のファイルを表示し、git checkout commit -- path はそこから1つのファイルを復元します。"}
+{"id": "55f3dea9f688", "tip": "git blame file は各行を最後に変更したユーザーを表示し、git log -L start,end:file は行範囲の履歴を表示します。"}
+{"id": "42d90d6f808a", "tip": "git bisect は二分探索によって問題を引き起こしたコミットを見つけます。コミットを正常（good）または異常（bad）としてマークすると、gitが毎回中間チェックアウトを行います。"}
+{"id": "b8b66a1e57c3", "tip": "git grep pattern は追跡されているファイルのみを検索し、ビルドフォルダや .git をスキップするため、リポジトリ内の grep -r よりも高速です。"}
+{"id": "38b736a969b9", "tip": ".gitignore はgitが追跡すべきではないファイルのパターンをリストします。すでに追跡されているファイルは削除されないため、それらに対しては git rm --cached file を実行してください。"}
+{"id": "7f4c2b6d6696", "tip": "git check-ignore -v file はどのルールがファイルを無視しているかを示し、新しいファイルが表示されない理由をすばやく見つける方法です。"}
+{"id": "93c4cf62171f", "tip": "git rm --cached file はファイルの追跡を停止しますがディスク上に残します。無視されるべきファイルをコミットしてしまった後の正しい修正方法です。"}
+{"id": "50e8849ab9ad", "tip": "git config --global user.name と user.email はアイデンティティを設定し、git config --list --show-origin は各値の由来を表示します。"}
+{"id": "db6af3893667", "tip": "git config pull.rebase true は、git pull がリモートのコミットの上に自分のコミットをリベースするように設定し、マージコミットのないリニアな履歴を維持します。"}
+{"id": "0dbe1ecc51c7", "tip": "git push の前に git pull --rebase を実行すると、誰かが先にプッシュした場合のマージコミットを回避でき、通常、拒否された non-fast-forward プッシュの修正となります。"}
+{"id": "296f4a085ffb", "tip": "git push --force-with-lease は確認していないコミットの上書きを拒否するため、リベース後の --force よりもはるかに安全です。"}
+{"id": "cbe5cbe35ab0", "tip": "git remote -v はリモート一覧を表示し、git remote set-url origin アドレスはリポジトリの名前変更や移動後にアドレスを変更します。"}
+{"id": "38c6996dccc8", "tip": "git clone --depth 1 は最新のコミットのみをダウンロードするため Raspberry Pi では非常に高速かつ軽量になり、git fetch --unshallow で残りを後から取得できます。"}
+{"id": "0421b22ce54b", "tip": "git clean -n は削除される未追跡ファイルを表示し、git clean -fd は実際にそれらを削除します。常に先にドライランを実行してください。"}
+{"id": "39d294aa0ecb", "tip": "git rebase -i はインタラクティブ用でありスクリプト向きではありません。自動化ではエディタを必要としない git pull --rebase またはマージを使用してください。"}
+{"id": "d865b9c0a1a9", "tip": "git commit -am は追跡済みファイルのみを追加するため、新しいファイルにはまず git add が必要です。git add -A は新規、変更、削除されたファイルをステージします。"}
+{"id": "1a7e4b12bb4f", "tip": "git diff --check は、コミットする前に行末のスペースや残ったコンフリクトマーカーを見つけます。"}
+{"id": "4f355b98978a", "tip": "git merge --abort はうまくいかなかったマージ前の状態に戻し、git rebase --abort はリベースに対しても同様を行います。"}
+{"id": "a898da424ff3", "tip": "git submodule add および git clone --recurse-submodules はリポジトリ内にあるリポジトリを処理します。フラグがないとサブモジュールのフォルダは空のままになります。"}
+{"id": "c930dab2690f", "tip": "git worktree add ../folder ブランチは同じリポジトリの2つ目の作業フォルダを作成するため、スタッシュせずに別のブランチをテストできます。"}
+{"id": "976af408e703", "tip": "git rev-parse --short HEAD は短いコミットIDを表示し、git describe --tags は最も近いタグでコミットに名前を付けます。バージョン文字列に便利です。"}
+{"id": "9a9987cb2b89", "tip": "git rev-parse --show-toplevel はどのサブフォルダからでもリポジトリのルートフォルダを表示するため、スクリプトがプロジェクトを見つけることができます。"}
+{"id": "1c9bc844cc70", "tip": "git shortlog -sn は作者ごとのコミット数を数え、git rev-list --count HEAD はすべてのコミットを数えます。手軽なプロジェクト統計です。"}
+{"id": "b13bbe7d5e06", "tip": "core.autocrlf true はWindowsで改行を変換しLinuxではinputにします。* text=auto などの .gitattributes の行により、全員にとってリポジトリの一部となります。"}
+{"id": "e52d68d5fd11", "tip": "ファイルシステムが実行権限を保持しない場合、ファイルモードの変更が diff として表示されます。git config core.fileMode false で非表示にし、git update-index --chmod=+x file で権限を記録します。"}
+{"id": "7a3e7ba42e39", "tip": "git secrets: トークンやパスワードは絶対にコミットしないでください。コミットしてしまった場合は漏洩したものとして扱い、プロバイダ側で変更してから履歴をクリーンアップしてください。クローンには古いコピーが残るためです。"}
+{"id": "82f8cf48951b", "tip": "複数の -m オプションを指定した git commit -m は、件名と本文のパラグラフを作成します。件名は50文字以内に収め、何を変更したか、なぜ変更したかを記述してください。"}
+{"id": "6c0ebac0e794", "tip": "GIT_TERMINAL_PROMPT=0 はパスワードを求める代わりに git を失敗させるため、スクリプトやサービスが誰も応答しない入力を待ち続けるのを防ぎます。"}
+{"id": "43d7dc397f25", "tip": "git -C path コマンドは cd なしで別のフォルダで git を実行するため、スクリプトをシンプルに保ち作業フォルダを変更せずに済みます。"}
+{"id": "c0fb63876a7d", "tip": "git log --since='2 weeks ago' および --until は日付でコミットを制限し、日付を指定した --after も同様に週次サマリーに役立ちます。"}
+{"id": "a6120919dff4", "tip": "git diff --name-only HEAD~1 は変更されたファイル名のみをリスト表示するため、デプロイ脚本が何を再起動すべきか決定するのに使用できます。"}
+{"id": "900c2c705e96", "tip": "git update-index --assume-unchanged file は追跡済みファイルのローカルな変更を git status から隠します。チーム向けではなくローカル向けのテクニックです。"}
+{"id": "9b09fdcd09c5", "tip": "git フックは .git/hooks 内に存在し、clone ではコピーされません。core.hooksPath を使うとリポジトリが追跡されたフォルダ内でフックを保持できるようになります。"}
+{"id": "9e791a093575", "tip": "非ゼロのコードで終了する pre-commit フックはコミットを停止します。コードが保存される前に構文チェックやテストを実行する場所となります。"}
+{"id": "c35636a23802", "tip": "git config --get-regexp alias はエイリアスの一覧を表示します。git config --global alias.st status は git st を git status のように動作させます。"}
+{"id": "d586908ee468", "tip": "git for-each-ref --sort=-committerdate refs/heads は新しい順にブランチを表示します。古いブランチを見つける手軽な方法です。"}
+{"id": "064bd28f64f2", "tip": "git merge-base A B は2つのブランチの共通の祖先を見つけ、git log A..B は A が持っていない B 内のコミットをリスト表示します。"}
+{"id": "537b02cf976f", "tip": "DNS名はシステムによって名前解決されます。getent hosts name はプログラムが実際に取得する答えを表示し、dig や nslookup はサーバーに直接問い合わせます。"}
+{"id": "a4ec93ed18b7", "tip": "ポートの範囲: 1024未満はLinuxでroot権限が必要、1024から49151は登録済み、それ以上は一時的です。自作のWebツールには8000から9000を選択してください。"}
+{"id": "1db99a2bb350", "tip": "HTTPステータスグループ: 2xx 成功、3xx リダイレクト、4xx リクエストのエラー（401 ログイン必要、403 禁止、404 不明、429 多すぎる）、5xx サーバーエラー。"}
+{"id": "b56561023412", "tip": "http.HTTPStatus(503).phrase は Service Unavailable であり、スリープ状態の無料サービスが起動する間に Render が表示するステータスです。数秒後に再試行してください。"}
+{"id": "b24479d22848", "tip": "WebSocket は Upgrade: websocket を伴う HTTP リクエストとして始まります。そのヘッダーを通過させないプロキシは接続を切断します。"}
+{"id": "f8f8f8ae23df", "tip": "WebSocket ハートビート: 数秒ごとに ping を送信し、pong が返こない場合は接続を切断します。切断された接続が何分も開いているように見えることがあるためです。"}
+{"id": "fb1ab5e8b3df", "tip": "待機時間を増やしながら再接続します: 1、2、4、8秒と上限まで増やし、少しランダムなジッターを加えることで、多くのクライアントが同時に再起動中のサーバーにアクセスするのを防ぎます。"}
+{"id": "efcdc4bd519c", "tip": "TCP キープアライブプローブはデッドピアを検出します。socket.setsockopt(SOL_SOCKET, SO_KEEPALIVE, 1) で有効になりますが、デフォルトの遅延は2時間です。"}
+{"id": "6baef7365024", "tip": "TLSには正しい時計が必要です。日付が間違っているデバイスは有効な証明書を期限切れとみなすため、時計のない Raspberry Pi で HTTPS が失敗した場合はまず日付を確認してください。"}
+{"id": "fa698e4461bd", "tip": "テキストレスポンスのGzip圧縮は転送量を70%以上削減します。JSONやHTMLはよく圧縮されますが、すでに圧縮されている画像などは圧縮されません。"}
+{"id": "b111519f0eb9", "tip": "長い最大有効期限とコンテンツに応じて変化するファイル名で静的ファイルをキャッシュし、ユーザーデータを運ぶAPIの回答は決してキャッシュしないでください。"}
+{"id": "c43d5f9a5c94", "tip": "CORSはサーバーではなくブラウザによって強制されます。別のオリジンからのリクエストには応答に Access-Control-Allow-Origin が必要であり、curlがブロックされることはありません。"}
+{"id": "f51ad6381b91", "tip": "ログイン用のCookieは HttpOnly、Secure、および SameSite=Lax または Strict であるべきです。これにより、スクリプトが読み取れなくなり、他のサイトが自由に送信できなくなります。"}
+{"id": "41d00be6c7e2", "tip": "アカウント別およびクライアントアドレス別のレート制限により、パスワード推測が遅くなります。Retry-After ヘッダー付きの 429 を返し、時間枠内で失敗回数をカウントします。"}
+{"id": "901990ef7c16", "tip": "Webhookとエージェントはすべてのリクエストでシークレットまたは署名をチェックする必要があります。アドレスを知っていれば誰でもリクエストを送信できるためです。"}
+{"id": "c53e848fceac", "tip": "box-sizing プロパティは幅の意味を決定します。content-box ではパディングが幅に追加され、border-box では含まれます。そのため、10ピクセルのパディングを持つ100ピクセルのボックスの幅は120または100ピクセルになります。"}
+{"id": "753f2d6ddc6b", "tip": "Flexboxは、親要素に display flex、align-items center、justify-content center を指定することで、子要素を両方向に中央配置します。"}
+{"id": "1fd52119e106", "tip": "aspect-ratio プロパティはボックスの比率を維持します。幅160ピクセル、aspect-ratio 16 / 9 では高さが90ピクセルになります。"}
+{"id": "e7e3e35e58a9", "tip": "絶対配置されたボックスは、position 値を持つ最も近い祖先を基準に配置されます。親に position relative を指定しないと、ボックスがページの角にジャンプします。"}
+{"id": "b4623d57fc79", "tip": "position sticky は、コンテナ内でスクロールする間ヘッダーを表示し続けます。top 値が必要であり、親に overflow hidden がある場合は機能しません。"}
+{"id": "c22463388cab", "tip": "min-width 0 を持つフレックスアイテムは、コンテンツより小さく縮小できます。これがないと、長い単語や幅の広いテーブルによって、レイアウトが画面よりも広くなってしまいます。"}
+{"id": "a6d81384eb9c", "tip": "gap プロパティはマージンなしでフレックスおよびグリッドアイテムの間隔を開けます。display flex と gap 10px を使用すると、2つのボックスの間に正確に10ピクセルが配置されます。"}
+{"id": "a232bdaebb96", "tip": "clamp 関数は最小値と最大値の間のサイズを設定します (例: font-size clamp(1rem, 2vw, 2rem))。これにより、メディアクエリなしでテキストがスケーリングされます。"}
+{"id": "bd9acf21a41b", "tip": "ビューポート単位はウィンドウに従います。100vwにはスクロールバーの幅が含まれますが、親の100%には含まれません。これが小さな水平方向のスクロールの一般的な原因です。"}
+{"id": "9b0fac3169be", "tip": "dvh ユニットはアドレスバーが移動したときのスマホ上の表示される高さであり、vh はより大きい高さを使用します。フルスクリーンレイアウトには 100dvh を使用してください。"}
+{"id": "ea1edc10beec", "tip": "セレクター :not(.x) と :is(a, b) はルールを短縮し、:has() は子孫によって親を選択するため、多くのスクリプトコードを削除できます。"}
+{"id": "1266c215c040", "tip": "詳細度によってどのルールが勝つかが決まります。IDはクラスに勝ち、クラスはタグに勝ち、!importantはそれらすべてに勝つため、それを避けてよりシンプルなセレクターを使用してください。"}
+{"id": "17816ee44544", "tip": "垂直方向の隣接するマージンは大きい方に折り畳まれるため、20ピクセルと30ピクセルのマージンを持つ2つのボックスの間隔は50ではなく30ピクセルになります。"}
+{"id": "035d3892fabf", "tip": "z-index は配置された要素上およびスタッキングコンテキスト内でのみ機能するため、静的な要素上の大きな数値は何も変更しません。"}
+{"id": "df0f11539857", "tip": "overflow auto はコンテンツがより大きい場合にのみスクロールバーを表示し、overflow scroll は常にそのためのスペースを予約します。高さ、max-height、または何も設定しないとスクロールしません。"}
+{"id": "1e5ae893079e", "tip": "text-overflow ellipsisには、white-space nowrap、overflow hidden、固定幅または min-width 0 を持つフレックスアイテムの3つのルールを同時に適用する必要があります。"}
+{"id": "53fbe743d14a", "tip": "transition は値が変化したときにプロパティの変更をアニメーション化します (例: transition opacity 0.2s)。プロパティには計算可能な開始値が必要です。"}
+{"id": "16a8dbab2aab", "tip": "メディアクエリ prefers-reduced-motion を使用すると、システムにモーションの削減を要求したユーザーのアニメーションをオフにできます。"}
+{"id": "66da08e14721", "tip": "hidden 属性は要素を非表示にしますが、同じ要素上の CSS display ルールがそれに勝ちます。クラスで display を設定している場合は [hidden]{display:none!important} を追加してください。"}
+{"id": "acd648ef0f86", "tip": "showModal() を持つ dialog 要素は、フォーカス処理と Escape キーが組み込まれたモーダルウィンドウを提供するため、カスタムのオーバーレイ用スクリプトは必要ありません。"}
+{"id": "c6ce118c1348", "tip": "details 要素と summary 要素はスクリプトなしでアコーディオンを作成し、open 属性はその状態を示します。"}
+{"id": "7a355fc08262", "tip": "FormData(form) はファイルを含むフォームのすべてのフィールドを収集し、Object.fromEntries(new FormData(form)) は単純なフィールドをJSON用オブジェクトに変換します。"}
+{"id": "2f482345ac90", "tip": "input イベントは入力中のすべての変更時に発生し、change はフィールドがフォーカスを失ったときにのみ発生します。ライブバリデーションや検索ボックスには input を使用してください。"}
+{"id": "f92c9cbb246a", "tip": "デバウンスは、検索を実行する前にタイピングが停止するのを待ちます。各キーでタイマーをクリアし、250〜400ミリ秒の新しい setTimeout を開始します。"}
+{"id": "ade573956071", "tip": "スロットルは、間隔ごとに最大1回関数を実行します。これはスクロールおよびリサイズハンドラーに適合し、デバウンスは検索ボックスに適合します。"}
+{"id": "582c8fcd24d6", "tip": "fetch は 404 や 500 などの HTTP エラーで拒否されません。自分で response.ok を確認し、response.json() または response.text() でボディを読み取ってください。"}
+{"id": "650b518e4aa4", "tip": "AbortController は fetch をキャンセルします。そのシグナルを fetch に渡し、abort() を呼び出します。これにより、リクエストの簡単なタイムアウトも作成されます。"}
+{"id": "4cdfa545450a", "tip": "ブラウザ内の WebSocket は open、message、error、close イベントを発生させます。失敗するたびに待機時間が長くなる関数で再接続をラップしてください。"}
+{"id": "acdd35d9ae1b", "tip": "EventSource は通常の HTTP 経由でサーバーからの単一方向のストリームを提供し、自分で再接続します。ページがリッスンするだけの場合、WebSocketよりもシンプルです。"}
+{"id": "ec215d235e0f", "tip": "navigator.onLine は、サーバーが応答するかどうかではなく、デバイスにネットワークがあるかどうかのみを伝えます。小さなヘルスアドレスを呼び出して、代わりに応答を測定してください。"}
+{"id": "15bb3cd993eb", "tip": "visibilitychange イベントはタブが非表示になったときを伝えるため、ページはバックグラウンドでのポーリングを停止し、再び表示されたときに一度更新できます。"}
+{"id": "9c6d2fba81e3", "tip": "IntersectionObserver は、要素が画面に入ったときを報告します。スクロールハンドラーの代わりに、遅延読み込みや無限リストに最適なツールです。"}
+{"id": "7b1c0c9e7f16", "tip": "ResizeObserver はウィンドウだけでなく1つの要素のサイズにも反応するため、コンポーネントは取得したスペースに適応できます。"}
+{"id": "055052dc4799", "tip": "MutationObserver はページ構造の変更を監視し、他のスクリプトが追加したコンテンツに反応するのに役立ちます。"}
+{"id": "61d15bffb96d", "tip": "requestAnimationFrame は次のペイントの前に（1秒間に約60回）関数を実行し、非表示のタブでは停止するため、タイマーではなくアニメーションに使用してください。"}
+{"id": "000a79a78aed", "tip": "Web Worker は別のスレッドでスクリプトを実行し、postMessage を介して通信するため、重い処理でもページがフリーズしません。"}
+{"id": "33ecbf8c3272", "tip": "Service Workerを使うとページをオフラインで動作させ、ファイルをキャッシュできます。HTTPSまたはlocalhostが必要であり、古いバージョンのすべてのタブが閉じられた後にのみ更新されます。"}
+{"id": "fa47a83444fa", "tip": "name、icons、start_url、display standaloneを含むWebアプリマニフェストを使用すると、ユーザーはアプリのようにページをホーム画面にインストールできます。"}
+{"id": "db74bf51bd3f", "tip": "getUserMediaにはHTTPSまたはlocalhostが必要です。通常のHTTPページではnavigator.mediaDevicesはundefinedになるため、安全ではないアドレスではマイクボタンが機能しません。"}
+{"id": "2317a1ee2581", "tip": "Clipboard APIのnavigator.clipboard.writeTextには、安全なページとユーザーのクリックが必要です。古いコードでは非表示のtextareaとdocument.execCommand copyが使用されます。"}
+{"id": "17b5a4af1b00", "tip": "File APIはアップロードなしでローカルファイルを読み取ります。input type fileはname、size、text()を持つFileオブジェクトを提供するため、ページは送信前にプレビューできます。"}
+{"id": "660586a9ec6f", "tip": "URL.createObjectURL(blob)はダウンロードリンクの一時的なアドレスを作成します。メモリを解放するには、後でURL.revokeObjectURLを呼び出してください。"}
+{"id": "a1dc71f676b1", "tip": "Playwrightはフォームの入力と送信ができます（page.fill(selector, text)、page.check、page.select_option、page.press('Enter')）。ブラインドキープレスよりも常に優れています。"}
+{"id": "4c779f8799c4", "tip": "Playwrightのget_by_roleとget_by_labelは、ユーザーやスクリーンリーダーに見える方法で要素を見つけるため、レイアウトやクラス名の変更に耐えられます。"}
+{"id": "b34f97e690ab", "tip": "page.evaluateはページ内で関数を実行し、JSON互換のデータを返します。page.wait_for_functionはページ内の条件がtrueになるまで待機します。"}
+{"id": "2ec07847da20", "tip": "Playwrightはcontext.tracing.startとstopでトレースを記録でき、トレースビューアには失敗した実行のすべてのステップのスクリーンショット、ネットワーク、コンソールが表示されます。"}
+{"id": "bd0640610388", "tip": "PlaywrightはChromiumでpage.pdf(path='x.pdf')を使用してページをPDFに出力できます。HTMLとして構築されたレポートに便利です。"}
+{"id": "029cdc1e197f", "tip": "Playwrightは、日付と数値の形式をテストするために、new_context(locale='tr-TR', timezone_id='Europe/Istanbul')を使用してテストページのタイムゾーンと言語を設定できます。"}
+{"id": "4e31661e03bc", "tip": "Playwrightはnew_context(geolocation=..., permissions=['geolocation'])で位置情報を偽装でき、page.clockで時計を偽装できるため、時間ベースの機能をテストできます。"}
+{"id": "69da7ea71c38", "tip": "git config init.defaultBranch mainは、新しいリポジトリの最初のブランチの名前を設定し、GitHubとのmasterとmainの不一致を回避します。"}
+{"id": "02cb7adeb1dd", "tip": "sqlite3 file.db '.backup copy.db'は、データベースの使用中に安全なコピーを作成します。ファイルをそのままコピーすると書き込み途中の状態をキャッチする可能性があるため、それとは異なります。"}
+{"id": "bdf1998d4f8c", "tip": "WHEREやJOINで使用される列にCREATE INDEXを設定するとクエリが高速化されます。EXPLAIN QUERY PLANはインデックスが使用されているかどうかを示します。"}
+{"id": "0a1f63e342d7", "tip": "LIMITとOFFSETは結果をページ分割しますが、高いOFFSETは低速です。長いリストの場合はWHERE id > last_id ORDER BY id LIMIT nを使用してください。"}
+{"id": "bd86ddd8a157", "tip": "Playwrightはテストを高速化するために画像などのリクエストをブロックできます（page.route('**/*.png', lambda r: r.abort())）。"}
+{"id": "24820c50fd2a", "tip": "Nodeはprocess.argv.slice(2)からコマンドライン引数を読み取り、process.exit(code)はシェルスクリプトの終了ステータスを設定します。"}
+{"id": "180efad153d9", "tip": "Node 18以降にはfetchが組み込まれているため、小さなスクリプトではHTTPリクエストに追加のパッケージは必要ありません。"}
+{"id": "7a2dc0df4838", "tip": "await付きのfs.promisesはコールバックなしでファイルを読み取ります：const text = await fs.promises.readFile(path, \"utf8\")。"}
+{"id": "86fd476452e7", "tip": "path.joinとpath.resolveはすべてのシステム用に安全にパスを構築し、path.extnameとpath.basenameは名前を分割します。"}
+{"id": "9ab25c78c186", "tip": "process.envは環境変数をテキストとして保持します。Number(process.env.PORT || 3000)はデフォルト値を持つポートを提供します。"}
+{"id": "96aef529f967", "tip": "小さなHTTPサーバーに必要なのはhttpモジュールだけです：http.createServer((req, res) => res.end(\"ok\")).listen(port)。"}
+{"id": "571f0319f8ce", "tip": "child_process.execFileはシェルなしで引数のリストを指定してプログラムを実行するため、インジェクションを回避できます。execはシェル文字列を実行するため注意が必要です。"}
+{"id": "edab23e95173", "tip": "処理されていないプロミスの拒否は、現在のNodeのバージョンではプロセスを終了させるため、catchハンドラーまたはprocess.on(\"unhandledRejection\")ロガーを追加してください。"}
+{"id": "76395e74d562", "tip": "JSON.parseは不正な入力でスローするため、テキストがユーザーまたはファイルからのものである場合は、tryとcatchで囲んでください。"}
+{"id": "3222359f8d1c", "tip": "setIntervalはclearIntervalを呼び出すまでプログラムを存続させ、timer.unref()はタイマーが保留中であってもプロセスを終了させることができます。"}
+{"id": "587186c288f6", "tip": "crypto.createHash(\"sha256\").update(text).digest(\"hex\")はチェックサムを作成し、crypto.randomBytes(16).toString(\"hex\")はランダムなトークンを作成します。"}
+{"id": "14810de4c3ae", "tip": "crypto.timingSafeEqualはタイミングを漏らすことなく秘密を比較します。両方のバッファは同じ長さである必要があります。"}
+{"id": "84d51c5198df", "tip": "for await付きのreadlineは、低メモリでファイルを1行ずつ読み取ります：for await (const line of rl) { ... }。"}
+{"id": "2f91204450db", "tip": "os.cpus().length、os.totalmem()、os.uptime()は、追加のパッケージなしでマシンの状態を報告します。"}
+{"id": "ecd8d7c7015a", "tip": "node --check file.jsは実行せずに構文をテストし、node --watch file.jsはNode 18以降で変更されたときにスクリプトを再起動します。"}
+{"id": "658d4936c503", "tip": "npm ciはpackage-lock.jsonにリストされているものを正確にインストールし、サーバーではnpm installよりも高速で安全です。devパッケージをスキップするには--omit=devを使用します。"}
+{"id": "18c62162ecba", "tip": "npm auditはパッケージ内の既知の問題をリストし、npm outdatedは新しいバージョンを表示します。一度に1つのパッケージを更新し、それぞれの後にテストしてください。"}
+{"id": "a707b95970b2", "tip": ".jsファイルでimportとexportを使用するにはpackage.jsonに\"type\": \"module\"を設定します。それ以外の場合はrequireを使用するか、ファイルを.mjsと名付けます。"}
+{"id": "66afa9b17b1e", "tip": "トップレベルのawaitはESモジュールで機能します：.mjsファイル内でラッパー関数なしでawait fetch(url)を使用できます。"}
+{"id": "9ec995ed115f", "tip": "ストリームパイプラインは低メモリで大きなファイルをコピーします。stream.pipeline(read, gzip, write, callback)はエラーを処理し、すべてを閉じます。"}
+{"id": "269356506709", "tip": "メモリ制限：node --max-old-space-size=256 script.jsはヒープを制限します。1つのスクリプトがすべてのメモリを消費してはならないRaspberry Piで便利です。"}
+{"id": "c73697c97d38", "tip": "console.tableはオブジェクトの配列をテーブルとして表示し、console.timeとconsole.timeEndはブロックの処理時間を測定します。どちらもデバッグ時に便利です。"}
+{"id": "d76ffe2cf937", "tip": "structuredClone、Array.prototype.toSorted、Object.groupByは新しいヘルパーです。古いデバイスで使用する前に、node -vでNodeのバージョンを確認してください。"}
+{"id": "fda3f8a926fd", "tip": "SQLiteのPRAGMA integrity_checkは、データベースファイルが健全な場合にokを返します。これはRaspberry Piの電源断後の最初のチェックとして適しています。"}
+{"id": "4ceeb61b40f9", "tip": "SQLiteのカラムは型付けが緩いため、整数カラムにテキストを格納できます。バージョン3.37以降のSTRICTテーブルでは型が強制されます。"}
+{"id": "7c28732bc66b", "tip": "PRAGMA foreign_keysはデフォルトでオフになっており、新しい接続ごとにオンにする必要があります。そうしないと、外部キーは一切チェックされません。"}
+{"id": "2de3c4cb1d6f", "tip": "外部キーが有効な場合、キーにON DELETE CASCADEが指定されていない限り、子を持つ親行の削除は失敗します。"}
+{"id": "bea4a88e2ae0", "tip": "strftimeはSQL内で日付をフォーマットします。strftime('%Y', '2026-11-15')は2026を返し、date('now', '-7 days')は1週間前を計算します。"}
+{"id": "50f5e4ec49aa", "tip": "VACUUMはデータベースを書き直し、ディスクに空き領域を返します。DELETEだけではファイルのサイズが古いままになるためです。"}
+{"id": "789642fc47f0", "tip": "ビジータイムアウトを設定すると、すぐに失敗する代わりに、接続がロックを待つようになります。Pythonではsqlite3.connect(path, timeout=5)を使用します。"}
+{"id": "bb64db876f9f", "tip": "長いリストの場合、キージェットページングはOFFSETよりも高速です。select where id > last_id order by id limit nは次のページのみを読み取ります。"}
+{"id": "c3b2ebecec6f", "tip": "HAVINGを伴うGROUP BYはグループ全体をフィルタリングし、COUNT(*)は各グループの行数をカウントします。"}
+{"id": "b54eeb3a2b0e", "tip": "json_extractはSQL内のJSONテキストからフィールドを読み取ります。これにより、小さなドキュメントを1つのカラムに格納し、2つ目のテーブルなしで検索できます。"}
+{"id": "4b6aad72ce1f", "tip": "多数の挿入に対して1つのトランザクションを使用する方がはるかに高速です。行ごとではなく、終了時に1回だけディスクが同期されるためです。"}
+{"id": "dec7989e4328", "tip": "COALESCEはNULLではない最初の値を返すため、COALESCE(x, 0)はクエリでデフォルト値を提供します。NULL = NULLは決して真にならないため、IS NULLを使用してください。"}
+{"id": "3b1072f87679", "tip": "SQLiteでは、INTEGER PRIMARY KEYを持つカラムは自動的に割り当てられる行IDになります。AUTOINCREMENTは、IDが絶対に再利用されないことを保証するだけです。"}
+{"id": "7e8089453f6b", "tip": "cursor.lastrowidは直前に挿入された行のIDを返し、cursor.rowcountは最後の文によって変更された行数を返します。"}
+{"id": "0b3b02db4428", "tip": "UNIQUE制約は重複をIntegrityErrorで拒否するため、事前にチェックする代わりにsqlite3.IntegrityErrorをキャッチしてください。これは2つのライターに対しても安全です。"}
+{"id": "f4f956dcdb38", "tip": "INSERT OR IGNOREは一意性ルールに違反する行をスキップし、INSERT OR REPLACEは古い行を最初に削除するため、リストしなかったカラムがリセットされます。"}
+{"id": "633dbc6262ed", "tip": "SQLiteのLIKEは大文字と小文字を区別せず（通常の英字）、%と_をワイルドカードとして使用します。実際のパーセント記号を検索する場合は、ESCAPEでエスケープしてください。"}
+{"id": "bd17158ff5d0", "tip": "LIKE内のトルコ語の文字は折りたたまれません。「İ」と「i」の比較は偽になります。そのため、検索テキストはプログラム内で正規化するか、2つ目の小文字用カラムに格納するのが最適です。"}
+{"id": "04da1bb6de90", "tip": "FTS5モジュールを使用した全文検索により、高速な単語検索が可能です。create virtual table docs using fts5(title, body)で作成し、MATCHでクエリを実行します。"}
+{"id": "99a439bd565a", "tip": "sqlite3.connect(path, check_same_thread=False)を使うと他のスレッドも接続を使用できるようになりますが、使用する際は必ず独自のロックを追加する必要があります。"}
+{"id": "46354dae2238", "tip": "check_same_thread=Falseがない場合、別のスレッドで使用された接続はProgrammingErrorを発生させます。これはスレッドを使用するWebサーバーでよくあるエラーです。"}
+{"id": "037637583914", "tip": "executemanyは1回の呼び出しで多くの行を挿入し、iterdump()はデータベースをSQLテキストとして書き込みます。これはシンプルなポータブルバックアップです。"}
+{"id": "eda38f14eb80", "tip": "sqlite3 Connection.backup(target)は、プログラムが書き込みを行っている最中にファイルをコピーするよりも安全に、ライブデータベースをページごとにコピーします。"}
+{"id": "a3d883b98cd8", "tip": "WALモードでのPRAGMA synchronous=NORMALは高速でありながらプログラムのクラッシュに対しても安全で、SDカード上の小規模サーバーに適した設定です。"}
+{"id": "b9684e22eec3", "tip": "WALデータベースには-walおよび-shmで終わる追加ファイルがあります。それらを一緒にコピーするかバックアップメソッドを使用しないと、コピーによって最近の変更が失われる可能性があります。"}
+{"id": "49ac47cfc1f6", "tip": "SQLiteでは、時間はUnix整数またはISO 8601テキストとして保存するのが最適です。どちらも正しくソートされますが、15.11.2026のような形式は正しくソートされません。"}
+{"id": "1f08b5ce256c", "tip": "ビューはクエリに名前を付けて保存します（create view v as select ...）。アプリは、テーブルのようにvから選択できるようになります。"}
+{"id": "971f08a44f6a", "tip": "トリガーは変更後にSQLを実行します（例：updated_atカラムを最新の状態に保つため、create trigger ... after update on t）。"}
+{"id": "5072440bb48f", "tip": "row_number() over (partition by k order by t desc)などのウィンドウ関数は、グループごとの最新の行を選択します。SQLite 3.25以降でサポートされています。"}
+{"id": "a57da5321578", "tip": "WITHを使用した共通テーブル式（CTE）は長いクエリを読みやすくし、WITH RECURSIVEはシリーズの構築やツリーの探索を行います。"}
+{"id": "6af0f60136e4", "tip": "ATTACH DATABASEは2番目のファイルを別の名前で開くため、1つのクエリで2つのデータベース間でテーブルをコピーまたは比較できます。"}
+{"id": "3cff67066f0a", "tip": "sqlite_masterはデータベースのテーブル、インデックス、ビューをリストします（select name from sqlite_master where type='table'）。"}
+{"id": "ba864eb9309a", "tip": "pragma table_info(table)はカラムの名前と型をリストします。これは、カラムが欠落している場合にのみ追加するスクリプトに便利です。"}
+{"id": "20286dad6e7b", "tip": "ALTER TABLE ADD COLUMNはSQLiteで機能しますが、古いバージョンではカラムの削除や変更に新しいテーブルが必要になるため、PRAGMA user_versionに保存された番号付きのステップとして移行を計画してください。"}
+{"id": "acffacb4e4c5", "tip": "小さな移行ランナーがuser_versionを読み取り、トランザクションで不足しているステップを適用して新しい番号を保存するため、起動するたびにデータベースが最新の状態になります。"}
+{"id": "fbc1862723b7", "tip": "sqlite3.Rowの行はタプルや辞書のように振る舞います。dict(row)を使用すると、JSON出力用のプレーンな辞書に変換できます。"}
+{"id": "009200905575", "tip": "PythonではカスタムSQL関数が簡単に行えます。conn.create_function('name', 1, func)を使用すると、例えばトルコ語の文字を折りたたむために、クエリからコードを呼び出すことができます。"}
+{"id": "b9d9954ec07f", "tip": "常時稼働が必要なサーバーにはWi-FiよりもEthernetを推奨します。遅延が少なく、省電力機能やローミングの問題が発生しないためです。"}
+{"id": "e22247fae365", "tip": "sudo raspi-config nonint do_boot_behaviour B4で自動ログイン付きのデスクトップ起動、B2でコンソール起動に設定できます。nonintモードを使えばメニューなしでスクリプトから実行可能です。"}
+{"id": "c1b9190268da", "tip": "/boot/firmware/config.txtは現在のイメージでのハードウェア設定ファイルであり、古いイメージでは/boot/config.txtです。編集ミスは起動不能の原因となるため、編集前に必ずコピーを保存してください。"}
+{"id": "925e4a910a51", "tip": "システムファイルを編集する際は必ずコピーを保存してください。sudo cp file file.bakを実行しておけば、Piが起動しない場合やサービスが開始しない場合に簡単に元に戻せます。"}
+{"id": "9fa1238c4634", "tip": "変更後にPiが起動しなくなった場合は、SDカードを別のコンピュータに挿入し、ブートパーティションで変更を元に戻してください。そのパーティションはWindowsやMacで読み取り可能です。"}
+{"id": "3f5ea01a66e7", "tip": "config.txt内のhdmi_force_hotplug=1、hdmi_group、hdmi_modeは、起動時にディスプレイが検出されない古いイメージで画面解像度を強制するために使用します。"}
+{"id": "2801491f2d89", "tip": "数分後の画面消灯はraspi-configのディスプレイオプションでオフにできます。キオスク端末の場合はX11上でxset s offおよびxset -dpmsを実行してください。"}
+{"id": "7cdd17c9aec4", "tip": "Waylandデスクトップではスクリーンセーバーはコンポジタで設定されます。X11のコマンドはWaylandには効果がないため、設定を変更する前に実行中のセッションタイプを確認してください。"}
+{"id": "45aed36b01b9", "tip": "デスクトップでプログラムを自動起動するには、~/.config/autostartに.desktopファイルを置くか、コンポジタの自動起動ファイルを使用します。systemdサービスはデスクトップが存在する前に開始されるため、ウィンドウを開くことはできません。"}
+{"id": "36142aa9ba06", "tip": "画面を必要とするサービスは、DISPLAYとXAUTHORITY（Waylandの場合はWAYLAND_DISPLAYとXDG_RUNTIME_DIR）を設定したデスクトップユーザーとして実行し、graphical.targetの後に開始する必要があります。"}
+{"id": "5e703e113e60", "tip": "デスクトップを必要とするサービスにはWantedBy=graphical.targetを使用してください。multi-user.targetとAfter=graphical.targetを組み合わせると順序の循環が発生し、systemdがジョブを破棄して解決してしまいます。"}
+{"id": "73f2773fea18", "tip": "手動で起動すると動作するのに起動時に失敗するユニットは、ネットワーク、デスクトップ、マウントされたディスクなど、準備ができていない何かに依存していることがほとんどです。journalctl -b -u nameで確認してください。"}
+{"id": "6fae4685be19", "tip": "systemd-analyze blameは起動の遅い部分をリストアップし、systemd-analyze critical-chainは何が起動を待機させているかを表示します。Piの起動に時間がかかる場合に役立ちます。"}
+{"id": "9da5fd92864f", "tip": "使用していないサービスは無効にして起動を高速化しメモリを節約しましょう。依存関係がないことを確認した上で、systemctl disable --now bluetooth cupsなどを実行します。"}
+{"id": "7b23b6f5bd39", "tip": "free -mでメモリを確認できます。1GBのPiはブラウザを使うとすぐに不足するため、zramやスワップファイルを控えめに使用し、SDカードへの負荷の高いスワップは避けてください。"}
+{"id": "977b0fd27a06", "tip": "zram-toolsやzram generatorはカードへのスワップの代わりにメモリを圧縮します。ブラウザを使用する小規模なPiに有効で、カードの摩耗も防ぎます。"}
+{"id": "af28e8878c01", "tip": "ChromiumはPiで大量のメモリを消費します。タブは1つにし、不要な拡張機能を無効化し、ダッシュボードやキオスク画面には軽量なページを優先してください。"}
+{"id": "d320be828b14", "tip": "dpkg --print-architectureはパッケージファイル名に使用されるarmhfやarm64を表示するため、正しい.debファイルを選択できます。"}
+{"id": "d4fbbd8d0fcd", "tip": "Piにはデフォルトでリアルタイムクロックがありません。ネットワーク時刻がないと時計は最後に保存された時刻から再開されるため、timesyncdが時刻を取得するまでHTTPS証明書エラーが発生します。"}
+{"id": "2d5afd6e40f0", "tip": "timedatectlはシステム時計が同期されているかを表示します。timedatectl set-timezone Europe/Istanbulでタイムゾーンを設定でき、バッテリーバックアップ付きのRTCモジュールがあればオフラインでも時刻を保持できます。"}
+{"id": "fbf9f2d1a9ad", "tip": "GPIOピンは3.3ボルトで動作し、5ボルト耐性はありません。5ボルトの信号を直接接続するとPiが破壊される可能性があるため、レベルシフターや抵抗分圧器を使用してください。"}
+{"id": "2750a5257969", "tip": "230ボルト機器用のリレーボードは慎重な絶縁が必要です。認定モジュールと密閉された筐体を使用し、主電源に接続されている間は配線作業を行わないでください。"}
+{"id": "3f5f28fffc76", "tip": "gpiozeroはGPIO用の簡単なPythonライブラリです。LED(17).on()やButton(2).when_pressed = functionなどは、低レベルなコードなしでほとんどの単純なプロジェクトをカバーします。"}
+{"id": "8632101d8051", "tip": "新しいイメージではpinctrlやlibgpiodのgpioget/gpiosetを使用してください。古いsysfs GPIOインターフェースやRPi.GPIOライブラリは最新モデルでは動作しない可能性があります。"}
+{"id": "f7b54fd0212a", "tip": "センサーを使用する前にraspi-configでI2CとSPIインターフェースを有効にしてください。i2cdetect -y 1で接続されたI2Cデバイスのアドレスをリストアップできます。"}
+{"id": "fa8e34909998", "tip": "機械式ボタンは数ミリ秒間チャタリングが発生し、1回の押下で複数のイベントを生成するため、ソフトウェアで短い遅延を入れてデバウンスしてください。"}
+{"id": "67d469fa2c07", "tip": "USBマイクの場合、arecord -lでキャプチャデバイスをリストし、arecord -D plughw:1,0 -d 3 test.wavで3秒間録音します。alsamixerを使用してキャプチャレベルを上げてください。"}
+{"id": "7080e7943136", "tip": "音声出力の場合、aplay -lでデバイスをリストし、speaker-test -t wav -c 2でテスト再生します。raspi-configでHDMI、ヘッドフォンジャック、USBを選択できます。"}
+{"id": "b63e58a474ad", "tip": "カメラは現在のイメージではrpicam-hello、古いイメージではlibcamera-helloでテストします。古いraspistillツールは最新システムでは廃止されています。"}
+{"id": "5ab198cb52e4", "tip": "ビデオにはrpicam-vidまたはpicamera2を使用してください。ハードウェアエンコーディングはCPU負荷を抑えますが、大きなフレームのソフトウェアエンコーディングは小型のPiに過負荷をかける可能性があります。"}
+{"id": "bd52b84c3a36", "tip": "lsusbはUSBデバイスをリストし、dmesg | tailは接続後のカーネルの報告を表示します。lsusbにデバイスが表示されない場合は、まずケーブルや電源の問題を疑ってください。"}
+{"id": "1e148fa323e4", "tip": "電源供給のないUSBハブは、ドライブやカメラが電力を消費しすぎるとPiをクラッシュさせる可能性があります。ディスクや多数のデバイスにはセルフパワーのハブを使用してください。"}
+{"id": "698b59063458", "tip": "lsblkはディスクとパーティションをリストし、blkidはファイルシステムタイプとUUIDを表示します。sda1のようなデバイス名は変わる可能性があるため、/etc/fstabではUUIDを使用してください。"}
+{"id": "eb3365d2654f", "tip": "外付けディスクのfstab行にnofailを追加すると、ディスクが接続されていない場合でも緊急モードで停止せず、Piが起動し続けます。"}
+{"id": "607f6ac5d0ab", "tip": "マウントオプションのnoatimeはSDカードへの書き込みを減らします。/tmpや/var/logにcommitやtmpfsを使用すると、頻繁な書き込みをメモリ内に留めることができます。"}
+{"id": "15a9d5fb4a3c", "tip": "Piのバックアップは、別のコンピュータでimagerやddを使用してカードのイメージを作成し、そのバックアップが起動するかテストしてください。テストしていないバックアップは希望的観測に過ぎません。"}
+{"id": "1ee4373005ff", "tip": "日々のバックアップにはrsync -aを使用してデータと設定のみを別のマシンにコピーしてください。フルイメージよりも高速で、新しいシステムへの復元も簡単です。"}
+{"id": "4a448a2c5734", "tip": "sudo apt update と sudo apt full-upgrade でシステムを最新の状態に保ち、カーネルの更新後は再起動します。unattended-upgrades はセキュリティ更新を自動でインストールできます。"}
+{"id": "0a0d1ea2b723", "tip": "稼働中のシステムで rpi-update を実行しないでください。安定しないファームウェアがインストールされます。通常の apt 更新には既にテスト済みのカーネルが含まれています。"}
+{"id": "c55686423af3", "tip": "config.txt の変更後は再起動が必要です。/etc 内のサービスの変更は systemctl restart name のみでよく、ユニットファイルの編集後は daemon-reload が必要です。"}
+{"id": "da6e212172cf", "tip": "ネットワークからアクセス可能な Pi にデフォルトのパスワードを絶対に放置しないでください。SSH ポートが開放されると、ボットが数分以内に一般的なパスワードを試行します。"}
+{"id": "c36c829e6c3d", "tip": "ルーターから Pi へ SSH やその他の管理ポートを転送しないでください。VPN やトンネルを使用するか、少なくとも鍵認証のみにし、fail2ban などのツールを使用してください。"}
+{"id": "42c19a5b9159", "tip": "ufw や nftables などのファイアウォールを使用し、必要なポートのみを許可してください。sudo ufw enable の前に sudo ufw allow 22/tcp を実行しないと、自分がロックアウトされます。"}
+{"id": "a9dafa18eac3", "tip": "小規模な Web アプリの前に nginx や caddy などのリバースプロキシを配置すると、HTTPS、圧縮、制限が提供され、アプリをローカルポートに保持できます。"}
+{"id": "94f0f14cec36", "tip": "root ではなく systemd ユニットを使用して通常のユーザーとしてサービスを実行し、ユニットに必要なアクセス権のみを付与することで、バグによる被害を制限します。"}
+{"id": "a7b4a4a57105", "tip": "RestartSec=5 を伴う Restart=always は、クラッシュしたサービスを復旧させます。直ちにクラッシュするサービスが永遠に再起動してログを埋め尽くさないように、StartLimitIntervalSec を追加してください。"}
+{"id": "aa68d985b072", "tip": "journalctl -u name -f はサービスのログをライブで追跡し、-b は今回の起動に限定し、--since '10 minutes ago' は時間で絞り込みます。サービスが誤動作したときに最初に開くべきツールです。"}
+{"id": "2e989fdf9d4d", "tip": "/etc/systemd/journald.conf に SystemMaxUse=50M を設定してジャーナルを小さく保ちます。そうしないと、数か月のうちにログが小さなカードを埋め尽くしてしまいます。"}
+{"id": "fb5f9b2b3f94", "tip": "ウォッチドッグは無人の Pi に役立ちます。ハードウェアウォッチドッグはフリーズしたシステムを再起動し、WatchdogSec を持つ systemd ユニットは応答を停止したサービスを再起動します。"}
+{"id": "5a7d8261f0d0", "tip": "デプロイする前に電源断の動作をテストしてください。電源プラグを 10 回抜いて、Pi が復旧しサービスが起動することを確認します。最初の障害が最後であることはめったにないからです。"}
+{"id": "0cf8e2b57d7f", "tip": "デバイスにラベルを貼り、各 Pi のアドレス、ユーザー、用途のメモを保管してください。メモのない同一ボードの引き出しは、後で何時間ものロスを生みます。"}
+{"id": "e4ce01979e98", "tip": "Pi での長時間のジョブは進捗をファイルに書き込むべきです。そうすれば停電後もジョブが停止した場所から続き、最初からやり直すことがなくなります。"}
+{"id": "5aec3dab3f6d", "tip": "閉じた箱の中の熱は夏場に温度を急上昇させます。通気孔を残すか、小型ファン、またはヒートシンクとして機能する金属ケースを追加してください。"}
+{"id": "56af965b3543", "tip": "Pi Zero はブラウザには低速ですが、エージェント、センサー、小規模サーバーには適しています。シングルコアのため pip のインストールやコンパイルに非常に時間がかかるため、事前ビルド済みパッケージを優先してください。"}
+{"id": "9a04e8610316", "tip": "コンパイルに何時間もかかりメモリ不足になる可能性があるため、Pi 上で pip を使用してソースからビルドする代わりに、python3-numpy などの apt パッケージを使用してください。"}
+{"id": "d39fe9cea27c", "tip": "新しい Python イメージ上の pip は、externally managed environment エラーによりシステム全体のインストールを拒否します。強制する代わりに、仮想環境、pipx、または apt パッケージを使用してください。"}
+{"id": "f02f125f18ef", "tip": "python3 -m venv --system-site-packages env は、カメラや GPIO ライブラリなどの apt インストール済みパッケージを引き続き認識する仮想環境を提供します。"}
+{"id": "a95a3ea748b9", "tip": "仮想環境で起動するサービスは ExecStart で env/bin/python を呼び出す必要があるため、何も有効化しなくても適切なパッケージを使用できます。"}
+{"id": "d2b5edc686a7", "tip": "Bluetooth ツール: bluetoothctl はスキャンとペアリングを行います。デバイスを認識できない Pi は、rfkill によって Bluetooth がブロックされているか、適切なファームウェアパッケージが必要な場合があります。"}
+{"id": "9b41b15e20be", "tip": "Waylandでの画面回転は wlr-randr または画面設定で、X11では xrandr または古い設定ファイルの display_rotate 行で設定します。"}
+{"id": "34c5730d31ab", "tip": "回転されたタッチスクリーンは入力マトリックスも回転させる必要があり、さもないとタッチ位置がずれます。コンポジターの設定または libinput キャリブレーションマトリックスで修正します。"}
+{"id": "7699336270b3", "tip": "ヘッドレス Pi では VNC に仮想画面が必要です。raspi-config で固定解像度を設定してください。さもないと、モニターが接続されていない状態では VNC ウィンドウが極小になるか真っ黒になります。"}
+{"id": "0f556eccf52a", "tip": "RealVNC などのリモートデスクトップアプリにはグラフィカルセッションが必要です。接続が真っ黒な画面を表示する場合は、最初に systemctl status vncserver-x11-serviced とセッションタイプを確認してください。"}
+{"id": "aa5c5fd1c290", "tip": "Pi からの印刷とスキャンは CUPS と SANE を通じて機能します。ポート 631 の CUPS Web ページはデフォルトでローカルのみです。パブリックネットワークではその状態を維持してください。"}
+{"id": "d580423ccba2", "tip": "ロックエラーで更新が失敗した場合、別の apt プロセスが実行中です。それを待つし、apt プロセスが存在しないことを ps で確認していない限り、ロックファイルを絶対に削除しないでください。"}
+{"id": "ba9f4f0ba74e", "tip": "apt からのダウンロードがハッシュサム不一致で失敗した場合は、待ってから再試行するか、ミラーを変更してください。原因は多くの場合、更新中のミラーか時計の狂いです。"}
+{"id": "2804e62fbe09", "tip": "ストレージがいっぱいのとき、du -xh --max-depth=1 / | sort -h は最大のフォルダーを表示し、apt clean、journalctl --vacuum-size=50M、古いログが最初に削除すべきものです。"}
+{"id": "1fa6f4d00b61", "tip": "大容量メディアはカードではなく外付けディスクに保存してください。カードがいっぱいになると、システムが読み取り専用になったり、書き込みや更新中に破損したりします。"}
+{"id": "e61a797a2417", "tip": "オーバークロックは Pi を不安定にし、発熱させる可能性があります。数か月間稼働し続けなければならないデバイスにはデフォルトの速度を維持し、適切な冷却を伴う場合のみ増加させてください。"}
+{"id": "4efbb610899c", "tip": "公式ドキュメントとフォーラムにはほとんどの Pi の問題に対する修正があります。正確なエラーテキストを検索し、質問する際にはモデルと OS のバージョンを含めてください。"}
+{"id": "e6908c11a20f", "tip": "ユニットファイルは /etc/systemd/system に配置され、すべての変更後に systemctl daemon-reload を実行する必要があります。さもないと、systemd は古いコピーを使用し続けます。"}
+{"id": "7a6f313f4570", "tip": "systemctl edit name はパッケージの更新後も存続するオーバーライドファイルを作成するため、パッケージから直接ユニットを編集するよりも優れています。"}
+{"id": "f2984a234566", "tip": "systemctl cat name はすべてのオーバーライドを含むユニットを出力し、systemctl show name -p ExecStart は 1 つのプロパティを出力します。これらはサービスが予期しない設定を使用しているときに最初に確認するものです。"}
+{"id": "ccd64e132949", "tip": "systemctl status name は状態、最近のログ行、メインプロセスを表示します。Active: failed と exit-code などの結果は、下の行にあるエラーを指しています。"}
+{"id": "a9b73ed49628", "tip": "systemctl enable --now name はブート時に有効化し即座に起動します。enable 単体では、次回のブートまでサービスを起動しません。"}
+{"id": "69f6bff88969", "tip": "systemctl is-active name と is-enabled name は 1 単語を出力して終了コードを設定するため、スクリプト内で簡単に使用できます。"}
+{"id": "6f6d4845bdab", "tip": "Type=simple はフォアグラウンドにとどまるプログラムのデフォルトです。Type=forking はデタッチする古いデーモン用で、Type=oneshot は実行して終了するスクリプト用です。"}
+{"id": "6af0473e8bcf", "tip": "Type=simpleでバックグラウンドにフォークするサービスは、systemdからは完了したとみなされてkillまたは再起動されるため、systemdではプログラムをフォアグラウンドに維持してください。"}
+{"id": "a0730c1b411a", "tip": "After=は順序を設定するだけで依存関係ではないため、別のユニットを起動するにはWants=またはRequires=を使用し、サービスが必要とする場合は両方を組み合わせてください。"}
+{"id": "62a8ce71d1fb", "tip": "network-online.targetはネットワークが設定されたことを意味し、network.targetはネットワークソフトウェアが開始したことを意味するだけです。起動時に接続するサービスにはWants=network-online.targetとAfter=network-online.targetが必要です。"}
+{"id": "e72ea18c4cad", "tip": "WorkingDirectoryはサービスが起動するフォルダーを設定します。これによりスクリプト内の相対パスが正しく解決され、設定の欠落はファイルが見つからないエラーの一般的な原因になります。"}
+{"id": "e3f65ad6b6ac", "tip": "ExecStartにはプログラムへの絶対パスが必要であり、パイプ、リダイレクト、$HOMEなどの変数は解釈されません。シェルが必要な場合は/bin/sh -c '...'を使用してください。"}
+{"id": "a1f95d25d659", "tip": "Environment=NAME=valueとEnvironmentFile=/pathはサービス用の変数を設定します。EnvironmentFile=-/pathのように先頭にダッシュが付いたファイルはオプションであり、なくても失敗しません。"}
+{"id": "2099f3018800", "tip": "~/.config/systemd/userにあるUser=およびGroup=は通常ユーザーとしてサービスを実行し、ユーザーのsystemdサービスをログインセッションなしで実行するにはloginctl enable-lingerが必要です。"}
+{"id": "062170210cd3", "tip": "systemctl --userはログインユーザーのサービスに対して機能し、XDG_RUNTIME_DIRが必要です。SSH経由でバスに関するエラーが出た場合はloginctl enable-linger userとログインセッションを使用してください。"}
+{"id": "9f8402c6f14c", "tip": "Restart=on-failureはクラッシュ後のみ再起動し、Restart=alwaysは正常終了後も再起動します。RestartSecは再起動を遅延させ、クラッシュループでCPUを使い切らないようにします。"}
+{"id": "40f45f93e540", "tip": "StartLimitBurstとStartLimitIntervalSecは失敗しすぎるユニットを停止します。制限に達した後は、再実行する前にsystemctl reset-failedとstartが必要です。"}
+{"id": "8b15de1143a8", "tip": "TimeoutStopSecはSIGTERMの送信後にsystemdがSIGKILLを送るまで待機する時間を設定します。保存に時間がかかるサービスはSIGTERMを処理して速やかに終了する必要があります。"}
+{"id": "e47301f3482b", "tip": "KillMode=control-groupがデフォルトであり、子プロセスを含むサービスのすべてのプロセスを停止します。子プロセスを生かしておく必要があるサービスのみKillMode=processを使用してください。"}
+{"id": "e0a80eebbce2", "tip": "ユニット内のProtectSystem=strict、ProtectHome=yes、PrivateTmp=yes、NoNewPrivileges=yesはサービスが触れられる範囲を制限し、ネットワーク向けプログラムの安価なハードニングになります。"}
+{"id": "d1752bd1ecf4", "tip": "ReadWritePaths=にはハードニングされたサービスが書き込みを許可されるフォルダーをリストします。プログラムがデータを保存できるようにProtectSystem=strictの後に必要です。"}
+{"id": "3f61548ccac4", "tip": "systemdタイマーはcronを置き換えます。OnCalendarまたはOnBootSecを持つ.timerユニットが.serviceユニットを起動し、systemctl list-timersで次回実行と前回実行を確認できます。"}
+{"id": "98a6a6a02be6", "tip": "systemd-analyze calendar 'Mon *-*-* 09:00'はタイマー式をチェックして次回発火時刻を表示するため、有効化する前にテストできます。"}
+{"id": "7135389d1568", "tip": "systemd-analyze verify unit.serviceは、ユニットファイルを開始する前に構文エラーや見つからないプログラムを報告します。"}
+{"id": "595607d631cb", "tip": "journalctl -p err -bは起動以降のエラーのみを表示し、journalctl -kはカーネルメッセージを表示します。ハードウェアやドライバーの問題をすばやく見つける方法です。"}
+{"id": "47f1bbf7acd0", "tip": "journalctl --disk-usageはジャーナルが使用している容量を表示し、journalctl --vacuum-time=7dは1週間より古いエントリを削除します。"}
+{"id": "83d5cd845396", "tip": "標準出力に出力するサービスのログは自動的にジャーナルに表示されるため、ログファイルのコードは不要です。行をすぐに確認するにはpython3 -uまたはflushを使用してください。"}
+{"id": "c81dccb11182", "tip": "ユニットでSyslogIdentifier=nameを使用してログ行に明確なラベルを付与すると、journalctl -t nameが使いやすくなります。"}
+{"id": "58289f23aa71", "tip": "systemctl mask nameは依存関係によってもユニットがまったく起動しないようにし、systemctl unmaskで元に戻します。"}
+{"id": "f4ea2187f712", "tip": "systemctl daemon-reexecとrebootめったに必要ありません。daemon-reloadとサービスの再起動で、ユニットのほぼすべての変更に対応できます。"}
+{"id": "86812509db03", "tip": "systemdパスユニットはファイルやフォルダーが変更されたときにサービスを起動し、スクリプトでのポーリングの代替となります。"}
+{"id": "ba424ace77ee", "tip": "ソケットユニットを使用すると、systemdがポートでリクエストを待機し、最初の接続でサービスを起動するため、めったに使わないツールのメモリを節約できます。"}
+{"id": "9be39e147291", "tip": "systemd-run --user --scope commandはMemoryMaxなどの制限付きで独自のスコープでコマンドを実行し、systemd-run --on-active=30s commandは何かを後で1回実行します。"}
+{"id": "5d3d57b69e55", "tip": "ユニット内のMemoryMax=とCPUQuota=は、暴走したサービスからシステムの残りの部分を保護します。小型のPiで便利です。"}
+{"id": "1e7efe059bb2", "tip": "Nice=とIOSchedulingClass=idleはバックグラウンドジョブの優先度を下げるため、バックアップによってウェブサーバーが遅くなりません。"}
+{"id": "e6192f6af164", "tip": "ConditionPathExists=行はファイルが見つからない場合に静かにサービスをスキップします。これは、チェックしてエラーで終了するスクリプトよりもクリーンです。"}
+{"id": "0011b8a39fd5", "tip": "ExecStartPreはメインプログラムの前にコマンドを実行し、パスの前のマイナス記号はその失敗を無視します。短いチェックやクリーンアップ用であり、長いタスクには使用しないでください。"}
+{"id": "2d9858973485", "tip": "RemainAfterExit=yesを持つoneshotサービスはスクリプト実行後もアクティブとしてカウントされるため、他のユニットがそれに依存できるようになります。"}
+{"id": "0f5652f9fc50", "tip": "順序の循環はジャーナルにFound ordering cycleとして記録されます。journalctl -b | grep -i cycleにより、どのユニットが関与し、どのジョブをsystemdが削除したかを確認できます。"}
+{"id": "b7c90b0e78bd", "tip": "systemctl list-dependencies nameを使用してユニットが取り込むものを確認し、systemctl list-dependencies --reverse nameを使用して何がそれに依存しているかを確認します。"}
+{"id": "85462fe83b0d", "tip": "hostnamectl set-hostname nameはホスト名を変更し、同じツールでマシンタイプ、カーネル、オペレーティングシステムを一度に表示できます。"}
+{"id": "979f8d773b9d", "tip": "loginctl list-sessionsはログインしているユーザーと、セッションがx11、wayland、ttyのいずれであるかを示します。これは画面を必要とするプログラムにとって重要です。"}
+{"id": "ba24614dea7e", "tip": "timedatectl set-ntp trueは時刻同期を有効にし、timedatectl timesync-statusは使用中のサーバーと遅延を表示します。"}
+{"id": "796a2219b9e7", "tip": "networkctlとresolvectlは、systemd-networkdおよびsystemd-resolvedを使用するシステム上のインターフェースとDNS設定を表示します。resolvectl query nameはDNSをテストします。"}
+{"id": "01011611836a", "tip": "coredumpctlはコアダンプ付きのプログラムのクラッシュをリストし、journalctlはシグナルを表示します。これはエラーメッセージなしで消えるプログラムの良い出発点です。"}
+{"id": "59d0232b3d9a", "tip": "apt updateはパッケージリストをダウンロードし、apt upgradeは新しいバージョンをインストールします。apt full-upgradeは依存関係が変更されたときにパッケージを削除することもあり、カーネルの更新に適したコマンドです。"}
+{"id": "e4a775bb2420", "tip": "apt search wordはパッケージを検索し、apt show nameは詳細を表示し、apt policy nameはインストール済みおよび利用可能なバージョンとそれらの由来を表示します。"}
+{"id": "2930bd236947", "tip": "apt install --no-install-recommends name は必要なものだけをインストールするため、容量の小さいシステムでスペースを節約でき、サーバーツール用にデスクトップ環境が巻き込まれてインストールされるのを防ぎます。"}
+{"id": "b2364581e9a3", "tip": "apt remove は設定ファイルを保持し、apt purge は設定ファイルも削除し、apt autoremove は不要になったパッケージを削除します。"}
+{"id": "caa50cb53f8d", "tip": "dpkg -l name はパッケージがインストールされているかを表示し、dpkg -L name はそのファイルの一覧を表示し、dpkg -S /path/file はどのパッケージがファイルを所有しているかを伝えます。"}
+{"id": "59e9f51581f4", "tip": "apt list --installed | grep name はインストール済みパッケージを検索し、apt list --upgradable は実行前にアップデートで何が変更されるかを表示します。"}
+{"id": "0539a6b8553b", "tip": "apt-mark hold name はパッケージのアップグレードを停止します。新しいバージョンによってセットアップが壊れる場合に便利で、apt-mark unhold で解除します。"}
+{"id": "fa993b3a1c53", "tip": "/var/cache/apt のダウンロード済みパッケージファイルを apt clean は削除し、apt autoclean は古いものだけを削除します。どちらも小さなSDカードの空き容量を増やします。"}
+{"id": "c7cf5c44436c", "tip": ".deb ファイルは sudo apt install ./file.deb でインストールされ、依存関係も同時にインストールされます。何か不足している場合に失敗する dpkg -i とは異なります。"}
+{"id": "8fd9bf4acb05", "tip": "サードパーティのリポジトリは /etc/apt/sources.list.d に配置し、キーファイルは /etc/apt/keyrings の下に配置します。古い apt-key コマンドは非推奨であり、警告が表示されます。"}
+{"id": "35273f84f942", "tip": "信頼できるリポジトリのみを追加してください。そこからのパッケージはインストール中にrootとしてスクリプトを実行し、システム全体を変更できるためです。"}
+{"id": "584e04043a6b", "tip": "apt-cache rdepends name はパッケージに依存しているパッケージの一覧を表示します。削除前の確認に最適です。"}
+{"id": "b78b51e097d6", "tip": "unattended-upgrades はセキュリティアップデートを自動的にインストールします。何を行ったかを確認するには /var/log/unattended-upgrades を確認し、自動再起動が許容されるか判断してください。"}
+{"id": "49d8447290a5", "tip": "needrestart または checkrestart はアップグレード後も古いライブラリを実行し続けているサービスを表示します。それらのサービスを再起動することで、フル再起動なしで修正が適用されます。"}
+{"id": "d18301875922", "tip": "パッケージのバージョンにはエポック、アップストリームバージョン、リビジョンがあります。apt policy は候補を表示し、dpkg --compare-versions a lt b はどちらが新しいかをチェックします。"}
+{"id": "1798d453dd8b", "tip": "apt-get コマンドはスクリプトにおいて apt よりも安定しており、-y は yes と答えます。export DEBIAN_FRONTEND=noninteractive はインストーラーが質問するのを防ぎます。"}
+{"id": "9e02bd499a2e", "tip": "apt-get -o Dpkg::Options::=--force-confold は、無人アップグレード中に置き換えるかどうかを尋ねる代わりに、設定ファイルを保持します。"}
+{"id": "535a64234492", "tip": "保留中のメッセージは、アップグレードでパッケージの追加や削除が必要であることを意味します。apt full-upgrade で解決するか、以前にピン留めしたパッケージについては apt-mark showhold を確認してください。"}
+{"id": "9eb6b72ba9d6", "tip": "apt がミラーに接続できない場合は、まず時計、DNS、プロキシ設定を確認してください。apt -o Debug::Acquire::http=true update は何を行っているかを出力します。"}
+{"id": "2ba0e440560e", "tip": "ip addr はアドレスを表示し、ip route はデフォルトゲートウェイを表示します。ifconfig と route は古いツールであり、インストールされていない可能性があります。"}
+{"id": "a295d8e09cd5", "tip": "ip -br addr はインターフェースとアドレスの短いテーブルを表示し、ip -br link はどれが有効かを表示します。"}
+{"id": "b6d905579730", "tip": "ping -c 3 host は基本的な到達性をテストしますが、多くのホストは ping をブロックするため、ping の失敗だけでホストがダウンしているとは証明できません。"}
+{"id": "c93651e8cbd6", "tip": "traceroute または mtr はホストまでのパスとパケットがどこで失われたかを表示し、問題がネットワーク内にあるのか遠くにあるのかを伝えます。"}
+{"id": "49aa45fa7aee", "tip": "curl -v は TLS やヘッダーを含むすべての HTTP 通信を表示します。Web リクエストが失敗する理由を確認するための最高の単一ツールです。"}
+{"id": "f29da77a38f5", "tip": "dig +short name はシステムのレゾルバの DNS 応答を表示し、dig @server name は特定のサーバーに問い合わせます。これにより、ローカルの DNS の問題と実際の問題を切り分けられます。"}
+{"id": "8397a7f08c02", "tip": "名前が dig で解決するのにプログラムで解決しない場合は、プログラムがシステムのレゾルバを使用するため、/etc/resolv.conf、/etc/nsswitch.conf、および hosts ファイルを確認してください。"}
+{"id": "85c5fcfb7d72", "tip": "nc -zv host port は TCP ポートが開いているかをテストし、nc -l port は別のマシンからの接続をテストするためにポートで待ち受けます。"}
+{"id": "32f050fe3953", "tip": "サービスがリクエストを待ち受けている場合でも、ファイアウォールによってポートがブロックされることがあります。ブロックの場所を見つけるために、まずローカルで curl でテストし、次に別のデバイスからテストしてください。"}
+{"id": "233585ccb89c", "tip": "同じネットワーク上の2つのアドレスを同じにすることはできません。デバイスが接続を切断し続ける場合は、arp-scan またはルーターのクライアントリストでアドレスの競合を探してください。"}
+{"id": "66736ff3412a", "tip": "MTU の問題は、読み込みが開始されてからハングするページとして現れます。ping -M do -s 1472 host はフラグメンテーションなしで通過する最大のパケットをテストします。"}
+{"id": "2f8d9efa9e87", "tip": "2.4 GHz の Wi-Fi は遠くまで届きますが混雑しており、5 GHz は高速で短距離です。常時接続が必要なデバイスのために、近隣から離れた固定チャンネルを使用してください。"}
+{"id": "af2797be9ffb", "tip": "iwconfig と iw dev wlan0 link は信号強度とビットレートを表示します。マイナス 70 dBm を下回ると、接続が不安定になります。"}
+{"id": "6b5771229a69", "tip": "キャプティブポータルは Web ログインまでインターネットアクセスをブロックします。ブラウザのないデバイスはこれを通過できないため、サーバーやエージェントにはポータルのないネットワークを使用してください。"}
+{"id": "9539ead93016", "tip": "ダイナミック DNS とポートフォワーディングはホームデバイスをインターネットに露出させます。WebSocket を使用するエージェントのように、オープンポートを必要としない、サーバーへの発信接続を優先してください。"}
+{"id": "b4f32d52aa1a", "tip": "発信接続は設定なしで NAT を通じて機能するため、デバイスがクラウドサーバーに接続できる一方で、クラウド側からデバイスに接続し返すことはできません。"}
+{"id": "3a1c966d3cbf", "tip": "モバイルデータや一部のオフィスネットワークは1分後にアイドル状態の接続を切断します。15から30秒ごとのハートビートにより、その経由でも WebSocket を開き続けられます。"}
+{"id": "de4d790f66fd", "tip": "HTTP プロキシは curl や多くのツールのために http_proxy および https_proxy 変数を通じて設定され、no_proxy はそれをスキップするアドレスをリストします。"}
+{"id": "f7b0ec4a8680", "tip": "openssl s_client -connect host:443 -servername host で証明書を確認します。これにより、チェーン、有効期限、ネゴシエートされたプロトコルが表示されます。"}
+{"id": "17c3726b5fc2", "tip": "正しいアドレスに対する証明書エラーは、多くの場合、時計のズレ、中間証明書の欠落、または古いデバイス上の古い CA バンドルが原因です。"}
+{"id": "e8c44d6739c0", "tip": "Let's Encrypt の証明書は90日間有効であり、certbot または caddy で自動的に更新されます。サイレントに失敗した更新は、3ヶ月後にブラウザの警告として現れます。"}
+{"id": "b60b02d126cd", "tip": "HSTS はブラウザに HTTPS のみを使用するよう指示します。後で証明書を失ったサイトで長い max-age を設定すると訪問者が締め出されるため、注意してテストしてください。"}
+{"id": "2f9bb80dd1c2", "tip": "WebSocket 用の nginx proxy_pass は、proxy_http_version 1.1 と Upgrade および Connection ヘッダー、およびアイドル接続が切断されないようにするための長い proxy_read_timeout を必要とします。"}
+{"id": "ea02f262aa03", "tip": "リバースプロキシでの圧縮、キャッシング、keep-aliveはアプリケーション言語よりも速度に影響します。コードを変更する前に curl -w で測定してください。"}
+{"id": "5d292f45146a", "tip": "無料のホスティングプランは非アクティブ状態の後にスリープし、復帰に1分かかることがあります。数分ごとの keep-alive リクエストや有料プランによりコールドスタートを防げます。"}
+{"id": "d276e3495a81", "tip": "ログインおよびメールのエンドポイントはサイトの他の部分とは別にレート制限し、アドレスごとだけでなくアカウントごとにもカウントすることで、多数のアドレスを使用する1人の攻撃者でも速度を落とせます。"}
+{"id": "c5f770777498", "tip": "UDPには接続がなく配送保証もありません。順番通りに到着する必要があるものには、TCPや、WebSocket、HTTPなどのその上位のプロトコルを使用してください。"}
+{"id": "9a8ce8e828aa", "tip": ".local で終わるmDNS名は1つのネットワークセグメント内でのみ機能します。ゲストネットワークやVPNではブロックされることが多いため、名前の解決に失敗した場合はアドレスを使用してください。"}
+{"id": "c7b99a0f42dd", "tip": "iperf3による速度テストは2台のマシン間のリンクを測定します。一方のマシンで iperf3 -s を実行し、もう一方のマシンで iperf3 -c host を実行します。"}
+{"id": "3d49b357c202", "tip": "tcpdump -i any port 8000 -nn は、マシン上の特定ポートのパケットを表示します。ログで接続の問題が説明できない場合の最終手段です。"}
+{"id": "44f6d9897d7e", "tip": "キオスクのセットアップでは、クラッシュバブルや警告がページを隠さないように、--kiosk、--noerrdialogs、--disable-infobars、--incognito を指定してデスクトップの起動後にブラウザを起動する必要があります。"}
+{"id": "a560801e0560", "tip": "キオスクやテストでは --autoplay-policy=no-user-gesture-required を使用してください。そうしないと、ページ上の動画や音声が誰も行わないクリックを待つことになります。"}
+{"id": "3e86c656abec", "tip": "キオスクでマイクを必要とするページは、HTTPSまたはlocalhostで実行する必要があります。ブラウザは、他のマシンのプレーンなHTTPアドレスでの getUserMedia を拒否します。"}
+{"id": "42e906f29d3d", "tip": "Chromiumは --user-data-dir ごとに個別のプロファイル保持するため、キオスクプロファイルが通常のプロファイルと混ざることはなく、削除することで状態をリセットできます。"}
+{"id": "ab64feb4b467", "tip": "起動後にキーを押す代わりに、--force-device-scale-factor=1.25 またはページ上のCSSを使用してキオスクのズームを設定します。"}
+{"id": "b1ac505cc900", "tip": "ポップアップがページを覆ってクリックをブロックするため、マネージドポリシーまたはフラグを使用して、キオスクの翻訳プロンプトとパスワードプロンプトを無効にしてください。"}
+{"id": "5f4bc2420c51", "tip": "アップデート後のキャッシュの問題：Ctrl+Shift+R によるハードリロードで1回分のキャッシュを無視し、バージョン管理されたファイル名（app.js?v=3）で全員分の問題を解決します。"}
+{"id": "f0366d38e15b", "tip": "古いページバージョンのサービスワーカーが古いファイルを返し続ける可能性があります。開発者ツールの[アプリケーション]で[登録解除]を選択するか、ワーカーのファイル名を変更してください。"}
+{"id": "350b680fdb38", "tip": "--remote-debugging-port を使用するとリモートデバイスで開発者ツールを開いたままにでき、ssh -L でそのポートをフォワードできるため、ノートパソコンからキオスクページをデバッグできます。"}
+{"id": "c00459a4f814", "tip": "--enable-logging=stderr --v=1 を指定して起動すると、Chromiumは端末にログを出力します。これは起動時にすぐに閉じる場合に役立ちます。"}
+{"id": "780746bd2b7d", "tip": "ハードウェアアクセラレーションの問題は、一部のPiのセットアップで黒い画面やちらたつく画面として現れます。--disable-gpu や別の --use-gl 設定で直ることがよくあります。"}
+{"id": "f3442d517131", "tip": "Chromiumが別のプロセスによってプロファイルが使用中であると表示する場合は、クラッシュ後にプロファイルフォルダーに残ったロックを探し、二重起動していないことを確認してください。"}
+{"id": "edcc61046b35", "tip": "自動化されたブラウザでCookieを必要とするサイトでは、永続的なプロファイルを使用してください。これにより、再起動後もログイン状態が維持され、パスワードを再度入力する必要がなくなります。"}
+{"id": "52bb3886e909", "tip": "共有マシン上でスクリプトによって実際のパスワードが入力されるログインの自動化は行わず、権限が制限された専用のアカウントを使用してください。"}
+{"id": "789115dfaeee", "tip": "xdotoolではウィンドウがキーボードフォーカスを持っている必要があります。xdotool getactivewindow はキーを受け取るウィンドウを表示し、windowfocus --sync は切り替えが完了するまで待機します。"}
+{"id": "e86673daacc3", "tip": "xdotoolのマウス位置は画面ピクセル単位です。スケーリングされたディスプレイや、記録時と再生時で解像度が異なると、すべてのクリックがターゲットからズレます。"}
+{"id": "b18b2f501a1a", "tip": "クリックする前にページを待ちます。固定のスリープは低速なPiで問題を引き起こすため、次のステップを送信する前に xdotool getwindowname で画面またはウィンドウタイトルを確認してください。"}
+{"id": "7558dac533fc", "tip": "ブラウザ内で xdotool key が何も機能しない場合、ウィンドウがWayland上にあるか、フォーカスが別の場所にあるか、ページがまだ読み込み中である可能性があります。最初にプレーンなテキストエディタウィンドウでテストしてください。"}
+{"id": "0425ae7f65f7", "tip": "長いテキストを指定した xdotool type はシェルクォーテーションのルールに抵触する可能性があります。正確な内容にするために、テキストをファイルに保存して xdotool type --file を使用してください。"}
+{"id": "cd2de6d84947", "tip": "同じクラスを持つ隠しヘルパーウィンドウが最初に一致するのを防ぐため、適切なウィンドウIDを見つけるには、--onlyvisible と共に xdotool search --name または --class を使用してください。"}
+{"id": "22eee327082d", "tip": "最小幅で最初にテストすることで、どの画面サイズでも同じレイアウトを維持します。スマートフォンで機能するデザインは、ほとんどの場合、より大きな画面でも機能します。"}
+{"id": "2bbfe0355c86", "tip": "長時間のタスクを開始するボタンはすぐにビジー状態に変更し、ユーザーが3回押して3つのタスクを開始しないようにする必要があります。"}
+{"id": "f1130bea3aca", "tip": "内部IDではなく、ユーザーが選択したデバイス名など、リストには実際の名前を表示してください。IDはサポート用の詳細ビューに属するものです。"}
+{"id": "e8463573ab86", "tip": "プログラムの構築方法ではなく、アカウント、デバイス、言語など、ユーザーがやりたいことに合わせて設定をグループ化します。"}
+{"id": "747e52ceb226", "tip": "すべてのリストに適切な順序を設定します：アクティビティは最新順、名前はアルファベット順、オンラインデバイスはオフラインデバイスの前に表示します。"}
+{"id": "7ed380a7404b", "tip": "ページを再読み込みせずに、ステータスインジケーターをライブで更新します。何時間も前の緑色のドットは、ドットがないことよりも悪いです。"}
+{"id": "90ecd031b173", "tip": "ユーザーにあらゆる状態からの抜け道を与えてください：長く続く読み込み画面ではキャンセルを、空のページの代わりにエラー時には再試行ボタンを提供します。"}
+{"id": "09750ee58c5a", "tip": "1つの画面で言語を混在させないでください。翻訳が欠落している場合は、btn_save のようなキー名ではなく、その単一のテキストのデフォルト言語を表示してください。"}
+{"id": "04363a75206c", "tip": "実際のテキストの長さ、空のリスト、500個のアイテム、失敗したネットワーク、低速なネットワークでテストします。ほとんどのインターフェイスのバグは、これらの状態でしか現れません。"}
+{"id": "6291dee6725e", "tip": "パスワードフィールドには、ログイン用の autocomplete=\"current-password\" とサインアップ用の \"new-password\" を設定し、パスワードマネージャーが正しく入力および提案できるようにする必要があります。"}
+{"id": "1757be226958", "tip": "検証に関する問題ごとに明確なメッセージをフィールドの横に表示し、フォーカスを最初のエラーのあるフィールドに移動します。"}
+{"id": "190313bbb973", "tip": "パスワードフィールドでのペーストをブロックしないでください。パスワードマネージャーはペーストを使用するため、ブロックするとユーザーはより弱いパスワードを使うようになります。"}
+{"id": "26ce3d9ca153", "tip": "E-mail認証コードは6桁にし、約10分で期限切れになるようにし、新しいコードが必要になるまでの試行回数を制限してください。"}
+{"id": "c9c51a2dfc13", "tip": "パスワードリセットフォームで、E-mailアドレスがアカウントに登録されているかどうかを明かさないでください。どちらの場合も同じメッセージで応答してください。"}
+{"id": "ddc1c06c36bc", "tip": "Flaskのdebugモードは本番環境では絶対に有効にしないでください。対話型デバッガーにより、アクセスした誰でもサーバー上でコードを実行できてしまいます。"}
+{"id": "b5d1d0ae676e", "tip": "セッション用のsecret keyは環境変数に保存してください。起動のたびに新しいランダムなキーを生成すると全員がログアウトされてしまうため、固定してください。"}
+{"id": "e33284674d6c", "tip": "Flaskの開発用サーバーは本番用ではありません。gunicornやwaitressをリバースプロキシの背後で実行し、複数のワーカープロセスを使用してください。"}
+{"id": "1534e4a29d87", "tip": "request.get_json(silent=True)は、不正なJSONに対してエラーを発生させる代わりにNoneを返します。jsonifyは正しいコンテンツタイプでJSON応答を作成します。"}
+{"id": "55e040847371", "tip": "abort(404)とerrorhandler関数を使用して一貫したエラーページやJSONを返し、ユーザーにトレースバックを絶対に見せないでください。"}
+{"id": "703bba0244e8", "tip": "MAX_CONTENT_LENGTHを設定してアップロードサイズを制限してください。そうしないと、1つの大きなリクエストで小さなサーバーのメモリやディスクが一杯になる可能性があります。"}
+{"id": "6c0fbecbd05f", "tip": "ダウンロードやアップロードにはsend_from_directoryとsecure_filenameを使用し、生のユーザー入力からファイルパスを構築しないでください。"}
+{"id": "d7e690c22a1c", "tip": "セッションは小さなデータのみ署名付きCookieに保存してください。ログインにはSESSION_COOKIE_HTTPONLY、SESSION_COOKIE_SECURE、SESSION_COOKIE_SAMESITEを設定してください。"}
+{"id": "55b0c3776deb", "tip": "小さなサーバーでのバックグラウンド処理にはスレッドやキューを使用し、リクエストを短く保ってください。1分かかるリクエストはプロキシによって切断されます。"}
+{"id": "64daafe20d32", "tip": "多くのことが同時に失敗した場合は、まず時計、ディスク容量、ネットワークを確認してください。これら3つの単純な原因が、奇妙なエラーの大部分を説明します。"}
+{"id": "d944f293dab3", "tip": "一度に1つのことだけを変更し、何を変更したかを書き留めてください。そうすれば、効果がなかった場合に元に戻すことができます。"}
+{"id": "b4abfd59e20e", "tip": "最後のエラーではなく、最初のエラーを読んでください。後のエラーは多くの場合、最初のエラーの結果に過ぎません。"}
+{"id": "ca6fc12ed644", "tip": "エラーの正確なテキストを引用符で囲み、プログラム名とバージョンと一緒に検索してください。古いバージョンの古い回答は適用できないことがよくあります。"}
+{"id": "90570c21e8be", "tip": "デバイスごとに小さなメモファイルを作成してください。アドレス、ユーザー、インストール済みのサービス、セットアップに使用したコマンドを記録しておくと、カード故障後に何時間も節約できます。"}
+{"id": "21ca1a645013", "tip": "タスクの自動化は手動で2回実行した後に行い、スクリプトは1年後に読んでも理解できるほど単純に保ってください。"}
+{"id": "eaa62d334933", "tip": "スクリプトを2回実行しても安全なようにしてください。作成や追加の前に何かが既に存在するかを確認し、繰り返し実行してもセットアップが壊れないようにします。"}
+{"id": "4adf49724d0e", "tip": "長期間稼働させるデバイスには、退屈でよく知られたツールを優先してください。サービスを追加するたびに、更新、保護、デバッグの手間が増えます。"}
+{"id": "7dfb32bb3f03", "tip": "プロジェクトごとに仮想環境を使用し、正確なバージョンを記載したrequirements.txtを保持してください。pip freeze > requirements.txtで記録し、pip install -r requirements.txtで別のマシンに再構築できます。"}
+{"id": "941d9bde81b3", "tip": "pip install --upgrade pipはシステム全体ではなく仮想環境内で行ってください。古いpipバージョンが新しいパッケージ形式で失敗しないようにするためです。"}
+{"id": "308a81be445c", "tip": "pip list --outdatedは新しいバージョンがあるパッケージを表示します。1つずつアップグレードすることで、何が壊れたのかを簡単に特定できます。"}
+{"id": "54580ece4af4", "tip": "pip checkは、インストールされたパッケージの依存関係の破損や競合を報告します。新しいものをインストールした後の簡単なテストとして有効です。"}
+{"id": "5d72484a1357", "tip": "動作し続ける必要があるサービスではバージョンを==で固定し、ライブラリには>=2,<3のような範囲を使用して、メジャーアップデートでアプリが突然壊れないようにしてください。"}
+{"id": "05f53cfc9c52", "tip": "小さなデバイスではpip install --no-cache-dirでインストールしてカードがキャッシュされたwheelで一杯になるのを防ぐか、pip cache purgeでクリーンアップしてください。"}
+{"id": "d85057b45ae7", "tip": "pipがソースからビルドしてヘッダー不足で失敗する場合は、python3-devやlibffi-devなどの対応するdevパッケージをaptでインストールするか、wheelが用意されているバージョンを選択してください。"}
+{"id": "ea7b4502d43f", "tip": "python3 -m pipは単なるpipコマンドよりも安全です。常に呼び出したPythonに対してインストールされ、パス上の別のPythonには影響しないためです。"}
+{"id": "938f11fc6031", "tip": "システムツールにはaptのパッケージを、自分のアプリには仮想環境を使用してください。そうすれば、システムアップデートでサービスが必要とするライブラリが置き換えられることはありません。"}
+{"id": "826c550cc09d", "tip": "シバン行がないスクリプトはpython3 script.pyとして開始する必要があります。#!/usr/bin/env python3を記述しchmod +xを実行すれば、直接実行でき正しいインタープリターが見つかります。"}
+{"id": "a3475b6855fe", "tip": "if __name__ == '__main__': main()を使用してください。これにより、プログラムを開始せずにテストからファイルをインポートできるようになります。"}
+{"id": "8e9277a29c83", "tip": "設定をコードから分離してください。環境変数やファイルから設定を読み込み、すべての設定に安全なデフォルト値を与え、必要な値が欠けている場合は明確なエラーを表示してください。"}
+{"id": "93b85afddadc", "tip": "設定が悪い場合は早期に失敗させてください。起動時に設定を確認し、どの値が間違っているかを示すメッセージを出して終了するようにします。作業の途中でクラッシュするのを防ぐためです。"}
+{"id": "6d5f40bcc7e6", "tip": "サービスではprintの代わりにloggingを使用し、メッセージごとにレベルを設定してください。問題調査時には詳細を表示し、通常時はログを静かに保つことができます。"}
+{"id": "6f173d1e6b14", "tip": "exceptブロック内ではlogger.exceptionを使用して例外をログに記録してください。トレースバックが追加されます。str(e)のみをログに記録すると、エラーが発生した場所が隠されてしまいます。"}
+{"id": "2ed6cfc33af2", "tip": "パスワード、トークン、個人データをログに記録しないでください。ログはデータベースよりも多くの人にコピー、転送、閲覧されるため、IDやイベントの種類のみを記録してください。"}
+{"id": "9cf1ec2a8b40", "tip": "処理可能なエラーをキャッチし、それ以外はプログラムを停止させてください。何も書かないexceptはバグを何週間も隠してしまいます。"}
+{"id": "9f49ae6d0580", "tip": "長時間実行されるループでは、1回の反復ごとに例外をキャッチしてログに記録し、一時停止後に続行してください。1つの不正なアイテムでサービス全体が停止するのを防ぎます。"}
+{"id": "157c86dc81b8", "tip": "再試行ループには遅延を増やすsleepを追加し、最大試行回数を設定してください。そうしないと、失敗しているサーバーに負荷をかけ続け、ログが数秒で一杯になります。"}
+{"id": "88fd816b9f1e", "tip": "すべてのネットワーク呼び出しにはタイムアウトが必要です: デフォルトでは無限に待つため、requests.get(url, timeout=10) やソケットのタイムアウトを使用してください。"}
+{"id": "3e7b3aafe076", "tip": "requests.Session は接続を再利用し、クッキーとヘッダーを保持するため、同じサーバーへの繰り返し呼び出しがより高速になり、コードも短くなります。"}
+{"id": "a0117f27411f", "tip": "requests はネットワークエラーに対して例外を発生させますが、response.raise_for_status() を呼び出さない限り HTTP エラーでは発生しません。ボディを使用する前にステータスを確認してください。"}
+{"id": "671cac27b7f8", "tip": "response.json() はボディが JSON でない場合に例外を発生させるため、スリープ状態のサーバーからのプロキシページのようなエラーページが返される可能性がある場合は ValueError をキャッチしてください。"}
+{"id": "76efc749e2ef", "tip": "コンテンツタイプを設定してボディをエンコードしてくれる requests.post(url, json=data) を使用して JSON を送信してください。data= は代わりにフォームフィールドを送信します。"}
+{"id": "2cb227b36b96", "tip": "パッケージのインストールが困難なデバイス上の小さなスクリプトには標準ライブラリの urllib を使用してください。urllib.request.urlopen(url, timeout=10) で簡単なリクエストに対応できます。"}
+{"id": "b2e7a205ee66", "tip": "aiohttp と websockets は1つのプロセス内の多数の接続に適しています。1つの WebSocket を維持し障害後に再接続するエージェントには、小さな asyncio ループのみが必要です。"}
+{"id": "f4a1844ca261", "tip": "一度も await されず参照もされない Asyncio タスクはガベージコレクションされる可能性があります。セット内に参照を保持し、add_done_callback を使用してエラーをログに記録してください。"}
+{"id": "bf94aa5dbfe9", "tip": "非同期コードでのキャンセル処理: クリーンアップを行ってから再度発生させるためだけに asyncio.CancelledError をキャッチしてください。そうしないとタスクが終了しません。"}
+{"id": "178f3896a65d", "tip": "入出力でブロックするスレッドは小規模なツールには問題ありませんが、2つのスレッドが同時に同じリストを変更しないように、グローバル変数の代わりにキューを介してデータを共有してください。"}
+{"id": "7536c69863e2", "tip": "グローバルインタプリタロックにより、スレッドは入出力の待機には適していますが、重い計算には適していません。それらには multiprocessing またはネイティブライブラリを使用してください。"}
+{"id": "c7109a00e8fa", "tip": "multiprocessing.Pool(processes=2) は複数のコアを使用します。小型の Pi ではプロセス数をコア数に制限してください。そうしないとメモリと CPU がすぐに枯渇します。"}
+{"id": "9cf2221f736b", "tip": "大きなリストのメモリ使用量は、ジェネレータ、配列、またはファイルを1行ずつ読み込むことで削減できます。メモリの行方を推測する前に tracemalloc で確認してください。"}
+{"id": "314936c79d75", "tip": "数百万の小さなオブジェクトを持つクラスではメモリを節約するために __slots__ を使用し、読み取り専用のレコードにはタプルや namedtuple を使用してください。"}
+{"id": "36c538b9fea4", "tip": "ループ内での文字列連結は非常に大きなテキストに対して二乗の計算量になります。最後にリストを結合するか、処理を進めながらファイルに直接書き込んでください。"}
+{"id": "9754d6ea83bc", "tip": "セットと辞書は定数時間でメンバーシップをテストしますが、リストは検索が遅くなります。ループして多くのアイテムをチェックする前に、リストをセットに変換してください。"}
+{"id": "977def9dbf6a", "tip": "比較関数の代わりに key を指定した sorted を使用し、上位の少数のアイテムには heapq.nsmallest を、ソート済みリストには bisect を使用してください。これらは毎回完全なソートを行うよりも高速です。"}
+{"id": "b0a0c51acf95", "tip": "最適化する前にプロファイルを実行してください: python3 -m cProfile -s cumtime script.py は時間がどこに費やされているかを示し、ほとんどのプログラムは2つか3つの関数に時間を費やしています。"}
+{"id": "dddd40ce9a8b", "tip": "高コストな結果を functools.lru_cache またはタイムスタンプ付きの辞書でキャッシュし、小型デバイス上でキャッシュが無制限に成長しないように確認してください。"}
+{"id": "d7908a8a79ea", "tip": "文字列パスの代わりに pathlib を使用し、エラーが発生した場合でも確実に閉じられるように with ステートメントでファイルを開いてください。"}
+{"id": "b08a1903fcae", "tip": "テキストファイルは、明示的なエンコーディング、改行処理、エラー設定を指定して開いてください。Windows で書き込まれたトルコ語の文字を含むファイルは、指定なしで Pi 上で書き込まれたものと異なる場合があります。"}
+{"id": "db0e98762d54", "tip": "すべての外部データを信頼できないものとして扱ってください。キーの欠落や型の誤りはサービスのクラッシュの一般的な原因であるため、使用する前に JSON フィールドの型と範囲を確認してください。"}
+{"id": "15dd626b8e4d", "tip": "オプショナルな JSON フィールドには dict.get とデフォルト値を使用し、必須のフィールドには明確なエラーを発生させてください。これにより、クライアントのバグがログに KeyError のトレースバックを生成するのを防げます。"}
+{"id": "d7f5e968a760", "tip": "エージェントとサーバー間のメッセージには dataclasses または TypedDict を使用してください。これによりフィールド名が1箇所で定義され、エディタでタイポが発見できるようになります。"}
+{"id": "4ec774d369c4", "tip": "プログラム間のプロトコルにはバージョンフィールドを持たせ、未知のフィールドを無視するようにしてください。これにより、古いエージェントと新しいサーバーがアップデート中も動作し続けます。"}
+{"id": "a4e15e8adae4", "tip": "タイムアウトには time.monotonic を、タイムスタンプには time.time を使用してください。ネットワーク時刻による時計の変更により、time.time が前後にジャンプする可能性があります。"}
+{"id": "02e4b324136f", "tip": "タイムゾーン付きの datetime を使用してください: UTC で保存し、インターフェースにはローカル時間を表示し、エラーの原因となるナイーブな datetime とアウェアな datetime の比較は絶対に行わないでください。"}
+{"id": "839db65d331b", "tip": "Python 3.9 以降ではタイムゾーンに zoneinfo を使用してください。最小限のシステムでは tzdata パッケージが不足している可能性があり、ZoneInfo がエラーを発生させるためインストールしてください。"}
+{"id": "1af9c75793bf", "tip": "システムのロケールはソートや数値の形式を変更します。ログやファイルでは明示的な形式を使用し、ロケールはユーザーに表示されるテキストのみに使用してください。"}
+{"id": "10e95eb618fd", "tip": "トークンやパスワードには random ではなく secrets を使用してください。secrets.token_urlsafe(32) はセッションおよびデバイスのトークンに十分な長さです。"}
+{"id": "dc0efe4da1b2", "tip": "パスワードは平文、md5、ソルトなしの sha256 としてではなく、hashlib.scrypt、argon2、または bcrypt を使用した遅いソルト付きハッシュとしてのみ保存してください。"}
+{"id": "c44700d9f1aa", "tip": "経過時間から正しい文字数が推測されないように、hmac.compare_digest でトークンを比較してください。"}
+{"id": "b36f2c394556", "tip": "リポジトリに秘密情報を保持しないでください: 環境変数またはプロジェクト外のモード 600 のファイルを使用し、初日からそのファイル名を .gitignore に追加してください。"}
+{"id": "c89bf76ff743", "tip": "ログ、チャット、またはコミットで一度でも出力されたトークンは、ログや履歴が広く拡散され回収できないため、ローテーションしてください。"}
+{"id": "b3f9b9a31bc0", "tip": "pathlib を使用してユーザーからのファイル名を検証してください: パスを解決し、許可されたフォルダーに対して is_relative_to を確認することで、../../etc のような名前が脱出できないようにします。"}
+{"id": "489e9fcc49fd", "tip": "systemd がクリーンな停止を確認できるように、サービス内の SIGTERM および SIGINT にシグナルハンドラーを使用して現在の作業を完了し、コード 0 で終了してください。"}
+{"id": "e66c323c009e", "tip": "2つのエージェントが1つのポートやデバイスを巡って競合するのを避けるため、ロックファイルと fcntl.flock またはロックディレクトリを使用して、別のコピーが実行されていないことを開始時に確認してください。"}
+{"id": "c2f0034beb4a", "tip": "PID ファイルは本当に必要な場合にのみ書き込んでください。systemd の下では、サービスマネージャーがすでにメインプロセスを認識しており、正しく停止させます。"}
 >>>>>>> Stashed changes

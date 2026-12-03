@@ -1233,7 +1233,11 @@
 {"id": "99d7522d8977", "tip": "statistics.mean, median und stdev liefern schnelle Zusammenfassungswerte für eine Liste von Zahlen, ohne dass etwas installiert werden muss."}
 {"id": "a75319f66bf6", "tip": "Verwenden Sie shlex.quote(text), wenn Sie einen Shell-Befehlsstring erstellen müssen; shlex.split(line) teilt eine Befehlszeile so, wie es eine Shell tut."}
 {"id": "74b3b2772baa", "tip": "Verwenden Sie ipaddress.ip_address(text), um Netzwerkadressen zu validieren und zu vergleichen, anstatt handgeschriebene reguläre Ausdrücke zu verwenden."}
+<<<<<<< Updated upstream
 {"id": "2d60e300474e", "tip": "Verwende platform.machine() und platform.system(), um Raspberry Pi-Hardware zu erkennen, zum Beispiel aarch64 auf 64-bit Pi OS."}
+=======
+{"id": "2d60e300474e", "tip": "Verwende platform.machine() und platform.system(), um Raspberry-Pi-Hardware zu erkennen, zum Beispiel aarch64 auf 64-bit Pi OS."}
+>>>>>>> Stashed changes
 {"id": "47d06432acf3", "tip": "Verwenden Sie os.cpu_count(), um Worker-Pools zu dimensionieren, und os.getloadavg() für die durchschnittliche Systemlast unter Linux."}
 {"id": "8ee2c4129ad0", "tip": "Verwenden Sie weakref und gc nur, wenn Sie wirklich Speicherprobleme haben; messen Sie zuerst mit tracemalloc.start() und tracemalloc.take_snapshot()."}
 {"id": "c07c9a809362", "tip": "systemd-analyze calendar hourly zeigt, dass hourly die nullte Minute jeder Stunde bedeutet; verwenden Sie *:0/15 für alle fünfzehn Minuten."}
@@ -2022,6 +2026,7 @@
 {"id": "c89c46a9abfc", "tip": "Ein Skript, das ein Protokoll schreibt, sollte an einen festen Ort wie /var/log/name oder das Journal schreiben und ein Größenlimit haben; ein Protokoll ohne Limit füllt eines Tages die SD-Karte."}
 {"id": "b102c3a7c9c3", "tip": "inotifywait -m -e modify,create folder überwacht einen Ordner und gibt Ereignisse aus, sobald sie auftreten; installieren Sie inotify-tools; ein Cronjob ist einfacher, wenn eine Verzögerung von einer Minute ausreicht."}
 {"id": "fb19b6397344", "tip": "fswatch auf macOS und inotifywait unter Linux reagieren auf Dateiänderungen; das Abfragen (Polling) mit find -newer ist langsamer, funktioniert aber überall."}
+<<<<<<< Updated upstream
 =======
 {"id": "ca217ed26d52", "tip": "git revert commit erstellt einen neuen Commit, der einen älteren rückgängig macht; das ist das sichere Rückgängigmachen für bereits geteilte Commits."}
 {"id": "6129f74c9717", "tip": "git reset --mixed HEAD~1 macht den letzten Commit rückgängig und nimmt seine Änderungen aus dem Staging, belässt die Dateien aber so wie sie sind; dies ist der Standardmodus von git reset."}
@@ -2056,4 +2061,216 @@
 {"id": "1d8a9b227084", "tip": "Committe niemals Geheimnisse. Falls eines committet wurde, widerrufe es sofort und ersetze es; das Löschen in einem späteren Commit entfernt es nicht aus der Historie."}
 {"id": "0f0f729091fe", "tip": "git commit -S signiert einen Commit mit einem Schlüssel und git log --show-signature zeigt, ob Signaturen gültig sind; ein signiertes Tag beweist, dass ein Release von dir stammt."}
 {"id": "80f439d83457", "tip": "git rev-parse --short HEAD liefert den kurzen Hash, der praktisch für Versionsstrings und Dateinamen ist."}
+>>>>>>> Stashed changes
+=======
+{"id": "65b1e3cd594a", "tip": "Eine Textdatei sollte mit einem Zeilenumbruch enden; viele Tools wie wc, diff und git warnen vor fehlendem Zeilenumbruch am Dateiende, weil Zeilen durch Zeilenumbruchzeichen gezählt werden."}
+{"id": "a529f1a466e6", "tip": "Sortiere Dateinamen natürlich mit sort -V, sodass file2 vor file10 kommt; ls -v macht dasselbe."}
+{"id": "9106d35d13f6", "tip": "rename 's/old/new/' *.txt benennt viele Dateien auf einmal mit einem Perl-Muster um (das perl-rename-Paket); rename -n zeigt zuerst das Ergebnis."}
+{"id": "be4aefb7ea1b", "tip": "Eine for-Schleife mit mv und Parametererweiterung benennt sicher ohne zusätzliche Tools um: for f in *.jpeg; do mv -- \"$f\" \"${f%.jpeg}.jpg\"; done."}
+{"id": "21409f7a7573", "tip": "Verwende -- vor Dateinamen, die mit einem Bindestrich beginnen können, wie in rm -- \"$f\" oder mv -- \"$a\" \"$b\", damit sie nicht als Optionen gelesen werden."}
+{"id": "c6f5aa933ca6", "tip": "Bevor du mit einem Wildcard löschst, führe ls mit demselben Muster aus und lies die Liste; rm -i fragt nach jeder Datei und ist die Sekunden in einem Ordner wert, den du nicht kennst."}
+{"id": "90dc7228f8e1", "tip": "Verschiebe gelöschte Dateien in einen Papierkorb anstatt sie zu entfernen: installiere trash-cli und verwende trash-put file, trash-list und trash-restore."}
+{"id": "7ed839fa117b", "tip": "Lege Skripte, die du oft ausführst, in ~/bin oder /usr/local/bin ab und mache sie ausführbar; prüfe mit echo $PATH, ob der Ordner in PATH ist."}
+{"id": "29f16e42d441", "tip": "Cron verwendet die Systemzeitzone; prüfe mit timedatectl und denke daran, dass ein Job um 02:30 an dem Tag, an dem die Uhr umgestellt wird, übersprungen oder wiederholt werden kann."}
+{"id": "48119beb0db0", "tip": "Ein Cron-Job, der etwas ausgibt, sendet es auf vielen Systemen per E-Mail; füge >/dev/null 2>&1 oder eine Protokolldatei zu einem Job hinzu, der oft läuft."}
+{"id": "b58194b504de", "tip": "systemd-Timer sind der moderne Ersatz für cron: sie protokollieren ins Journal, können Ausfallzeiten mit Persistent=true nachholen und zeigen ihren nächsten Lauf mit systemctl list-timers an."}
+{"id": "89f58fb15eda", "tip": "at now + 10 minutes führt einen Befehl einmal nach einer Verzögerung aus, und atq listet wartende Jobs auf; es benötigt den atd-Dienst und eignet sich für einmalige Aufgaben."}
+{"id": "f524a3dda396", "tip": "id -un gibt deinen Benutzernamen aus und whoami tut dasselbe; id -u gibt die Nummer aus, und 0 bedeutet root."}
+{"id": "995ed553aa03", "tip": "getent passwd name zeigt den Kontoeintrag einschließlich Heimverzeichnis und Shell; getent group name listet die Mitglieder einer Gruppe auf."}
+{"id": "aa7d93eaff4b", "tip": "useradd -m -s /bin/bash name erstellt einen Benutzer mit einem Heimverzeichnis, und passwd name setzt das Passwort; adduser stellt dir die Fragen auf Debian."}
+{"id": "8f250dc355fa", "tip": "usermod -aG sudo name gibt einem Benutzer Administratorrechte unter Debian und Ubuntu; der Benutzer muss sich erneut anmelden, prüfe mit id name."}
+{"id": "6e9c49d07c69", "tip": "Ein Dienstkonto ohne Login: useradd -r -s /usr/sbin/nologin name; es kann Dateien besitzen und Dienste ausführen, aber niemand kann sich als dieses Konto anmelden."}
+{"id": "368a7cc2a4d4", "tip": "sudo -l zeigt, was Sie mit sudo ausführen dürfen, und visudo bearbeitet die sudoers-Datei mit einer Syntaxprüfung, damit Sie sich nicht aussperren."}
+{"id": "83467b380df6", "tip": "last zeigt aktuelle Anmeldungen und Neustarts, lastb zeigt fehlgeschlagene Anmeldungen (als root) und w zeigt, wer gerade angemeldet ist und was er ausführt."}
+{"id": "dbf14a789a50", "tip": "who -b gibt die Zeit des letzten Bootvorgangs aus und uptime -p gibt die Laufzeit in Worten aus."}
+{"id": "109573468929", "tip": "dmesg -T zeigt Kernel-Meldungen mit lesbaren Zeiten an, und dmesg --level=err,warn zeigt nur Probleme."}
+{"id": "0beb090f3f18", "tip": "journalctl -k -b listet Kernel-Meldungen dieses Bootvorgangs auf, ein guter Ort, um USB-, Festplatten- und Stromprobleme zu sehen."}
+{"id": "fe621d5d9239", "tip": "lsmod listet geladene Kernel-Module auf, modprobe name lädt eines und modprobe -r name entfernt es; modinfo name zeigt dessen Parameter."}
+{"id": "942e6f3e8fc2", "tip": "sysctl -a | grep name durchsucht Kernel-Einstellungen, sysctl -w name=value ändert eine bis zum nächsten Boot und eine Datei in /etc/sysctl.d macht sie dauerhaft."}
+{"id": "635d263177e0", "tip": "sysctl vm.swappiness zeigt, wie eifrig Linux auslagert; ein niedriger Wert wie 10 hält Programme länger im RAM und schont eine SD-Karte."}
+{"id": "3fb65007a749", "tip": "/proc/meminfo enthält alle Speicherzahlen; MemAvailable ist die beste Antwort darauf, wie viel Speicher Programme noch nutzen können, besser als die free-Spalte."}
+{"id": "5c7ec25d15a7", "tip": "/proc/loadavg zeigt die Last der letzten 1, 5 und 15 Minuten; eine Last über der Anzahl der Kerne bedeutet, dass Prozesse warten."}
+{"id": "30055ad14bc1", "tip": "nproc gibt die Anzahl der Prozessorkerne aus, die Programme verwenden dürfen, was der Wert ist, mit dem eine Lastdurchschnitt verglichen werden kann."}
+{"id": "b0d037ee392d", "tip": "/proc/PID/status und /proc/PID/cmdline zeigen den Status und die vollständige Befehlszeile eines laufenden Prozesses; tr '\\0' ' ' < /proc/PID/cmdline macht die Argumente lesbar."}
+{"id": "964abc27fb6f", "tip": "ls -l /proc/PID/exe zeigt, welche Programmdatei ein Prozess wirklich ausführt, und ls -l /proc/PID/cwd dessen Arbeitsordner."}
+{"id": "55a82f88e67d", "tip": "ps -eo pid,ppid,%cpu,%mem,etime,cmd --sort=-%mem | head zeigt die Prozesse mit dem höchsten Speicherverbrauch und wie lange sie laufen."}
+{"id": "ae582c190a43", "tip": "ps -o pid,ni,cmd -p PID zeigt den nice-Wert eines Prozesses und ps -ejH oder pstree -p zeigt den Prozessbaum."}
+{"id": "8be067400d99", "tip": "kill PID sendet SIGTERM, wodurch sich ein Programm bereinigen kann; kill -9 PID kann nicht abgefangen werden und sollte die letzte Wahl sein."}
+{"id": "fd5a619d3017", "tip": "kill -0 PID sendet kein Signal und teilt über seinen Exit-Code nur mit, ob der Prozess existiert und ob Signale an ihn gesendet werden dürfen."}
+{"id": "27b3faefcbf8", "tip": "kill -HUP PID veranlasst viele Daemons, ihre Konfiguration neu zu laden, und kill -USR1 wird von einigen Programmen verwendet, um Protokolle zu rotieren oder den Status auszugeben."}
+{"id": "b997d998be2f", "tip": "Ein Zombie-Prozess ist ein beendetes Kind, das sein Elternteil nicht eingesammelt hat; er verbraucht keinen Speicher und verschwindet, wenn das Elternteil endet oder neu gestartet wird."}
+{"id": "946bc440a646", "tip": "wait in einem Shell-Skript wartet auf alle Hintergrundjobs und wait PID auf einen; $! enthält die Nummer des letzten Hintergrundjobs."}
+{"id": "1a1239dde5a7", "tip": "Führen Sie Befehle parallel aus einem Skript mit & und wait oder mit xargs -P aus; begrenzen Sie die Anzahl, damit ein kleiner Einplatinencomputer nicht überlastet wird."}
+{"id": "6552074f9cb3", "tip": "command & disown hält einen Job am Leben, nachdem sich das Terminal schließt; setsid command startet ihn in einer eigenen Sitzung, sodass kein Auflegesignal ihn erreicht."}
+{"id": "21d89314503b", "tip": "exec ersetzt die Shell durch ein Programm in einem Skript, sodass kein zusätzlicher Prozess verbleibt; dies ist gut am Ende eines Startskripts."}
+{"id": "d78367fee19b", "tip": "Verwenden Sie eine Here-Zeichenkette, um Text an einen Befehl zu übergeben: grep -c a <<< \"banana\" vermeidet eine Pipe und ein zusätzliches echo."}
+{"id": "5a18a12d6a45", "tip": "In bash lässt set -o pipefail eine Pipeline fehlschlagen, wenn ein beliebiger Teil fehlschlägt, andernfalls zählt nur der Exit-Code des letzten Befehls."}
+{"id": "539aa2d14fe0", "tip": "PIPESTATUS ist ein Array mit den Exit-Codes jedes Teils der letzten Pipeline in bash: false | true; echo ${PIPESTATUS[@]} gibt 1 0 aus."}
+{"id": "3d1a59fbb927", "tip": "Verwenden Sie [[ -n \"$var\" ]], um auf einen nicht leeren Wert zu testen, und ${var:-} innerhalb von set -u-Skripten, damit eine nicht gesetzte Variable das Skript nicht stoppt."}
+{"id": "9c10e2806330", "tip": "Arithmetik in bash: ((i++)) liefert den Status 1 zurück, wenn der alte Wert 0 war, was Skripte unter set -e stoppt; verwenden Sie stattdessen i=$((i+1))."}
+{"id": "4621644c7471", "tip": "Parsen Sie ls nicht; verwenden Sie Globs, find -print0 mit read -d '' oder find -exec. Dateinamen können Leerzeichen und Zeilenumbrüche enthalten."}
+{"id": "a929c8916cde", "tip": "find -print0 | while IFS= read -r -d '' f; do ...; done verarbeitet jeden möglichen Dateinamen innerhalb einer Schleife."}
+{"id": "11cb13e1be27", "tip": "Eine Subshell in Klammern läuft in ihrer eigenen Umgebung: (cd /tmp && command) ändert nicht den Ordner des Skripts."}
+{"id": "b75d542dd928", "tip": "Funktionen können Text nur über die Ausgabe zurückgeben; erfassen Sie ihn mit result=$(function) und verwenden Sie return nur für einen Statuscode von 0 bis 255."}
+{"id": "eb2e85a100e4", "tip": "Verwenden Sie readarray oder mapfile -t, um Zeilen in ein Array einzulesen, und \"${arr[@]}\" mit Anführungszeichen, um sie ohne Aufteilung weiterzugeben."}
+{"id": "37a1374743c8", "tip": "printf -v var '%s-%s' a b speichert formatierten Text in einer Variablen ohne Subshell, schneller als var=$(printf ...) in Schleifen."}
+{"id": "ecb69e85d90a", "tip": "declare -p name gibt aus, wie eine Variable definiert ist, einschließlich Arrays, was beim Debuggen von Skripten hilft."}
+{"id": "9cf070325628", "tip": "type name gibt an, ob ein Wort ein Alias, eine Funktion, ein integrierter Befehl oder eine Datei ist; type -a name zeigt alle Übereinstimmungen in der Reihenfolge an."}
+{"id": "634f931e2f40", "tip": "bash -n script überprüft nur die Syntax, ohne etwas auszuführen, und shellcheck script findet häufige Fehler."}
+{"id": "68a198ac9a01", "tip": "bash -u script und set -u stoppen bei der ersten Verwendung einer nicht gesetzten Variablen, wodurch Tippfehler in Variablennamen gefunden werden."}
+{"id": "d5d770ce7834", "tip": "In einem Skript wechselt cd \"$(dirname \"$0\")\" in den eigenen Ordner des Skripts, sodass relative Pfade unabhängig vom aktuellen Ordner funktionieren."}
+{"id": "e7be0ef14fd7", "tip": "readlink -f \"$0\" gibt den echten Pfad eines Skripts an, selbst wenn es über einen Link aufgerufen wurde, die Basis zum Finden von Dateien daneben."}
+{"id": "f18f92d33809", "tip": "Überprüfen Sie zu Beginn von Skripten, die Root-Rechte benötigen, ob diese vorhanden sind: if [ \"$(id -u)\" -ne 0 ]; then echo \"run with sudo\"; exit 1; fi."}
+{"id": "6e72734787b4", "tip": "echo \"text\" >&2 sendet eine Nachricht an die Standardfehlerausgabe, sodass sie sich nicht mit der Ausgabe vermischt, die ein Skript an andere Programme zurückgibt."}
+{"id": "610180bbe52d", "tip": "Verwenden Sie Exit-Codes in Skripten konsistent: 0 für Erfolg und verschiedene kleine Zahlen für verschiedene Fehler, damit Aufrufer und systemd reagieren können."}
+{"id": "7ac0227a387b", "tip": "Eine Sperrdatei mit mkdir ist atomar: if mkdir /tmp/job.lock 2>/dev/null; then ...; rmdir /tmp/job.lock; fi stoppt zwei gleichzeitige Ausführungen ohne zusätzliche Tools."}
+{"id": "3578a86decc5", "tip": "sleep infinity hält einen Prozess am Leben, ohne CPU zu verbrauchen, was als Hauptbefehl eines Containers oder Test nützlich ist."}
+{"id": "850181705fdf", "tip": "seq -f '%03g' 1 3 gibt Zahlen mit führenden Nullen aus, und seq 10 -2 0 zählt in Schritten rückwärts."}
+{"id": "13bf61d28884", "tip": "printf '%s\\n' {a..e} gibt Buchstaben von a bis e, einen pro Zeile, aus – eine schnelle Möglichkeit, Testdaten zu erstellen."}
+{"id": "ee2060f13037", "tip": "Verwenden Sie den eingebauten Zahlentest der Shell: [[ $x =~ ^[0-9]+$ ]] ist nur dann wahr, wenn der Wert aus Ziffern besteht."}
+{"id": "17bfecdece92", "tip": "BASH_REMATCH enthält die Gruppen des letzten =~-Abgleichs, sodass Sie Teile aus einer Zeichenkette herausziehen können, ohne sed zu verwenden."}
+{"id": "ee30d07b286a", "tip": "Vergleichen Sie Versionen mit sort -V: printf '%s\\n' 1.10 1.9 | sort -V | tail -1 gibt 1.10 aus, da der Vergleich teilweise numerisch erfolgt."}
+{"id": "99be1a0f9e9b", "tip": "du -sb file gibt die Größe exakt in Bytes aus, und stat -c %s file tut dasselbe; verwenden Sie diese in Skripten anstelle des Parsens von ls."}
+{"id": "3c00c853564e", "tip": "numfmt --to=iec 123456789 konvertiert eine Anzahl von Bytes in eine lesbare Größe, und numfmt --from=iec 2K konvertiert in die andere Richtung."}
+{"id": "6b376f9200c2", "tip": "date -d \"2026-12-25\" +%A gibt den Wochentag eines Datums aus, und date -d \"+3 days\" +%F berechnet ein zukünftiges Datum in einem Skript."}
+{"id": "6b30b689f9ef", "tip": "date -u +%Y-%m-%dT%H:%M:%SZ gibt die Uhrzeit im ISO-8601-UTC-Format aus, das von Protokollen und APIs verwendet wird."}
+{"id": "4ac4b6cfd40e", "tip": "TZ=Europe/Istanbul date zeigt die Zeit in einer anderen Zeitzone für einen einzelnen Befehl an, ohne die Systemeinstellung zu ändern."}
+{"id": "58f57bfb9565", "tip": "expr und bc können rechnen, aber die Shell führt Ganzzahlenmathematik von Haus aus mit $(( )) durch; für Gleitkommazahlen verwenden Sie awk 'BEGIN{print 10/4}'."}
+{"id": "af491c1162e9", "tip": "awk -v name=value übergibt einen Shell-Wert sicher an awk; erstellen Sie das awk-Programm niemals, indem Sie eine Variable hineinrechnen."}
+{"id": "2b50819bc9ca", "tip": "awk 'NR==FNR{a[$1]=$2; next} $1 in a {print $0, a[$1]}' file1 file2 verknüpft zwei Dateien anhand der ersten Spalte ohne Sortierung."}
+{"id": "a39a8b113e4f", "tip": "awk '{ $1=\"\"; print substr($0,2) }' entfernt die erste Spalte und behält den Rest der Zeile bei."}
+{"id": "b6bb833581cc", "tip": "awk 'END{print NR}' zählt Zeilen, und awk 'length($0)>m{m=length($0)} END{print m}' findet die längste Zeile."}
+{"id": "541e2e2127ca", "tip": "sed -n '$p' gibt die letzte Zeile aus, sed '1d' löscht die erste und sed '$!N;s/\\n/ /' verbindet jeweils zwei Zeilen."}
+{"id": "12599ba56dd5", "tip": "sed -E 's/([0-9]+)-([0-9]+)/\\2-\\1/' vertauscht zwei Zahlen mithilfe von Gruppen; -E aktiviert erweiterte reguläre Ausdrücke ohne Backslashes."}
+{"id": "ac303b04310f", "tip": "sed '/start/,/end/d' löscht einen Block zwischen zwei Markierungszeilen, und sed '/pattern/a new line' fügt nach jedem Treffer eine Zeile hinzu."}
+{"id": "3e9ad41d4cb6", "tip": "sed 's/[[:space:]]*$//' entfernt Leerzeichen am Ende jeder Zeile, und sed 's/^[[:space:]]*//' entfernt führende Leerzeichen."}
+{"id": "e42849ee2b25", "tip": "sed -i '/^$/N;/^\\n$/D' file fasst mehrere Leerzeilen zu einer zusammen, was zur Bereinigung von Protokoll- und Textdateien dient."}
+{"id": "a77b846ee70a", "tip": "grep -c '' file zählt Zeilen, selbst wenn die letzte Zeile kein Newline-Zeichen hat, was bei wc -l übersehen wird."}
+{"id": "5c4a5ff2f939", "tip": "grep -rl text folder listet die Dateien auf, die den Text enthalten, und grep -rL text folder listet die Dateien auf, die dies nicht tun."}
+{"id": "58b2d771f1e3", "tip": "grep --exclude-dir=.git --exclude-dir=node_modules -r text . überspringt Ordner, die nur Zeit kosten."}
+{"id": "c37b20d40bbd", "tip": "grep -P verwendet Perl-kompatible reguläre Ausdrücke mit Lookahead und \\d, verfügbar in GNU grep: grep -oP '(?<=id=)\\d+' gibt nur die Nummer nach id= aus."}
+{"id": "e526885fe5e7", "tip": "grep -m1 pattern stoppt nach dem ersten Treffer, was bei großen Dateien einen Geschwindigkeitsvorteil bringt; grep -x gleicht nur ganze Zeilen ab."}
+{"id": "524d39523a6b", "tip": "zgrep und zcat lesen komprimierte Protokolldateien direkt, sodass Sie alte rotierte Protokolle durchsuchen können, ohne sie zu entpacken."}
+{"id": "4d3211082f1f", "tip": "tr -s '\\n' entfernt Leerzeilen und tr '[:upper:]' '[:lower:]' konvertiert Text für reines ASCII in Kleinbuchstaben; türkische Punktbuchstaben erfordern andere Tools."}
+{"id": "798edb1cc61f", "tip": "uniq entfernt nur benachbarte Duplikate, sortieren Sie also zuerst; sort -u erledigt beides auf einmal und uniq -d zeigt nur die wiederholten Zeilen an."}
+{"id": "383d4f74ac97", "tip": "sort -t, -k2,2nr sortiert eine CSV-Datei nach der zweiten Spalte numerisch in umgekehrter Reihenfolge; -k2,2 beschränkt den Schlüssel auf eine Spalte."}
+{"id": "fa528f28b392", "tip": "head -c 100 file gibt die ersten 100 Bytes aus und tail -c 100 die letzten; nützlich, um in große oder Binärdateien zu schauen."}
+{"id": "a2062b333901", "tip": "head -n -1 gibt alles außer der letzten Zeile aus und tail -n +2 alles außer der ersten."}
+{"id": "ce737ca17684", "tip": "split -l 1000 file part_ zerteilt eine Textdatei in Stücke von je 1000 Zeilen, und csplit trennt anhand von Mustern."}
+{"id": "d37905523bb0", "tip": "wc -L file gibt die Länge der längsten Zeile aus, und wc -m zählt Zeichen statt Bytes."}
+{"id": "70d6d0610fcb", "tip": "fmt -w 60 text bricht Absätze bei einer bestimmten Breite um, und fold -s -w 60 trennt Zeilen an Leerzeichen."}
+{"id": "b3d46422372b", "tip": "od -An -tx1 file gibt Bytes als Hexadezimalzahlen ohne Adressen aus, und od -An -c zeigt Steuerzeichen, was einen schnellen Blick in eine Datei ermöglicht."}
+{"id": "0060ea1b15d4", "tip": "printf und echo -n verhalten sich je nach Shell unterschiedlich; in Skripten sollte printf '%s' für Text ohne Zeilenumbruch verwendet werden."}
+{"id": "15f345cec642", "tip": "Verwende $'...' für Sonderzeichen in bash: $'\\t' ist ein Tabulator und $'\\n' ein Zeilenumbruch, praktisch bei tr und cut."}
+{"id": "6a7049e9a315", "tip": "Brace-Expansion findet vor Variablen statt, daher funktioniert {1..$n} nicht; verwende seq oder eine for ((i=1;i<=n;i++)) Schleife."}
+{"id": "d2b059df8a09", "tip": "trap 'echo error on line $LINENO' ERR zeigt, wo ein Skript fehlgeschlagen ist, wenn set -e es stoppt."}
+{"id": "70adea0e9eff", "tip": "getopts ist eingebaut und verarbeitet kurze Optionen; für lange Optionen wie --name verwende eine while-Schleife mit case auf $1 und shift."}
+{"id": "4aebae58cecb", "tip": "Verwende ${1:?usage: script file} am Anfang eines Skripts, um mit einer Nachricht anzuhalten, wenn ein erforderliches Argument fehlt."}
+{"id": "5e05d56c1eac", "tip": "Verwende basename \"$0\" für den Programmnamen in Hilfetexten und \"$#\" für die Anzahl der Argumente."}
+{"id": "708bca0e12d3", "tip": "In bash zählt $SECONDS die Sekunden seit dem Start der Shell, ein einfacher Timer ganz ohne date."}
+{"id": "ac4d54700d4b", "tip": "Führe einen Befehl mit einer geänderten Locale für stabile Ausgabe aus: LC_ALL=C sort liefert Bytereihenfolge und auf jedem Computer dasselbe Ergebnis."}
+{"id": "328a5d03b86f", "tip": "Verwende LC_ALL=C grep für schnellere Suchen in großen ASCII-Dateien; UTF-8-Locales machen grep langsamer."}
+{"id": "528aa57969c6", "tip": "env -i bash --noprofile --norc startet eine saubere Shell, der schnelle Weg, um ein Skript ohne die eigenen Einstellungen zu testen."}
+{"id": "be2ecf0a383e", "tip": "Shell-Optionen: shopt -s extglob aktiviert Muster wie !(*.log) und +(a|b); shopt -s dotglob sorgt dafür, dass * auch versteckte Dateien abgleicht."}
+{"id": "db2cde6e5e14", "tip": "globstar mit shopt -s globstar lässt ** Ordner rekursiv abgleichen: ls **/*.py listet jede Python-Datei unterhalb auf."}
+{"id": "dd154514f269", "tip": "cp --reflink=auto und cp --sparse=always sparen Speicherplatz auf Dateisystemen, die dies unterstützen; auf ext4 bewirken sie nichts Besonderes, schaden aber auch nicht."}
+{"id": "c44da2ab8e09", "tip": "install -m 755 file /usr/local/bin/ kopiert eine Datei und setzt die Dateirechte in einem Schritt; install -d erstellt Ordner mit Rechten."}
+{"id": "b6e9969bfb8e", "tip": "truncate -s 0 file leert eine Datei, ohne sie zu löschen, sodass Programme, die sie geöffnet halten, weiter in dieselbe Datei schreiben; truncate -s 1G erstellt eine Sparse-Datei."}
+{"id": "5daa361aec6d", "tip": "tee -a log hängt Daten an, und command 2>&1 | tee log zeigt die Ausgabe auf dem Bildschirm und speichert sie gleichzeitig, praktisch für lange Installationen."}
+{"id": "809a56600af8", "tip": "script -q -c \"command\" log führt einen Befehl in einem Pseudoterminal aus und zeichnet alles auf, nützlich für Programme, die sich ohne Terminal anders verhalten."}
+{"id": "0eb43022c357", "tip": "stdbuf -oL command bringt ein Programm dazu, die Ausgabe Zeile für Zeile zu leeren, sodass eine Pipe oder ein Log Zeilen sofort statt in großen Blöcken anzeigt."}
+{"id": "9f9a6141368b", "tip": "unbuffer aus dem Paket expect oder python3 -u behebt verzögerte Ausgaben in Pipes; ohne das puffert ein Programm, das in eine Pipe schreibt, seine Ausgabe."}
+{"id": "6ec15530c1c0", "tip": "yes '' | head -n 3 | wc -l gibt drei leere Zeilen aus; yes y | command beantwortet jede Frage eines Installers mit y."}
+{"id": "0b047a0d7267", "tip": "Ein Programm, das nach Eingaben fragt, kann mit printf 'a\\nb\\n' | program gefüttert werden, und mit expect, wenn es ein echtes Terminal benötigt."}
+{"id": "61c8fb826112", "tip": "watch -n1 'command' wird jede Sekunde wiederholt; watch -g stoppt, wenn sich die Ausgabe ändert, was sich gut zum Warten auf einen Zustand eignet."}
+{"id": "237bb42d77d2", "tip": "timeout --foreground 5 command funktioniert für Befehle, die vom Terminal lesen, und timeout -k 2 5 command sendet einen Kill zwei Sekunden nach dem Fehlschlagen des ersten Stoppsignals."}
+{"id": "ad2f3c3bd128", "tip": "nohup schreibt in nohup.out, wenn die Ausgabe nicht umgeleitet wird; leite mit nohup command >log 2>&1 & immer um, um die Datei zu kontrollieren."}
+{"id": "3cbed762dd42", "tip": "pidof name gibt die Prozessnummern eines Programms beim exakten Namen aus, und pgrep -x name macht dasselbe mit Übereinstimmung beim exakten Namen."}
+{"id": "098c227d7090", "tip": "killall name beendet alle Prozesse mit diesem exakten Namen, pkill -f pattern gleicht die gesamte Befehlszeile ab; vorher mit pgrep -af prüfen."}
+{"id": "e6be20c667ac", "tip": "lsof -i :8000 zeigt, welcher Prozess an einem Port lauscht, und fuser -n tcp 8000 tut dasselbe; ss -ltnp ist meistens bereits installiert."}
+{"id": "cde2a4c2a980", "tip": "Ein Prozess, der an einem Port lauscht, sollte von einem Diensteverwaltungsprogramm gestartet werden; wenn Sie ihn manuell in einem Terminal gestartet haben, endet er, wenn das Terminal geschlossen wird."}
+{"id": "00b2d175839b", "tip": "ulimit -a listet die Limits der Shell auf; ulimit -u zeigt das Prozesslimit, und ein Fork-Bomb-Schutz setzt es für normale Benutzer niedrig an."}
+{"id": "3f506ad1662c", "tip": "ionice -c3 command läuft mit leerlaufender Festplattenpriorität und nice -n 19 mit der niedrigsten CPU-Priorität, ideal für Backups auf einem Raspberry Pi."}
+{"id": "57b2d9f7a5fe", "tip": "taskset -c 0 command pinnt einen Prozess an den ersten CPU-Kern, und taskset -p PID zeigt die aktuelle Maske; dies hilft beim Messen oder Begrenzen eines Programms."}
+{"id": "5f610c38d952", "tip": "free -m zeigt Megabyte und free -h menschenlesbare Größen an; die Spalte available zählt Speicher, der freigegeben werden kann, daher ist ein niedriger free-Wert allein kein Problem."}
+{"id": "6f69a67cacf7", "tip": "vmstat 1 5 gibt Speicher-, Swap-, Festplatten- und CPU-Aktivität fünfmal im Sekundentakt aus; ein hoher si- und so-Wert bedeutet, dass das System swappt."}
+{"id": "6223c15fea41", "tip": "uptime zeigt die Load Averages; auf einem Vierkerncomputer bedeutet eine Last von 4, dass alle Kerne voll ausgelastet sind."}
+{"id": "95536043534b", "tip": "lscpu zeigt das Prozessormodell, die Anzahl der Kerne und die Architektur, und lsblk zeigt Festplatten; lspci und lsusb listen die Geräte an diesen Bussen auf."}
+{"id": "1bd78b3384e3", "tip": "hostname -I gibt alle IP-Adressen des Computers in einer Zeile aus, der schnellste Weg, die Adresse eines Pi zu finden."}
+{"id": "cd8ca7843105", "tip": "uname -a gibt Kernel-Version und -Architektur aus; uname -m allein liefert aarch64, armv7l oder x86_64, das Erste, was vor dem Herunterladen eines Programms geprüft werden sollte."}
+{"id": "e76bf9c46ea4", "tip": "cat /etc/os-release zeigt Distribution und Version, und lsb_release -a macht dasselbe, wo es installiert ist; schauen Sie hier nach, bevor Sie einer Anleitung folgen."}
+{"id": "393761f0230d", "tip": "systemd-analyze verify prüft jede übergebene Unit, auch auf nicht vorhandene Abhängigkeiten; ein Fehler wie Unit not found benennt die fehlende Unit."}
+{"id": "e427709d36ec", "tip": "Abschnitts- und Schlüsselnamen von Unit-Dateien unterscheiden zwischen Groß- und Kleinschreibung: ExecStart ist richtig und execstart wird mit einer Warnung im Journal ignoriert."}
+{"id": "45ea20164a15", "tip": "systemd-analyze calendar \"Sat,Sun 22:00\" zeigt die nächsten Wochenendabende; verwenden Sie diesen Befehl, bevor Sie einer OnCalendar-Zeile vertrauen."}
+{"id": "d0c60a6d8525", "tip": "OnBootSec=2min startet einen Timer zwei Minuten nach dem Booten und OnUnitActiveSec=1h wiederholt ihn eine Stunde nach dem letzten Lauf, ein einfaches Intervall ohne Kalenderzeiten."}
+{"id": "8fd2fee87060", "tip": "systemd-analyze timestamp \"2026-12-31 23:59\" zeigt, wie systemd eine Zeit einliest, einschließlich der UTC-Form und der verbleibenden Zeit bis dahin."}
+{"id": "c0fa625ab773", "tip": "systemd-escape \"a b\" liefert einen sicheren Namen für Units, bei dem Leerzeichen in \\x20 umgewandelt wurden; systemd-escape -p /var/log ergibt var-log."}
+{"id": "429588ef0732", "tip": "systemd-path listet die Standardordner auf, die systemd kennt, zum Beispiel systemd-path user-configuration für Benutzer-Units."}
+{"id": "3b502ce39d98", "tip": "systemd-tmpfiles kann Ordner beim Booten aus Dateien in /etc/tmpfiles.d erstellen und bereinigen; eine Zeile d /run/name 0755 user group - erstellt bei jedem Start einen Ordner im RAM."}
+{"id": "a441e34b9929", "tip": "RuntimeDirectory=name in einem Dienst erstellt beim Start /run/name im Besitz des Dienstbenutzers und entfernt ihn beim Stoppen, was besser ist als mkdir in einem Skript."}
+{"id": "ea0e6cc58733", "tip": "StateDirectory=name erstellt /var/lib/name für persistente Daten und CacheDirectory=name erstellt /var/cache/name; LogsDirectory=name erstellt /var/log/name, alle mit dem richtigen Besitzer."}
+{"id": "bc5238348043", "tip": "ConditionPathExists=/path im Abschnitt Unit überspringt einen Dienst im Stillen, wenn eine Datei fehlt; AssertPathExists sorgt stattdessen dafür, dass der Start fehlschlägt."}
+{"id": "ea7ce196cfd4", "tip": "ConditionACPower=true startet einen Dienst nur bei Netzstrom und ConditionHost=name nur auf einem bestimmten Computer; die Condition-Zeilen lassen eine Unit niemals fehlschlagen, sondern überspringen sie."}
+{"id": "c26c315f861d", "tip": "ExecStopPost=/path wird nach Beendigung des Dienstes ausgeführt, unabhängig vom Grund, als Ort für Aufräumarbeiten, die immer stattfinden müssen."}
+{"id": "b26d1ddcc176", "tip": "SuccessExitStatus=143 behandelt den Exit-Code 143 (gestoppt durch SIGTERM) als Erfolg, damit systemctl stop bei Programmen, die diesen zurückgaben, keinen fehlerhaften Zustand hinterlässt."}
+{"id": "683a8775337c", "tip": "RestartPreventExitStatus=2 stoppt Neustartschleifen bei einem Exit-Code, der einen Konfigurationsfehler bedeutet, sodass ein beschädigter Dienst nicht endlos erneut versucht zu starten."}
+{"id": "7dd5f05e1e0c", "tip": "StartLimitIntervalSec=0 im Abschnitt Unit schaltet das Startratenlimit ab, aber beheben Sie stattdessen die Ursache der Absturzschleife."}
+{"id": "45266a9fd701", "tip": "OnFailure=name.service startet eine andere Unit, wenn diese hier fehlschlägt, zum Beispiel um eine Nachricht zu senden oder eine Abhängigkeit neu zu starten."}
+{"id": "571ca7082c9b", "tip": "Type=notify ermöglicht es einem Programm, systemd über sd_notify mitzuteilen, wann es bereit ist; Type=exec wartet, bis das Programm wirklich gestartet ist."}
+{"id": "8aa30a2af083", "tip": "systemctl show -p MainPID --value name gibt nur die Prozessnummer eines Dienstes aus, bereit für Skripte."}
+{"id": "515e52562bc6", "tip": "systemctl show -p ActiveEnterTimestamp --value name gibt aus, wann ein Dienst zuletzt aktiv wurde."}
+{"id": "c0f78e2de4ab", "tip": "systemctl show --property=NRestarts name gibt an, wie oft systemd einen Dienst seit seinem Start neu gestartet hat, ein schnelles Maß für Flapping."}
+{"id": "2e57325409c1", "tip": "systemctl is-failed name gibt 0 zurück, wenn sich die Unit im fehlerhaften Zustand befindet; kombiniert mit journalctl -u name ist dies der erste Schritt bei jedem Dienstproblem."}
+{"id": "3ac1acc10b19", "tip": "systemctl list-units --type=service --state=running listet laufende Dienste auf und --state=failed nur die defekten."}
+{"id": "74bd7ab90355", "tip": "systemctl list-unit-files --state=enabled listet Dienste auf, die beim Booten starten, eine Übersicht darüber, was ein System wirklich ausführt."}
+{"id": "82e83f313699", "tip": "systemctl get-default zeigt das Boot-Target an, und systemctl isolate multi-user.target schaltet sofort ohne Neustart in den Textmodus um."}
+{"id": "3e42fbab71e8", "tip": "systemctl rescue und systemctl emergency starten Wiederherstellungsmodi mit einer Root-Shell; sie benötigen das Root-Passwort und stoppen die meisten Dienste."}
+{"id": "57f1e632838f", "tip": "Fügen Sie systemd.unit=rescue.target der Kernel-Befehlszeile in cmdline.txt auf einem Raspberry Pi hinzu, um in eine Reparaturshell zu booten, wenn der normale Start fehlschlägt."}
+{"id": "9b8ad9ef6602", "tip": "systemd-analyze plot > boot.svg zeichnet den Bootvorgang als Zeitdiagramm, das Sie in einem Browser öffnen können."}
+{"id": "13064c1d2a06", "tip": "Maskieren Sie Dienste, die Sie niemals benötigen, wie bluetooth.service oder ModemManager.service auf einem Headless-Pi, mit systemctl mask; das spart Speicher und Bootzeit."}
+{"id": "06a5b297005b", "tip": "ModemManager- und wpa_supplicant-Dienste werden auf einem kabelgebundenen Headless-Pi nicht benötigt; das Stoppen nicht verwendeter Dienste ist die günstigste Beschleunigung."}
+{"id": "2dadc35f979b", "tip": "systemd-networkd und NetworkManager verwalten beide das Netzwerk; betreiben Sie nicht zwei Manager auf derselben Schnittstelle, da sich die Einstellungen sonst bekämpfen."}
+{"id": "e7299cad34c8", "tip": "systemd-timesyncd ist ein einfacher Client für die Netzwerkzeit; timedatectl timesync-status zeigt den Server und den Versatz an."}
+{"id": "7edeb77f72bf", "tip": "journalctl --since today --until \"1 hour ago\" -u name schärft eine Protokollsuche zeitlich ein, und journalctl -r zeigt die neuesten Zeilen zuerst."}
+{"id": "5e759dd0705a", "tip": "journalctl --list-boots listet die Boots mit Nummern auf, sodass journalctl -b -2 das Protokoll vor den letzten zwei Boots anzeigen kann."}
+{"id": "3046143a1f41", "tip": "journalctl -u name --output=short-iso gibt sortierbare ISO-Zeiten aus, und -o json-pretty zeigt jedes Feld eines Eintrags zum Debuggen an."}
+{"id": "3246d87496b4", "tip": "journalctl _PID=1234 oder _COMM=python3 filtern nach Feldern der Einträge; journalctl -F _SYSTEMD_UNIT listet alle Werte eines Feldes auf."}
+{"id": "bf5585960bc4", "tip": "journalctl --vacuum-time=7d entfernt Einträge, die älter als eine Woche sind, und --vacuum-files=5 behält fünf Journal-Dateien bei."}
+{"id": "cd7ad6afa4ec", "tip": "journalctl --verify überprüft die Journal-Dateien auf Beschädigungen, nützlich nach einem Stromausfall auf einer SD-Karte."}
+{"id": "5e0838eecb37", "tip": "In journald.conf behält Storage=volatile das Protokoll nur im RAM, was SD-Karten-Schreibvorgänge spart, aber das Protokoll beim Neustart verliert; Storage=persistent behält es."}
+{"id": "9fd067ec2b05", "tip": "RateLimitIntervalSec und RateLimitBurst in journald.conf bestimmen, wann ein lauter Dienst seine Nachrichten verworfen bekommt; das Protokoll sagt dann Suppressed messages."}
+{"id": "b8b97394c73e", "tip": "systemd-cat -t name command sendet die Ausgabe eines Befehls mit einem Tag an das Journal, gut für manuell ausgeführte Skripte."}
+{"id": "f2c605ac6a43", "tip": "loginctl list-sessions zeigt Logins an und loginctl terminate-session id beendet eines; loginctl show-session id zeigt den Typ, x11 oder wayland."}
+{"id": "91941f52edb1", "tip": "loginctl lock-sessions sperrt alle Desktop-Sitzungen und loginctl poweroff fährt den Computer über logind herunter."}
+{"id": "9f6b292d9272", "tip": "systemd-inhibit --what=sleep command command hindert den Computer am Schlafen, während der Befehl läuft; systemd-inhibit --list zeigt, wer den Ruhezustand blockiert."}
+{"id": "47dcf03186a5", "tip": "systemctl suspend, hibernate und hybrid-sleep existieren auf PCs; ein Raspberry Pi hat keinen Energiesparmodus, also schalte ihn aus oder lass ihn laufen."}
+{"id": "a988d746c29e", "tip": "systemctl mask sleep.target suspend.target hibernate.target hindert einen PC dauerhaft am Schlafen, nützlich für einen Heimserver auf einem Laptop."}
+{"id": "95e0e3338375", "tip": "hostnamectl zeigt Hostname, Maschinen-ID, Kernel, Architektur und Virtualisierung in einer Ansicht, ein guter erster Befehl auf einem neuen System."}
+{"id": "e727625a1c45", "tip": "localectl set-locale LANG=tr_TR.UTF-8 setzt die Systemthemen und localectl set-keymap tr setzt das Konsolentastaturlayout."}
+{"id": "2ca2eebc2195", "tip": "timedatectl show -p Timezone --value gibt nur den Namen der Zeitzone aus, praktisch in Skripten."}
+{"id": "4470f6460355", "tip": "systemd-analyze security --no-pager name zeigt einen Expositionsindex von 0 bis 10; niedriger ist besser, und jede Zeile erklärt eine mögliche Härtungseinstellung."}
+{"id": "1fa83a6638cc", "tip": "DynamicUser=yes lässt systemd einen temporären Benutzer für einen Dienst erstellen, sodass kein Konto von Hand erstellt werden muss."}
+{"id": "d1df287dcfaa", "tip": "CapabilityBoundingSet= mit einem leeren Wert entfernt alle Linux-Fähigkeiten von einem Dienst; füge AmbientCapabilities=CAP_NET_BIND_SERVICE hinzu, um nur niedrige Ports zu erlauben."}
+{"id": "b55c95e7d79f", "tip": "RestrictAddressFamilies=AF_INET AF_INET6 lässt einen Dienst nur IP-Sockets verwenden, und IPAddressDeny=any mit IPAddressAllow=localhost blockiert den gesamten anderen Netzwerkverkehr eines Dienstes."}
+{"id": "3e3d0f9053a9", "tip": "LimitNOFILE=65536 erhöht das Limit für offene Dateien eines Dienstes, da ulimit-Einstellungen aus der Shell nicht für Dienste gelten."}
+{"id": "d0e4f286129a", "tip": "TasksMax=100 begrenzt die Anzahl der Prozesse und Threads eines Dienstes, ein Schutz gegen ausufernde Forks."}
+{"id": "1beb767300c2", "tip": "MemoryHigh=200M verlangsamt einen Dienst, bevor MemoryMax ihn tötet, ein weicheres Limit für kleine Computer."}
+{"id": "4603069a1ca7", "tip": "Slice=name.slice gruppiert Dienste unter einem gemeinsamen Ressourcenlimit; systemd-cgtop zeigt CPU, Speicher und IO pro Gruppe live an."}
+{"id": "21c3a9f055be", "tip": "Ein Benutzedienst lebt in ~/.config/systemd/user und startet mit systemctl --user enable --now name; er benötigt loginctl enable-linger, um ohne Login zu laufen."}
+{"id": "c7501d1be228", "tip": "journalctl --user -u name zeigt das Protokoll eines Benutzedienstes und systemctl --user daemon-reload wendet Unit-Änderungen an."}
+{"id": "352388d12c75", "tip": "graphical-session.target ist die richtige Abhängigkeit für einen Benutzedienst, der den Desktop benötigt: PartOf=graphical-session.target und After=graphical-session.target."}
+{"id": "30745efd4fd1", "tip": "Eine Socket-Unit kann einen Dienst bei der ersten Verbindung starten: ListenStream=8080 in name.socket startet name.service, wenn sich jemand verbindet."}
+{"id": "10d1384cf919", "tip": "Accept=yes in einer Socket-Unit startet eine Dienstinstanz pro Verbindung, und Accept=no übergibt den Socket an einen langlebigen Dienst."}
+{"id": "ec29eb3fe7d3", "tip": "systemctl list-sockets zeigt die Ports an, auf denen systemd für Dienste lauscht und welche Unit sie starten."}
+{"id": "3ef6a81e198c", "tip": "Eine Pfad-Unit PathExists=/file startet einen Dienst, wenn eine Datei erscheint, und PathModified überwacht Inhaltsänderungen; daran denken, die .path-Unit zu aktivieren."}
+{"id": "3c049a9eeb64", "tip": "Mount-Units sind nach dem Pfad benannt: /mnt/data wird zu mnt-data.mount; ein Eintrag in /etc/fstab wird beim Booten automatisch in eine Unit umgewandelt."}
+{"id": "897efcaf2dfd", "tip": "x-systemd.automount in einer fstab-Option hängt ein Laufwerk beim ersten Zugriff ein, und x-systemd.device-timeout=10 verhindert, dass ein fehlendes Laufwerk den Bootvorgang um anderthalb Minuten verzögert."}
+{"id": "8c1af16debae", "tip": "nofail in fstab lässt den Bootvorgang fortsetzen, wenn ein Laufwerk fehlt; ohne es kann eine fehlende USB-Festplatte den Pi in den Notfallmodus versetzen."}
+{"id": "d4f9734e6ed0", "tip": "systemd-fsck führt beim Booten eine Dateisystemprüfung durch, und fsck.mode=force in der Kernel-Befehlszeile erzwingt eine einmalige Prüfung."}
+{"id": "40743b5f63bb", "tip": "Eine Auslagerungsdatei kann ebenfalls eine Unit sein: swapon --show listet den Swap auf, und dphys-swapfile verwaltet die Datei auf Raspberry Pi OS."}
+{"id": "d8f3a673c170", "tip": "systemctl daemon-reexec startet systemd selbst ohne Neustart neu, was selten benötigt wird, aber einen hängenden Manager befreien kann."}
+{"id": "4b717bcb804e", "tip": "coredumpctl gdb öffnet den letzten Absturz in gdb, und coredumpctl list zeigt die Programme, die mit dem Signal und der Zeit abgestürzt sind."}
+{"id": "f67a379cb580", "tip": "systemd-run --pty command startet einen Befehl in einem transienten Dienst mit einem Terminal, und --property=MemoryMax=100M begrenzt ihn wie einen Dienst."}
+{"id": "27f675857003", "tip": "systemd-run --on-calendar=\"*-*-* 03:00\" command erstellt einen transienten Timer, ohne Dateien zu schreiben; systemctl list-timers zeigt ihn an."}
+{"id": "4dd9a6405d8c", "tip": "systemctl --state=failed --no-legend gibt nur die Namen der fehlgeschlagenen Units aus, einfach zu zählen in einem Überwachungsskript."}
 >>>>>>> Stashed changes
