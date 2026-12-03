@@ -8056,3 +8056,64 @@
 {"id": "d9c5fd87ab9a", "cat": "raspberry-pi", "tip": "BME280 gives temperature, humidity and pressure over I2C and is more reliable than DHT sensors.", "n": 0, "a": "seed"}
 {"id": "d3eea3e4d302", "cat": "raspberry-pi", "tip": "Ultrasonic HC-SR04 echo pins output 5V; use a voltage divider to protect the Pi.", "n": 0, "a": "seed"}
 {"id": "bf31b5a0c08d", "cat": "raspberry-pi", "tip": "PIR motion sensors need a minute to settle after power-up.", "n": 0, "a": "seed"}
+{"id": "501b91a41a4f", "cat": "general", "tip": "For a vertical short video, plan the hook in the first 2 seconds, then the main content, then a short ending.", "n": 0, "a": "seed"}
+{"id": "6ff2d4b9e04c", "cat": "general", "tip": "Keep text on vertical videos away from the top and bottom 15 percent where app buttons cover it.", "n": 0, "a": "seed"}
+{"id": "c215e79a9045", "cat": "general", "tip": "Subtitles increase watch time; most people watch short videos without sound.", "n": 0, "a": "seed"}
+{"id": "396516dae368", "cat": "general", "tip": "Use 30 fps for most videos; 60 fps only for fast game footage.", "n": 0, "a": "seed"}
+{"id": "f756b1ba6f54", "cat": "general", "tip": "Record game footage at the screen's native resolution, then scale down if needed.", "n": 0, "a": "seed"}
+{"id": "c82683da4f50", "cat": "general", "tip": "Check a finished video by watching the first and last seconds and one point in the middle.", "n": 0, "a": "seed"}
+{"id": "9d6f4f14a171", "cat": "general", "tip": "A video's audio should peak around -1 dB and average near -14 to -16 LUFS for online platforms.", "n": 0, "a": "seed"}
+{"id": "149a544de761", "cat": "general", "tip": "Name output files with the date and topic so they are easy to find later.", "n": 0, "a": "seed"}
+{"id": "b8336194f24c", "cat": "general", "tip": "Delete temporary frames and intermediate files after a video is finished.", "n": 0, "a": "seed"}
+{"id": "f6925e00ca9c", "cat": "general", "tip": "Keep the original recordings until the user confirms the final video is good.", "n": 0, "a": "seed"}
+{"id": "f8e73cb600d6", "cat": "general", "tip": "When a task asks for music, use a file the user provides or a clearly licensed free track.", "n": 0, "a": "seed"}
+{"id": "7feb8ce40aa5", "cat": "general", "tip": "Never generate placeholder tones or color bars and present them as the requested content.", "n": 0, "a": "seed"}
+{"id": "4880885fe17d", "cat": "general", "tip": "For slideshow videos, 3 to 5 seconds per photo feels natural; add gentle zoom for motion.", "n": 0, "a": "seed"}
+{"id": "ab82cd75a803", "cat": "general", "tip": "Photos from phones may be rotated by metadata; fix orientation before making videos.", "n": 0, "a": "seed"}
+{"id": "cb42f576fb1c", "cat": "general", "tip": "Mixed photo sizes in a slideshow look better scaled and padded to one frame size.", "n": 0, "a": "seed"}
+{"id": "8072da641344", "cat": "general", "tip": "Use a consistent font and color scheme across titles in one video.", "n": 0, "a": "seed"}
+{"id": "b15db4cd962a", "cat": "general", "tip": "For tutorials, zoom into small UI parts so they are readable on phones.", "n": 0, "a": "seed"}
+{"id": "d978d97c3a70", "cat": "general", "tip": "Timelapse: 1 photo every 5 to 10 seconds turns an hour into a short clip at 25 fps.", "n": 0, "a": "seed"}
+{"id": "e309034083d9", "cat": "general", "tip": "Stop-motion looks smooth at 12 frames per second.", "n": 0, "a": "seed"}
+{"id": "1e4762708040", "cat": "general", "tip": "Reduce video file size by lowering resolution before lowering quality settings.", "n": 0, "a": "seed"}
+{"id": "b98b3a9985b7", "cat": "general", "tip": "H.264 MP4 plays almost everywhere; use it unless the user asks for another format.", "n": 0, "a": "seed"}
+{"id": "17e3609b8790", "cat": "general", "tip": "WebM with VP9 is smaller but encodes slowly on a Pi.", "n": 0, "a": "seed"}
+{"id": "b22142df4e6e", "cat": "general", "tip": "GIFs are large for their quality; short MP4 loops are often better for sharing.", "n": 0, "a": "seed"}
+{"id": "415ea5a5b3b6", "cat": "general", "tip": "Thumbnails should be readable at small sizes; test by viewing at 20 percent zoom.", "n": 0, "a": "seed"}
+{"id": "ce46940948bc", "cat": "general", "tip": "For podcasts, record each speaker on their own track if possible.", "n": 0, "a": "seed"}
+{"id": "741f4932e0aa", "cat": "general", "tip": "Room echo hurts recordings more than cheap microphones; record in a soft-furnished room.", "n": 0, "a": "seed"}
+{"id": "bd54bc4db564", "cat": "general", "tip": "A pop filter or speaking slightly off-axis reduces harsh P and B sounds.", "n": 0, "a": "seed"}
+{"id": "ae94e562dfca", "cat": "general", "tip": "Background noise can be reduced with a noise profile in Audacity or ffmpeg afftdn.", "n": 0, "a": "seed"}
+{"id": "5a184da93d69", "cat": "general", "tip": "Export voice recordings as MP3 at 96 to 128 kbps mono to keep files small.", "n": 0, "a": "seed"}
+{"id": "b7f57c757b12", "cat": "general", "tip": "Music files: keep tags (artist, title, album) correct for players and libraries.", "n": 0, "a": "seed"}
+{"id": "67b3ed29db89", "cat": "general", "tip": "For printed photos, 300 DPI at the print size is ideal; 150 DPI is usually acceptable.", "n": 0, "a": "seed"}
+{"id": "ea022dc6d509", "cat": "general", "tip": "JPEG quality 85 is a good balance between size and visible quality.", "n": 0, "a": "seed"}
+{"id": "b4b1d04e29d7", "cat": "general", "tip": "PNG is best for screenshots, text and graphics with sharp edges.", "n": 0, "a": "seed"}
+{"id": "3357898e939a", "cat": "general", "tip": "WebP and AVIF give smaller images for the web but check viewer support.", "n": 0, "a": "seed"}
+{"id": "2f7eeddb340f", "cat": "general", "tip": "Keep the original photo and edit copies; edits are not reversible after saving JPEGs.", "n": 0, "a": "seed"}
+{"id": "832c2343e586", "cat": "general", "tip": "Batch operations on photos should write to a new folder, never over the originals.", "n": 0, "a": "seed"}
+{"id": "1e5b32869e5e", "cat": "general", "tip": "Remove GPS data from photos before sharing them publicly.", "n": 0, "a": "seed"}
+{"id": "3e140e2d28c1", "cat": "general", "tip": "Check image orientation, size and file count after batch processing.", "n": 0, "a": "seed"}
+{"id": "c5f095d25aa3", "cat": "general", "tip": "For logos, keep a vector version (SVG) and export PNGs at needed sizes.", "n": 0, "a": "seed"}
+{"id": "e07235dac253", "cat": "general", "tip": "Contrast matters more than color choice for readable text on images.", "n": 0, "a": "seed"}
+{"id": "6aea7cb2437a", "cat": "general", "tip": "Posters: one main message, large title readable from 3 meters, contact or date clearly visible.", "n": 0, "a": "seed"}
+{"id": "a5594d235ad0", "cat": "general", "tip": "Leave margins on printed designs; printers cannot print to the very edge without bleed.", "n": 0, "a": "seed"}
+{"id": "fd49eaf6c28b", "cat": "general", "tip": "Use CMYK-safe colors for print; very bright screen colors may print dull.", "n": 0, "a": "seed"}
+{"id": "fde052d05e7e", "cat": "general", "tip": "Fonts must allow commercial use if the design will be sold or used by a business.", "n": 0, "a": "seed"}
+{"id": "94c3ef6c8c33", "cat": "general", "tip": "Free font sources like Google Fonts list licenses; download and install locally for offline use.", "n": 0, "a": "seed"}
+{"id": "0e1e4438de9e", "cat": "general", "tip": "Icons from free sets often require attribution; read the license.", "n": 0, "a": "seed"}
+{"id": "da0d6225376b", "cat": "general", "tip": "For presentations, export to PDF as a backup in case the projector computer lacks fonts.", "n": 0, "a": "seed"}
+{"id": "2e498ad8a405", "cat": "general", "tip": "Slides: at most 6 short lines per slide; put details in speaker notes.", "n": 0, "a": "seed"}
+{"id": "d1b9324efc83", "cat": "general", "tip": "Charts in slides: highlight the key number with color and gray out the rest.", "n": 0, "a": "seed"}
+{"id": "21aca3d24cd8", "cat": "general", "tip": "Rehearse the presentation timing; plan about one minute per slide.", "n": 0, "a": "seed"}
+{"id": "9f5e7753d607", "cat": "general", "tip": "Before a demo, test everything on the actual network and screen you will use.", "n": 0, "a": "seed"}
+{"id": "26314dadd94d", "cat": "general", "tip": "Have an offline backup of any demo that needs the internet.", "n": 0, "a": "seed"}
+{"id": "e8ca835986d9", "cat": "general", "tip": "Keep a printed or phone copy of important passwords for demos in a safe place.", "n": 0, "a": "seed"}
+{"id": "9d57c5a997b0", "cat": "general", "tip": "For school competitions, document the problem, method, results and limitations clearly.", "n": 0, "a": "seed"}
+{"id": "391ee648d0de", "cat": "general", "tip": "Photograph your hardware setup at each stage for reports.", "n": 0, "a": "seed"}
+{"id": "9ff5b7ad2c05", "cat": "general", "tip": "Record version numbers of software used in experiments.", "n": 0, "a": "seed"}
+{"id": "cc70ec87595f", "cat": "general", "tip": "Write results as numbers with units and the number of trials.", "n": 0, "a": "seed"}
+{"id": "b18c865c13c0", "cat": "general", "tip": "Explain failures honestly in reports; they show understanding.", "n": 0, "a": "seed"}
+{"id": "7c5d8d33207b", "cat": "general", "tip": "Cite libraries and datasets you used.", "n": 0, "a": "seed"}
+{"id": "eb9913e704f8", "cat": "general", "tip": "Keep the code used for results in a repository with a clear README.", "n": 0, "a": "seed"}
+{"id": "c9f58a556c3d", "cat": "general", "tip": "Test on a clean installation before giving instructions to others.", "n": 0, "a": "seed"}
