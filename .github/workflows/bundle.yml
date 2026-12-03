@@ -1,0 +1,36 @@
+name: knowledge-bundle
+# Publishes the whole knowledge book as one compressed package on the 'kitap' release, so agents with
+# hundreds of thousands of playbooks download a few files instead of one request per playbook.
+on:
+  push:
+    branches: [main]
+    paths: ["knowledge/**", "scripts/make_bundle.py"]
+  workflow_run:
+    workflows: ["translate-tips"]
+    types: [completed]
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: knowledge-bundle
+  cancel-in-progress: true
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Build bundle
+        run: python3 scripts/make_bundle.py
+      - name: Publish to the 'kitap' release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view kitap >/dev/null 2>&1 || gh release create kitap --title "WHand knowledge bundle" \
+            --notes "Built automatically from knowledge/. Agents download these files; do not edit by hand."
+          # meta.json last: agents read it first, so the data files must already be the new ones
+          gh release upload kitap dist/*.gz --clobber
+          gh release upload kitap dist/meta.json --clobber
