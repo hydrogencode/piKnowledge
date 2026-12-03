@@ -1056,6 +1056,17 @@
   "size": 355
  },
  {
+  "slug": "abc-abstract-base-classes",
+  "title": "Enforce required methods with abstract base classes",
+  "keywords": [
+   "python abc modulu",
+   "abstract base class kullanimi",
+   "zorunlu metot tanimlama"
+  ],
+  "sha": "d7096e530252",
+  "size": 563
+ },
+ {
   "slug": "accelerometer-orientation-basics",
   "title": "Detect orientation and movement with an accelerometer",
   "keywords": [
@@ -2230,6 +2241,17 @@
   "size": 192
  },
  {
+  "slug": "bisect-sorted-list",
+  "title": "Keep a list sorted efficiently with the bisect module",
+  "keywords": [
+   "bisect modulu kullanimi",
+   "sirali liste ekleme",
+   "hizli insert konumu"
+  ],
+  "sha": "b6de244bb58b",
+  "size": 652
+ },
+ {
   "slug": "biz-backup-pos-data",
   "title": "Back up shop data",
   "keywords": [
@@ -2761,6 +2783,17 @@
   "size": 352
  },
  {
+  "slug": "camera-cable-orientation",
+  "title": "Fix a camera not detected by checking the cable orientation",
+  "keywords": [
+   "kamera kablosu yonlendirme",
+   "kamera algilanmiyor",
+   "ters baglanti sorunu"
+  ],
+  "sha": "a44f6e2ba94f",
+  "size": 659
+ },
+ {
   "slug": "camera-motion-detect",
   "title": "Motion detection with the camera",
   "keywords": [
@@ -3139,6 +3172,17 @@
   "size": 198
  },
  {
+  "slug": "class-based-context-manager",
+  "title": "Write a class-based context manager",
+  "keywords": [
+   "python context manager sinif",
+   "enter exit metodu",
+   "with ifadesi sinifla"
+  ],
+  "sha": "7831d87b766d",
+  "size": 652
+ },
+ {
   "slug": "class-quiz-maker",
   "title": "Make quizzes and tests",
   "keywords": [
@@ -3416,6 +3460,17 @@
   "size": 681
  },
  {
+  "slug": "compositor-vs-window-manager",
+  "title": "Understand the difference between a compositor and a window manager",
+  "keywords": [
+   "compositor window manager farki",
+   "linux masaustu katmanlari",
+   "pencere efektleri"
+  ],
+  "sha": "566a3a46941a",
+  "size": 676
+ },
+ {
   "slug": "compress-archives",
   "title": "Compress and extract files",
   "keywords": [
@@ -3685,6 +3740,17 @@
   "size": 190
  },
  {
+  "slug": "cut-command-column-extract",
+  "title": "Extract columns from text with the cut command",
+  "keywords": [
+   "cut komutu kullanimi",
+   "sutun ayiklama metin",
+   "basit alan secme"
+  ],
+  "sha": "3876b7c45c81",
+  "size": 572
+ },
+ {
   "slug": "data-backup-csv-exports",
   "title": "Export data regularly",
   "keywords": [
@@ -3940,6 +4006,17 @@
   ],
   "sha": "a0f292105466",
   "size": 265
+ },
+ {
+  "slug": "delayed-screenshot-capture",
+  "title": "Capture menus and tooltips with delayed screenshot timers",
+  "keywords": [
+   "zamanlamali ekran goruntusu",
+   "acilir menu yakalama",
+   "delay screenshot araci"
+  ],
+  "sha": "00ab14439092",
+  "size": 603
  },
  {
   "slug": "desk-accessibility-magnifier",
@@ -4465,6 +4542,17 @@
   ],
   "sha": "a464ff6b6f70",
   "size": 508
+ },
+ {
+  "slug": "detached-head-new-branch",
+  "title": "Avoid losing commits made in a detached HEAD state",
+  "keywords": [
+   "detached head durumu",
+   "commit kaybi git",
+   "yeni branch olusturma kurtarma"
+  ],
+  "sha": "99552b0dafd0",
+  "size": 674
  },
  {
   "slug": "dev-accessibility-apps",
@@ -5102,6 +5190,17 @@
   ],
   "sha": "720f316f2e6f",
   "size": 303
+ },
+ {
+  "slug": "dpkg-configure-resume",
+  "title": "Resume an interrupted package install with dpkg --configure -a",
+  "keywords": [
+   "dpkg configure -a kullanimi",
+   "kesintiye ugrayan kurulum",
+   "apt yarim kalan kurulum"
+  ],
+  "sha": "dc0420d76617",
+  "size": 669
  },
  {
   "slug": "dpkg-list-package-files",
@@ -6612,6 +6711,17 @@
   "size": 509
  },
  {
+  "slug": "extended-attributes-metadata",
+  "title": "Store extra metadata with a file's extended attributes",
+  "keywords": [
+   "extended attributes dosya",
+   "xattr kullanimi",
+   "standart izin disinda metadata"
+  ],
+  "sha": "66c48dde6320",
+  "size": 642
+ },
+ {
   "slug": "face-detection",
   "title": "Detect faces in images",
   "keywords": [
@@ -6825,6 +6935,17 @@
   ],
   "sha": "683d6287cd11",
   "size": 289
+ },
+ {
+  "slug": "firewall-default-deny-policy",
+  "title": "Secure a network with a default-deny firewall policy",
+  "keywords": [
+   "firewall default deny",
+   "varsayilan engelleme politikasi",
+   "guvenlik kurali yaklasimi"
+  ],
+  "sha": "a7dc5cd7dacb",
+  "size": 665
  },
  {
   "slug": "firewall-ufw",
@@ -7485,6 +7606,17 @@
   ],
   "sha": "7c474679614c",
   "size": 580
+ },
+ {
+  "slug": "functools-wraps-decorator",
+  "title": "Preserve function identity with functools.wraps",
+  "keywords": [
+   "functools wraps kullanimi",
+   "decorator isim koruma",
+   "python decorator yazimi"
+  ],
+  "sha": "238c8584e339",
+  "size": 626
  },
  {
   "slug": "game-2048",
@@ -8214,6 +8346,28 @@
   "size": 601
  },
  {
+  "slug": "git-commit-message-first-line",
+  "title": "Keep a git commit's first line short and clear",
+  "keywords": [
+   "git commit mesaji ilk satir",
+   "kisa ozet yazma",
+   "commit basligi uzunlugu"
+  ],
+  "sha": "e209c3af3e95",
+  "size": 582
+ },
+ {
+  "slug": "git-diff-staged-changes",
+  "title": "Review only staged changes with git diff --staged",
+  "keywords": [
+   "git diff staged",
+   "index degisikliklerini gorme",
+   "commit oncesi inceleme"
+  ],
+  "sha": "1d38d2a698ea",
+  "size": 560
+ },
+ {
   "slug": "git-github-push",
   "title": "Publish a project on GitHub",
   "keywords": [
@@ -8271,6 +8425,17 @@
   ],
   "sha": "e58f1eea152b",
   "size": 571
+ },
+ {
+  "slug": "git-remote-list-urls",
+  "title": "Check configured remotes with git remote -v",
+  "keywords": [
+   "git remote -v kullanimi",
+   "uzak depo adresleri",
+   "fetch push url gorme"
+  ],
+  "sha": "a0c77887ee89",
+  "size": 615
  },
  {
   "slug": "git-revert-commit",
@@ -8384,6 +8549,17 @@
   ],
   "sha": "e50e5852ab34",
   "size": 218
+ },
+ {
+  "slug": "gitignore-already-tracked",
+  "title": "Untrack files that were already committed before adding .gitignore",
+  "keywords": [
+   "gitignore eski dosyalari gormuyor",
+   "zaten takip edilen dosya",
+   "rm cached kullanimi"
+  ],
+  "sha": "67a505d000e1",
+  "size": 622
  },
  {
   "slug": "glances-monitor",
@@ -8731,6 +8907,39 @@
   ],
   "sha": "37e091eb40f8",
   "size": 191
+ },
+ {
+  "slug": "heatsink-airflow-cooling",
+  "title": "Understand why a heatsink alone isn't always enough",
+  "keywords": [
+   "heatsink airflow onemi",
+   "pasif sogutma yetersiz",
+   "aktif fan gereksinimi"
+  ],
+  "sha": "8503a7862f9a",
+  "size": 645
+ },
+ {
+  "slug": "held-back-package-meaning",
+  "title": "Understand what a held-back package during upgrade means",
+  "keywords": [
+   "apt held back paket",
+   "upgrade sirasinda atlanan paket",
+   "bagimlilik cakismasi isareti"
+  ],
+  "sha": "34e28b0df509",
+  "size": 707
+ },
+ {
+  "slug": "heredoc-multiline-input",
+  "title": "Feed multiline input to a command with a here-document",
+  "keywords": [
+   "here document bash",
+   "coklu satir girdi",
+   "temp dosya olmadan input"
+  ],
+  "sha": "21cb329f8af2",
+  "size": 636
  },
  {
   "slug": "high-cpu",
@@ -11875,6 +12084,17 @@
   "size": 465
  },
  {
+  "slug": "load-balancer-health-checks",
+  "title": "Avoid routing traffic to dead servers with health checks",
+  "keywords": [
+   "load balancer health check",
+   "sunucu durum kontrolu",
+   "trafik yonlendirme guvenligi"
+  ],
+  "sha": "f9f6691a737f",
+  "size": 647
+ },
+ {
   "slug": "load-cell-calibrate",
   "title": "Calibrate a scale",
   "keywords": [
@@ -12340,6 +12560,17 @@
   ],
   "sha": "1b0e0cf0b54d",
   "size": 168
+ },
+ {
+  "slug": "mdns-hostname-conflict",
+  "title": "Resolve an mDNS hostname conflict between devices",
+  "keywords": [
+   "mdns hostname catismasi",
+   "ayni isim iki cihaz",
+   "local isim cakismasi"
+  ],
+  "sha": "b71eaab4715e",
+  "size": 611
  },
  {
   "slug": "mdns-local-discovery",
@@ -13252,6 +13483,17 @@
   "size": 249
  },
  {
+  "slug": "multiprocessing-cpu-bound",
+  "title": "Scale CPU-bound work with multiprocessing",
+  "keywords": [
+   "python multiprocessing kullanimi",
+   "cpu yogun is paralel",
+   "ayri process calistirma"
+  ],
+  "sha": "a794c2ccc408",
+  "size": 651
+ },
+ {
   "slug": "music-midi",
   "title": "Play or render MIDI music",
   "keywords": [
@@ -13288,6 +13530,17 @@
   ],
   "sha": "8b35ee128041",
   "size": 210
+ },
+ {
+  "slug": "namedtuple-readable-fields",
+  "title": "Add readable field names with namedtuple",
+  "keywords": [
+   "namedtuple kullanimi",
+   "okunakli tuple alanlari",
+   "python veri yapisi basit"
+  ],
+  "sha": "aa24fb2fb2d3",
+  "size": 612
  },
  {
   "slug": "nas-usb-disk",
@@ -13340,6 +13593,17 @@
   "size": 237
  },
  {
+  "slug": "network-boot-no-sdcard",
+  "title": "Remove the SD card as a failure point with network boot",
+  "keywords": [
+   "network boot pi",
+   "sd kartsiz acilis",
+   "ag uzerinden boot kurulumu"
+  ],
+  "sha": "1df9d9be449b",
+  "size": 650
+ },
+ {
   "slug": "network-bridge",
   "title": "Bridge two network interfaces",
   "keywords": [
@@ -13349,6 +13613,17 @@
   ],
   "sha": "0f104b47fa48",
   "size": 222
+ },
+ {
+  "slug": "network-bridge-basics",
+  "title": "Combine interfaces into one segment with a network bridge",
+  "keywords": [
+   "network bridge olusturma",
+   "arayuz birlestirme",
+   "sanal makine ag paylasimi"
+  ],
+  "sha": "b0c9e952e9e3",
+  "size": 673
  },
  {
   "slug": "network-scan-own",
@@ -14291,6 +14566,17 @@
   "size": 343
  },
  {
+  "slug": "operator-module-functional",
+  "title": "Pass operations as arguments with the operator module",
+  "keywords": [
+   "operator modulu kullanimi",
+   "fonksiyon olarak operator",
+   "functional python"
+  ],
+  "sha": "2326da21dc90",
+  "size": 685
+ },
+ {
   "slug": "os-walk-recursive-listing",
   "title": "List files recursively with Python's os.walk",
   "keywords": [
@@ -14943,6 +15229,17 @@
   "size": 609
  },
  {
+  "slug": "pipe-through-less-pager",
+  "title": "Scroll through long output by piping into less",
+  "keywords": [
+   "less pager kullanimi",
+   "uzun cikti kaydirma",
+   "terminal sonucu inceleme"
+  ],
+  "sha": "58e642ad85d0",
+  "size": 560
+ },
+ {
   "slug": "pipenv-lockfile-basics",
   "title": "Manage dependencies with pipenv's lock file",
   "keywords": [
@@ -15148,6 +15445,17 @@
   "size": 324
  },
  {
+  "slug": "printf-predictable-formatting",
+  "title": "Get predictable output formatting with printf",
+  "keywords": [
+   "printf kullanimi",
+   "echo yerine printf",
+   "tutarli bicimlendirme shell"
+  ],
+  "sha": "0cc85de0331e",
+  "size": 629
+ },
+ {
   "slug": "printing-cups",
   "title": "Print documents",
   "keywords": [
@@ -15216,6 +15524,17 @@
   ],
   "sha": "f16e098e5090",
   "size": 234
+ },
+ {
+  "slug": "property-decorator-basics",
+  "title": "Compute attribute-like values with property",
+  "keywords": [
+   "python property decorator",
+   "hesaplanan alan",
+   "method gibi attribute"
+  ],
+  "sha": "79f86e7bd1bf",
+  "size": 667
  },
  {
   "slug": "proxy-settings",
@@ -15982,6 +16301,18 @@
   ],
   "sha": "ccfd0404411f",
   "size": 262
+ },
+ {
+  "slug": "python-dis-bytecode",
+  "title": "Understand performance differences with the dis module",
+  "keywords": [
+   "python dis modulu",
+   "bytecode inceleme",
+   "performans farki anlama",
+   "disassemble python"
+  ],
+  "sha": "b6bd513b5df7",
+  "size": 663
  },
  {
   "slug": "python-email-parse",
@@ -16883,6 +17214,39 @@
   "size": 368
  },
  {
+  "slug": "read-prompt-variable",
+  "title": "Prompt for input on one line with read -p",
+  "keywords": [
+   "read -p kullanimi",
+   "bash kullanici girdisi",
+   "tek satirda prompt"
+  ],
+  "sha": "a72ff8b9588c",
+  "size": 548
+ },
+ {
+  "slug": "realpath-resolve-symlinks",
+  "title": "Resolve a path's true location with realpath",
+  "keywords": [
+   "realpath komutu kullanimi",
+   "symlink cozme",
+   "mutlak yol bulma"
+  ],
+  "sha": "b7cd81426b07",
+  "size": 611
+ },
+ {
+  "slug": "rebase-shared-branch-caution",
+  "title": "Avoid rebasing branches others have already pulled",
+  "keywords": [
+   "rebase paylasilan branch",
+   "commit gecmisi yeniden yazma",
+   "ortak dal uyarisi"
+  ],
+  "sha": "b827f909d765",
+  "size": 659
+ },
+ {
   "slug": "recipe-book",
   "title": "Recipe collection",
   "keywords": [
@@ -17192,6 +17556,17 @@
   ],
   "sha": "a1265054c0cd",
   "size": 454
+ },
+ {
+  "slug": "rtc-module-accurate-time",
+  "title": "Keep accurate time offline with a real-time clock module",
+  "keywords": [
+   "rtc modulu kullanimi",
+   "ag olmadan saat",
+   "pil destekli saat pi"
+  ],
+  "sha": "30c0648d5ce3",
+  "size": 606
  },
  {
   "slug": "rust-dev",
@@ -17706,6 +18081,17 @@
   "size": 381
  },
  {
+  "slug": "sed-in-place-backup",
+  "title": "Edit files safely with sed -i and a backup",
+  "keywords": [
+   "sed -i kullanimi",
+   "dosya yerinde duzenleme",
+   "yedek alarak sed"
+  ],
+  "sha": "cc7caa999fb1",
+  "size": 554
+ },
+ {
   "slug": "selenium-browser-automation",
   "title": "Automate a real browser with Selenium",
   "keywords": [
@@ -17838,6 +18224,17 @@
   ],
   "sha": "41daa4bfdac6",
   "size": 286
+ },
+ {
+  "slug": "slots-memory-optimization",
+  "title": "Reduce memory use with __slots__",
+  "keywords": [
+   "python slots kullanimi",
+   "bellek optimizasyonu sinif",
+   "instance dictionary azaltma"
+  ],
+  "sha": "833c6e7fd997",
+  "size": 603
  },
  {
   "slug": "slow-sd-card",
@@ -18011,6 +18408,17 @@
   ],
   "sha": "f31b8d579fe4",
   "size": 437
+ },
+ {
+  "slug": "split-horizon-dns-note",
+  "title": "Understand split-horizon DNS behavior",
+  "keywords": [
+   "split horizon dns",
+   "ic dis farkli dns sonucu",
+   "dns yapilandirma notu"
+  ],
+  "sha": "a136fb0c2172",
+  "size": 714
  },
  {
   "slug": "spotify-connect-note",
@@ -18358,6 +18766,28 @@
   "size": 611
  },
  {
+  "slug": "systemctl-list-timers-check",
+  "title": "Review scheduled timers with systemctl list-timers",
+  "keywords": [
+   "systemctl list-timers kullanimi",
+   "zamanlanmis gorev listesi",
+   "sonraki calisma zamani"
+  ],
+  "sha": "37ab9ee9b19d",
+  "size": 651
+ },
+ {
+  "slug": "systemctl-mask-strong-disable",
+  "title": "Fully prevent a unit from starting with systemctl mask",
+  "keywords": [
+   "systemctl mask kullanimi",
+   "tamamen devre disi birakma",
+   "disable farki"
+  ],
+  "sha": "f46662304f4f",
+  "size": 636
+ },
+ {
   "slug": "systemd-after-not-dependency",
   "title": "Understand that systemd's After= only sets order, not a dependency",
   "keywords": [
@@ -18380,6 +18810,28 @@
   ],
   "sha": "b3e6804ba08c",
   "size": 609
+ },
+ {
+  "slug": "systemd-oneshot-service-type",
+  "title": "Use Type=oneshot for commands that run once and exit",
+  "keywords": [
+   "systemd oneshot kullanimi",
+   "tek seferlik komut",
+   "servis tipi secimi"
+  ],
+  "sha": "7de523df9757",
+  "size": 647
+ },
+ {
+  "slug": "systemd-socket-activation",
+  "title": "Start a service on demand with socket activation",
+  "keywords": [
+   "systemd socket activation",
+   "talep uzerine baslatma",
+   "kaynak tasarrufu servis"
+  ],
+  "sha": "80b3fe95a649",
+  "size": 623
  },
  {
   "slug": "systemd-timer-persistent",
@@ -18934,6 +19386,17 @@
   "size": 203
  },
  {
+  "slug": "tcp-keepalive-settings",
+  "title": "Tune how long an idle connection stays open with TCP keepalive",
+  "keywords": [
+   "tcp keepalive ayari",
+   "bos baglanti suresi",
+   "bagimli olmayan baglanti tespiti"
+  ],
+  "sha": "3bfc86fb4889",
+  "size": 661
+ },
+ {
   "slug": "teacher-classroom-screen",
   "title": "Classroom screen tools",
   "keywords": [
@@ -19144,6 +19607,17 @@
   "size": 328
  },
  {
+  "slug": "threading-io-bound-tasks",
+  "title": "Use threading for IO-bound work, not CPU-bound work",
+  "keywords": [
+   "python threading ne icin",
+   "io bound gorev",
+   "gil sinirlamasi"
+  ],
+  "sha": "572068585575",
+  "size": 646
+ },
+ {
   "slug": "time-limits-kids",
   "title": "Screen time limits",
   "keywords": [
@@ -19286,6 +19760,17 @@
   "size": 337
  },
  {
+  "slug": "touch-command-timestamps",
+  "title": "Update file timestamps without changing content using touch",
+  "keywords": [
+   "touch komutu kullanimi",
+   "zaman damgasi guncelleme",
+   "bos dosya olusturma"
+  ],
+  "sha": "ed8713d329d3",
+  "size": 661
+ },
+ {
   "slug": "touch-hat-buttons",
   "title": "Capacitive touch sensors",
   "keywords": [
@@ -19306,6 +19791,17 @@
   ],
   "sha": "986dfa148ff6",
   "size": 618
+ },
+ {
+  "slug": "traceback-module-inspect",
+  "title": "Inspect exceptions programmatically with the traceback module",
+  "keywords": [
+   "traceback modulu kullanimi",
+   "hata ayrintisi inceleme",
+   "exception formatlama python"
+  ],
+  "sha": "51d6ebdd7d3e",
+  "size": 641
  },
  {
   "slug": "traefik-reverse-proxy",
@@ -19700,6 +20196,17 @@
   "size": 401
  },
  {
+  "slug": "usb-peripherals-power-budget",
+  "title": "Avoid exceeding the Pi's combined USB power budget",
+  "keywords": [
+   "usb cihaz guc butcesi",
+   "birden fazla cihaz baglama",
+   "toplam akim sinirlama"
+  ],
+  "sha": "f522bc7338cb",
+  "size": 661
+ },
+ {
   "slug": "usb-speed-check",
   "title": "Check USB speed",
   "keywords": [
@@ -19746,6 +20253,17 @@
   ],
   "sha": "07057671b9f6",
   "size": 638
+ },
+ {
+  "slug": "vcgencmd-throttled-check",
+  "title": "Check for undervoltage or throttling with vcgencmd",
+  "keywords": [
+   "vcgencmd get_throttled",
+   "undervoltage kontrolu",
+   "throttling tespiti pi"
+  ],
+  "sha": "69ac4c132c0d",
+  "size": 660
  },
  {
   "slug": "vector-inkscape",
@@ -20322,6 +20840,17 @@
   ],
   "sha": "3bc0a158449d",
   "size": 333
+ },
+ {
+  "slug": "weakref-cache-pattern",
+  "title": "Build caches that don't block garbage collection with weakref",
+  "keywords": [
+   "weakref modulu kullanimi",
+   "cache bellek yonetimi",
+   "zayif referans python"
+  ],
+  "sha": "7664ab817b0f",
+  "size": 657
  },
  {
   "slug": "weather-report",

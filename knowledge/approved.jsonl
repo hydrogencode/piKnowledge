@@ -8784,3 +8784,51 @@
 {"id": "f49474701d41", "cat": "raspberry-pi", "tip": "A light sensor's readings can vary a lot with ambient conditions, so calibrating against a known light level improves accuracy.", "n": 0, "a": "seed"}
 {"id": "f58697ea4611", "cat": "raspberry-pi", "tip": "A sound sensor module typically outputs a simple threshold trigger rather than detailed audio, unlike a microphone.", "n": 0, "a": "seed"}
 {"id": "49ce12e40908", "cat": "raspberry-pi", "tip": "A compass module needs calibration away from magnetic interference, since nearby metal or electronics can throw off its readings.", "n": 0, "a": "seed"}
+{"id": "1308a18cc49b", "cat": "python", "tip": "The dis module can disassemble Python bytecode, useful for understanding why two seemingly equivalent snippets perform differently.", "n": 0, "a": "seed"}
+{"id": "e9b1e685b8a0", "cat": "python", "tip": "A context manager's __enter__ and __exit__ methods let you write a class-based alternative to the contextmanager decorator.", "n": 0, "a": "seed"}
+{"id": "e27c1f15dd88", "cat": "python", "tip": "The bisect module keeps a list sorted efficiently by finding the correct insertion point without a full re-sort.", "n": 0, "a": "seed"}
+{"id": "c0f720e84827", "cat": "python", "tip": "Python's __slots__ attribute can reduce memory use for classes with many instances by skipping the usual per-instance dictionary.", "n": 0, "a": "seed"}
+{"id": "325988ade287", "cat": "python", "tip": "A property decorator lets a method be accessed like a plain attribute, useful for computed values that still look like simple fields.", "n": 0, "a": "seed"}
+{"id": "b7c9b3fe9c64", "cat": "python", "tip": "The weakref module creates references that don't prevent an object from being garbage collected, useful for caches that shouldn't keep things alive forever.", "n": 0, "a": "seed"}
+{"id": "6f465a09bc12", "cat": "python", "tip": "Python's multiprocessing module sidesteps the limits of a single interpreter by running separate processes instead of threads.", "n": 0, "a": "seed"}
+{"id": "43929db22613", "cat": "python", "tip": "The threading module is better suited to IO-bound tasks than CPU-bound ones, since Python threads share one interpreter lock for actual computation.", "n": 0, "a": "seed"}
+{"id": "9424f12e969f", "cat": "python", "tip": "Named tuples give fields readable names while still behaving like a regular tuple in most contexts.", "n": 0, "a": "seed"}
+{"id": "137b88f90089", "cat": "python", "tip": "The traceback module can format and inspect exception details programmatically instead of just printing them.", "n": 0, "a": "seed"}
+{"id": "23de3b668bd1", "cat": "raspberry-pi", "tip": "A heatsink alone, without airflow, has limited effect on a Pi under sustained heavy load; active cooling helps more in hot environments.", "n": 0, "a": "seed"}
+{"id": "c6a0d99c93c1", "cat": "raspberry-pi", "tip": "The Raspberry Pi's camera connector cable has a specific orientation, and inserting it backwards is a common reason the camera isn't detected.", "n": 0, "a": "seed"}
+{"id": "882c027f9b7d", "cat": "raspberry-pi", "tip": "A Pi running from a network boot setup instead of local storage removes the SD card as a potential point of failure.", "n": 0, "a": "seed"}
+{"id": "455d4072a299", "cat": "raspberry-pi", "tip": "The vcgencmd get_throttled command reports whether the Pi has recently experienced undervoltage or thermal throttling.", "n": 0, "a": "seed"}
+{"id": "fa99ad5d1ca2", "cat": "raspberry-pi", "tip": "Running multiple USB-powered peripherals from a single Pi can exceed its combined current budget even if each device alone seems fine.", "n": 0, "a": "seed"}
+{"id": "6266137a95d1", "cat": "network", "tip": "A split-horizon DNS setup returns different results for the same domain depending on whether the query comes from inside or outside a network.", "n": 0, "a": "seed"}
+{"id": "d607ce16bad0", "cat": "network", "tip": "An mDNS hostname conflict between two devices on the same network can cause one or both to become unreachable by name.", "n": 0, "a": "seed"}
+{"id": "b7dcc2ee3878", "cat": "network", "tip": "A network bridge combines two interfaces into one logical segment, often used to share a single physical connection between a host and a virtual machine.", "n": 0, "a": "seed"}
+{"id": "d93a075cdd74", "cat": "network", "tip": "TCP keepalive settings control how long an idle connection stays open before the OS checks whether the other end is still there.", "n": 0, "a": "seed"}
+{"id": "71238b58ff9c", "cat": "network", "tip": "A firewall's default-deny policy only allows traffic explicitly permitted by a rule, which is generally safer than a default-allow policy with exceptions.", "n": 0, "a": "seed"}
+{"id": "03882b2adc33", "cat": "shell", "tip": "The sed command's -i flag edits a file in place, but making a backup first avoids losing the original if the pattern was wrong.", "n": 0, "a": "seed"}
+{"id": "0aa677b6874e", "cat": "shell", "tip": "A here-document lets a script feed multiple lines of input to a command without needing a separate temporary file.", "n": 0, "a": "seed"}
+{"id": "4f9c078c6693", "cat": "shell", "tip": "The read command with -p can prompt for input and store it in a variable within a single line.", "n": 0, "a": "seed"}
+{"id": "726dfcc1049c", "cat": "shell", "tip": "Piping a command's output through less lets you scroll through long results instead of having them scroll past in the terminal.", "n": 0, "a": "seed"}
+{"id": "5386ac0b8007", "cat": "shell", "tip": "The printf command offers more predictable formatting than echo across different shells and systems.", "n": 0, "a": "seed"}
+{"id": "ebdf9b8b0282", "cat": "git", "tip": "A commit message's first line should stay short, since many tools truncate longer summaries in list views.", "n": 0, "a": "seed"}
+{"id": "1f08068bf0b8", "cat": "git", "tip": "The git diff --staged command shows only the changes that have been added to the index, separate from unstaged changes.", "n": 0, "a": "seed"}
+{"id": "50ea8f4f8376", "cat": "git", "tip": "Rebasing rewrites commit history, so it's best avoided on branches that others have already pulled and built on.", "n": 0, "a": "seed"}
+{"id": "09792193f20a", "cat": "git", "tip": "A .gitignore pattern added after files are already tracked won't retroactively untrack them; they need to be removed from tracking separately.", "n": 0, "a": "seed"}
+{"id": "78f628e0db63", "cat": "git", "tip": "The git remote -v command lists the configured remote repositories along with their fetch and push URLs.", "n": 0, "a": "seed"}
+{"id": "ecdedda3e04d", "cat": "systemd", "tip": "A systemd socket unit can start a service on demand the first time something connects, rather than keeping it running constantly.", "n": 0, "a": "seed"}
+{"id": "f04e694feded", "cat": "systemd", "tip": "The systemctl mask command prevents a unit from being started at all, even manually, which is stronger than just disabling it.", "n": 0, "a": "seed"}
+{"id": "fd4aaf1877c7", "cat": "systemd", "tip": "A systemd service's Type=oneshot setting is meant for a command that runs once and exits, rather than staying active.", "n": 0, "a": "seed"}
+{"id": "15ba1dacb9ea", "cat": "apt", "tip": "The command dpkg --configure -a resumes a package configuration that was interrupted partway through.", "n": 0, "a": "seed"}
+{"id": "44def7c8432d", "cat": "apt", "tip": "A held-back package during an upgrade often signals a dependency conflict that apt is avoiding automatically rather than resolving incorrectly.", "n": 0, "a": "seed"}
+{"id": "50bc854c211b", "cat": "files", "tip": "The touch command updates a file's modification timestamp without changing its contents, or creates an empty file if it doesn't exist.", "n": 0, "a": "seed"}
+{"id": "c7d4efceec54", "cat": "files", "tip": "A file's extended attributes can store extra metadata beyond standard permissions, though not every filesystem supports them.", "n": 0, "a": "seed"}
+{"id": "e42efe73a5c9", "cat": "gui", "tip": "A compositor on a Linux desktop handles effects like transparency and smooth window transitions, separate from the window manager's basic layout logic.", "n": 0, "a": "seed"}
+{"id": "b4e083ef0974", "cat": "gui", "tip": "Screenshot tools that support delayed capture give time to open a menu or tooltip before the image is taken.", "n": 0, "a": "seed"}
+{"id": "d378f82c7e9e", "cat": "python", "tip": "The abc module lets you define abstract base classes, enforcing that subclasses implement specific required methods.", "n": 0, "a": "seed"}
+{"id": "6340fb3ad4fa", "cat": "python", "tip": "A decorator that wraps a function should use functools.wraps to preserve the original function's name and docstring.", "n": 0, "a": "seed"}
+{"id": "af25054c8847", "cat": "network", "tip": "A load balancer distributing requests across several backend servers needs a health check to avoid sending traffic to one that's already down.", "n": 0, "a": "seed"}
+{"id": "cecc15f521a3", "cat": "raspberry-pi", "tip": "A real-time clock module keeps accurate time across reboots even without network access, unlike relying solely on NTP.", "n": 0, "a": "seed"}
+{"id": "fa6ac0ed4fa9", "cat": "shell", "tip": "The cut command extracts specific columns from delimited text, a lighter alternative to awk for simple column extraction.", "n": 0, "a": "seed"}
+{"id": "4989c38e8aee", "cat": "git", "tip": "A detached HEAD state happens when you check out a specific commit instead of a branch, and new commits there can be lost without a new branch pointing at them.", "n": 0, "a": "seed"}
+{"id": "641683ebffc3", "cat": "systemd", "tip": "A systemd timer can be inspected with systemctl list-timers to see when each one last ran and when it will run next.", "n": 0, "a": "seed"}
+{"id": "cbcba630fadc", "cat": "files", "tip": "The realpath command resolves a path's symlinks and relative components down to its final absolute location.", "n": 0, "a": "seed"}
+{"id": "70caeeb05f7d", "cat": "python", "tip": "The operator module provides function versions of common operators, useful when passing an operation as an argument to another function.", "n": 0, "a": "seed"}
