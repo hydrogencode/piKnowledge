@@ -8738,3 +8738,49 @@
 {"id": "7296dd5c51ac", "cat": "files", "tip": "Renaming many files with a consistent pattern is often easier with a short script than a manual one-by-one rename.", "n": 0, "a": "seed"}
 {"id": "d4dfbd1d89e6", "cat": "git", "tip": "A pull request's diff view highlights changed lines, but reading the full file sometimes reveals context the diff alone misses.", "n": 0, "a": "seed"}
 {"id": "371a4d3e8a44", "cat": "apt", "tip": "Removing a package with apt remove keeps its configuration files, while apt purge deletes those as well.", "n": 0, "a": "seed"}
+{"id": "bdb7ff48bda1", "cat": "python", "tip": "Pytest fixtures let you share setup code between tests without repeating it in every test function.", "n": 0, "a": "seed"}
+{"id": "f20a933e60bd", "cat": "python", "tip": "The black formatter enforces a consistent code style automatically, removing most style debates in a shared codebase.", "n": 0, "a": "seed"}
+{"id": "5c48b8c54a9a", "cat": "python", "tip": "Poetry manages both dependencies and packaging metadata in a single configuration file, replacing a separate requirements file.", "n": 0, "a": "seed"}
+{"id": "37eaf218f58b", "cat": "python", "tip": "Publishing a package to PyPI requires a unique project name, since names can't be reused once taken.", "n": 0, "a": "seed"}
+{"id": "90ef161abe3d", "cat": "python", "tip": "Pytest's parametrize decorator runs the same test function multiple times with different input values.", "n": 0, "a": "seed"}
+{"id": "965a2fca3061", "cat": "network", "tip": "A webhook is just an HTTP request a service sends to your URL when an event happens, rather than you polling for updates.", "n": 0, "a": "seed"}
+{"id": "4760e981af97", "cat": "network", "tip": "JWTs encode claims in a signed token, but the payload itself isn't encrypted unless you add that separately.", "n": 0, "a": "seed"}
+{"id": "17c70af72af2", "cat": "network", "tip": "OAuth's authorization code flow is intended for apps with a backend server that can keep a client secret private.", "n": 0, "a": "seed"}
+{"id": "8d498a41faf5", "cat": "network", "tip": "WebSockets keep a connection open for two-way messaging, unlike regular HTTP requests that close after each response.", "n": 0, "a": "seed"}
+{"id": "f151d94cd893", "cat": "network", "tip": "GraphQL lets a client request exactly the fields it needs in one query, instead of combining several fixed REST endpoints.", "n": 0, "a": "seed"}
+{"id": "65e0124991ac", "cat": "general", "tip": "Rate limiting an API protects it from being overwhelmed, whether by a bug in a client or deliberate abuse.", "n": 0, "a": "seed"}
+{"id": "d4cc1592a75b", "cat": "general", "tip": "A linter catches likely bugs and style issues before code runs, complementing but not replacing actual tests.", "n": 0, "a": "seed"}
+{"id": "c533a10b5049", "cat": "general", "tip": "Running a basic accessibility check on a web page, like checking color contrast, catches issues that are easy to miss visually.", "n": 0, "a": "seed"}
+{"id": "1a0080334e1c", "cat": "general", "tip": "A simple load test with a tool that sends many concurrent requests reveals how a service behaves before real traffic finds the limit.", "n": 0, "a": "seed"}
+{"id": "c8f3af20ac56", "cat": "raspberry-pi", "tip": "The Raspberry Pi Pico uses a different architecture than the full Pi boards and runs MicroPython or C directly without a full OS.", "n": 0, "a": "seed"}
+{"id": "e5ac3d59bf57", "cat": "raspberry-pi", "tip": "The Sense HAT combines several sensors and an LED matrix on one board, useful for quick environmental and display projects.", "n": 0, "a": "seed"}
+{"id": "664d5ca64ea1", "cat": "raspberry-pi", "tip": "An e-paper display retains its last image without power, making it suitable for status displays that update infrequently.", "n": 0, "a": "seed"}
+{"id": "ecd4d901e512", "cat": "raspberry-pi", "tip": "A thermal printer communicates over serial or USB and prints without ink, using heat-sensitive paper instead.", "n": 0, "a": "seed"}
+{"id": "a22abbcc2cc4", "cat": "raspberry-pi", "tip": "A GPS module typically outputs NMEA sentences over a serial connection, which a library can parse into coordinates.", "n": 0, "a": "seed"}
+{"id": "f68c9faadb7c", "cat": "raspberry-pi", "tip": "An accelerometer measures acceleration along its axes, which can be used to detect orientation or sudden movement.", "n": 0, "a": "seed"}
+{"id": "ef388a6ba733", "cat": "raspberry-pi", "tip": "A gyroscope measures rotational speed, often combined with an accelerometer for more stable orientation tracking.", "n": 0, "a": "seed"}
+{"id": "c85fd044efdb", "cat": "raspberry-pi", "tip": "An ultrasonic distance sensor measures how long a sound pulse takes to bounce back, which gives distance when combined with the speed of sound.", "n": 0, "a": "seed"}
+{"id": "7153bb4489b9", "cat": "raspberry-pi", "tip": "A PIR motion sensor detects changes in infrared radiation, which is why it can be tripped by anything warm moving across its field of view.", "n": 0, "a": "seed"}
+{"id": "5390ed0f5d77", "cat": "raspberry-pi", "tip": "A gas sensor often needs a warm-up period after power-on before its readings stabilize enough to trust.", "n": 0, "a": "seed"}
+{"id": "d07c38d58a91", "cat": "raspberry-pi", "tip": "A water leak sensor usually works by checking for a short between two exposed contacts caused by moisture.", "n": 0, "a": "seed"}
+{"id": "9785e4142013", "cat": "raspberry-pi", "tip": "A barcode scanner connected over USB typically acts like a keyboard, typing the scanned code directly wherever the cursor is focused.", "n": 0, "a": "seed"}
+{"id": "c2320740ea67", "cat": "raspberry-pi", "tip": "Generating a QR code locally avoids relying on an external service and keeps the encoded content private.", "n": 0, "a": "seed"}
+{"id": "49bea7331853", "cat": "python", "tip": "Python's venv alternative tools like pipenv combine dependency management with a lock file for more reproducible installs.", "n": 0, "a": "seed"}
+{"id": "0df4f1d54a6b", "cat": "general", "tip": "A static site generator builds plain HTML files ahead of time, which load faster and need no server-side processing per request.", "n": 0, "a": "seed"}
+{"id": "e755140dc44c", "cat": "general", "tip": "Converting an RSS feed into a podcast feed usually just means wrapping each entry's audio link in the right podcast-specific tags.", "n": 0, "a": "seed"}
+{"id": "bd3927a3690c", "cat": "general", "tip": "A markdown editor with live preview makes it easier to catch formatting mistakes before publishing a document.", "n": 0, "a": "seed"}
+{"id": "9a723b46c457", "cat": "gui", "tip": "OBS Studio can combine multiple video and audio sources into one scene, switching between them live during a recording or stream.", "n": 0, "a": "seed"}
+{"id": "825380f7440f", "cat": "gui", "tip": "A chroma key filter in OBS Studio removes a solid background color, commonly green, to overlay a different scene behind the subject.", "n": 0, "a": "seed"}
+{"id": "01d395000a47", "cat": "gui", "tip": "Twitch streaming software typically needs a stream key from the account settings before it can connect and broadcast.", "n": 0, "a": "seed"}
+{"id": "cc0041b1d8bb", "cat": "gui", "tip": "A chiptune track is often built from a handful of simple waveforms, a style that traces back to early game console sound chips.", "n": 0, "a": "seed"}
+{"id": "1f85d3b6d632", "cat": "gui", "tip": "A MIDI keyboard sends note and timing information rather than actual audio, so a separate synthesizer or software instrument produces the sound.", "n": 0, "a": "seed"}
+{"id": "190b0b416b0b", "cat": "gui", "tip": "A drum machine's step sequencer lays out a repeating pattern across a fixed number of beats, which you toggle on or off per instrument.", "n": 0, "a": "seed"}
+{"id": "68397ea8bbfe", "cat": "gui", "tip": "RetroPie bundles several emulators with a unified menu, making it simpler to organize a retro game collection on one device.", "n": 0, "a": "seed"}
+{"id": "42254eb8d847", "cat": "gui", "tip": "A voice changer effect commonly works by shifting pitch, which is why it can make recognizable speech sound noticeably different without changing the words.", "n": 0, "a": "seed"}
+{"id": "86d2e51ad676", "cat": "python", "tip": "A test suite that mocks external network calls runs faster and more reliably than one that depends on a real remote service.", "n": 0, "a": "seed"}
+{"id": "8770d9077703", "cat": "network", "tip": "An API key passed as a URL query parameter can end up logged in server access logs, so a header is usually the safer place for it.", "n": 0, "a": "seed"}
+{"id": "c1ce4838a98d", "cat": "general", "tip": "Version pinning dependencies to exact versions trades flexibility for a build that behaves the same way every time it's run.", "n": 0, "a": "seed"}
+{"id": "c1d8982d23c8", "cat": "general", "tip": "A continuous integration pipeline running tests automatically on every push catches regressions before they reach a shared branch.", "n": 0, "a": "seed"}
+{"id": "f49474701d41", "cat": "raspberry-pi", "tip": "A light sensor's readings can vary a lot with ambient conditions, so calibrating against a known light level improves accuracy.", "n": 0, "a": "seed"}
+{"id": "f58697ea4611", "cat": "raspberry-pi", "tip": "A sound sensor module typically outputs a simple threshold trigger rather than detailed audio, unlike a microphone.", "n": 0, "a": "seed"}
+{"id": "49ce12e40908", "cat": "raspberry-pi", "tip": "A compass module needs calibration away from magnetic interference, since nearby metal or electronics can throw off its readings.", "n": 0, "a": "seed"}
