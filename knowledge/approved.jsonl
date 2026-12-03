@@ -8313,3 +8313,63 @@
 {"id": "090c65f0801d", "cat": "general", "tip": "Rotary encoders need debounce or interrupt-based reading to avoid missed steps.", "n": 0, "a": "seed"}
 {"id": "61f994b165bd", "cat": "general", "tip": "Load cells need stable mounting; flex in the frame causes drift.", "n": 0, "a": "seed"}
 {"id": "fa73c68eaafb", "cat": "general", "tip": "Temperature sensors near the Pi read high from its heat; use a cable to move them away.", "n": 0, "a": "seed"}
+{"id": "3e578ba66e04", "cat": "general", "tip": "Docker on a Pi needs ARM64 images; check the image page for linux/arm64 before pulling.", "n": 0, "a": "seed"}
+{"id": "32e90ff28f13", "cat": "general", "tip": "docker compose (with a space) is the current plugin; docker-compose (hyphen) is the old tool.", "n": 0, "a": "seed"}
+{"id": "6756dc310fa4", "cat": "general", "tip": "Container restart policy unless-stopped brings services back after reboots.", "n": 0, "a": "seed"}
+{"id": "57afcd20d527", "cat": "general", "tip": "Bind mounts like ./data:/data keep app data in a folder you can back up.", "n": 0, "a": "seed"}
+{"id": "9e6c3f8422c3", "cat": "general", "tip": "Environment variables in a .env file next to the compose file fill ${VAR} placeholders.", "n": 0, "a": "seed"}
+{"id": "712c38728685", "cat": "general", "tip": "Containers use UTC unless you set TZ=Europe/Istanbul or mount the host time zone.", "n": 0, "a": "seed"}
+{"id": "01a53ab8b6a5", "cat": "general", "tip": "Put containers behind a reverse proxy rather than exposing many ports.", "n": 0, "a": "seed"}
+{"id": "e6b549b25634", "cat": "general", "tip": "Watchtower can auto-update containers, but updates may break things; prefer manual updates for important services.", "n": 0, "a": "seed"}
+{"id": "975684d416de", "cat": "general", "tip": "Home Assistant in Docker needs network_mode: host for device discovery.", "n": 0, "a": "seed"}
+{"id": "eb46476ef9c0", "cat": "general", "tip": "Pi-hole in Docker conflicts with systemd-resolved on port 53 on some systems.", "n": 0, "a": "seed"}
+{"id": "706d6c8a0e7d", "cat": "general", "tip": "Uptime Kuma, Homepage, Vaultwarden and Jellyfin all have ARM64 images.", "n": 0, "a": "seed"}
+{"id": "5e0a470cb1a0", "cat": "general", "tip": "Databases in containers need volumes; without them data disappears with the container.", "n": 0, "a": "seed"}
+{"id": "49da1810c2d8", "cat": "general", "tip": "docker compose down keeps volumes; docker compose down -v deletes them too.", "n": 0, "a": "seed"}
+{"id": "8507c03eaa69", "cat": "general", "tip": "Limit log size per container to avoid filling an SD card.", "n": 0, "a": "seed"}
+{"id": "4eca3e1b39d8", "cat": "general", "tip": "Back up compose files and data folders together; they are the whole service.", "n": 0, "a": "seed"}
+{"id": "ce32959c8da2", "cat": "general", "tip": "Self-hosted services should be updated monthly for security fixes.", "n": 0, "a": "seed"}
+{"id": "6052dab8fa3e", "cat": "general", "tip": "Use strong unique admin passwords for each self-hosted app.", "n": 0, "a": "seed"}
+{"id": "f48f1bb16561", "cat": "general", "tip": "Expose self-hosted services through a VPN or tunnel with login, not open ports.", "n": 0, "a": "seed"}
+{"id": "cd64d67c99ac", "cat": "general", "tip": "An SSD is strongly recommended for databases and media servers on a Pi.", "n": 0, "a": "seed"}
+{"id": "1ef1014cbf16", "cat": "general", "tip": "Monitor free disk space on servers; full disks break databases.", "n": 0, "a": "seed"}
+{"id": "79a2fad3caf5", "cat": "general", "tip": "Keep a text file listing each service, its port, data folder and how to update it.", "n": 0, "a": "seed"}
+{"id": "a0075f51b21a", "cat": "general", "tip": "Test restoring a service from backup on another machine at least once.", "n": 0, "a": "seed"}
+{"id": "b5a7e86fef4c", "cat": "general", "tip": "Use a UPS or at least good power for servers; power cuts corrupt databases.", "n": 0, "a": "seed"}
+{"id": "44003869c5e5", "cat": "general", "tip": "Automatic reboots after updates should be scheduled for quiet hours.", "n": 0, "a": "seed"}
+{"id": "6c6120b7d913", "cat": "general", "tip": "A health check URL for each service makes monitoring simple.", "n": 0, "a": "seed"}
+{"id": "17a2d07a4930", "cat": "general", "tip": "Grafana dashboards need a data source like Prometheus or InfluxDB.", "n": 0, "a": "seed"}
+{"id": "f6c676415c61", "cat": "general", "tip": "InfluxDB 2 has ARM64 builds; set retention policies to limit storage use.", "n": 0, "a": "seed"}
+{"id": "8465ed4c690a", "cat": "general", "tip": "Node-RED flows can be exported as JSON for backup.", "n": 0, "a": "seed"}
+{"id": "4e921caab197", "cat": "general", "tip": "Mosquitto 2 requires a listener and authentication settings in its config; it refuses remote clients by default.", "n": 0, "a": "seed"}
+{"id": "335076395827", "cat": "general", "tip": "Zigbee2MQTT stores pairing data; back up its data folder to avoid re-pairing devices.", "n": 0, "a": "seed"}
+{"id": "e39eb8c9af5f", "cat": "general", "tip": "Home Assistant backups can be downloaded from its web interface.", "n": 0, "a": "seed"}
+{"id": "d9dd18c2e620", "cat": "general", "tip": "ESPHome devices update over the air after the first USB flash.", "n": 0, "a": "seed"}
+{"id": "2698792940e8", "cat": "general", "tip": "Tasmota devices keep settings across firmware updates; back up config anyway.", "n": 0, "a": "seed"}
+{"id": "413baeefc899", "cat": "general", "tip": "Smart plugs with local control avoid dependence on cloud services.", "n": 0, "a": "seed"}
+{"id": "2920d7c9004f", "cat": "general", "tip": "Use a separate SSID or VLAN for smart devices to limit risk.", "n": 0, "a": "seed"}
+{"id": "5777410090d0", "cat": "general", "tip": "Automations should have manual overrides in case sensors fail.", "n": 0, "a": "seed"}
+{"id": "f9328b4108f6", "cat": "general", "tip": "Avoid automating safety-critical things like heaters without hardware limits.", "n": 0, "a": "seed"}
+{"id": "b413cc2d87e5", "cat": "general", "tip": "Document automations so others in the home understand them.", "n": 0, "a": "seed"}
+{"id": "c3f28fdd0a3a", "cat": "general", "tip": "Keep a non-smart fallback for lights and locks.", "n": 0, "a": "seed"}
+{"id": "80a53439946c", "cat": "general", "tip": "Test automations in different conditions: night, power cut, internet down.", "n": 0, "a": "seed"}
+{"id": "f03db4a793e3", "cat": "general", "tip": "Notifications should be rare and meaningful, or people start ignoring them.", "n": 0, "a": "seed"}
+{"id": "036ebb038b10", "cat": "general", "tip": "Presence detection by phone Wi-Fi is unreliable because phones sleep their Wi-Fi.", "n": 0, "a": "seed"}
+{"id": "fed259070816", "cat": "general", "tip": "Bluetooth beacons or the companion app give better presence detection.", "n": 0, "a": "seed"}
+{"id": "88a8412ea21b", "cat": "general", "tip": "Motion sensors need placement away from heaters and windows to avoid false triggers.", "n": 0, "a": "seed"}
+{"id": "a4d09273d22f", "cat": "general", "tip": "Temperature sensors should be away from sunlight and electronics for accurate readings.", "n": 0, "a": "seed"}
+{"id": "d97873b1eb1e", "cat": "general", "tip": "Door sensors need the magnet within about 1 cm when closed.", "n": 0, "a": "seed"}
+{"id": "b6f3d05fc882", "cat": "general", "tip": "Battery-powered sensors report battery level; set alerts at 20 percent.", "n": 0, "a": "seed"}
+{"id": "6895299de9db", "cat": "general", "tip": "Zigbee range improves with mains-powered devices acting as routers.", "n": 0, "a": "seed"}
+{"id": "8ee3a1f643fd", "cat": "general", "tip": "Wi-Fi smart devices on 2.4 GHz only; check router settings if pairing fails.", "n": 0, "a": "seed"}
+{"id": "f15adce50544", "cat": "general", "tip": "Factory reset procedures differ by device; keep manuals or links.", "n": 0, "a": "seed"}
+{"id": "f59e0ce48f76", "cat": "general", "tip": "Cameras: record locally, limit retention, and inform household members and visitors.", "n": 0, "a": "seed"}
+{"id": "e352501b48f1", "cat": "general", "tip": "Video doorbells should not record public sidewalks beyond what is necessary; check local rules.", "n": 0, "a": "seed"}
+{"id": "08da1e2ceaed", "cat": "general", "tip": "Voice assistants offline (Rhasspy, Home Assistant Assist) keep audio private.", "n": 0, "a": "seed"}
+{"id": "f84da0ad1b6c", "cat": "general", "tip": "Use wake words or push buttons to avoid always-on recording.", "n": 0, "a": "seed"}
+{"id": "014809806bea", "cat": "general", "tip": "Children's devices need content filters and time limits agreed with the family.", "n": 0, "a": "seed"}
+{"id": "dba1a4ee39c7", "cat": "general", "tip": "Guest Wi-Fi with a QR code is convenient and keeps the main network private.", "n": 0, "a": "seed"}
+{"id": "b915821d4bbc", "cat": "general", "tip": "Change default passwords on every new device.", "n": 0, "a": "seed"}
+{"id": "4ffa7ff581b6", "cat": "general", "tip": "Disable UPnP on the router if you do not need it; it can open ports silently.", "n": 0, "a": "seed"}
+{"id": "30748fd4377e", "cat": "general", "tip": "Check the router for unknown devices occasionally.", "n": 0, "a": "seed"}
+{"id": "c48f91da81e2", "cat": "general", "tip": "Keep a list of devices with MAC addresses to recognize them in the router.", "n": 0, "a": "seed"}
