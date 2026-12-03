@@ -7329,3 +7329,195 @@
 {"id": "63ae9d2d3c19", "cat": "gui", "tip": "wmctrl -l lists open windows and wmctrl -a NAME brings one to the front.", "n": 0, "a": "seed"}
 {"id": "c0fd8389b86c", "cat": "flask", "tip": "Run Flask with debug off in anything reachable from other machines; the debugger allows running code.", "n": 0, "a": "seed"}
 {"id": "ba617803ec6c", "cat": "flask", "tip": "Use url_for('static', filename='x.css') in templates so asset links keep working if the app moves.", "n": 0, "a": "seed"}
+{"id": "f528ef14d822", "cat": "shell", "tip": "To cut without re-encoding but at exact times, put -ss after -i; it is slower but frame-accurate when re-encoding.", "n": 0, "a": "seed"}
+{"id": "adde7309afdd", "cat": "shell", "tip": "ffmpeg -hide_banner -loglevel error keeps output short so real errors stand out.", "n": 0, "a": "seed"}
+{"id": "5b7084809d29", "cat": "shell", "tip": "Use -movflags +faststart for MP4 files meant for the web so playback starts before the download finishes.", "n": 0, "a": "seed"}
+{"id": "1b24105300d7", "cat": "shell", "tip": "-shortest ends the output when the shortest input ends, useful when adding music longer than the video.", "n": 0, "a": "seed"}
+{"id": "967f1c253a36", "cat": "shell", "tip": "-an removes audio, -vn removes video, -sn removes subtitles from the output.", "n": 0, "a": "seed"}
+{"id": "153157b576df", "cat": "shell", "tip": "To add silent audio to a video that has none, use -f lavfi -i anullsrc=r=44100:cl=stereo with -shortest.", "n": 0, "a": "seed"}
+{"id": "074cc9cf5f76", "cat": "shell", "tip": "ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 FILE prints WIDTHxHEIGHT.", "n": 0, "a": "seed"}
+{"id": "3d461845c7c6", "cat": "shell", "tip": "For phone compatibility always add -pix_fmt yuv420p when encoding H.264.", "n": 0, "a": "seed"}
+{"id": "0e204214f321", "cat": "shell", "tip": "-r before -i sets the input frame rate for image sequences; -r after sets the output rate.", "n": 0, "a": "seed"}
+{"id": "bcc4451af38f", "cat": "shell", "tip": "The h264_v4l2m2m encoder on a Pi 4 uses the hardware but needs a -b:v bitrate instead of -crf.", "n": 0, "a": "seed"}
+{"id": "bafeeab9fd79", "cat": "shell", "tip": "Pi 5 has no hardware H.264 encoder; use libx264 with -preset ultrafast or veryfast there.", "n": 0, "a": "seed"}
+{"id": "eb22e465ab75", "cat": "shell", "tip": "To make a video from one image and an audio file, use -loop 1 -i img.png -i audio.mp3 -shortest -tune stillimage.", "n": 0, "a": "seed"}
+{"id": "8b8fa05def2f", "cat": "shell", "tip": "setpts=0.5*PTS doubles video speed; pair with atempo=2.0 for audio.", "n": 0, "a": "seed"}
+{"id": "af1cbf2ad7a1", "cat": "shell", "tip": "Use -t DURATION to limit output length and -to TIME to stop at a timestamp.", "n": 0, "a": "seed"}
+{"id": "39f756ec2b7a", "cat": "shell", "tip": "The concat demuxer needs a list file with lines like file 'a.mp4'; all inputs must share codecs and resolution.", "n": 0, "a": "seed"}
+{"id": "1d3782e06d18", "cat": "shell", "tip": "When concat fails with different sizes, scale and pad each input to the same size and frame rate first.", "n": 0, "a": "seed"}
+{"id": "2e08195645fa", "cat": "shell", "tip": "pad=1080:1920:(ow-iw)/2:(oh-ih)/2 centers a video inside a vertical 1080x1920 frame with bars.", "n": 0, "a": "seed"}
+{"id": "e6dce2d0ae02", "cat": "shell", "tip": "A blurred background for vertical video: split the input, scale one to fill and blur it, overlay the original centered.", "n": 0, "a": "seed"}
+{"id": "535b0e753924", "cat": "shell", "tip": "-filter_complex with labels like [0:v] and [bg] lets you build multi-step filters in one command.", "n": 0, "a": "seed"}
+{"id": "63add90d46d6", "cat": "shell", "tip": "ffmpeg -f v4l2 -list_formats all -i /dev/video0 shows formats and sizes a USB webcam supports.", "n": 0, "a": "seed"}
+{"id": "211410e4f40f", "cat": "shell", "tip": "Record a USB webcam with -f v4l2 -input_format mjpeg -video_size 1280x720 -i /dev/video0 for higher frame rates.", "n": 0, "a": "seed"}
+{"id": "a16264d43a94", "cat": "shell", "tip": "Use -c:a libopus for small high-quality audio in WebM or MKV files.", "n": 0, "a": "seed"}
+{"id": "8e5caf60a0e9", "cat": "shell", "tip": "To extract audio as MP3, use -vn -c:a libmp3lame -q:a 2.", "n": 0, "a": "seed"}
+{"id": "ae8cab66a44e", "cat": "shell", "tip": "ebur128 filter prints loudness measurements; use it to check if audio is too quiet or loud.", "n": 0, "a": "seed"}
+{"id": "5fc969cecb60", "cat": "shell", "tip": "silencedetect=noise=-35dB:d=0.5 prints where silent parts start and end, useful for auto-splitting.", "n": 0, "a": "seed"}
+{"id": "8f4eef85470d", "cat": "shell", "tip": "The thumbnail filter picks a representative frame: -vf thumbnail -frames:v 1 thumb.jpg.", "n": 0, "a": "seed"}
+{"id": "99e1c7230320", "cat": "shell", "tip": "-vf \"select=gt(scene\\,0.4)\" with -vsync vfr extracts frames at scene changes.", "n": 0, "a": "seed"}
+{"id": "8a09f29409d3", "cat": "shell", "tip": "Add a progress readout for scripts with -progress pipe:1 and parse out_time_ms.", "n": 0, "a": "seed"}
+{"id": "0fd52ffe3bab", "cat": "shell", "tip": "For screen recording on X11 use -f x11grab -framerate 25 -i :0.0, run as the desktop user.", "n": 0, "a": "seed"}
+{"id": "f9d325b74886", "cat": "shell", "tip": "Wayland sessions block x11grab; use wf-recorder or a PipeWire capture instead.", "n": 0, "a": "seed"}
+{"id": "1c90d115f117", "cat": "shell", "tip": "Use -threads 4 at most on a Pi; more threads only add memory use.", "n": 0, "a": "seed"}
+{"id": "a03255058b7a", "cat": "shell", "tip": "Encoding 1080p with libx264 on a Pi 4 runs around real time at veryfast; plan long jobs accordingly.", "n": 0, "a": "seed"}
+{"id": "fc2240b799d5", "cat": "shell", "tip": "To burn subtitles with a specific font use subtitles=sub.srt:force_style='FontName=DejaVu Sans,FontSize=24'.", "n": 0, "a": "seed"}
+{"id": "8025bd3d033a", "cat": "shell", "tip": "Convert SRT to WebVTT for web players with ffmpeg -i sub.srt sub.vtt.", "n": 0, "a": "seed"}
+{"id": "f2b320195cee", "cat": "shell", "tip": "To mute part of a video, use volume=enable='between(t,10,15)':volume=0.", "n": 0, "a": "seed"}
+{"id": "d3f22197c746", "cat": "shell", "tip": "Overlay a logo in the corner with overlay=W-w-20:H-h-20.", "n": 0, "a": "seed"}
+{"id": "4b53413a6c89", "cat": "shell", "tip": "To fade a logo in, use the format=rgba and fade=in:alpha=1 on the logo input.", "n": 0, "a": "seed"}
+{"id": "6ca7819603b3", "cat": "shell", "tip": "-vf fps=15,scale=480:-1:flags=lanczos keeps GIFs small and smooth.", "n": 0, "a": "seed"}
+{"id": "ded0af1f2aee", "cat": "shell", "tip": "Generate a test tone with -f lavfi -i sine=frequency=440:duration=5 for audio checks only, never as task output.", "n": 0, "a": "seed"}
+{"id": "df8387fff749", "cat": "shell", "tip": "lavfi test sources like testsrc are for checking pipelines, not results to show users.", "n": 0, "a": "seed"}
+{"id": "8495a322c746", "cat": "shell", "tip": "When ffmpeg says Too many packets buffered, add -max_muxing_queue_size 1024.", "n": 0, "a": "seed"}
+{"id": "42d5b728cb4d", "cat": "shell", "tip": "Non-monotonous DTS warnings when concatenating often go away by re-encoding instead of copy.", "n": 0, "a": "seed"}
+{"id": "b3ee8b987825", "cat": "shell", "tip": "Use -c:v copy -bsf:v h264_mp4toannexb when moving H.264 from MP4 into a TS stream.", "n": 0, "a": "seed"}
+{"id": "4cd4f7aebc8d", "cat": "shell", "tip": "Check that the output file has both streams with ffprobe before telling the user it is done.", "n": 0, "a": "seed"}
+{"id": "664ed1b96868", "cat": "shell", "tip": "Audio drifting out of sync in long recordings: add -async 1 or record audio and video with one clock.", "n": 0, "a": "seed"}
+{"id": "3d7de2c84e92", "cat": "shell", "tip": "Use -ac 1 to make mono audio, which halves size for voice recordings.", "n": 0, "a": "seed"}
+{"id": "80934ff38b01", "cat": "raspberry-pi", "tip": "PipeWire is the default sound server on new Raspberry Pi OS; wpctl status lists devices and the default.", "n": 0, "a": "seed"}
+{"id": "cb639af5da6b", "cat": "raspberry-pi", "tip": "wpctl set-default ID switches the default output to another device from wpctl status.", "n": 0, "a": "seed"}
+{"id": "133765fbaab5", "cat": "raspberry-pi", "tip": "pactl list short sinks works with PipeWire too through its PulseAudio layer.", "n": 0, "a": "seed"}
+{"id": "f0171fa21b0c", "cat": "raspberry-pi", "tip": "aplay -l lists ALSA playback cards; card numbers can change between boots.", "n": 0, "a": "seed"}
+{"id": "be60bc1bffad", "cat": "raspberry-pi", "tip": "speaker-test -t wav -c 2 plays left and right test voices to check speaker wiring.", "n": 0, "a": "seed"}
+{"id": "e5642eb12187", "cat": "raspberry-pi", "tip": "HDMI audio needs the monitor to have speakers; otherwise use the headphone jack or USB audio.", "n": 0, "a": "seed"}
+{"id": "09a20f6b4242", "cat": "raspberry-pi", "tip": "A USB sound card usually gives cleaner audio than the Pi's headphone jack.", "n": 0, "a": "seed"}
+{"id": "31c05f9ee148", "cat": "raspberry-pi", "tip": "Bluetooth audio adds noticeable delay; avoid it for live music or games.", "n": 0, "a": "seed"}
+{"id": "4c1abf88277e", "cat": "raspberry-pi", "tip": "alsamixer shows levels and mute state; press M to unmute a channel.", "n": 0, "a": "seed"}
+{"id": "961ead1ff288", "cat": "raspberry-pi", "tip": "Running audio commands with sudo often fails because the sound server runs as the desktop user.", "n": 0, "a": "seed"}
+{"id": "7bacf79872a7", "cat": "raspberry-pi", "tip": "To play audio from a service, run it as the desktop user with XDG_RUNTIME_DIR set.", "n": 0, "a": "seed"}
+{"id": "6d69d45ad2e8", "cat": "raspberry-pi", "tip": "mpv --no-video file plays audio only and works in the terminal.", "n": 0, "a": "seed"}
+{"id": "3623d31a02cb", "cat": "raspberry-pi", "tip": "sox in.wav out.wav trim 0 10 cuts the first 10 seconds; sox is handy for quick audio edits.", "n": 0, "a": "seed"}
+{"id": "51f335c6f517", "cat": "raspberry-pi", "tip": "sox in.wav -n stat prints peak and RMS levels to check recording volume.", "n": 0, "a": "seed"}
+{"id": "42ab1fc107cd", "cat": "raspberry-pi", "tip": "Record with arecord -f S16_LE -r 16000 -c 1 for speech recognition input.", "n": 0, "a": "seed"}
+{"id": "837580a54ceb", "cat": "raspberry-pi", "tip": "parecord or pw-record record from the default input through the sound server.", "n": 0, "a": "seed"}
+{"id": "1dc364bd8ca1", "cat": "raspberry-pi", "tip": "Audacity on the Pi is fine for short edits; long projects need an SSD and patience.", "n": 0, "a": "seed"}
+{"id": "1396f1fece66", "cat": "raspberry-pi", "tip": "To loop background music under a video, use -stream_loop -1 on the music input with -shortest.", "n": 0, "a": "seed"}
+{"id": "202993ab72be", "cat": "raspberry-pi", "tip": "Free music for videos should come with a license that allows reuse; keep the license text.", "n": 0, "a": "seed"}
+{"id": "63db52d97807", "cat": "raspberry-pi", "tip": "Normalize several clips to the same loudness before joining so the volume does not jump.", "n": 0, "a": "seed"}
+{"id": "ea393322e2b8", "cat": "python", "tip": "Use pathlib.Path.home() instead of hard-coding a user's home folder so scripts work for any user.", "n": 0, "a": "seed"}
+{"id": "e3186a9f651e", "cat": "python", "tip": "Path.read_text(encoding='utf-8') and write_text are the shortest safe way to read and write small text files.", "n": 0, "a": "seed"}
+{"id": "8f288e45c5cc", "cat": "python", "tip": "Use Path.mkdir(parents=True, exist_ok=True) to create nested folders without errors if they exist.", "n": 0, "a": "seed"}
+{"id": "18c31fa6ad5b", "cat": "python", "tip": "shutil.copy2 copies a file with its timestamps; shutil.copytree copies whole folders.", "n": 0, "a": "seed"}
+{"id": "aa5b2125b53b", "cat": "python", "tip": "shutil.disk_usage(path) returns total, used and free bytes for a disk.", "n": 0, "a": "seed"}
+{"id": "c9e2532e5e0d", "cat": "python", "tip": "shutil.which('ffmpeg') returns the program path or None, a clean way to check dependencies.", "n": 0, "a": "seed"}
+{"id": "b9916c0f02a1", "cat": "python", "tip": "tempfile.TemporaryDirectory() as a context manager cleans up the folder automatically.", "n": 0, "a": "seed"}
+{"id": "f9e97ae5efd4", "cat": "python", "tip": "os.replace(tmp, final) swaps a file atomically, so readers never see a half-written file.", "n": 0, "a": "seed"}
+{"id": "449d3925859c", "cat": "python", "tip": "Write JSON to a temporary file and then os.replace it over the real file to avoid corruption on power loss.", "n": 0, "a": "seed"}
+{"id": "8210fa2b10dd", "cat": "python", "tip": "Use enumerate(items, 1) when you need numbered output starting at one.", "n": 0, "a": "seed"}
+{"id": "df11ab71f4ac", "cat": "python", "tip": "zip(a, b, strict=True) on Python 3.10+ raises an error if lists differ in length instead of silently stopping.", "n": 0, "a": "seed"}
+{"id": "50b6e622b827", "cat": "python", "tip": "sorted(items, key=lambda x: x['date'], reverse=True) sorts dicts by a field newest first.", "n": 0, "a": "seed"}
+{"id": "bccff23bf536", "cat": "python", "tip": "any() and all() with generator expressions make clear checks over lists.", "n": 0, "a": "seed"}
+{"id": "81f227c8b861", "cat": "python", "tip": "f-strings support format specs: f'{value:.2f}', f'{n:,}' for thousands separators, f'{pct:.1%}'.", "n": 0, "a": "seed"}
+{"id": "2f17d24d50f2", "cat": "python", "tip": "Use dict.get(key, default) to avoid KeyError when a field may be missing.", "n": 0, "a": "seed"}
+{"id": "2bab460ccc8b", "cat": "python", "tip": "collections.defaultdict(list) groups items without checking if the key exists first.", "n": 0, "a": "seed"}
+{"id": "a09342fde794", "cat": "python", "tip": "itertools.groupby needs the data sorted by the same key first, or groups will split.", "n": 0, "a": "seed"}
+{"id": "d1d82e3ce16a", "cat": "python", "tip": "In long-running scripts, catch exceptions per item so one bad input does not stop the whole batch.", "n": 0, "a": "seed"}
+{"id": "c6e63d7b6696", "cat": "python", "tip": "traceback.print_exc() inside except shows where an error happened without stopping the program.", "n": 0, "a": "seed"}
+{"id": "19d65769d8fe", "cat": "python", "tip": "sys.exit(1) signals failure to the shell and systemd; return 0 on success.", "n": 0, "a": "seed"}
+{"id": "28dbd29208d9", "cat": "python", "tip": "Use if __name__ == '__main__': so a file can be both imported and run.", "n": 0, "a": "seed"}
+{"id": "ce5c55211cfe", "cat": "python", "tip": "python3 -m venv .venv then .venv/bin/pip install keeps project packages separate from the system.", "n": 0, "a": "seed"}
+{"id": "7cf6bee5949b", "cat": "python", "tip": "A venv made with --system-site-packages can use apt-installed libraries like picamera2 and numpy.", "n": 0, "a": "seed"}
+{"id": "9b50c21e5b93", "cat": "python", "tip": "pip freeze > requirements.txt records exact versions; pip install -r requirements.txt restores them.", "n": 0, "a": "seed"}
+{"id": "b4646b0d8773", "cat": "python", "tip": "piwheels provides prebuilt ARM wheels and is enabled by default on Raspberry Pi OS pip.", "n": 0, "a": "seed"}
+{"id": "b997252de173", "cat": "python", "tip": "python3 -c 'import sys; print(sys.version)' tells which Python version runs scripts.", "n": 0, "a": "seed"}
+{"id": "66794287119b", "cat": "python", "tip": "Use python3 -X importtime script.py to find which imports make startup slow.", "n": 0, "a": "seed"}
+{"id": "5a4c85f5127a", "cat": "python", "tip": "cProfile: python3 -m cProfile -s cumtime script.py shows where time is spent.", "n": 0, "a": "seed"}
+{"id": "7c15cf787b40", "cat": "python", "tip": "time.perf_counter() gives precise elapsed time for measuring small code sections.", "n": 0, "a": "seed"}
+{"id": "4dfaf01e7cbc", "cat": "python", "tip": "Avoid busy loops; use time.sleep or event waits so the CPU is not stuck at 100 percent.", "n": 0, "a": "seed"}
+{"id": "edaeb9f5e1b7", "cat": "python", "tip": "threading.Event().wait(timeout) is an interruptible sleep for background threads.", "n": 0, "a": "seed"}
+{"id": "8ae3f56c8a1d", "cat": "python", "tip": "requests.get(url, timeout=(5, 30)) sets separate connect and read timeouts.", "n": 0, "a": "seed"}
+{"id": "8868275c033d", "cat": "python", "tip": "resp.raise_for_status() turns HTTP errors into exceptions so they are not silently ignored.", "n": 0, "a": "seed"}
+{"id": "753d097a3def", "cat": "python", "tip": "Stream big downloads with requests.get(stream=True) and iter_content(chunk_size=65536).", "n": 0, "a": "seed"}
+{"id": "f3455be78195", "cat": "python", "tip": "urllib.parse.urlencode builds query strings safely instead of joining strings by hand.", "n": 0, "a": "seed"}
+{"id": "3fc2b5ae0d3f", "cat": "python", "tip": "urllib.parse.quote encodes spaces and Turkish letters in URL paths.", "n": 0, "a": "seed"}
+{"id": "362c8f1773be", "cat": "python", "tip": "json.loads fails on single quotes; real JSON needs double quotes.", "n": 0, "a": "seed"}
+{"id": "a63f8bc3cc5c", "cat": "python", "tip": "Use json.dumps(obj, default=str) to serialize datetimes and paths quickly.", "n": 0, "a": "seed"}
+{"id": "eef57e3c8f7d", "cat": "python", "tip": "csv module: open files with newline='' to avoid blank lines on Windows.", "n": 0, "a": "seed"}
+{"id": "2730531ab846", "cat": "python", "tip": "Use csv.writer with quoting=csv.QUOTE_MINIMAL; it handles commas inside fields.", "n": 0, "a": "seed"}
+{"id": "5235431458cb", "cat": "python", "tip": "pandas.read_csv(sep=';', decimal=',') reads European-style CSV with comma decimals.", "n": 0, "a": "seed"}
+{"id": "37dbb3470123", "cat": "python", "tip": "pandas: df.to_csv(index=False) avoids an extra unnamed index column.", "n": 0, "a": "seed"}
+{"id": "dfc375033919", "cat": "python", "tip": "pandas: pd.to_datetime(df['t'], dayfirst=True) parses day/month/year dates used in Turkey.", "n": 0, "a": "seed"}
+{"id": "674ce68c2b73", "cat": "python", "tip": "pandas: df.dropna(subset=['col']) removes rows missing only that column.", "n": 0, "a": "seed"}
+{"id": "37dfe7ccc1f8", "cat": "python", "tip": "pandas: df['col'].str.strip().str.lower() normalizes text columns before grouping.", "n": 0, "a": "seed"}
+{"id": "1554e4b43913", "cat": "python", "tip": "pandas: df.describe() gives quick count, mean, min and max for numeric columns.", "n": 0, "a": "seed"}
+{"id": "9f96a3b7c597", "cat": "python", "tip": "pandas is heavy to import on a Pi Zero; use csv and statistics for tiny scripts.", "n": 0, "a": "seed"}
+{"id": "1de30796c354", "cat": "python", "tip": "matplotlib: use the Agg backend (matplotlib.use('Agg')) in scripts without a screen.", "n": 0, "a": "seed"}
+{"id": "c960fff31d08", "cat": "python", "tip": "matplotlib: plt.savefig('out.png', dpi=150, bbox_inches='tight') avoids cut-off labels.", "n": 0, "a": "seed"}
+{"id": "73064e773902", "cat": "python", "tip": "matplotlib: call plt.close() after saving in loops to free memory.", "n": 0, "a": "seed"}
+{"id": "230fe5a8a678", "cat": "python", "tip": "matplotlib: ax.xaxis.set_major_formatter(mdates.DateFormatter('%H:%M')) formats time axes.", "n": 0, "a": "seed"}
+{"id": "53769c1d5e0b", "cat": "python", "tip": "Pillow: Image.open(path).convert('RGB') before saving JPEG avoids errors with PNG transparency.", "n": 0, "a": "seed"}
+{"id": "edcbf39f22c6", "cat": "python", "tip": "Pillow: img.thumbnail((800, 800)) resizes in place keeping aspect ratio.", "n": 0, "a": "seed"}
+{"id": "a0378f0d0df0", "cat": "python", "tip": "Pillow: ImageFont.truetype needs a real font file path; fc-list shows installed fonts.", "n": 0, "a": "seed"}
+{"id": "4114819cd9b7", "cat": "python", "tip": "Pillow: ImageDraw.textbbox gives text size for centering in newer versions (textsize was removed).", "n": 0, "a": "seed"}
+{"id": "909017d101cf", "cat": "python", "tip": "OpenCV reads images as BGR; convert with cv2.cvtColor(img, cv2.COLOR_BGR2RGB) before showing with other libraries.", "n": 0, "a": "seed"}
+{"id": "7ddfe79ee8a8", "cat": "python", "tip": "OpenCV VideoCapture(0) reads USB webcams; for the Pi camera module use picamera2.", "n": 0, "a": "seed"}
+{"id": "200b86c871f8", "cat": "python", "tip": "picamera2: Picamera2().start_and_capture_file('photo.jpg') takes a photo in one line.", "n": 0, "a": "seed"}
+{"id": "549a6b9193e7", "cat": "python", "tip": "picamera2 is installed with apt (python3-picamera2), not pip.", "n": 0, "a": "seed"}
+{"id": "6ae24b758b27", "cat": "python", "tip": "gpiozero: LED(17).blink() and Button(2).wait_for_press() cover most beginner GPIO needs.", "n": 0, "a": "seed"}
+{"id": "e171a076949c", "cat": "python", "tip": "gpiozero pin numbers are BCM GPIO numbers, not physical header pin numbers.", "n": 0, "a": "seed"}
+{"id": "b3c87beb459d", "cat": "python", "tip": "smbus2 is the usual library for raw I2C reads and writes in Python.", "n": 0, "a": "seed"}
+{"id": "48bdcb2a9ddb", "cat": "python", "tip": "spidev opens SPI devices; enable SPI first in raspi-config.", "n": 0, "a": "seed"}
+{"id": "61a057438a86", "cat": "python", "tip": "pyserial: serial.Serial('/dev/ttyUSB0', 9600, timeout=1).readline() reads one line.", "n": 0, "a": "seed"}
+{"id": "bb6da07e93e7", "cat": "python", "tip": "Use os.environ.get('NAME') to read settings and keep secrets out of code.", "n": 0, "a": "seed"}
+{"id": "eb79f754b1a7", "cat": "python", "tip": "python-dotenv loads an env file into os.environ for development.", "n": 0, "a": "seed"}
+{"id": "33b9f415ca8f", "cat": "python", "tip": "Flask: use request.get_json(silent=True) to avoid errors on bad JSON bodies.", "n": 0, "a": "seed"}
+{"id": "523387a06061", "cat": "python", "tip": "Flask: jsonify returns proper JSON responses with the right content type.", "n": 0, "a": "seed"}
+{"id": "64988acefe03", "cat": "python", "tip": "Flask: never run debug=True on a network-reachable server.", "n": 0, "a": "seed"}
+{"id": "ce0e5e87b697", "cat": "python", "tip": "For production Flask, run under gunicorn or waitress behind nginx.", "n": 0, "a": "seed"}
+{"id": "cb0f79bef401", "cat": "python", "tip": "sqlite3: use ? placeholders in queries; never build SQL with string formatting.", "n": 0, "a": "seed"}
+{"id": "9ef4904fc288", "cat": "python", "tip": "sqlite3: conn.execute('PRAGMA journal_mode=WAL') allows reading while writing.", "n": 0, "a": "seed"}
+{"id": "227f0a32c786", "cat": "network", "tip": "nmcli connection show lists saved networks; nmcli connection up NAME reconnects one.", "n": 0, "a": "seed"}
+{"id": "2735f785d9ec", "cat": "network", "tip": "nmcli connection modify NAME connection.autoconnect-priority 10 makes a network preferred.", "n": 0, "a": "seed"}
+{"id": "ad8f8496911d", "cat": "network", "tip": "To set a static address with NetworkManager use nmcli con mod NAME ipv4.method manual ipv4.addresses ADDR/24 ipv4.gateway GW ipv4.dns DNS.", "n": 0, "a": "seed"}
+{"id": "7281b8287ae3", "cat": "network", "tip": "Raspberry Pi OS Bookworm uses NetworkManager; old dhcpcd.conf edits no longer apply.", "n": 0, "a": "seed"}
+{"id": "dc303f222e6d", "cat": "network", "tip": "iw dev wlan0 link shows Wi-Fi signal strength and speed of the current connection.", "n": 0, "a": "seed"}
+{"id": "916e8646eb51", "cat": "network", "tip": "Signal around -50 dBm is excellent, -70 is usable, below -80 drops often.", "n": 0, "a": "seed"}
+{"id": "98ab0f5ef022", "cat": "network", "tip": "Wi-Fi power saving can cause lag; iw wlan0 set power_save off disables it until reboot.", "n": 0, "a": "seed"}
+{"id": "31cdf33a5006", "cat": "network", "tip": "5 GHz Wi-Fi is faster but shorter range; 2.4 GHz goes through walls better.", "n": 0, "a": "seed"}
+{"id": "f6915bc5eac5", "cat": "network", "tip": "ping -c 4 host tests reachability; high or varying times point to Wi-Fi problems.", "n": 0, "a": "seed"}
+{"id": "9afe5f2aef75", "cat": "network", "tip": "hostname -I prints the Pi's addresses quickly.", "n": 0, "a": "seed"}
+{"id": "1966bd2dbd88", "cat": "network", "tip": "Router admin pages are usually at the default gateway address.", "n": 0, "a": "seed"}
+{"id": "bda5dfabea02", "cat": "network", "tip": "Port forwarding only works if the provider gives a public IPv4; many mobile and some home lines use CGNAT.", "n": 0, "a": "seed"}
+{"id": "30f53bac5db1", "cat": "network", "tip": "Check CGNAT by comparing the router's WAN address with what an external what-is-my-IP page shows.", "n": 0, "a": "seed"}
+{"id": "8ac5703f3fed", "cat": "network", "tip": "Behind CGNAT use a tunnel (Cloudflare Tunnel, Tailscale) instead of port forwarding.", "n": 0, "a": "seed"}
+{"id": "ca5b37334182", "cat": "network", "tip": "Tailscale gives each device a stable private address reachable from anywhere you log in.", "n": 0, "a": "seed"}
+{"id": "9de88a684574", "cat": "network", "tip": "Use nc -zv host port to test if a TCP port is open.", "n": 0, "a": "seed"}
+{"id": "b15393a0d956", "cat": "network", "tip": "curl -I URL fetches only headers to check status codes and redirects.", "n": 0, "a": "seed"}
+{"id": "0ed4b2203d8e", "cat": "network", "tip": "curl --resolve name:443:ADDR tests a site on a specific server before DNS changes.", "n": 0, "a": "seed"}
+{"id": "c9089ebdf992", "cat": "network", "tip": "dig name +short or host name shows DNS answers; install dnsutils for dig.", "n": 0, "a": "seed"}
+{"id": "7793a23607d4", "cat": "network", "tip": "The local hosts file can override DNS for testing a name.", "n": 0, "a": "seed"}
+{"id": "2c322d07bdeb", "cat": "network", "tip": "mDNS names ending in .local need avahi-daemon on the Pi and support on the other device.", "n": 0, "a": "seed"}
+{"id": "26205f33c3a6", "cat": "network", "tip": "A duplicate IP address causes random disconnects; reserve addresses in the router's DHCP.", "n": 0, "a": "seed"}
+{"id": "f1f021609b27", "cat": "network", "tip": "DHCP reservation in the router is easier than static IPs on each device.", "n": 0, "a": "seed"}
+{"id": "cc9857e882fe", "cat": "network", "tip": "ethtool eth0 shows the cable link speed; 100Mb/s on a gigabit port often means a bad cable.", "n": 0, "a": "seed"}
+{"id": "64e7e21deb32", "cat": "network", "tip": "USB Wi-Fi adapters vary in Linux support; check the chipset before buying.", "n": 0, "a": "seed"}
+{"id": "9b2b130c1b75", "cat": "network", "tip": "ufw status numbered shows rules with numbers for deleting.", "n": 0, "a": "seed"}
+{"id": "59387c3156b0", "cat": "network", "tip": "Opening a port to the internet exposes the service; prefer VPN or tunnels for admin tools.", "n": 0, "a": "seed"}
+{"id": "8f9da2ca5f47", "cat": "network", "tip": "ss -tunap shows established connections and which program owns them.", "n": 0, "a": "seed"}
+{"id": "13d5a3c80606", "cat": "network", "tip": "nload or iftop shows live bandwidth per interface or connection.", "n": 0, "a": "seed"}
+{"id": "98d4b0a0d8bd", "cat": "network", "tip": "vnstat keeps long-term network usage statistics with little overhead.", "n": 0, "a": "seed"}
+{"id": "ff8b958f2604", "cat": "network", "tip": "Captive portal Wi-Fi (hotels, schools) needs a browser login before other traffic works.", "n": 0, "a": "seed"}
+{"id": "df08cf84ff61", "cat": "network", "tip": "Eduroam and other WPA2-Enterprise networks need nmcli with 802-1x settings and the institution's CA.", "n": 0, "a": "seed"}
+{"id": "403fcc1c88db", "cat": "network", "tip": "Speedtest-cli (or the official speedtest tool) measures internet speed from the terminal.", "n": 0, "a": "seed"}
+{"id": "997deab3517c", "cat": "network", "tip": "Wi-Fi channel congestion: pick a less crowded channel in the router after checking nearby networks.", "n": 0, "a": "seed"}
+{"id": "ab4a344006d5", "cat": "network", "tip": "Mesh Wi-Fi systems work better than cheap range extenders.", "n": 0, "a": "seed"}
+{"id": "1a826f51d7b0", "cat": "network", "tip": "SSH over a slow link: use -C for compression and mosh for unstable connections.", "n": 0, "a": "seed"}
+{"id": "6ec5a903022f", "cat": "network", "tip": "sshd listens on port 22 by default; changing the port reduces log noise but is not real security.", "n": 0, "a": "seed"}
+{"id": "c54077565bdd", "cat": "network", "tip": "SSH key login: ssh-keygen -t ed25519 then ssh-copy-id user@host.", "n": 0, "a": "seed"}
+{"id": "24c014b0eec7", "cat": "network", "tip": "ssh -o ConnectTimeout=5 avoids long hangs when a host is down.", "n": 0, "a": "seed"}
+{"id": "43f8eae67655", "cat": "network", "tip": "scp -r folder user@host:path copies folders; rsync -avP is better for big or repeated copies.", "n": 0, "a": "seed"}
+{"id": "dda69e9fbc90", "cat": "network", "tip": "sshfs user@host:path mountpoint mounts a remote folder over SSH.", "n": 0, "a": "seed"}
+{"id": "f9ea94ea765d", "cat": "network", "tip": "ssh -L 8080:localhost:80 host forwards a remote web page to your local port.", "n": 0, "a": "seed"}
+{"id": "776aec6da611", "cat": "network", "tip": "ssh -D 1080 host creates a SOCKS proxy through the remote machine.", "n": 0, "a": "seed"}
+{"id": "cf8b88464744", "cat": "network", "tip": "Known hosts warning after reinstalling a Pi: remove the old key with ssh-keygen -R host.", "n": 0, "a": "seed"}
+{"id": "348e6c5c35d1", "cat": "network", "tip": "SSH 'Too many authentication failures' happens with many keys loaded; use IdentitiesOnly yes.", "n": 0, "a": "seed"}
+{"id": "b280b0f735b5", "cat": "network", "tip": "Wake-on-LAN packets usually do not cross the internet; send them from a device on the same LAN.", "n": 0, "a": "seed"}
+{"id": "4189347f09c4", "cat": "network", "tip": "Wi-Fi hotspot on the Pi: nmcli device wifi hotspot ssid NAME password PASS creates one quickly.", "n": 0, "a": "seed"}
+{"id": "5fcd8fd4be8b", "cat": "network", "tip": "A Pi cannot usually be a Wi-Fi client and hotspot at the same time on one chip reliably.", "n": 0, "a": "seed"}
+{"id": "b60a00df006e", "cat": "network", "tip": "IPv6 may give a device a public address; firewall it like any public machine.", "n": 0, "a": "seed"}
+{"id": "2d05a02041a2", "cat": "network", "tip": "Use HTTPS even on the LAN for logins; plain HTTP passwords can be sniffed on shared Wi-Fi.", "n": 0, "a": "seed"}
+{"id": "ba2d06a66d63", "cat": "network", "tip": "Self-signed certificates encrypt but show warnings; a local CA trusted by devices removes them.", "n": 0, "a": "seed"}
+{"id": "cf78fdde388f", "cat": "network", "tip": "Let's Encrypt needs a public domain; for LAN-only names use the DNS challenge.", "n": 0, "a": "seed"}
+{"id": "750b1ace0de5", "cat": "network", "tip": "DuckDNS and similar free dynamic DNS keep a name pointed at a changing home IP.", "n": 0, "a": "seed"}
+{"id": "3dd0a132f21b", "cat": "network", "tip": "Uptime checks should run from outside your network to catch internet outages.", "n": 0, "a": "seed"}
