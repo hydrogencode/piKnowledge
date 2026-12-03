@@ -8117,3 +8117,62 @@
 {"id": "7c5d8d33207b", "cat": "general", "tip": "Cite libraries and datasets you used.", "n": 0, "a": "seed"}
 {"id": "eb9913e704f8", "cat": "general", "tip": "Keep the code used for results in a repository with a clear README.", "n": 0, "a": "seed"}
 {"id": "c9f58a556c3d", "cat": "general", "tip": "Test on a clean installation before giving instructions to others.", "n": 0, "a": "seed"}
+{"id": "e36402eaef99", "cat": "shell", "tip": "ffmpeg, ImageMagick and sox all accept - as a file name for stdin or stdout, enabling pipelines.", "n": 0, "a": "seed"}
+{"id": "21f69eeb854e", "cat": "shell", "tip": "convert is the old ImageMagick 6 command; ImageMagick 7 uses magick.", "n": 0, "a": "seed"}
+{"id": "c99a173fe68d", "cat": "shell", "tip": "magick mogrify -resize 50% *.jpg resizes in place; use -path out/ to write elsewhere.", "n": 0, "a": "seed"}
+{"id": "0f4add5501ab", "cat": "shell", "tip": "identify -format '%wx%h\\n' img.jpg prints image dimensions.", "n": 0, "a": "seed"}
+{"id": "b675210612eb", "cat": "shell", "tip": "exiftool -DateTimeOriginal img.jpg shows when a photo was taken.", "n": 0, "a": "seed"}
+{"id": "3119f8da6d58", "cat": "shell", "tip": "exiftool -all= img.jpg strips metadata and keeps a backup with _original suffix.", "n": 0, "a": "seed"}
+{"id": "7860a00381fa", "cat": "shell", "tip": "jpegoptim --max=85 *.jpg compresses JPEGs losslessly or to a quality limit.", "n": 0, "a": "seed"}
+{"id": "d415852e72aa", "cat": "shell", "tip": "optipng -o2 file.png shrinks PNGs without quality loss.", "n": 0, "a": "seed"}
+{"id": "1bc7f5b4e9aa", "cat": "shell", "tip": "pdftoppm -png -r 150 doc.pdf page renders PDF pages to images.", "n": 0, "a": "seed"}
+{"id": "7b1f9f1ce353", "cat": "shell", "tip": "pdfinfo doc.pdf shows page count, size and metadata.", "n": 0, "a": "seed"}
+{"id": "185606b57458", "cat": "shell", "tip": "pdftotext -layout doc.pdf - prints text keeping columns.", "n": 0, "a": "seed"}
+{"id": "90d3e8b07700", "cat": "shell", "tip": "qpdf --decrypt in.pdf out.pdf removes restrictions from PDFs you own with no password.", "n": 0, "a": "seed"}
+{"id": "01bf79469fed", "cat": "shell", "tip": "tesseract img.png out -l tur+eng runs OCR in Turkish and English (install tesseract-ocr-tur).", "n": 0, "a": "seed"}
+{"id": "3c5db777e8ad", "cat": "shell", "tip": "ocrmypdf in.pdf out.pdf adds a searchable text layer to scanned PDFs.", "n": 0, "a": "seed"}
+{"id": "e199aa217850", "cat": "shell", "tip": "pandoc -s in.md -o out.docx converts Markdown to Word.", "n": 0, "a": "seed"}
+{"id": "b9d67f5b070f", "cat": "shell", "tip": "libreoffice --headless --convert-to xlsx file.csv converts CSV to Excel.", "n": 0, "a": "seed"}
+{"id": "f87f40a12563", "cat": "shell", "tip": "csvlook (csvkit) prints CSV as a readable table; csvstat gives column statistics.", "n": 0, "a": "seed"}
+{"id": "15fbdb87962f", "cat": "shell", "tip": "xsv or qsv handle huge CSV files fast for counting, selecting and joining.", "n": 0, "a": "seed"}
+{"id": "95f10230a8bd", "cat": "shell", "tip": "sqlite3 db.sqlite '.mode csv' '.import data.csv t' imports a CSV into a table.", "n": 0, "a": "seed"}
+{"id": "c27589ca1836", "cat": "shell", "tip": "sqlite3 -header -csv db.sqlite 'select ...' > out.csv exports query results.", "n": 0, "a": "seed"}
+{"id": "1abb9bb86030", "cat": "shell", "tip": "yq reads and edits YAML like jq does for JSON.", "n": 0, "a": "seed"}
+{"id": "fdaa42af9f64", "cat": "shell", "tip": "xmllint --format file.xml pretty-prints XML.", "n": 0, "a": "seed"}
+{"id": "b1b604dfab6b", "cat": "shell", "tip": "html2text or lynx -dump turns a web page into plain text.", "n": 0, "a": "seed"}
+{"id": "17784316dd93", "cat": "shell", "tip": "curl -s URL | grep -o 'href=\"[^\"]*\"' quickly lists links on a page.", "n": 0, "a": "seed"}
+{"id": "bcf2410f266c", "cat": "shell", "tip": "qrencode -o qr.png 'text' makes a QR code; -t ansiutf8 prints it in the terminal.", "n": 0, "a": "seed"}
+{"id": "b8c67b4c56d5", "cat": "shell", "tip": "zbarimg qr.png decodes QR codes and barcodes from images.", "n": 0, "a": "seed"}
+{"id": "7bb0f748af5f", "cat": "shell", "tip": "espeak-ng -v tr 'Merhaba' speaks Turkish text quickly with a robotic voice.", "n": 0, "a": "seed"}
+{"id": "4d7bd7f93294", "cat": "shell", "tip": "aplay file.wav plays WAV files; mpg123 plays MP3 files in the terminal.", "n": 0, "a": "seed"}
+{"id": "1b03fcd545de", "cat": "shell", "tip": "play (from sox) plays almost any audio format and can generate tones.", "n": 0, "a": "seed"}
+{"id": "dd8d8c215ec4", "cat": "shell", "tip": "rec out.wav (from sox) records from the default microphone.", "n": 0, "a": "seed"}
+{"id": "e8740ad5792c", "cat": "shell", "tip": "cmus and ncmpcpp are terminal music players.", "n": 0, "a": "seed"}
+{"id": "94058f7e522c", "cat": "shell", "tip": "mpv URL plays many online streams directly when yt-dlp is installed.", "n": 0, "a": "seed"}
+{"id": "7755285d1246", "cat": "shell", "tip": "yt-dlp -x --audio-format mp3 URL extracts audio; only for content you may download.", "n": 0, "a": "seed"}
+{"id": "91329b48f21c", "cat": "shell", "tip": "yt-dlp -f 'bv*[height<=720]+ba' URL limits video quality to 720p.", "n": 0, "a": "seed"}
+{"id": "3b50332d7b76", "cat": "shell", "tip": "yt-dlp --write-subs --sub-langs tr URL downloads Turkish subtitles if available.", "n": 0, "a": "seed"}
+{"id": "fd9ea469eec0", "cat": "shell", "tip": "gallery-dl downloads image galleries from supported sites you have rights to.", "n": 0, "a": "seed"}
+{"id": "cdc8181e1201", "cat": "shell", "tip": "aria2c -x 4 URL downloads with several connections for faster large files.", "n": 0, "a": "seed"}
+{"id": "6e27cb78d474", "cat": "shell", "tip": "transmission-cli handles legal torrents such as Linux ISO images.", "n": 0, "a": "seed"}
+{"id": "fc66cc706a14", "cat": "shell", "tip": "rclone copy remote:folder local/ downloads from cloud storage.", "n": 0, "a": "seed"}
+{"id": "924e1e7dda89", "cat": "shell", "tip": "gh repo clone owner/name clones with GitHub CLI authentication.", "n": 0, "a": "seed"}
+{"id": "e63f2ee6d8ce", "cat": "shell", "tip": "gh release download --repo owner/name downloads release assets.", "n": 0, "a": "seed"}
+{"id": "84bd903247db", "cat": "shell", "tip": "gh run list and gh run view --log-failed inspect GitHub Actions runs.", "n": 0, "a": "seed"}
+{"id": "9cafa0ab8215", "cat": "shell", "tip": "gh issue create and gh pr create work from the terminal.", "n": 0, "a": "seed"}
+{"id": "d306435b717f", "cat": "shell", "tip": "docker ps -a lists all containers including stopped ones.", "n": 0, "a": "seed"}
+{"id": "8156d1c9e147", "cat": "shell", "tip": "docker logs -f --tail 100 NAME follows the last 100 log lines.", "n": 0, "a": "seed"}
+{"id": "fb6f8d172041", "cat": "shell", "tip": "docker exec -it NAME sh opens a shell inside a running container.", "n": 0, "a": "seed"}
+{"id": "af0323190bd1", "cat": "shell", "tip": "docker compose logs -f shows logs of all services in a compose project.", "n": 0, "a": "seed"}
+{"id": "62b06c5d4c53", "cat": "shell", "tip": "docker stats shows live CPU and memory per container.", "n": 0, "a": "seed"}
+{"id": "0fe960fa76f0", "cat": "shell", "tip": "docker image ls --format '{{.Repository}} {{.Size}}' lists images and sizes.", "n": 0, "a": "seed"}
+{"id": "0e8858ae27f2", "cat": "shell", "tip": "htop F6 sorts by a column; F9 sends a signal to a process.", "n": 0, "a": "seed"}
+{"id": "efaf377289a9", "cat": "shell", "tip": "iotop shows which processes read and write the disk most (needs root).", "n": 0, "a": "seed"}
+{"id": "9c757ea26948", "cat": "shell", "tip": "vmstat 1 shows memory, swap and CPU every second.", "n": 0, "a": "seed"}
+{"id": "5b7533e85376", "cat": "shell", "tip": "uptime shows load averages; on a 4-core Pi, a load above 4 means waiting work.", "n": 0, "a": "seed"}
+{"id": "0540ffd8d9d3", "cat": "shell", "tip": "lscpu shows CPU model, cores and frequencies.", "n": 0, "a": "seed"}
+{"id": "146027f2caa9", "cat": "shell", "tip": "sensors (lm-sensors) shows temperatures on PCs; on the Pi use vcgencmd measure_temp.", "n": 0, "a": "seed"}
+{"id": "daebc17d7ec1", "cat": "shell", "tip": "journalctl --disk-usage shows how much space logs use.", "n": 0, "a": "seed"}
+{"id": "1e3f8e1928fa", "cat": "shell", "tip": "last reboot lists recent reboots with times.", "n": 0, "a": "seed"}
+{"id": "e073ed995361", "cat": "shell", "tip": "who and w show logged-in users and what they run.", "n": 0, "a": "seed"}
+{"id": "88f273f87860", "cat": "shell", "tip": "sudo -l lists what the current user may run with sudo.", "n": 0, "a": "seed"}
