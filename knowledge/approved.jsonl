@@ -7996,3 +7996,63 @@
 {"id": "a49cdcddfca2", "cat": "general", "tip": "Check the license before using code from the internet in a project you share.", "n": 0, "a": "seed"}
 {"id": "a91a2a58f2c5", "cat": "general", "tip": "For school projects, keep raw data and photos of your setup as evidence.", "n": 0, "a": "seed"}
 {"id": "e79e31b0d712", "cat": "general", "tip": "Measure several times and report the average and spread, not one lucky result.", "n": 0, "a": "seed"}
+{"id": "be3eb312a000", "cat": "network", "tip": "Docker containers reach the host via the docker0 gateway address or host.docker.internal with extra_hosts.", "n": 0, "a": "seed"}
+{"id": "bda3d7443802", "cat": "network", "tip": "A reverse proxy forwards requests by name to different local ports, letting many sites share port 443.", "n": 0, "a": "seed"}
+{"id": "5ee1f113497a", "cat": "network", "tip": "Caddy gets HTTPS certificates automatically with a two-line Caddyfile for a domain.", "n": 0, "a": "seed"}
+{"id": "62f13b606732", "cat": "network", "tip": "nginx -t tests the configuration before reloading; systemctl reload nginx applies it without downtime.", "n": 0, "a": "seed"}
+{"id": "c2df3230b3a3", "cat": "network", "tip": "nginx proxy_set_header Host and X-Forwarded-For lines pass client details to the app.", "n": 0, "a": "seed"}
+{"id": "657176bbbfb3", "cat": "network", "tip": "WebSockets behind nginx need proxy_http_version 1.1 and Upgrade and Connection headers.", "n": 0, "a": "seed"}
+{"id": "04cc734f394e", "cat": "network", "tip": "HTTP 502 from nginx usually means the app behind it is down or on another port.", "n": 0, "a": "seed"}
+{"id": "f659edfa5eb6", "cat": "network", "tip": "HTTP 504 means the app took too long; raise proxy_read_timeout or speed up the app.", "n": 0, "a": "seed"}
+{"id": "482020e6b17d", "cat": "network", "tip": "Cloudflare Tunnel needs no open ports; cloudflared connects out and serves your local site.", "n": 0, "a": "seed"}
+{"id": "c641ca2bc34e", "cat": "network", "tip": "Free tunnels and dynamic DNS still expose your service; keep login and updates in place.", "n": 0, "a": "seed"}
+{"id": "2024fd4fd9ad", "cat": "network", "tip": "MQTT brokers like Mosquitto should require usernames and passwords even on the LAN.", "n": 0, "a": "seed"}
+{"id": "16ccbfc4971e", "cat": "network", "tip": "mosquitto_sub -t '#' -v shows all MQTT messages for debugging on your own broker.", "n": 0, "a": "seed"}
+{"id": "4bbfc34e6d50", "cat": "network", "tip": "Home Assistant discovers many devices automatically on the same network.", "n": 0, "a": "seed"}
+{"id": "1e92ad6460d3", "cat": "network", "tip": "Zigbee devices need a USB coordinator dongle and Zigbee2MQTT or ZHA.", "n": 0, "a": "seed"}
+{"id": "f1759a380293", "cat": "network", "tip": "Keep IoT devices on a separate network or guest Wi-Fi when possible.", "n": 0, "a": "seed"}
+{"id": "5d156737c372", "cat": "network", "tip": "Samba shares: set a Samba password for the user with smbpasswd -a USER.", "n": 0, "a": "seed"}
+{"id": "303dc0edce5d", "cat": "network", "tip": "Windows needs SMB2 or newer; old SMB1 is disabled for security.", "n": 0, "a": "seed"}
+{"id": "5d6f7d57f514", "cat": "network", "tip": "NFS is faster than Samba between Linux machines on the LAN.", "n": 0, "a": "seed"}
+{"id": "e5c97d228779", "cat": "network", "tip": "Syncthing syncs folders between devices without a cloud server.", "n": 0, "a": "seed"}
+{"id": "f113e661ca9e", "cat": "network", "tip": "rsync over SSH with --delete mirrors a folder; test with --dry-run first.", "n": 0, "a": "seed"}
+{"id": "342fa19b1661", "cat": "network", "tip": "Rclone supports many cloud providers and can encrypt files before upload.", "n": 0, "a": "seed"}
+{"id": "5856890aa453", "cat": "network", "tip": "For remote help, Raspberry Pi Connect or Tailscale plus SSH is safer than opening ports.", "n": 0, "a": "seed"}
+{"id": "52ae08306983", "cat": "network", "tip": "Check that a service survives reboots by actually rebooting and testing.", "n": 0, "a": "seed"}
+{"id": "36cb6845026e", "cat": "network", "tip": "Monitor certificates' expiry; automated renewals can fail silently.", "n": 0, "a": "seed"}
+{"id": "409a2767915b", "cat": "network", "tip": "DNS changes can take time to spread; lower TTL before planned changes.", "n": 0, "a": "seed"}
+{"id": "6f38d7c0fdd5", "cat": "network", "tip": "Put a status page or health check endpoint on each service for quick checks.", "n": 0, "a": "seed"}
+{"id": "dbbcd46dc449", "cat": "network", "tip": "Rate-limit public login pages and APIs to slow down password guessing.", "n": 0, "a": "seed"}
+{"id": "5c7c45ecb509", "cat": "network", "tip": "fail2ban reads logs and bans addresses with repeated failed logins.", "n": 0, "a": "seed"}
+{"id": "b3a7a200e25d", "cat": "network", "tip": "Disable password SSH login after setting up keys: PasswordAuthentication no.", "n": 0, "a": "seed"}
+{"id": "48fa85425511", "cat": "network", "tip": "Keep the router firmware updated; it is the front door of the home network.", "n": 0, "a": "seed"}
+{"id": "8714c50bba84", "cat": "raspberry-pi", "tip": "Home Assistant OS is easiest on a dedicated Pi; Docker installs lack add-ons.", "n": 0, "a": "seed"}
+{"id": "ebee72966f69", "cat": "raspberry-pi", "tip": "Pi-hole and AdGuard Home need a fixed IP on the Pi before setting them as DNS.", "n": 0, "a": "seed"}
+{"id": "7793c0258678", "cat": "raspberry-pi", "tip": "OctoPrint images (OctoPi) are prepared for 3D printer control with a webcam.", "n": 0, "a": "seed"}
+{"id": "5c7b5d134441", "cat": "raspberry-pi", "tip": "Kodi or LibreELEC turns a Pi into a media center with remote control apps.", "n": 0, "a": "seed"}
+{"id": "4a43cdd63e5f", "cat": "raspberry-pi", "tip": "Jellyfin on a Pi should direct-play; avoid transcoding high-resolution video.", "n": 0, "a": "seed"}
+{"id": "a553b6067680", "cat": "raspberry-pi", "tip": "A Pi 4 can serve files at about 100 MB/s over gigabit Ethernet with an SSD.", "n": 0, "a": "seed"}
+{"id": "cf499fafc864", "cat": "raspberry-pi", "tip": "USB 3 disks near the Pi 4's Wi-Fi can cause 2.4 GHz interference; use a short cable or Ethernet.", "n": 0, "a": "seed"}
+{"id": "bb7cee28b311", "cat": "raspberry-pi", "tip": "The Pi 5 PCIe connector supports NVMe SSDs with an adapter HAT for faster storage.", "n": 0, "a": "seed"}
+{"id": "4ae0eaac5021", "cat": "raspberry-pi", "tip": "NVMe boot on Pi 5 needs a bootloader update and BOOT_ORDER including NVMe.", "n": 0, "a": "seed"}
+{"id": "78d27134741e", "cat": "raspberry-pi", "tip": "The Pi 5 power button: press once for a clean shutdown, again to start.", "n": 0, "a": "seed"}
+{"id": "592b7494cec0", "cat": "raspberry-pi", "tip": "Pi 5 needs a 5V 5A supply for full USB current; lesser supplies limit USB power.", "n": 0, "a": "seed"}
+{"id": "bec7ee91cf82", "cat": "raspberry-pi", "tip": "Pi Zero 2 W uses the same 64-bit OS but has only 512 MB RAM.", "n": 0, "a": "seed"}
+{"id": "5fa6b53a98d9", "cat": "raspberry-pi", "tip": "Pico boards are microcontrollers, not Linux computers; program with MicroPython or C.", "n": 0, "a": "seed"}
+{"id": "b75d19aa26dc", "cat": "raspberry-pi", "tip": "Copy a .uf2 file onto the Pico's USB drive (hold BOOTSEL while plugging in) to flash firmware.", "n": 0, "a": "seed"}
+{"id": "e4294eb38ca9", "cat": "raspberry-pi", "tip": "Thonny can connect to a Pico and run MicroPython code directly.", "n": 0, "a": "seed"}
+{"id": "b48fd9b1e8d8", "cat": "raspberry-pi", "tip": "mpremote copies files to and runs code on MicroPython boards from the terminal.", "n": 0, "a": "seed"}
+{"id": "92f32459fb81", "cat": "raspberry-pi", "tip": "ESP32 boards flash with esptool.py or the Arduino IDE; hold BOOT if upload fails to connect.", "n": 0, "a": "seed"}
+{"id": "6f6409f2f88d", "cat": "raspberry-pi", "tip": "Arduino boards show up as ttyACM0 (official) or ttyUSB0 (CH340 clones).", "n": 0, "a": "seed"}
+{"id": "ab974e4c315f", "cat": "raspberry-pi", "tip": "Only one program can open a serial port at a time; close the serial monitor before uploading.", "n": 0, "a": "seed"}
+{"id": "4b9b85f3b4c5", "cat": "raspberry-pi", "tip": "screen /dev/ttyUSB0 115200 opens a quick serial terminal; exit with Ctrl+A then K.", "n": 0, "a": "seed"}
+{"id": "83d03f586b41", "cat": "raspberry-pi", "tip": "minicom -D /dev/ttyACM0 -b 9600 is another serial terminal with menus.", "n": 0, "a": "seed"}
+{"id": "61daa67f64e1", "cat": "raspberry-pi", "tip": "Servos jitter when powered from the Pi's 5V pin; use a separate supply with shared ground.", "n": 0, "a": "seed"}
+{"id": "95bfaf9e510d", "cat": "raspberry-pi", "tip": "Stepper motors need drivers (A4988, ULN2003); never connect coils to GPIO directly.", "n": 0, "a": "seed"}
+{"id": "f5cbf4369733", "cat": "raspberry-pi", "tip": "Relay modules marked active-low switch on when the pin goes low.", "n": 0, "a": "seed"}
+{"id": "0294abacfaed", "cat": "raspberry-pi", "tip": "WS2812 LED strips need precise timing; use the rpi_ws281x library or SPI-based drivers.", "n": 0, "a": "seed"}
+{"id": "9cc2255f4866", "cat": "raspberry-pi", "tip": "Long LED strips need power injection every couple of meters to avoid color drift.", "n": 0, "a": "seed"}
+{"id": "d422897f43c9", "cat": "raspberry-pi", "tip": "DHT11 and DHT22 are slow and sometimes fail reads; retry and wait 2 seconds between reads.", "n": 0, "a": "seed"}
+{"id": "d9c5fd87ab9a", "cat": "raspberry-pi", "tip": "BME280 gives temperature, humidity and pressure over I2C and is more reliable than DHT sensors.", "n": 0, "a": "seed"}
+{"id": "d3eea3e4d302", "cat": "raspberry-pi", "tip": "Ultrasonic HC-SR04 echo pins output 5V; use a voltage divider to protect the Pi.", "n": 0, "a": "seed"}
+{"id": "bf31b5a0c08d", "cat": "raspberry-pi", "tip": "PIR motion sensors need a minute to settle after power-up.", "n": 0, "a": "seed"}
