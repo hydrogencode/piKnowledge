@@ -7521,3 +7521,176 @@
 {"id": "cf78fdde388f", "cat": "network", "tip": "Let's Encrypt needs a public domain; for LAN-only names use the DNS challenge.", "n": 0, "a": "seed"}
 {"id": "750b1ace0de5", "cat": "network", "tip": "DuckDNS and similar free dynamic DNS keep a name pointed at a changing home IP.", "n": 0, "a": "seed"}
 {"id": "3dd0a132f21b", "cat": "network", "tip": "Uptime checks should run from outside your network to catch internet outages.", "n": 0, "a": "seed"}
+{"id": "520959a17ef8", "cat": "systemd", "tip": "A minimal service needs [Unit] Description, [Service] ExecStart with an absolute path, and [Install] WantedBy=multi-user.target.", "n": 0, "a": "seed"}
+{"id": "6fa47bb73150", "cat": "systemd", "tip": "User=NAME in a service runs it as that user instead of root.", "n": 0, "a": "seed"}
+{"id": "71ae787770ab", "cat": "systemd", "tip": "WorkingDirectory= sets where relative paths in the program resolve.", "n": 0, "a": "seed"}
+{"id": "0acb11e127a0", "cat": "systemd", "tip": "EnvironmentFile= loads KEY=value lines from a file into the service.", "n": 0, "a": "seed"}
+{"id": "084d699a217c", "cat": "systemd", "tip": "After=network-online.target plus Wants=network-online.target waits for the network before starting.", "n": 0, "a": "seed"}
+{"id": "363feeaac6bb", "cat": "systemd", "tip": "Type=simple is right for programs that stay in the foreground; use Type=oneshot for scripts that finish.", "n": 0, "a": "seed"}
+{"id": "7c87c62b40d5", "cat": "systemd", "tip": "RemainAfterExit=yes keeps a oneshot service marked active after it finishes.", "n": 0, "a": "seed"}
+{"id": "f25a9793973c", "cat": "systemd", "tip": "StartLimitBurst and StartLimitIntervalSec stop endless restart loops of a broken service.", "n": 0, "a": "seed"}
+{"id": "9d2bd17b6b3b", "cat": "systemd", "tip": "systemctl cat NAME shows the unit file and any overrides in use.", "n": 0, "a": "seed"}
+{"id": "89a57b2a6c85", "cat": "systemd", "tip": "systemctl edit NAME creates an override file so package updates do not erase your changes.", "n": 0, "a": "seed"}
+{"id": "0aba6a2358d6", "cat": "systemd", "tip": "systemctl is-active NAME prints active or inactive, handy in scripts.", "n": 0, "a": "seed"}
+{"id": "8ca8fa120b6d", "cat": "systemd", "tip": "journalctl -u NAME -f follows a service log live.", "n": 0, "a": "seed"}
+{"id": "74ea57c3b3a6", "cat": "systemd", "tip": "journalctl -u NAME --since '10 min ago' shows recent lines only.", "n": 0, "a": "seed"}
+{"id": "3ddcb437d3a7", "cat": "systemd", "tip": "journalctl --vacuum-size=200M limits the size of stored logs.", "n": 0, "a": "seed"}
+{"id": "f5d342db7f8c", "cat": "systemd", "tip": "Set SystemMaxUse=100M in journald.conf to cap log size permanently.", "n": 0, "a": "seed"}
+{"id": "72f0848da57f", "cat": "systemd", "tip": "Timers: a .timer with OnCalendar=daily runs the matching .service once a day.", "n": 0, "a": "seed"}
+{"id": "c18aab770917", "cat": "systemd", "tip": "Persistent=true in a timer runs missed jobs after the machine was off.", "n": 0, "a": "seed"}
+{"id": "e1672f8fd398", "cat": "systemd", "tip": "OnBootSec=2min plus OnUnitActiveSec=15min runs something every 15 minutes after boot.", "n": 0, "a": "seed"}
+{"id": "c0614ae2f82a", "cat": "systemd", "tip": "User services live in the user's systemd config folder and run with systemctl --user.", "n": 0, "a": "seed"}
+{"id": "9c619768e07a", "cat": "systemd", "tip": "loginctl enable-linger USER lets user services run without that user logged in.", "n": 0, "a": "seed"}
+{"id": "6cf6618446a7", "cat": "systemd", "tip": "Services do not get the desktop's DISPLAY; GUI apps need a user service or autostart entry.", "n": 0, "a": "seed"}
+{"id": "a113b898c0ec", "cat": "systemd", "tip": "ExecStartPre= runs checks before the main program, like waiting for a mount.", "n": 0, "a": "seed"}
+{"id": "f9001ca0bfb7", "cat": "systemd", "tip": "RequiresMountsFor=PATH makes a service wait for the disk holding that path.", "n": 0, "a": "seed"}
+{"id": "5304dc1b14f0", "cat": "systemd", "tip": "TimeoutStopSec= gives a service more time to save data when stopping.", "n": 0, "a": "seed"}
+{"id": "0bb74fa28412", "cat": "systemd", "tip": "KillSignal=SIGINT makes systemd stop a program as if Ctrl+C was pressed.", "n": 0, "a": "seed"}
+{"id": "78a553255d4e", "cat": "systemd", "tip": "systemd-run --on-active=30m cmd schedules a one-time command without writing unit files.", "n": 0, "a": "seed"}
+{"id": "e7e417ba3614", "cat": "systemd", "tip": "systemd-run --user --scope -p MemoryMax=500M cmd limits memory of one command.", "n": 0, "a": "seed"}
+{"id": "2ddf5a3bbbf3", "cat": "systemd", "tip": "MemoryMax= and CPUQuota= in a service limit how much it can use.", "n": 0, "a": "seed"}
+{"id": "1b9ec4469d57", "cat": "systemd", "tip": "Nice=10 in a service lowers its CPU priority.", "n": 0, "a": "seed"}
+{"id": "dcdcb65520bf", "cat": "systemd", "tip": "systemctl mask NAME prevents a service from starting even as a dependency.", "n": 0, "a": "seed"}
+{"id": "379be7424cbc", "cat": "systemd", "tip": "systemctl reboot and poweroff are cleaner than pulling power and protect the SD card.", "n": 0, "a": "seed"}
+{"id": "6aee5abf1b0c", "cat": "systemd", "tip": "hostnamectl set-hostname NAME changes the host name; also update the hosts file entry.", "n": 0, "a": "seed"}
+{"id": "da2c3defa10f", "cat": "systemd", "tip": "timedatectl set-timezone Europe/Istanbul sets the time zone.", "n": 0, "a": "seed"}
+{"id": "909fd121e271", "cat": "systemd", "tip": "localectl status shows keyboard and language settings.", "n": 0, "a": "seed"}
+{"id": "a293e30feed3", "cat": "systemd", "tip": "systemd-analyze critical-chain shows what delayed reaching the boot target.", "n": 0, "a": "seed"}
+{"id": "212624aa6b2d", "cat": "systemd", "tip": "A service that works in the terminal but not under systemd usually differs in PATH, user or working directory.", "n": 0, "a": "seed"}
+{"id": "79203e7ff36c", "cat": "systemd", "tip": "Use absolute paths to interpreters in ExecStart, like the venv's python, not just python3.", "n": 0, "a": "seed"}
+{"id": "f3bbbb466dd9", "cat": "apt", "tip": "apt update refreshes lists; apt full-upgrade installs updates including new dependencies.", "n": 0, "a": "seed"}
+{"id": "b5a03eeb277c", "cat": "apt", "tip": "apt search WORD finds packages; apt show NAME shows description and size.", "n": 0, "a": "seed"}
+{"id": "55295476d444", "cat": "apt", "tip": "apt-file search FILE tells which package provides a missing file (install apt-file first).", "n": 0, "a": "seed"}
+{"id": "f3fecf62270c", "cat": "apt", "tip": "dpkg -l | grep NAME checks if a package is installed.", "n": 0, "a": "seed"}
+{"id": "3169c62223c7", "cat": "apt", "tip": "dpkg -L NAME lists the files a package installed.", "n": 0, "a": "seed"}
+{"id": "a5bc27dba50f", "cat": "apt", "tip": "apt remove keeps config files; apt purge removes them too.", "n": 0, "a": "seed"}
+{"id": "f07c6d14d69a", "cat": "apt", "tip": "apt clean frees space by deleting downloaded package files.", "n": 0, "a": "seed"}
+{"id": "c2bdd9037c62", "cat": "apt", "tip": "apt install --no-install-recommends installs only required dependencies, saving space.", "n": 0, "a": "seed"}
+{"id": "8b07c61c47e3", "cat": "apt", "tip": "apt-mark hold NAME stops a package from being upgraded.", "n": 0, "a": "seed"}
+{"id": "aa15f9ca73f6", "cat": "apt", "tip": "dpkg --configure -a fixes interrupted installs after a crash or power loss.", "n": 0, "a": "seed"}
+{"id": "9f87e8131686", "cat": "apt", "tip": "Third-party repositories go in their own file in the sources.list.d folder with a signed-by key path.", "n": 0, "a": "seed"}
+{"id": "2c23439d893e", "cat": "apt", "tip": "Do not mix Debian testing or Ubuntu repositories into Raspberry Pi OS; dependencies break.", "n": 0, "a": "seed"}
+{"id": "a21d00c19f96", "cat": "apt", "tip": "The rpi-update tool installs experimental firmware; normal users should use apt full-upgrade instead.", "n": 0, "a": "seed"}
+{"id": "cfde215c2437", "cat": "apt", "tip": "Large upgrades over slow SD cards take long; do them when the Pi is not needed.", "n": 0, "a": "seed"}
+{"id": "0053666a42cb", "cat": "apt", "tip": "apt history is in the dpkg and apt log files under var log; useful to see what changed before a problem.", "n": 0, "a": "seed"}
+{"id": "23ec48f382b0", "cat": "apt", "tip": "needrestart or checking for a reboot-required file tells if a reboot is needed after updates.", "n": 0, "a": "seed"}
+{"id": "0626637acdb7", "cat": "apt", "tip": "Flatpak works on Raspberry Pi OS for some apps but ARM builds are not always available.", "n": 0, "a": "seed"}
+{"id": "f76038e68080", "cat": "apt", "tip": "Snap packages work but add overhead; prefer apt packages on a Pi.", "n": 0, "a": "seed"}
+{"id": "afe0d410e0f6", "cat": "apt", "tip": "cargo, go and npm global installs go to the user's folders; add their bin folder to PATH.", "n": 0, "a": "seed"}
+{"id": "56e23bce3814", "cat": "git", "tip": "git diff --staged shows what will go into the next commit.", "n": 0, "a": "seed"}
+{"id": "4a4ae325741f", "cat": "git", "tip": "git add -p lets you stage parts of a file, keeping unrelated changes out of a commit.", "n": 0, "a": "seed"}
+{"id": "1d003650430e", "cat": "git", "tip": "git show COMMIT:path prints a file as it was in that commit.", "n": 0, "a": "seed"}
+{"id": "1ee8aa2885ff", "cat": "git", "tip": "git clean -n lists untracked files that git clean -f would delete; check before deleting.", "n": 0, "a": "seed"}
+{"id": "bbd999374cac", "cat": "git", "tip": "git remote -v shows where push and pull go.", "n": 0, "a": "seed"}
+{"id": "07ee99e94a42", "cat": "git", "tip": "git remote set-url origin NEW changes the remote after a repository moves.", "n": 0, "a": "seed"}
+{"id": "abdeb34737ec", "cat": "git", "tip": "git fetch then git log HEAD..origin/main shows incoming commits before merging.", "n": 0, "a": "seed"}
+{"id": "e023fb90b808", "cat": "git", "tip": "git pull --rebase keeps history straight instead of making merge commits for small updates.", "n": 0, "a": "seed"}
+{"id": "bfcac5990752", "cat": "git", "tip": "During a rebase conflict, fix files, git add them, then git rebase --continue.", "n": 0, "a": "seed"}
+{"id": "a30f21ed7231", "cat": "git", "tip": "git merge --abort cancels a merge with conflicts.", "n": 0, "a": "seed"}
+{"id": "e7d9cf200a0d", "cat": "git", "tip": "git config --global init.defaultBranch main sets the default branch name for new repositories.", "n": 0, "a": "seed"}
+{"id": "2bcf234c28f3", "cat": "git", "tip": "gh auth login sets up GitHub CLI and git credentials in one step.", "n": 0, "a": "seed"}
+{"id": "6587952f2496", "cat": "git", "tip": "git clone --depth 1 downloads only the latest version, saving time and space.", "n": 0, "a": "seed"}
+{"id": "01e95ea7af48", "cat": "git", "tip": "A .gitattributes file with text=auto normalizes line endings across Windows and Linux.", "n": 0, "a": "seed"}
+{"id": "224114dabe43", "cat": "git", "tip": "git rm --cached FILE stops tracking a file without deleting it; add it to .gitignore too.", "n": 0, "a": "seed"}
+{"id": "b0ab9d7f0a04", "cat": "git", "tip": "If a secret was committed, rotate the secret first; removing it from history is not enough.", "n": 0, "a": "seed"}
+{"id": "507856d7b29f", "cat": "git", "tip": "git stash list shows saved stashes; git stash show -p shows their content.", "n": 0, "a": "seed"}
+{"id": "9441cfb3ac04", "cat": "git", "tip": "git grep 'text' searches tracked files quickly.", "n": 0, "a": "seed"}
+{"id": "5d7f82f0e587", "cat": "git", "tip": "Commit messages: short summary line, blank line, then why the change was made.", "n": 0, "a": "seed"}
+{"id": "1899151f5150", "cat": "git", "tip": "Small focused commits are easier to review and revert than one huge commit.", "n": 0, "a": "seed"}
+{"id": "a7314f51f20e", "cat": "files", "tip": "ls -lh shows sizes in readable units; ls -lt sorts by modification time.", "n": 0, "a": "seed"}
+{"id": "a4870cae01ed", "cat": "files", "tip": "ls -la shows hidden dot files and permissions.", "n": 0, "a": "seed"}
+{"id": "e9309af0b217", "cat": "files", "tip": "tree -L 2 shows a folder structure two levels deep (install tree).", "n": 0, "a": "seed"}
+{"id": "4d6986b107c4", "cat": "files", "tip": "cp -a copies preserving permissions, owners and timestamps.", "n": 0, "a": "seed"}
+{"id": "ee1922d63a95", "cat": "files", "tip": "mv -n does not overwrite existing files; mv -i asks first.", "n": 0, "a": "seed"}
+{"id": "f69aeb185720", "cat": "files", "tip": "cp -r src/. dest/ copies the contents of src including hidden files into dest.", "n": 0, "a": "seed"}
+{"id": "37b32d291728", "cat": "files", "tip": "find . -name '*.log' -mtime +30 lists log files older than 30 days.", "n": 0, "a": "seed"}
+{"id": "31dbc375db8c", "cat": "files", "tip": "find . -type f -empty lists empty files; -type d -empty lists empty folders.", "n": 0, "a": "seed"}
+{"id": "bb6a44896e02", "cat": "files", "tip": "find . -iname '*foto*' matches names case-insensitively.", "n": 0, "a": "seed"}
+{"id": "55841896cdde", "cat": "files", "tip": "find . -size +100M -type f finds large files.", "n": 0, "a": "seed"}
+{"id": "ff2e6425a2f1", "cat": "files", "tip": "find with -exec cmd {} + runs the command on many files at once efficiently.", "n": 0, "a": "seed"}
+{"id": "0136d8c707d5", "cat": "files", "tip": "locate NAME searches a prebuilt index instantly; run updatedb after adding files.", "n": 0, "a": "seed"}
+{"id": "f182dd8d0d3e", "cat": "files", "tip": "grep -rn 'text' folder searches inside files recursively with line numbers.", "n": 0, "a": "seed"}
+{"id": "cfbcba3f6783", "cat": "files", "tip": "grep -ril 'text' folder lists only file names that contain the text.", "n": 0, "a": "seed"}
+{"id": "f0e92f27d904", "cat": "files", "tip": "ripgrep (rg) is much faster than grep for searching code folders and respects .gitignore.", "n": 0, "a": "seed"}
+{"id": "963ec6f43b96", "cat": "files", "tip": "head -n 20 and tail -n 20 show the start and end of files; tail -f follows growing logs.", "n": 0, "a": "seed"}
+{"id": "3ffe3f3b79cb", "cat": "files", "tip": "less FILE lets you scroll and search (/) large files without loading them into an editor.", "n": 0, "a": "seed"}
+{"id": "6bb6d99dc87c", "cat": "files", "tip": "wc -l counts lines; useful to check CSV row counts before and after processing.", "n": 0, "a": "seed"}
+{"id": "db82049d1b90", "cat": "files", "tip": "cut -d, -f2 file.csv extracts the second column of simple CSV files.", "n": 0, "a": "seed"}
+{"id": "07bc3972c18d", "cat": "files", "tip": "paste -d, a.txt b.txt joins two files side by side.", "n": 0, "a": "seed"}
+{"id": "aa36cb5bd7f1", "cat": "files", "tip": "column -t -s, makes CSV readable as an aligned table in the terminal.", "n": 0, "a": "seed"}
+{"id": "92c0dba1a4d5", "cat": "files", "tip": "diff -u old new shows changes in unified format; colordiff adds colors.", "n": 0, "a": "seed"}
+{"id": "ed3f3e8f5f45", "cat": "files", "tip": "cmp a b quickly checks if two binary files are identical.", "n": 0, "a": "seed"}
+{"id": "7124f39e95f9", "cat": "files", "tip": "touch FILE creates an empty file or updates its timestamp.", "n": 0, "a": "seed"}
+{"id": "c1e6311f2c8b", "cat": "files", "tip": "stat FILE shows detailed timestamps, size and permissions.", "n": 0, "a": "seed"}
+{"id": "1f21c73252fd", "cat": "files", "tip": "chattr +i FILE makes a file immutable until chattr -i, even for root.", "n": 0, "a": "seed"}
+{"id": "94efc5e69254", "cat": "files", "tip": "lsof FILE shows which process has a file open, helpful when a disk will not unmount.", "n": 0, "a": "seed"}
+{"id": "80c169e613be", "cat": "files", "tip": "fuser -m mountpoint lists processes using a mounted disk.", "n": 0, "a": "seed"}
+{"id": "e8d93bf95374", "cat": "files", "tip": "zip -r out.zip folder makes a zip; unzip -l lists contents without extracting.", "n": 0, "a": "seed"}
+{"id": "95ff967de984", "cat": "files", "tip": "tar -czf out.tar.gz folder makes a compressed archive; tar -xzf extracts it.", "n": 0, "a": "seed"}
+{"id": "f6c37afe53a8", "cat": "files", "tip": "7z x archive.7z extracts 7-Zip files (install 7zip or p7zip-full).", "n": 0, "a": "seed"}
+{"id": "b2c883a5d86d", "cat": "files", "tip": "unrar-free or 7z can open many RAR files on the Pi.", "n": 0, "a": "seed"}
+{"id": "c72ba634f4a5", "cat": "raspberry-pi", "tip": "rpicam-still -o photo.jpg --width 1920 --height 1080 takes a full HD photo.", "n": 0, "a": "seed"}
+{"id": "b02163e0f176", "cat": "raspberry-pi", "tip": "rpicam-still --timelapse 10000 -t 3600000 -o img%04d.jpg takes a photo every 10 seconds for an hour.", "n": 0, "a": "seed"}
+{"id": "170e55b132bd", "cat": "raspberry-pi", "tip": "rpicam-vid -t 10000 -o clip.h264 records 10 seconds; -t 0 records until stopped.", "n": 0, "a": "seed"}
+{"id": "d203c0bf728b", "cat": "raspberry-pi", "tip": "rpicam-vid --codec mjpeg or --codec yuv420 gives other output types when H.264 is not wanted.", "n": 0, "a": "seed"}
+{"id": "6ad1a2d74b1b", "cat": "raspberry-pi", "tip": "rpicam-hello -t 0 shows a live preview on the attached screen.", "n": 0, "a": "seed"}
+{"id": "5e56165af76d", "cat": "raspberry-pi", "tip": "Camera image upside down: add --hflip --vflip or --rotation 180.", "n": 0, "a": "seed"}
+{"id": "edd164aff500", "cat": "raspberry-pi", "tip": "The Pi 5 has two camera connectors; pick one with --camera 0 or 1.", "n": 0, "a": "seed"}
+{"id": "6477f99505a5", "cat": "raspberry-pi", "tip": "Camera Module 3 has autofocus; --autofocus-mode continuous keeps moving subjects sharp.", "n": 0, "a": "seed"}
+{"id": "1158552953f3", "cat": "raspberry-pi", "tip": "Low light photos: use --shutter in microseconds with --gain, and keep the camera still.", "n": 0, "a": "seed"}
+{"id": "0ac4ba0d9b85", "cat": "raspberry-pi", "tip": "Camera cables have a contact side; on the Pi 4 the contacts face the HDMI ports.", "n": 0, "a": "seed"}
+{"id": "1846f8a59065", "cat": "raspberry-pi", "tip": "The camera ribbon is fragile; open the connector latch fully before inserting.", "n": 0, "a": "seed"}
+{"id": "35d071c2ba4c", "cat": "raspberry-pi", "tip": "USB webcams appear as video devices; v4l2-ctl --list-devices shows which is which.", "n": 0, "a": "seed"}
+{"id": "3d60d97bb3f0", "cat": "raspberry-pi", "tip": "Streaming the Pi camera to the browser: picamera2 has an MJPEG server example that is easy to adapt.", "n": 0, "a": "seed"}
+{"id": "9e2d27ad77d2", "cat": "raspberry-pi", "tip": "mediamtx can serve the Pi camera as RTSP or WebRTC to other devices on the LAN.", "n": 0, "a": "seed"}
+{"id": "98efa03cee3d", "cat": "raspberry-pi", "tip": "raspi-config System Options can set hostname, password and boot to desktop or console.", "n": 0, "a": "seed"}
+{"id": "b68828c121c7", "cat": "raspberry-pi", "tip": "raspi-config Interface Options enables SSH, VNC, SPI, I2C, serial and 1-Wire.", "n": 0, "a": "seed"}
+{"id": "d6973fe664ca", "cat": "raspberry-pi", "tip": "raspi-config Performance Options can set the GPU memory split and fan GPIO.", "n": 0, "a": "seed"}
+{"id": "66b5a0cbc325", "cat": "raspberry-pi", "tip": "raspi-config Advanced Options can expand the file system and change the boot order.", "n": 0, "a": "seed"}
+{"id": "ab1e62242817", "cat": "raspberry-pi", "tip": "The official 27W supply is recommended for Pi 5 when powering USB disks.", "n": 0, "a": "seed"}
+{"id": "096188a198c9", "cat": "raspberry-pi", "tip": "The red power LED going off or blinking means undervoltage on many models.", "n": 0, "a": "seed"}
+{"id": "c0819e921859", "cat": "raspberry-pi", "tip": "A lightning bolt icon on screen means undervoltage; replace the power supply or cable.", "n": 0, "a": "seed"}
+{"id": "4162b7abeb18", "cat": "raspberry-pi", "tip": "Pi 4 USB ports share about 1.2 A total; disks may need a powered hub.", "n": 0, "a": "seed"}
+{"id": "5e1c4fa8d405", "cat": "raspberry-pi", "tip": "USB SSD boot is much faster and more reliable than SD cards for a Pi 4 or 5.", "n": 0, "a": "seed"}
+{"id": "7c7d09910e3c", "cat": "raspberry-pi", "tip": "rpi-eeprom-update shows bootloader version; -a applies the latest stable update.", "n": 0, "a": "seed"}
+{"id": "3e88eacbb91e", "cat": "raspberry-pi", "tip": "sudo rpi-eeprom-config --edit changes boot order and other bootloader settings.", "n": 0, "a": "seed"}
+{"id": "bcf23250a342", "cat": "raspberry-pi", "tip": "BOOT_ORDER=0xf41 tries SD first, then USB; 0xf14 tries USB first.", "n": 0, "a": "seed"}
+{"id": "c8a02a1475fb", "cat": "raspberry-pi", "tip": "Some USB-SATA adapters need usb-storage.quirks in cmdline.txt to work reliably.", "n": 0, "a": "seed"}
+{"id": "bac0b891b0c3", "cat": "raspberry-pi", "tip": "cmdline.txt must stay a single line; a line break stops the Pi from booting properly.", "n": 0, "a": "seed"}
+{"id": "7124f4fb6eb4", "cat": "raspberry-pi", "tip": "dtoverlay lines in config.txt enable hardware features; dtparam sets their options.", "n": 0, "a": "seed"}
+{"id": "97ab3431f7e1", "cat": "raspberry-pi", "tip": "dtoverlay=gpio-shutdown adds a shutdown button on GPIO3; pressing it again wakes the Pi.", "n": 0, "a": "seed"}
+{"id": "58e23cd3c99f", "cat": "raspberry-pi", "tip": "dtoverlay=gpio-fan,gpiopin=14,temp=60000 turns a fan on at 60 C via a transistor.", "n": 0, "a": "seed"}
+{"id": "1501db309735", "cat": "raspberry-pi", "tip": "The Pi 5 active cooler is controlled automatically by firmware.", "n": 0, "a": "seed"}
+{"id": "845a5edebace", "cat": "raspberry-pi", "tip": "dtparam=act_led_trigger=none turns off the activity LED on some models.", "n": 0, "a": "seed"}
+{"id": "e079a08ebd98", "cat": "raspberry-pi", "tip": "hdmi_group and hdmi_mode settings apply to the old graphics driver; KMS uses the video= setting in cmdline.txt.", "n": 0, "a": "seed"}
+{"id": "0a3ae6736b55", "cat": "raspberry-pi", "tip": "video=HDMI-A-1:1920x1080@60 in cmdline.txt forces a resolution with the KMS driver.", "n": 0, "a": "seed"}
+{"id": "34a623564c23", "cat": "raspberry-pi", "tip": "disable_overscan=1 removes black borders on some TVs.", "n": 0, "a": "seed"}
+{"id": "074f893ea882", "cat": "raspberry-pi", "tip": "The Pi 4 supports two 4K screens but runs smoother at 1080p for desktop use.", "n": 0, "a": "seed"}
+{"id": "e4e5316060f4", "cat": "raspberry-pi", "tip": "Raspberry Pi Connect gives browser-based screen sharing and a remote shell after signing in.", "n": 0, "a": "seed"}
+{"id": "7be371a6bbb2", "cat": "raspberry-pi", "tip": "VNC on Wayland uses wayvnc; RealVNC server works when the desktop runs X11.", "n": 0, "a": "seed"}
+{"id": "8b871de14cc7", "cat": "raspberry-pi", "tip": "Headless setup: set user, Wi-Fi and SSH in Raspberry Pi Imager's OS customization before writing.", "n": 0, "a": "seed"}
+{"id": "f82c1aa558c0", "cat": "raspberry-pi", "tip": "The default user pi no longer exists on new images; you create your own user.", "n": 0, "a": "seed"}
+{"id": "ce44926402dc", "cat": "raspberry-pi", "tip": "cat /proc/device-tree/model prints the exact board model.", "n": 0, "a": "seed"}
+{"id": "2843b3c37798", "cat": "raspberry-pi", "tip": "cat /proc/cpuinfo | grep Serial shows the board serial; do not share it publicly.", "n": 0, "a": "seed"}
+{"id": "db42a05adb1b", "cat": "raspberry-pi", "tip": "free -h shows RAM; the Pi 4 comes in 1, 2, 4 and 8 GB versions.", "n": 0, "a": "seed"}
+{"id": "0767bf0df6a5", "cat": "raspberry-pi", "tip": "getconf LONG_BIT prints 64 for a 64-bit system; most new software expects 64-bit.", "n": 0, "a": "seed"}
+{"id": "3e5091760a14", "cat": "raspberry-pi", "tip": "uname -m shows aarch64 on 64-bit Raspberry Pi OS and armv7l on 32-bit.", "n": 0, "a": "seed"}
+{"id": "a81750323c4b", "cat": "raspberry-pi", "tip": "Raspberry Pi OS Lite has no desktop, using less RAM for servers.", "n": 0, "a": "seed"}
+{"id": "117866f5fc89", "cat": "raspberry-pi", "tip": "The Pi has no real-time clock except Pi 5, which has an RTC needing a battery to keep time when off.", "n": 0, "a": "seed"}
+{"id": "c86fdfe44e28", "cat": "raspberry-pi", "tip": "1-Wire sensors like DS18B20 appear under the w1 devices folder after enabling the interface.", "n": 0, "a": "seed"}
+{"id": "51aea6c2a78c", "cat": "raspberry-pi", "tip": "The UART on GPIO14 and 15 needs the serial console disabled to be used by programs.", "n": 0, "a": "seed"}
+{"id": "1be9d056493a", "cat": "raspberry-pi", "tip": "i2cdetect -y 1 scans bus 1 and shows addresses of connected I2C devices.", "n": 0, "a": "seed"}
+{"id": "f807ce922eb2", "cat": "raspberry-pi", "tip": "PWM audio and hardware PWM on GPIO18 can conflict; pick other pins if audio is needed.", "n": 0, "a": "seed"}
+{"id": "467bbd1da802", "cat": "raspberry-pi", "tip": "GPIO pins output 3.3 V and only a few milliamps; use transistors for motors and relays.", "n": 0, "a": "seed"}
+{"id": "6b95ac586735", "cat": "raspberry-pi", "tip": "Never connect 5 V signals directly to GPIO inputs.", "n": 0, "a": "seed"}
+{"id": "4191ad649cbc", "cat": "raspberry-pi", "tip": "pinctrl get shows the current state of GPIO pins on newer Raspberry Pi OS.", "n": 0, "a": "seed"}
+{"id": "90fa5fed73c8", "cat": "raspberry-pi", "tip": "vcgencmd measure_clock arm shows the current CPU frequency.", "n": 0, "a": "seed"}
+{"id": "760ee7d7bc39", "cat": "raspberry-pi", "tip": "vcgencmd measure_volts shows core voltage; the PMIC on Pi 5 has its own readings.", "n": 0, "a": "seed"}
+{"id": "f8442673e6d1", "cat": "raspberry-pi", "tip": "SD cards labeled A1 or A2 handle small random writes better for running an OS.", "n": 0, "a": "seed"}
+{"id": "f7f953b0e15a", "cat": "raspberry-pi", "tip": "Fake or worn SD cards cause random corruption; test with f3 or the Imager verify step.", "n": 0, "a": "seed"}
+{"id": "c2344054c722", "cat": "raspberry-pi", "tip": "log2ram or a read-only root reduces writes and extends SD card life.", "n": 0, "a": "seed"}
+{"id": "f3086f22f2ec", "cat": "raspberry-pi", "tip": "After cloning a card to a bigger one, expand the file system with raspi-config.", "n": 0, "a": "seed"}
+{"id": "eed22c83f594", "cat": "raspberry-pi", "tip": "The boot partition is FAT and readable from Windows; config.txt and cmdline.txt live there.", "n": 0, "a": "seed"}
+{"id": "11d943fc0901", "cat": "raspberry-pi", "tip": "Bookworm moved the boot partition mount to /boot/firmware; old guides say /boot.", "n": 0, "a": "seed"}
+{"id": "c6c9a6d818a7", "cat": "raspberry-pi", "tip": "Wayland is the default desktop on Pi 4 and 5 with Bookworm; X11 can be chosen in raspi-config.", "n": 0, "a": "seed"}
+{"id": "9c50380b7c11", "cat": "raspberry-pi", "tip": "labwc replaced Wayfire as the default compositor in newer Raspberry Pi OS releases.", "n": 0, "a": "seed"}
