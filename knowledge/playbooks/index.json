@@ -1,5 +1,278 @@
 [
  {
+  "slug": "accessibility",
+  "title": "Make the Pi easier to use",
+  "keywords": [
+   "erişilebilirlik",
+   "accessibility",
+   "büyük yazı",
+   "ekran okuyucu",
+   "screen reader"
+  ],
+  "sha": "ed95d4cfa924",
+  "size": 310
+ },
+ {
+  "slug": "account-audit",
+  "title": "See who can log in",
+  "keywords": [
+   "kullanıcı listesi",
+   "hesap denetimi",
+   "who can login",
+   "last login",
+   "son girişler"
+  ],
+  "sha": "74d7c02071da",
+  "size": 351
+ },
+ {
+  "slug": "acl-shared-folder",
+  "title": "A folder several users can write to",
+  "keywords": [
+   "ortak klasör",
+   "shared folder",
+   "birlikte kullan",
+   "group write",
+   "setgid",
+   "acl",
+   "paylaşılan"
+  ],
+  "sha": "e33633b77da0",
+  "size": 595
+ },
+ {
+  "slug": "adb-android",
+  "title": "Control an Android phone from the Pi with adb",
+  "keywords": [
+   "adb",
+   "android",
+   "telefon bağla",
+   "android debug",
+   "apk yükle",
+   "ekran görüntüsü telefon"
+  ],
+  "sha": "aeac311b8f9b",
+  "size": 477
+ },
+ {
+  "slug": "adc-ads1115",
+  "title": "Precise analog readings with ADS1115",
+  "keywords": [
+   "ads1115",
+   "analog okuma",
+   "adc i2c",
+   "voltaj ölç"
+  ],
+  "sha": "452749058930",
+  "size": 287
+ },
+ {
+  "slug": "agent-good-practice",
+  "title": "How the agent should work on any task",
+  "keywords": [
+   "genel yöntem",
+   "nasıl çalış",
+   "iyi uygulama",
+   "best practice",
+   "görev yaklaşımı"
+  ],
+  "sha": "876b2d432bec",
+  "size": 532
+ },
+ {
+  "slug": "ai-image-describe",
+  "title": "Describe images with AI",
+  "keywords": [
+   "resmi açıkla",
+   "image description",
+   "görsel analiz",
+   "gemini vision",
+   "ne görüyorsun"
+  ],
+  "sha": "c7cb35a3d906",
+  "size": 333
+ },
+ {
+  "slug": "ai-music-mood",
+  "title": "Pick music by mood with AI help",
+  "keywords": [
+   "müzik seç",
+   "mood music",
+   "duygu müzik",
+   "playlist öner"
+  ],
+  "sha": "ca56e43268f6",
+  "size": 315
+ },
+ {
+  "slug": "airplay-receiver",
+  "title": "AirPlay audio receiver",
+  "keywords": [
+   "airplay",
+   "iphone müzik",
+   "shairport",
+   "kablosuz hoparlör"
+  ],
+  "sha": "7ede6578d7e4",
+  "size": 247
+ },
+ {
+  "slug": "alarm-timer",
+  "title": "Alarms and timers on the Pi",
+  "keywords": [
+   "alarm",
+   "zamanlayıcı",
+   "timer",
+   "geri sayım",
+   "countdown",
+   "uyandır"
+  ],
+  "sha": "c2037b370fed",
+  "size": 359
+ },
+ {
+  "slug": "android-apk-build",
+  "title": "Build an Android app on Linux",
+  "keywords": [
+   "android uygulama",
+   "apk derle",
+   "apk build",
+   "android studio",
+   "gradle android"
+  ],
+  "sha": "4c00fd8f88a4",
+  "size": 462
+ },
+ {
+  "slug": "animation-gif",
+  "title": "Simple animations",
+  "keywords": [
+   "animasyon",
+   "animation",
+   "hareketli çizim",
+   "sprite animasyon"
+  ],
+  "sha": "a3b9f3834d49",
+  "size": 252
+ },
+ {
+  "slug": "apache-site",
+  "title": "Serve a site with Apache",
+  "keywords": [
+   "apache",
+   "apache2",
+   "httpd",
+   "php site",
+   "lamp"
+  ],
+  "sha": "e078646aa103",
+  "size": 420
+ },
+ {
+  "slug": "api-keys-safely",
+  "title": "Handle API keys and passwords in code",
+  "keywords": [
+   "api key",
+   "gizli anahtar",
+   "secret",
+   "şifre saklama",
+   "token saklama",
+   "env dosyası"
+  ],
+  "sha": "3a17f8673e7e",
+  "size": 443
+ },
+ {
+  "slug": "api-to-sheet",
+  "title": "Put API data into a spreadsheet",
+  "keywords": [
+   "api verisi excel",
+   "veri çek tabloya",
+   "otomatik rapor",
+   "data to excel"
+  ],
+  "sha": "8081e9f39012",
+  "size": 314
+ },
+ {
+  "slug": "app-config-env",
+  "title": "Configure apps with environment files",
+  "keywords": [
+   "env dosyası",
+   ".env",
+   "environment file",
+   "uygulama ayarı"
+  ],
+  "sha": "2e7d2183a5fa",
+  "size": 249
+ },
+ {
+  "slug": "apt-broken",
+  "title": "Fix broken packages",
+  "keywords": [
+   "apt bozuk",
+   "broken packages",
+   "dpkg hatası",
+   "unmet dependencies",
+   "paket hatası"
+  ],
+  "sha": "a3c77ee01a39",
+  "size": 398
+ },
+ {
+  "slug": "archive-old-files",
+  "title": "Archive old files",
+  "keywords": [
+   "eski dosyaları arşivle",
+   "archive",
+   "sıkıştır eski",
+   "arşiv"
+  ],
+  "sha": "092b7e9ddaba",
+  "size": 298
+ },
+ {
+  "slug": "arduino-link",
+  "title": "Program and talk to an Arduino from the Pi",
+  "keywords": [
+   "arduino",
+   "arduino-cli",
+   "upload sketch",
+   "kod yükle",
+   "arduino ide",
+   "nano",
+   "uno",
+   "mikrodenetleyici"
+  ],
+  "sha": "52204ec23478",
+  "size": 662
+ },
+ {
+  "slug": "audio-book",
+  "title": "Make an audiobook from text",
+  "keywords": [
+   "sesli kitap",
+   "audiobook",
+   "metni seslendir"
+  ],
+  "sha": "b197510759cc",
+  "size": 244
+ },
+ {
+  "slug": "audio-convert",
+  "title": "Convert audio files",
+  "keywords": [
+   "ses dönüştür",
+   "audio convert",
+   "wav to mp3",
+   "flac",
+   "ogg",
+   "m4a"
+  ],
+  "sha": "e17c81c49ee3",
+  "size": 313
+ },
+ {
   "slug": "audio-devices",
   "title": "Sound output, volume and Bluetooth audio",
   "keywords": [
@@ -45,6 +318,95 @@
   "size": 976
  },
  {
+  "slug": "audio-noise-reduce",
+  "title": "Reduce background noise in recordings",
+  "keywords": [
+   "gürültü azalt",
+   "noise reduction",
+   "ses temizle",
+   "uğultu",
+   "hiss"
+  ],
+  "sha": "bb630db93cd0",
+  "size": 420
+ },
+ {
+  "slug": "audio-split-silence",
+  "title": "Split audio at silences",
+  "keywords": [
+   "sessizlikte böl",
+   "split audio",
+   "parçalara ayır",
+   "chapter",
+   "kayıt böl"
+  ],
+  "sha": "cc031daffbc7",
+  "size": 305
+ },
+ {
+  "slug": "audio-tone-generate",
+  "title": "Generate tones, beeps or alarms",
+  "keywords": [
+   "bip sesi",
+   "ton üret",
+   "alarm sesi",
+   "beep",
+   "sinüs",
+   "test tone"
+  ],
+  "sha": "1cf63c91505e",
+  "size": 319
+ },
+ {
+  "slug": "auto-backup-photos",
+  "title": "Automatically back up phone photos",
+  "keywords": [
+   "telefon fotoğraf yedekle",
+   "photo backup",
+   "otomatik yedek telefon"
+  ],
+  "sha": "2310ff288b07",
+  "size": 305
+ },
+ {
+  "slug": "autostart-app",
+  "title": "Start a program automatically after login",
+  "keywords": [
+   "otomatik başlat",
+   "autostart",
+   "açılışta çalıştır",
+   "startup app",
+   "login app"
+  ],
+  "sha": "901cf5d4a3c9",
+  "size": 375
+ },
+ {
+  "slug": "baby-monitor-audio",
+  "title": "Sound monitor for a room",
+  "keywords": [
+   "bebek telsizi",
+   "ses izleme",
+   "noise monitor",
+   "ses algılama"
+  ],
+  "sha": "5fb4e5e99155",
+  "size": 335
+ },
+ {
+  "slug": "backup-encrypt",
+  "title": "Encrypted backups",
+  "keywords": [
+   "şifreli yedek",
+   "encrypted backup",
+   "restic",
+   "borg",
+   "yedek şifrele"
+  ],
+  "sha": "e510ac7cc439",
+  "size": 339
+ },
+ {
   "slug": "backups",
   "title": "Back up files and keep old backups tidy",
   "keywords": [
@@ -63,6 +425,319 @@
   ],
   "sha": "6574c27ae11a",
   "size": 834
+ },
+ {
+  "slug": "bandwidth-limit",
+  "title": "Limit download speed",
+  "keywords": [
+   "hız sınırla",
+   "bandwidth limit",
+   "indirme hızı",
+   "trickle"
+  ],
+  "sha": "f6dc293d2acc",
+  "size": 217
+ },
+ {
+  "slug": "bash-scripting",
+  "title": "Write reliable bash scripts",
+  "keywords": [
+   "bash script",
+   "shell script",
+   "otomasyon scripti",
+   "betik",
+   "bash yaz"
+  ],
+  "sha": "ad53fe5ad4ac",
+  "size": 453
+ },
+ {
+  "slug": "big-file-split",
+  "title": "Split and join big files",
+  "keywords": [
+   "dosya böl",
+   "split",
+   "büyük dosya parçala",
+   "birleştir"
+  ],
+  "sha": "f7c819daa249",
+  "size": 230
+ },
+ {
+  "slug": "blender-note",
+  "title": "Blender and 3D on a Pi",
+  "keywords": [
+   "blender",
+   "3d",
+   "üç boyutlu",
+   "model",
+   "render",
+   "3d modelleme"
+  ],
+  "sha": "7572729f3988",
+  "size": 345
+ },
+ {
+  "slug": "blog-static",
+  "title": "A simple blog",
+  "keywords": [
+   "blog",
+   "yazı sitesi",
+   "static blog",
+   "hugo"
+  ],
+  "sha": "13614696d9ab",
+  "size": 276
+ },
+ {
+  "slug": "bluetooth-fails",
+  "title": "Bluetooth device will not pair or connect",
+  "keywords": [
+   "bluetooth bağlanmıyor",
+   "pairing failed",
+   "eşleşmiyor",
+   "bluetooth sorunu"
+  ],
+  "sha": "a97b83259207",
+  "size": 487
+ },
+ {
+  "slug": "bme280-sensor",
+  "title": "BME280 or BMP280 weather sensor over I2C",
+  "keywords": [
+   "bme280",
+   "bmp280",
+   "basınç",
+   "pressure",
+   "hava istasyonu",
+   "weather station",
+   "i2c sensör"
+  ],
+  "sha": "78dc40400f7b",
+  "size": 504
+ },
+ {
+  "slug": "boot-loop",
+  "title": "Pi does not finish booting",
+  "keywords": [
+   "açılmıyor",
+   "boot loop",
+   "yeniden başlıyor",
+   "takılıyor açılışta",
+   "boot problem"
+  ],
+  "sha": "92c99941e54b",
+  "size": 438
+ },
+ {
+  "slug": "boot-time",
+  "title": "Find out why booting is slow",
+  "keywords": [
+   "yavaş açılıyor",
+   "slow boot",
+   "boot time",
+   "açılış süresi",
+   "systemd-analyze",
+   "startup slow"
+  ],
+  "sha": "1c42dc9f372d",
+  "size": 528
+ },
+ {
+  "slug": "browser-game",
+  "title": "Make a game that runs in the browser",
+  "keywords": [
+   "tarayıcı oyunu",
+   "browser game",
+   "html oyun",
+   "javascript oyun",
+   "web game"
+  ],
+  "sha": "51392e9d57c8",
+  "size": 384
+ },
+ {
+  "slug": "budget-sheet",
+  "title": "Make a budget spreadsheet",
+  "keywords": [
+   "bütçe",
+   "budget",
+   "harcama tablosu",
+   "gelir gider",
+   "aylık bütçe",
+   "masraf"
+  ],
+  "sha": "8422ced939e8",
+  "size": 350
+ },
+ {
+  "slug": "bulk-rename",
+  "title": "Rename many files",
+  "keywords": [
+   "toplu yeniden adlandır",
+   "bulk rename",
+   "dosya isimleri değiştir"
+  ],
+  "sha": "d47325b6af5a",
+  "size": 281
+ },
+ {
+  "slug": "button-input",
+  "title": "Read a push button",
+  "keywords": [
+   "buton",
+   "button",
+   "düğme",
+   "basınca",
+   "push button",
+   "switch",
+   "anahtar",
+   "when_pressed",
+   "gpio input"
+  ],
+  "sha": "5fcdfb870531",
+  "size": 639
+ },
+ {
+  "slug": "buzzer-sound",
+  "title": "Buzzers and beeps",
+  "keywords": [
+   "buzzer",
+   "bip",
+   "beep",
+   "alarm sesi",
+   "piezo",
+   "ses çıkar"
+  ],
+  "sha": "762b1b389abf",
+  "size": 416
+ },
+ {
+  "slug": "c-compile",
+  "title": "Compile C and C++ programs",
+  "keywords": [
+   "c programı",
+   "c++",
+   "gcc",
+   "g++",
+   "derle",
+   "compile",
+   "make",
+   "cmake"
+  ],
+  "sha": "08bd9aa855d9",
+  "size": 469
+ },
+ {
+  "slug": "caddy-https",
+  "title": "Automatic HTTPS with Caddy",
+  "keywords": [
+   "caddy",
+   "https",
+   "ssl sertifikası",
+   "certificate",
+   "let's encrypt",
+   "güvenli site",
+   "tls"
+  ],
+  "sha": "e6bb697f84c5",
+  "size": 566
+ },
+ {
+  "slug": "calculator-gui",
+  "title": "Use the calculator or quick math",
+  "keywords": [
+   "hesap makinesi",
+   "calculator",
+   "galculator",
+   "matematik",
+   "hesapla"
+  ],
+  "sha": "8586ba95a54a",
+  "size": 290
+ },
+ {
+  "slug": "calendar-ics",
+  "title": "Create calendar events",
+  "keywords": [
+   "takvim",
+   "calendar",
+   "etkinlik",
+   "randevu",
+   "ics",
+   "hatırlatıcı",
+   "reminder"
+  ],
+  "sha": "68d87f020fbb",
+  "size": 306
+ },
+ {
+  "slug": "camera-ai-accelerator",
+  "title": "Use an AI accelerator (Hailo, Coral)",
+  "keywords": [
+   "hailo",
+   "coral",
+   "ai hat",
+   "hızlandırıcı",
+   "npu"
+  ],
+  "sha": "f7aef07e0e92",
+  "size": 352
+ },
+ {
+  "slug": "camera-motion-detect",
+  "title": "Motion detection with the camera",
+  "keywords": [
+   "hareket algılama",
+   "motion detection",
+   "güvenlik kamerası",
+   "security camera",
+   "kamera alarm",
+   "surveillance"
+  ],
+  "sha": "6d862264b67a",
+  "size": 567
+ },
+ {
+  "slug": "camera-not-detected",
+  "title": "Camera not detected",
+  "keywords": [
+   "kamera algılanmıyor",
+   "camera not found",
+   "no cameras available",
+   "kamera çalışmıyor"
+  ],
+  "sha": "092781d18a03",
+  "size": 457
+ },
+ {
+  "slug": "camera-photo-quality",
+  "title": "Take good photos with the Pi camera",
+  "keywords": [
+   "iyi fotoğraf",
+   "photo quality",
+   "kamera ayarları",
+   "odak",
+   "focus",
+   "exposure"
+  ],
+  "sha": "602f3965006c",
+  "size": 423
+ },
+ {
+  "slug": "camera-stream",
+  "title": "Stream the camera on the local network",
+  "keywords": [
+   "kamera yayını",
+   "camera stream",
+   "canlı kamera",
+   "live camera",
+   "mjpeg",
+   "webcam stream",
+   "izle"
+  ],
+  "sha": "f54e21d035be",
+  "size": 546
  },
  {
   "slug": "camera",
@@ -84,6 +759,43 @@
   ],
   "sha": "0962c0097c0f",
   "size": 1073
+ },
+ {
+  "slug": "can-bus",
+  "title": "CAN bus with a Pi",
+  "keywords": [
+   "can bus",
+   "obd",
+   "araç verisi",
+   "mcp2515"
+  ],
+  "sha": "d128731d83a2",
+  "size": 298
+ },
+ {
+  "slug": "certbot-nginx",
+  "title": "Let's Encrypt certificate for nginx",
+  "keywords": [
+   "certbot",
+   "letsencrypt",
+   "nginx https",
+   "ssl",
+   "sertifika yenile"
+  ],
+  "sha": "a9d86a0ced91",
+  "size": 440
+ },
+ {
+  "slug": "certificate-generator",
+  "title": "Make certificates in bulk",
+  "keywords": [
+   "sertifika",
+   "toplu belge",
+   "certificate generator",
+   "katılım belgesi"
+  ],
+  "sha": "2eaa20aa8879",
+  "size": 284
  },
  {
   "slug": "charts-data",
@@ -115,6 +827,713 @@
   "size": 911
  },
  {
+  "slug": "charts-matplotlib",
+  "title": "Make a clear chart",
+  "keywords": [
+   "grafik çiz",
+   "matplotlib",
+   "chart",
+   "bar chart",
+   "line chart",
+   "pasta grafik"
+  ],
+  "sha": "9bc98fb04bdf",
+  "size": 327
+ },
+ {
+  "slug": "chat-app-local",
+  "title": "Local chat app",
+  "keywords": [
+   "sohbet uygulaması",
+   "chat app",
+   "mesajlaşma yerel"
+  ],
+  "sha": "0fc8cb5b11b6",
+  "size": 226
+ },
+ {
+  "slug": "chatbot-web",
+  "title": "A chat web page for an AI model",
+  "keywords": [
+   "chatbot sayfası",
+   "ai sohbet",
+   "chat ui",
+   "web chat",
+   "yapay zeka arayüzü"
+  ],
+  "sha": "546aebf0c15a",
+  "size": 412
+ },
+ {
+  "slug": "checklist-print",
+  "title": "Printable checklists",
+  "keywords": [
+   "kontrol listesi",
+   "checklist",
+   "yazdırılabilir liste"
+  ],
+  "sha": "3742898a08e4",
+  "size": 201
+ },
+ {
+  "slug": "chess-engine",
+  "title": "Play chess against the computer",
+  "keywords": [
+   "satranç",
+   "chess",
+   "stockfish",
+   "satranç oyna"
+  ],
+  "sha": "4d8f2afda86f",
+  "size": 338
+ },
+ {
+  "slug": "chromium-crash",
+  "title": "Chromium crashes or is very slow",
+  "keywords": [
+   "chromium çöküyor",
+   "browser crash",
+   "tarayıcı donuyor",
+   "aw snap",
+   "chrome yavaş"
+  ],
+  "sha": "032c5684543a",
+  "size": 346
+ },
+ {
+  "slug": "chromium-kiosk",
+  "title": "Show a web page full screen (kiosk)",
+  "keywords": [
+   "kiosk",
+   "tam ekran",
+   "fullscreen browser",
+   "dashboard ekran",
+   "chromium kiosk",
+   "bilgi ekranı"
+  ],
+  "sha": "aa4ac196b087",
+  "size": 488
+ },
+ {
+  "slug": "chromium-open-page",
+  "title": "Open a web page in the browser",
+  "keywords": [
+   "tarayıcı aç",
+   "chrome aç",
+   "chromium aç",
+   "sayfa aç",
+   "open browser",
+   "open url",
+   "siteyi aç"
+  ],
+  "sha": "213d2a45b8c1",
+  "size": 443
+ },
+ {
+  "slug": "class-quiz-maker",
+  "title": "Make quizzes and tests",
+  "keywords": [
+   "sınav hazırla",
+   "quiz maker",
+   "test soruları",
+   "öğretmen"
+  ],
+  "sha": "5c173da2ad81",
+  "size": 287
+ },
+ {
+  "slug": "classroom-pi",
+  "title": "Pi setup for a classroom",
+  "keywords": [
+   "sınıf",
+   "okul pi",
+   "öğrenci bilgisayarı",
+   "eğitim kurulumu"
+  ],
+  "sha": "bbe1d9170d6e",
+  "size": 306
+ },
+ {
+  "slug": "cli-colors-progress",
+  "title": "Nice terminal output",
+  "keywords": [
+   "progress bar",
+   "ilerleme çubuğu",
+   "renkli çıktı",
+   "terminal ui",
+   "rich",
+   "tqdm"
+  ],
+  "sha": "0a7a75f06bd6",
+  "size": 323
+ },
+ {
+  "slug": "cli-menu-tool",
+  "title": "Interactive terminal menus",
+  "keywords": [
+   "terminal menü",
+   "whiptail",
+   "dialog",
+   "cli menü"
+  ],
+  "sha": "5a149481a39f",
+  "size": 234
+ },
+ {
+  "slug": "clipboard",
+  "title": "Copy and paste from scripts",
+  "keywords": [
+   "pano",
+   "clipboard",
+   "kopyala yapıştır",
+   "copy paste",
+   "xclip",
+   "wl-copy"
+  ],
+  "sha": "215b7c761f58",
+  "size": 341
+ },
+ {
+  "slug": "cloudflared-tunnel",
+  "title": "Publish a local service through a tunnel",
+  "keywords": [
+   "cloudflare tunnel",
+   "cloudflared",
+   "tünel",
+   "tunnel",
+   "port açmadan yayınla"
+  ],
+  "sha": "8015d60fc22f",
+  "size": 479
+ },
+ {
+  "slug": "code-review-self",
+  "title": "Check code before handing it over",
+  "keywords": [
+   "kod kontrol",
+   "code review",
+   "kodu gözden geçir",
+   "temiz kod",
+   "refactor"
+  ],
+  "sha": "68cee5c65e04",
+  "size": 435
+ },
+ {
+  "slug": "comic-strip",
+  "title": "Make a comic strip",
+  "keywords": [
+   "çizgi roman",
+   "comic",
+   "karikatür",
+   "hikaye resmi"
+  ],
+  "sha": "27359bbaab32",
+  "size": 262
+ },
+ {
+  "slug": "compare-files",
+  "title": "Compare files and folders",
+  "keywords": [
+   "dosya karşılaştır",
+   "compare",
+   "fark bul",
+   "diff",
+   "klasör farkı"
+  ],
+  "sha": "69420c8bba26",
+  "size": 273
+ },
+ {
+  "slug": "compress-archives",
+  "title": "Compress and extract files",
+  "keywords": [
+   "zip",
+   "unzip",
+   "tar",
+   "sıkıştır",
+   "compress",
+   "arşivle",
+   "extract",
+   "aç",
+   "rar",
+   "7z",
+   "gz",
+   "xz"
+  ],
+  "sha": "437fc7e38ac9",
+  "size": 636
+ },
+ {
+  "slug": "config-txt",
+  "title": "Boot configuration in config.txt",
+  "keywords": [
+   "config.txt",
+   "boot config",
+   "overclock",
+   "hdmi ayarı",
+   "display settings",
+   "gpu memory",
+   "dtoverlay",
+   "firmware ayarı"
+  ],
+  "sha": "64f79373fc9b",
+  "size": 670
+ },
+ {
+  "slug": "cors-setup",
+  "title": "Allow a web page to call an API (CORS)",
+  "keywords": [
+   "cors",
+   "cross origin",
+   "api erişim hatası",
+   "access-control"
+  ],
+  "sha": "f9305ddbce77",
+  "size": 297
+ },
+ {
+  "slug": "count-stats",
+  "title": "Count lines, words and files",
+  "keywords": [
+   "say",
+   "count",
+   "satır sayısı",
+   "kelime sayısı",
+   "dosya sayısı",
+   "wc"
+  ],
+  "sha": "298486229d58",
+  "size": 264
+ },
+ {
+  "slug": "cpu-performance",
+  "title": "Speed and CPU frequency",
+  "keywords": [
+   "yavaş",
+   "slow",
+   "performans",
+   "performance",
+   "cpu frekansı",
+   "frequency",
+   "governor",
+   "hızlandır",
+   "speed up"
+  ],
+  "sha": "33ea5a2fe9c4",
+  "size": 675
+ },
+ {
+  "slug": "cpu-temperature-log",
+  "title": "Log CPU temperature over time",
+  "keywords": [
+   "sıcaklık kaydı",
+   "temperature log",
+   "cpu sıcaklık grafiği",
+   "ısı takibi"
+  ],
+  "sha": "3eb184e33d40",
+  "size": 316
+ },
+ {
+  "slug": "cron-health-agent",
+  "title": "Check that scheduled jobs ran",
+  "keywords": [
+   "zamanlanmış iş kontrol",
+   "timer çalıştı mı",
+   "job monitor"
+  ],
+  "sha": "79b36e6c1ce1",
+  "size": 269
+ },
+ {
+  "slug": "cron-like-reminder",
+  "title": "Remind the user at a time",
+  "keywords": [
+   "hatırlat",
+   "reminder",
+   "saat gelince",
+   "belirli saatte",
+   "zamanlı mesaj"
+  ],
+  "sha": "9148b569a5e7",
+  "size": 317
+ },
+ {
+  "slug": "cron-to-timer",
+  "title": "Run a command every N minutes with systemd timers",
+  "keywords": [
+   "her 5 dakikada",
+   "every minute",
+   "periyodik",
+   "periodic",
+   "timer",
+   "zamanlayıcı",
+   "scheduled command",
+   "düzenli çalıştır"
+  ],
+  "sha": "18e41b6c2644",
+  "size": 730
+ },
+ {
+  "slug": "cross-compile",
+  "title": "Build for the Pi on a faster PC",
+  "keywords": [
+   "cross compile",
+   "çapraz derleme",
+   "arm için derle",
+   "build on pc"
+  ],
+  "sha": "b0eed48ee758",
+  "size": 386
+ },
+ {
+  "slug": "csv-cleanup",
+  "title": "Clean messy CSV data",
+  "keywords": [
+   "csv temizle",
+   "veri temizleme",
+   "data cleaning",
+   "bozuk csv",
+   "duplicate rows"
+  ],
+  "sha": "4f31ed4def87",
+  "size": 307
+ },
+ {
+  "slug": "currency-prices",
+  "title": "Exchange rates and prices",
+  "keywords": [
+   "döviz kuru",
+   "exchange rate",
+   "altın fiyatı",
+   "bitcoin fiyatı",
+   "borsa",
+   "stock price"
+  ],
+  "sha": "70726a23bab8",
+  "size": 338
+ },
+ {
+  "slug": "data-logger",
+  "title": "Log sensor data reliably",
+  "keywords": [
+   "veri kaydedici",
+   "data logger",
+   "sensör kaydı",
+   "ölçüm kaydet"
+  ],
+  "sha": "2f23fd9ae335",
+  "size": 324
+ },
+ {
+  "slug": "data-retention",
+  "title": "Delete old data automatically",
+  "keywords": [
+   "eski verileri sil",
+   "retention",
+   "otomatik temizlik",
+   "log silme"
+  ],
+  "sha": "26e0f7283205",
+  "size": 240
+ },
+ {
+  "slug": "database-backup",
+  "title": "Back up a database",
+  "keywords": [
+   "veritabanı yedeği",
+   "database backup",
+   "db yedek"
+  ],
+  "sha": "3cb15deebd19",
+  "size": 252
+ },
+ {
+  "slug": "dc-motor",
+  "title": "Control DC motors and small robots",
+  "keywords": [
+   "dc motor",
+   "robot",
+   "araba",
+   "robot car",
+   "l298n",
+   "motor sürücü",
+   "motor driver",
+   "tekerlek"
+  ],
+  "sha": "8520a432d9ed",
+  "size": 657
+ },
+ {
+  "slug": "ddns-update",
+  "title": "Keep a domain pointed at a changing home address",
+  "keywords": [
+   "ddns",
+   "dinamik dns",
+   "dynamic dns",
+   "duckdns",
+   "no-ip",
+   "ev ip değişiyor"
+  ],
+  "sha": "9f6a3b2b92c8",
+  "size": 494
+ },
+ {
+  "slug": "debugging",
+  "title": "Find bugs systematically",
+  "keywords": [
+   "debug",
+   "hata ayıkla",
+   "bug bul",
+   "neden çalışmıyor",
+   "traceback",
+   "sorun bul"
+  ],
+  "sha": "0313c830d247",
+  "size": 541
+ },
+ {
+  "slug": "dedupe-photos",
+  "title": "Remove duplicate photos",
+  "keywords": [
+   "kopya fotoğraf",
+   "duplicate photos",
+   "aynı resimler"
+  ],
+  "sha": "a0f292105466",
+  "size": 265
+ },
+ {
+  "slug": "desktop-shortcut",
+  "title": "Create a desktop or menu shortcut",
+  "keywords": [
+   "kısayol",
+   "shortcut",
+   "masaüstü simgesi",
+   "desktop icon",
+   "menü öğesi",
+   ".desktop"
+  ],
+  "sha": "a464ff6b6f70",
+  "size": 508
+ },
+ {
+  "slug": "dht-sensor",
+  "title": "Temperature and humidity with DHT11 or DHT22",
+  "keywords": [
+   "dht11",
+   "dht22",
+   "nem",
+   "humidity",
+   "sıcaklık sensörü",
+   "temperature sensor",
+   "am2302"
+  ],
+  "sha": "b38a1f9ad809",
+  "size": 596
+ },
+ {
+  "slug": "digital-signage",
+  "title": "Digital signage screen",
+  "keywords": [
+   "dijital tabela",
+   "reklam ekranı",
+   "signage",
+   "menü ekranı"
+  ],
+  "sha": "95c1017b2cee",
+  "size": 285
+ },
+ {
+  "slug": "discord-bot",
+  "title": "A Discord bot on the Pi",
+  "keywords": [
+   "discord bot",
+   "discord",
+   "bot",
+   "sunucu botu",
+   "slash command"
+  ],
+  "sha": "6bc30413473b",
+  "size": 427
+ },
+ {
+  "slug": "disk-io-errors",
+  "title": "Input/output errors",
+  "keywords": [
+   "input output error",
+   "giriş çıkış hatası",
+   "errno 5",
+   "i/o error",
+   "disk hatası"
+  ],
+  "sha": "d9138ad2ca1e",
+  "size": 377
+ },
+ {
+  "slug": "disk-partition",
+  "title": "Partition and format a disk",
+  "keywords": [
+   "disk biçimlendir",
+   "format disk",
+   "partition",
+   "bölüm",
+   "mkfs",
+   "fdisk",
+   "parted",
+   "yeni disk",
+   "new disk",
+   "usb disk format"
+  ],
+  "sha": "fd9d74eff7ae",
+  "size": 810
+ },
+ {
+  "slug": "disk-space-cleanup",
+  "title": "Free disk space safely",
+  "keywords": [
+   "disk dolu",
+   "disk full",
+   "yer aç",
+   "free space",
+   "temizlik",
+   "cleanup",
+   "no space left",
+   "büyük dosyalar"
+  ],
+  "sha": "f7220a162d81",
+  "size": 680
+ },
+ {
+  "slug": "display-flicker",
+  "title": "Screen flickers or shows a lightning icon",
+  "keywords": [
+   "ekran titriyor",
+   "flicker",
+   "şimşek simgesi",
+   "lightning icon",
+   "yetersiz güç simgesi"
+  ],
+  "sha": "7556d962132e",
+  "size": 348
+ },
+ {
+  "slug": "dlna-server",
+  "title": "Share media with TVs (DLNA)",
+  "keywords": [
+   "dlna",
+   "tv'de izle",
+   "minidlna",
+   "media share tv"
+  ],
+  "sha": "a7bbfb5e0ffb",
+  "size": 230
+ },
+ {
+  "slug": "dns-troubleshoot",
+  "title": "Fix name resolution problems",
+  "keywords": [
+   "dns",
+   "isim çözümleme",
+   "could not resolve",
+   "dns hatası",
+   "resolv.conf",
+   "nslookup"
+  ],
+  "sha": "bf674601a871",
+  "size": 546
+ },
+ {
+  "slug": "doc-templates",
+  "title": "Reusable document templates",
+  "keywords": [
+   "şablon",
+   "template",
+   "belge şablonu",
+   "rapor şablonu"
+  ],
+  "sha": "f8e09f6335a1",
+  "size": 258
+ },
+ {
+  "slug": "docker-compose-app",
+  "title": "Run an app with Docker Compose",
+  "keywords": [
+   "docker compose",
+   "compose dosyası",
+   "yaml",
+   "servisleri çalıştır",
+   "multi container"
+  ],
+  "sha": "a7b4e51abf20",
+  "size": 523
+ },
+ {
+  "slug": "docker-errors",
+  "title": "Common Docker problems",
+  "keywords": [
+   "docker hatası",
+   "exec format error docker",
+   "permission denied docker socket",
+   "container çalışmıyor"
+  ],
+  "sha": "b25099c56012",
+  "size": 425
+ },
+ {
+  "slug": "docker-install",
+  "title": "Install Docker on a Pi",
+  "keywords": [
+   "docker",
+   "container",
+   "konteyner",
+   "docker kur",
+   "docker compose",
+   "compose"
+  ],
+  "sha": "00fd49085213",
+  "size": 521
+ },
+ {
+  "slug": "door-sensor",
+  "title": "Door or window sensor",
+  "keywords": [
+   "kapı sensörü",
+   "door sensor",
+   "pencere açık",
+   "reed switch",
+   "manyetik sensör"
+  ],
+  "sha": "b957781832e2",
+  "size": 322
+ },
+ {
+  "slug": "doorbell-camera",
+  "title": "Camera doorbell",
+  "keywords": [
+   "kapı zili",
+   "doorbell",
+   "kameralı zil",
+   "ziyaretçi bildirimi"
+  ],
+  "sha": "ed0b1888f683",
+  "size": 312
+ },
+ {
+  "slug": "download-manager",
+  "title": "Download large files reliably",
+  "keywords": [
+   "büyük dosya indir",
+   "download manager",
+   "wget devam",
+   "aria2",
+   "indirme kesildi"
+  ],
+  "sha": "720f316f2e6f",
+  "size": 303
+ },
+ {
   "slug": "downloads",
   "title": "Get software and files the right way",
   "keywords": [
@@ -135,6 +1554,361 @@
   ],
   "sha": "aaa1898b6bf7",
   "size": 1200
+ },
+ {
+  "slug": "ds18b20",
+  "title": "DS18B20 waterproof temperature sensor",
+  "keywords": [
+   "ds18b20",
+   "one-wire",
+   "1-wire",
+   "su sıcaklığı",
+   "water temperature",
+   "probe",
+   "sıcaklık probu"
+  ],
+  "sha": "433b17db3705",
+  "size": 598
+ },
+ {
+  "slug": "dvd-iso-media",
+  "title": "Work with ISO and disc images",
+  "keywords": [
+   "iso",
+   "disk imajı",
+   "iso aç",
+   "mount iso",
+   "dvd"
+  ],
+  "sha": "64d0443414ca",
+  "size": 312
+ },
+ {
+  "slug": "e-paper-display",
+  "title": "E-paper display",
+  "keywords": [
+   "e-paper",
+   "e-ink",
+   "eink ekran",
+   "waveshare ekran"
+  ],
+  "sha": "bba61b0e1882",
+  "size": 263
+ },
+ {
+  "slug": "ebook-convert",
+  "title": "Convert e-books",
+  "keywords": [
+   "e-kitap",
+   "ebook",
+   "epub",
+   "mobi",
+   "kitap dönüştür",
+   "calibre"
+  ],
+  "sha": "38574a648bee",
+  "size": 281
+ },
+ {
+  "slug": "eeprom-update",
+  "title": "Update the Pi 4 bootloader and boot from USB",
+  "keywords": [
+   "eeprom",
+   "bootloader",
+   "usb boot",
+   "ssd boot",
+   "boot order",
+   "firmware update",
+   "rpi-eeprom"
+  ],
+  "sha": "082c4af1710c",
+  "size": 627
+ },
+ {
+  "slug": "electron-note",
+  "title": "Desktop apps with web technology",
+  "keywords": [
+   "electron",
+   "masaüstü uygulama web",
+   "tauri"
+  ],
+  "sha": "fcbe2e892435",
+  "size": 244
+ },
+ {
+  "slug": "email-client",
+  "title": "Email on the Pi",
+  "keywords": [
+   "e-posta",
+   "email client",
+   "thunderbird",
+   "mail oku",
+   "gmail"
+  ],
+  "sha": "58190f0d7136",
+  "size": 265
+ },
+ {
+  "slug": "email-sending",
+  "title": "Send email from scripts",
+  "keywords": [
+   "email gönder",
+   "e-posta",
+   "send mail",
+   "smtp",
+   "msmtp",
+   "mail bildirimi"
+  ],
+  "sha": "f3df6625fa85",
+  "size": 493
+ },
+ {
+  "slug": "embeddings-search",
+  "title": "Search documents by meaning",
+  "keywords": [
+   "anlamsal arama",
+   "semantic search",
+   "embeddings",
+   "belge arama",
+   "rag"
+  ],
+  "sha": "2728d9280bdc",
+  "size": 411
+ },
+ {
+  "slug": "emulator-retroarch",
+  "title": "RetroArch emulator setup",
+  "keywords": [
+   "retroarch",
+   "emülatör kur",
+   "retro konsol",
+   "libretro"
+  ],
+  "sha": "f469e9371158",
+  "size": 291
+ },
+ {
+  "slug": "energy-monitor",
+  "title": "Measure power use",
+  "keywords": [
+   "enerji tüketimi",
+   "energy monitor",
+   "elektrik ölçümü",
+   "watt",
+   "smart meter"
+  ],
+  "sha": "e840a2d27250",
+  "size": 327
+ },
+ {
+  "slug": "environment-vars",
+  "title": "Environment variables and PATH",
+  "keywords": [
+   "environment variable",
+   "ortam değişkeni",
+   "PATH",
+   "export",
+   "bashrc",
+   "profile",
+   "değişken"
+  ],
+  "sha": "f3f2a372fa26",
+  "size": 659
+ },
+ {
+  "slug": "error-explain",
+  "title": "Explain an error to the user",
+  "keywords": [
+   "hata açıkla",
+   "error explain",
+   "ne demek bu hata",
+   "sorun nedir"
+  ],
+  "sha": "5337016861b9",
+  "size": 337
+ },
+ {
+  "slug": "esp32-flash",
+  "title": "Flash an ESP32 or ESP8266 from the Pi",
+  "keywords": [
+   "esp32",
+   "esp8266",
+   "esptool",
+   "nodemcu",
+   "flash firmware",
+   "micropython esp32"
+  ],
+  "sha": "74834a4caedf",
+  "size": 502
+ },
+ {
+  "slug": "esp32-sensor-node",
+  "title": "Wireless sensor nodes with ESP32",
+  "keywords": [
+   "esp32 sensör",
+   "kablosuz sensör",
+   "iot node",
+   "esphome"
+  ],
+  "sha": "55747904a5eb",
+  "size": 311
+ },
+ {
+  "slug": "ethernet-not-working",
+  "title": "Wired network not working",
+  "keywords": [
+   "ethernet çalışmıyor",
+   "kablo internet yok",
+   "lan sorunu",
+   "eth0"
+  ],
+  "sha": "1477629fee07",
+  "size": 317
+ },
+ {
+  "slug": "excel-files",
+  "title": "Create and edit Excel files",
+  "keywords": [
+   "excel",
+   "xlsx",
+   "openpyxl",
+   "tablo oluştur",
+   "spreadsheet",
+   "hesap tablosu"
+  ],
+  "sha": "c6488d215b1c",
+  "size": 462
+ },
+ {
+  "slug": "expense-tracker",
+  "title": "Track expenses",
+  "keywords": [
+   "harcama takibi",
+   "gider",
+   "expense tracker",
+   "para takibi"
+  ],
+  "sha": "dac655c8eccc",
+  "size": 252
+ },
+ {
+  "slug": "express-app",
+  "title": "A web app with Node.js and Express",
+  "keywords": [
+   "express",
+   "node web app",
+   "javascript server",
+   "npm start",
+   "web uygulaması node"
+  ],
+  "sha": "0cba0ba7f867",
+  "size": 509
+ },
+ {
+  "slug": "face-detection",
+  "title": "Detect faces in images",
+  "keywords": [
+   "yüz tanıma",
+   "face detection",
+   "yüz algılama",
+   "opencv face"
+  ],
+  "sha": "0d948150a95f",
+  "size": 341
+ },
+ {
+  "slug": "fail2ban",
+  "title": "Block repeated login attempts with fail2ban",
+  "keywords": [
+   "fail2ban",
+   "brute force",
+   "saldırı",
+   "ssh attack",
+   "ban ip",
+   "giriş denemesi",
+   "güvenlik"
+  ],
+  "sha": "b7bf51dd9150",
+  "size": 710
+ },
+ {
+  "slug": "family-calendar",
+  "title": "Shared family calendar",
+  "keywords": [
+   "aile takvimi",
+   "ortak takvim",
+   "family calendar"
+  ],
+  "sha": "4eb92ba1fd24",
+  "size": 266
+ },
+ {
+  "slug": "fan-control",
+  "title": "Control a cooling fan",
+  "keywords": [
+   "fan",
+   "fan kontrol",
+   "soğutma",
+   "cooling",
+   "sıcaklık fan",
+   "pwm fan",
+   "fan aç",
+   "gpio fan"
+  ],
+  "sha": "974aaeff4562",
+  "size": 697
+ },
+ {
+  "slug": "fastapi-app",
+  "title": "Build an API with FastAPI",
+  "keywords": [
+   "fastapi",
+   "uvicorn",
+   "python api",
+   "async api",
+   "swagger"
+  ],
+  "sha": "c2cf7bb651aa",
+  "size": 412
+ },
+ {
+  "slug": "file-browser-web",
+  "title": "Browse and share files in a web page",
+  "keywords": [
+   "dosya yöneticisi web",
+   "web file manager",
+   "filebrowser",
+   "dosya paylaş web",
+   "upload page"
+  ],
+  "sha": "181bff4f96f6",
+  "size": 514
+ },
+ {
+  "slug": "file-encrypt",
+  "title": "Encrypt files",
+  "keywords": [
+   "şifrele dosya",
+   "encrypt",
+   "gpg",
+   "parola ile koru",
+   "zip şifre"
+  ],
+  "sha": "84d73a12f6fd",
+  "size": 376
+ },
+ {
+  "slug": "file-manager-gui",
+  "title": "Use the desktop file manager",
+  "keywords": [
+   "dosya yöneticisi",
+   "file manager",
+   "pcmanfm",
+   "klasör aç",
+   "open folder"
+  ],
+  "sha": "8ee6e78d8863",
+  "size": 348
  },
  {
   "slug": "file-organization",
@@ -163,6 +1937,74 @@
   ],
   "sha": "8dd39368983e",
   "size": 893
+ },
+ {
+  "slug": "file-watch",
+  "title": "Run something when a file changes",
+  "keywords": [
+   "dosya izle",
+   "file watch",
+   "inotify",
+   "klasör değişince",
+   "otomatik işlem"
+  ],
+  "sha": "d93ed875d412",
+  "size": 328
+ },
+ {
+  "slug": "firefox-use",
+  "title": "Firefox on the Pi",
+  "keywords": [
+   "firefox",
+   "tarayıcı",
+   "browser",
+   "mozilla"
+  ],
+  "sha": "683d6287cd11",
+  "size": 289
+ },
+ {
+  "slug": "firewall-ufw",
+  "title": "Simple firewall with ufw",
+  "keywords": [
+   "firewall",
+   "güvenlik duvarı",
+   "ufw",
+   "port aç",
+   "open port",
+   "port kapat",
+   "block port",
+   "iptables",
+   "nftables"
+  ],
+  "sha": "793a643e02c0",
+  "size": 695
+ },
+ {
+  "slug": "game-recording-obs",
+  "title": "Record games with better quality",
+  "keywords": [
+   "oyun kaydı",
+   "game recording",
+   "obs",
+   "kayıt kalitesi"
+  ],
+  "sha": "e6bbf31d60d0",
+  "size": 288
+ },
+ {
+  "slug": "gamepad-setup",
+  "title": "Connect a game controller",
+  "keywords": [
+   "oyun kolu",
+   "gamepad",
+   "joystick",
+   "controller",
+   "ps4 kol",
+   "xbox kol"
+  ],
+  "sha": "e18cb6abbc5e",
+  "size": 372
  },
  {
   "slug": "gameplay-recording",
@@ -194,6 +2036,124 @@
   "size": 1669
  },
  {
+  "slug": "gas-sensor",
+  "title": "Gas and air quality sensors",
+  "keywords": [
+   "gaz sensörü",
+   "mq-2",
+   "hava kalitesi",
+   "co2 sensör",
+   "air quality"
+  ],
+  "sha": "80a65642a0d6",
+  "size": 308
+ },
+ {
+  "slug": "gemini-api-script",
+  "title": "Call the Gemini API from a script",
+  "keywords": [
+   "gemini api",
+   "google ai",
+   "yapay zeka api",
+   "ai script",
+   "llm api",
+   "prompt"
+  ],
+  "sha": "22a309d87057",
+  "size": 439
+ },
+ {
+  "slug": "git-auth-fail",
+  "title": "git push asks for a password or fails",
+  "keywords": [
+   "git push hatası",
+   "authentication failed",
+   "github şifre",
+   "token git"
+  ],
+  "sha": "9e143465dfb9",
+  "size": 391
+ },
+ {
+  "slug": "git-basics",
+  "title": "Version control with git",
+  "keywords": [
+   "git",
+   "versiyon kontrol",
+   "commit",
+   "branch",
+   "github",
+   "repo",
+   "depo"
+  ],
+  "sha": "d2a710ab01cb",
+  "size": 523
+ },
+ {
+  "slug": "git-github-push",
+  "title": "Publish a project on GitHub",
+  "keywords": [
+   "github",
+   "push",
+   "repo oluştur",
+   "yayınla github",
+   "git push",
+   "gh"
+  ],
+  "sha": "10c9d55c7d9d",
+  "size": 485
+ },
+ {
+  "slug": "git-merge-conflict",
+  "title": "Resolve git merge conflicts",
+  "keywords": [
+   "merge conflict",
+   "çakışma",
+   "git conflict",
+   "rebase conflict",
+   "birleştirme hatası"
+  ],
+  "sha": "49a7da40db77",
+  "size": 483
+ },
+ {
+  "slug": "git-server",
+  "title": "Host git repositories on the Pi",
+  "keywords": [
+   "git server",
+   "gitea",
+   "kendi github",
+   "self hosted git",
+   "repository server"
+  ],
+  "sha": "7b65d51edd43",
+  "size": 402
+ },
+ {
+  "slug": "go-dev",
+  "title": "Go on a Raspberry Pi",
+  "keywords": [
+   "golang",
+   "go dili",
+   "go build",
+   "go program"
+  ],
+  "sha": "bf96f10fb49a",
+  "size": 338
+ },
+ {
+  "slug": "gpio-busy",
+  "title": "GPIO pin is busy",
+  "keywords": [
+   "gpio busy",
+   "pin kullanımda",
+   "device or resource busy gpio",
+   "gpio hata"
+  ],
+  "sha": "d0d03e15d71e",
+  "size": 299
+ },
+ {
   "slug": "gpio-electronics",
   "title": "GPIO, LEDs, buttons and sensors on a Raspberry Pi",
   "keywords": [
@@ -221,6 +2181,62 @@
   "size": 1066
  },
  {
+  "slug": "gpio-pinout",
+  "title": "Find the right GPIO pin",
+  "keywords": [
+   "pinout",
+   "pin haritası",
+   "gpio numarası",
+   "hangi pin",
+   "which pin",
+   "bcm",
+   "physical pin"
+  ],
+  "sha": "c1779c9c4cfe",
+  "size": 423
+ },
+ {
+  "slug": "gps-module",
+  "title": "GPS module",
+  "keywords": [
+   "gps",
+   "konum",
+   "location",
+   "neo-6m",
+   "gpsd",
+   "coordinates",
+   "koordinat"
+  ],
+  "sha": "e23c54ced7cf",
+  "size": 435
+ },
+ {
+  "slug": "graceful-restart",
+  "title": "Restart services without breaking users",
+  "keywords": [
+   "yeniden başlat servis",
+   "zero downtime",
+   "graceful restart"
+  ],
+  "sha": "ed28976e1186",
+  "size": 280
+ },
+ {
+  "slug": "grafana-influx",
+  "title": "Dashboards with Grafana and a time series database",
+  "keywords": [
+   "grafana",
+   "influxdb",
+   "dashboard",
+   "grafik paneli",
+   "monitoring",
+   "metrics",
+   "telegraf"
+  ],
+  "sha": "944c45562bed",
+  "size": 490
+ },
+ {
   "slug": "gui-apps",
   "title": "Open and use desktop programs correctly",
   "keywords": [
@@ -242,6 +2258,277 @@
   ],
   "sha": "f5847418b872",
   "size": 1095
+ },
+ {
+  "slug": "habit-tracker",
+  "title": "Habit tracker",
+  "keywords": [
+   "alışkanlık takibi",
+   "habit tracker",
+   "günlük hedef"
+  ],
+  "sha": "431f3fbaaefc",
+  "size": 234
+ },
+ {
+  "slug": "hash-verify",
+  "title": "Verify files with checksums",
+  "keywords": [
+   "checksum",
+   "sha256",
+   "hash",
+   "doğrula",
+   "bütünlük"
+  ],
+  "sha": "329bea65c11c",
+  "size": 264
+ },
+ {
+  "slug": "hdmi-cec",
+  "title": "Control a TV with HDMI CEC",
+  "keywords": [
+   "hdmi cec",
+   "tv kontrol",
+   "tv aç kapa",
+   "cec-client"
+  ],
+  "sha": "427c72da5275",
+  "size": 275
+ },
+ {
+  "slug": "headless-setup",
+  "title": "Set up a Pi without screen and keyboard",
+  "keywords": [
+   "headless",
+   "ekransız",
+   "monitörsüz",
+   "no monitor",
+   "no keyboard",
+   "klavyesiz",
+   "uzaktan kurulum"
+  ],
+  "sha": "d22bfb5474fa",
+  "size": 619
+ },
+ {
+  "slug": "health-endpoint",
+  "title": "Health check endpoint",
+  "keywords": [
+   "health check",
+   "sağlık kontrolü",
+   "healthz",
+   "servis kontrol"
+  ],
+  "sha": "6d932a00153b",
+  "size": 260
+ },
+ {
+  "slug": "high-cpu",
+  "title": "The Pi is slow and the CPU is busy",
+  "keywords": [
+   "cpu yüksek",
+   "high cpu",
+   "işlemci yüzde 100",
+   "donuyor",
+   "slow pi",
+   "kasıyor"
+  ],
+  "sha": "f15d47a1ca02",
+  "size": 399
+ },
+ {
+  "slug": "home-alarm",
+  "title": "Simple home alarm",
+  "keywords": [
+   "ev alarmı",
+   "güvenlik sistemi",
+   "hırsız alarmı",
+   "alarm sistemi"
+  ],
+  "sha": "999d38f4b476",
+  "size": 412
+ },
+ {
+  "slug": "home-assistant",
+  "title": "Home automation with Home Assistant",
+  "keywords": [
+   "home assistant",
+   "ev otomasyonu",
+   "home automation",
+   "akıllı ev",
+   "smart home"
+  ],
+  "sha": "2034aa323ee7",
+  "size": 555
+ },
+ {
+  "slug": "home-network-monitor",
+  "title": "Watch the home internet connection",
+  "keywords": [
+   "internet izleme",
+   "connection monitor",
+   "internet kesintisi kaydı",
+   "ping monitor"
+  ],
+  "sha": "1f3d1e83194d",
+  "size": 329
+ },
+ {
+  "slug": "homework-tracker",
+  "title": "Homework or task tracker for students",
+  "keywords": [
+   "ödev takip",
+   "homework tracker",
+   "öğrenci takip",
+   "ders takip"
+  ],
+  "sha": "2ee60fe249d3",
+  "size": 321
+ },
+ {
+  "slug": "hostname-change",
+  "title": "Change the Pi's name on the network",
+  "keywords": [
+   "hostname",
+   "cihaz adı",
+   "bilgisayar adı",
+   "rename pi",
+   "network name",
+   "isim değiştir"
+  ],
+  "sha": "a9233540e76f",
+  "size": 533
+ },
+ {
+  "slug": "http-server-quick",
+  "title": "Share files quickly on the local network",
+  "keywords": [
+   "hızlı paylaş",
+   "http server",
+   "dosya paylaş yerel",
+   "python http.server"
+  ],
+  "sha": "97d6a02e338b",
+  "size": 303
+ },
+ {
+  "slug": "hx711-scale",
+  "title": "Weight scale with load cell and HX711",
+  "keywords": [
+   "hx711",
+   "load cell",
+   "terazi",
+   "ağırlık",
+   "weight",
+   "scale",
+   "tartı"
+  ],
+  "sha": "c2115d0773b3",
+  "size": 403
+ },
+ {
+  "slug": "i2c-troubleshoot",
+  "title": "I2C devices not found",
+  "keywords": [
+   "i2c",
+   "i2cdetect",
+   "sensör bulunamadı",
+   "device not found",
+   "adres",
+   "address",
+   "i2c hata"
+  ],
+  "sha": "b47acf6f69ef",
+  "size": 515
+ },
+ {
+  "slug": "icon-set",
+  "title": "App icons in several sizes",
+  "keywords": [
+   "app icon",
+   "ikon boyutları",
+   "favicon",
+   "android icon"
+  ],
+  "sha": "e4857a0db1cc",
+  "size": 265
+ },
+ {
+  "slug": "image-background-remove",
+  "title": "Remove an image background",
+  "keywords": [
+   "arka plan sil",
+   "remove background",
+   "dekupe",
+   "transparent background",
+   "şeffaf"
+  ],
+  "sha": "a39d7fc5e951",
+  "size": 382
+ },
+ {
+  "slug": "image-batch-resize",
+  "title": "Resize many images at once",
+  "keywords": [
+   "toplu resim boyutlandır",
+   "batch resize",
+   "fotoğraf küçült",
+   "resize images"
+  ],
+  "sha": "9cae359053b1",
+  "size": 355
+ },
+ {
+  "slug": "image-classify",
+  "title": "Classify images with a small model",
+  "keywords": [
+   "resim sınıflandırma",
+   "image classification",
+   "model eğit",
+   "teachable machine"
+  ],
+  "sha": "b7dc4e77d9d2",
+  "size": 373
+ },
+ {
+  "slug": "image-collage",
+  "title": "Make a photo collage",
+  "keywords": [
+   "kolaj",
+   "collage",
+   "fotoğraf birleştir",
+   "grid photo",
+   "montage"
+  ],
+  "sha": "ef267db43e0b",
+  "size": 280
+ },
+ {
+  "slug": "image-convert",
+  "title": "Convert image formats",
+  "keywords": [
+   "resim dönüştür",
+   "png to jpg",
+   "webp",
+   "heic",
+   "image format"
+  ],
+  "sha": "4a12177c902c",
+  "size": 296
+ },
+ {
+  "slug": "image-draw-illustration",
+  "title": "Draw a simple illustration with code",
+  "keywords": [
+   "çizim yap",
+   "illustration",
+   "resim çiz",
+   "vector drawing",
+   "svg",
+   "logo tasarla"
+  ],
+  "sha": "33e33eef6b2d",
+  "size": 380
  },
  {
   "slug": "image-editing",
@@ -275,6 +2562,812 @@
   "size": 856
  },
  {
+  "slug": "image-exif",
+  "title": "Read or remove photo metadata",
+  "keywords": [
+   "exif",
+   "metadata",
+   "fotoğraf bilgisi",
+   "konum bilgisi sil",
+   "gps exif"
+  ],
+  "sha": "0bdfdaa0f4e5",
+  "size": 359
+ },
+ {
+  "slug": "image-sd-backup",
+  "title": "Back up the whole SD card",
+  "keywords": [
+   "sd kart yedeği",
+   "image backup",
+   "imaj al",
+   "tüm sistemi yedekle"
+  ],
+  "sha": "9e33bc84cefb",
+  "size": 335
+ },
+ {
+  "slug": "image-text-meme",
+  "title": "Put text on an image",
+  "keywords": [
+   "resme yazı",
+   "text on image",
+   "meme",
+   "afiş yazısı",
+   "caption image"
+  ],
+  "sha": "7995b13898d1",
+  "size": 344
+ },
+ {
+  "slug": "info-dashboard",
+  "title": "A home information screen",
+  "keywords": [
+   "bilgi ekranı",
+   "dashboard",
+   "ev paneli",
+   "hava saat ekranı",
+   "magic mirror"
+  ],
+  "sha": "8e0ddff027bc",
+  "size": 316
+ },
+ {
+  "slug": "internet-check",
+  "title": "Check whether the internet works",
+  "keywords": [
+   "internet var mı",
+   "internet bağlantısı",
+   "online mı",
+   "bağlantı kontrol"
+  ],
+  "sha": "b1ab71d09850",
+  "size": 296
+ },
+ {
+  "slug": "inventory-tracker",
+  "title": "Track items or stock",
+  "keywords": [
+   "envanter",
+   "stok takibi",
+   "inventory",
+   "eşya listesi"
+  ],
+  "sha": "f05e58f73287",
+  "size": 222
+ },
+ {
+  "slug": "invoice-make",
+  "title": "Create an invoice document",
+  "keywords": [
+   "fatura",
+   "invoice",
+   "makbuz",
+   "teklif hazırla"
+  ],
+  "sha": "20c494c97bcc",
+  "size": 265
+ },
+ {
+  "slug": "ipv6-basics",
+  "title": "IPv6 on the home network",
+  "keywords": [
+   "ipv6",
+   "ip6",
+   "adres ipv6"
+  ],
+  "sha": "039be0579b61",
+  "size": 253
+ },
+ {
+  "slug": "ir-remote",
+  "title": "Infrared remote control receive and send",
+  "keywords": [
+   "kızılötesi",
+   "infrared",
+   "ir remote",
+   "kumanda",
+   "tv kumandası",
+   "lirc",
+   "ir receiver"
+  ],
+  "sha": "ed09ce4ed83f",
+  "size": 444
+ },
+ {
+  "slug": "java-dev",
+  "title": "Java programs and Maven or Gradle",
+  "keywords": [
+   "java",
+   "jdk",
+   "maven",
+   "gradle",
+   "jar",
+   "java programı"
+  ],
+  "sha": "b00b09f11429",
+  "size": 385
+ },
+ {
+  "slug": "javascript-canvas",
+  "title": "Draw and animate with HTML canvas",
+  "keywords": [
+   "canvas",
+   "javascript animasyon",
+   "html5 oyun",
+   "çizim",
+   "animation",
+   "requestanimationframe"
+  ],
+  "sha": "6ec749fa1785",
+  "size": 444
+ },
+ {
+  "slug": "journal-cleanup-tasks",
+  "title": "Clean up after tasks",
+  "keywords": [
+   "temizlik",
+   "geçici dosyaları sil",
+   "cleanup",
+   "eski dosyalar",
+   "task leftovers"
+  ],
+  "sha": "f81f5d8fdb2f",
+  "size": 335
+ },
+ {
+  "slug": "journald-logs",
+  "title": "Read and limit system logs",
+  "keywords": [
+   "log",
+   "günlük",
+   "journalctl",
+   "syslog",
+   "hata kayıtları",
+   "error logs",
+   "log temizle",
+   "log size",
+   "disk dolu log"
+  ],
+  "sha": "142bd3025a23",
+  "size": 708
+ },
+ {
+  "slug": "json-api-client-js",
+  "title": "Call an API from a web page",
+  "keywords": [
+   "fetch api",
+   "javascript api",
+   "web sayfası veri çek"
+  ],
+  "sha": "eed660bd3692",
+  "size": 231
+ },
+ {
+  "slug": "json-yaml",
+  "title": "Work with JSON and YAML",
+  "keywords": [
+   "json",
+   "yaml",
+   "jq",
+   "config dosyası",
+   "veri formatı",
+   "parse json"
+  ],
+  "sha": "4c89ce42613a",
+  "size": 400
+ },
+ {
+  "slug": "karaoke-lyrics",
+  "title": "Karaoke or lyric videos",
+  "keywords": [
+   "karaoke",
+   "şarkı sözü videosu",
+   "lyric video"
+  ],
+  "sha": "bd952456c4db",
+  "size": 269
+ },
+ {
+  "slug": "kernel-modules",
+  "title": "Load kernel modules and drivers",
+  "keywords": [
+   "kernel modül",
+   "modprobe",
+   "sürücü yükle",
+   "driver",
+   "lsmod"
+  ],
+  "sha": "2ae9780403d1",
+  "size": 344
+ },
+ {
+  "slug": "keyboard-layout",
+  "title": "Keyboard layout and on-screen keyboard",
+  "keywords": [
+   "klavye düzeni",
+   "keyboard layout",
+   "türkçe klavye",
+   "q klavye",
+   "ekran klavyesi",
+   "on screen keyboard"
+  ],
+  "sha": "283d3baa2634",
+  "size": 431
+ },
+ {
+  "slug": "keyboard-wrong",
+  "title": "Keys type the wrong characters",
+  "keywords": [
+   "klavye yanlış yazıyor",
+   "wrong characters",
+   "tuşlar karışık",
+   "ı ş ğ yazmıyor"
+  ],
+  "sha": "9f9a58e3540f",
+  "size": 298
+ },
+ {
+  "slug": "keypad-matrix",
+  "title": "Matrix keypad (4x4)",
+  "keywords": [
+   "keypad",
+   "tuş takımı",
+   "4x4",
+   "matrix keypad",
+   "şifre paneli"
+  ],
+  "sha": "42bd7bf9b19c",
+  "size": 348
+ },
+ {
+  "slug": "kids-learning",
+  "title": "Learning projects for children",
+  "keywords": [
+   "çocuk projesi",
+   "eğitim",
+   "kids coding",
+   "stem",
+   "öğretici proje"
+  ],
+  "sha": "3056e0df9567",
+  "size": 300
+ },
+ {
+  "slug": "kiosk-touch",
+  "title": "Touch kiosk for a shop or school",
+  "keywords": [
+   "kiosk dokunmatik",
+   "bilgi kiosku",
+   "okul ekranı"
+  ],
+  "sha": "2783c60014c5",
+  "size": 270
+ },
+ {
+  "slug": "kivy-touch-app",
+  "title": "Touch apps with Kivy",
+  "keywords": [
+   "kivy",
+   "dokunmatik uygulama",
+   "touch app python"
+  ],
+  "sha": "f58276664873",
+  "size": 225
+ },
+ {
+  "slug": "language-reply",
+  "title": "Answer in the user's language",
+  "keywords": [
+   "dil",
+   "türkçe cevap",
+   "language",
+   "kullanıcı dili",
+   "çeviri cevap"
+  ],
+  "sha": "f9ef2660ea5d",
+  "size": 271
+ },
+ {
+  "slug": "latex-docs",
+  "title": "Write documents with LaTeX",
+  "keywords": [
+   "latex",
+   "tex",
+   "akademik belge",
+   "makale latex",
+   "overleaf"
+  ],
+  "sha": "52b81e81dc89",
+  "size": 320
+ },
+ {
+  "slug": "lcd-16x2",
+  "title": "Character LCD (16x2 with I2C backpack)",
+  "keywords": [
+   "lcd",
+   "16x2",
+   "lcd ekran",
+   "i2c lcd",
+   "pcf8574",
+   "karakter ekran"
+  ],
+  "sha": "906cd65d03e3",
+  "size": 480
+ },
+ {
+  "slug": "led-blink",
+  "title": "Light and blink LEDs",
+  "keywords": [
+   "led",
+   "led yak",
+   "blink",
+   "yanıp sönen",
+   "ışık",
+   "light",
+   "rgb led",
+   "pwm led",
+   "parlaklık"
+  ],
+  "sha": "37ace370aba3",
+  "size": 636
+ },
+ {
+  "slug": "led-matrix-clock",
+  "title": "LED matrix or clock display",
+  "keywords": [
+   "led matrix",
+   "saat ekranı",
+   "max7219",
+   "dijital saat",
+   "kayan yazı"
+  ],
+  "sha": "9bafeb3e7dac",
+  "size": 275
+ },
+ {
+  "slug": "library-catalog",
+  "title": "Catalog books",
+  "keywords": [
+   "kitap kataloğu",
+   "kütüphane",
+   "book list",
+   "kitaplık"
+  ],
+  "sha": "63feccb5d76e",
+  "size": 215
+ },
+ {
+  "slug": "libreoffice-calc",
+  "title": "Spreadsheets with LibreOffice Calc",
+  "keywords": [
+   "libreoffice calc",
+   "hesap tablosu",
+   "excel",
+   "bütçe",
+   "tablo yap",
+   "formül"
+  ],
+  "sha": "10857afd86b0",
+  "size": 435
+ },
+ {
+  "slug": "libreoffice-impress",
+  "title": "Presentations with LibreOffice Impress",
+  "keywords": [
+   "sunum",
+   "presentation",
+   "slayt",
+   "powerpoint",
+   "pptx",
+   "impress"
+  ],
+  "sha": "4af50ea76326",
+  "size": 420
+ },
+ {
+  "slug": "libreoffice-writer",
+  "title": "Write documents with LibreOffice Writer",
+  "keywords": [
+   "libreoffice writer",
+   "word belgesi",
+   "docx yaz",
+   "doküman",
+   "mektup",
+   "dilekçe",
+   "ödev yaz"
+  ],
+  "sha": "8d28639c0646",
+  "size": 614
+ },
+ {
+  "slug": "light-sensor",
+  "title": "Measure light levels",
+  "keywords": [
+   "ışık sensörü",
+   "ldr",
+   "bh1750",
+   "ışık şiddeti",
+   "lux"
+  ],
+  "sha": "40eb95259516",
+  "size": 274
+ },
+ {
+  "slug": "linux-permissions",
+  "title": "File permissions and ownership",
+  "keywords": [
+   "izin",
+   "permission",
+   "chmod",
+   "chown",
+   "sahiplik",
+   "owner",
+   "erişim reddedildi",
+   "permission denied",
+   "yetki",
+   "executable",
+   "çalıştırılabilir"
+  ],
+  "sha": "30520246c985",
+  "size": 853
+ },
+ {
+  "slug": "linux-users",
+  "title": "Add, change and remove Linux users",
+  "keywords": [
+   "kullanıcı ekle",
+   "kullanıcı oluştur",
+   "add user",
+   "create user",
+   "delete user",
+   "kullanıcı sil",
+   "adduser",
+   "useradd",
+   "usermod",
+   "group",
+   "grup"
+  ],
+  "sha": "d8780eb0684b",
+  "size": 937
+ },
+ {
+  "slug": "live-stream-rtmp",
+  "title": "Live stream to YouTube or Twitch",
+  "keywords": [
+   "canlı yayın",
+   "live stream",
+   "youtube canlı",
+   "twitch",
+   "rtmp",
+   "yayın aç"
+  ],
+  "sha": "7ce6f4fcb2c3",
+  "size": 477
+ },
+ {
+  "slug": "llm-local",
+  "title": "Run a small language model on the Pi",
+  "keywords": [
+   "yerel yapay zeka",
+   "local llm",
+   "llama.cpp",
+   "ollama",
+   "offline ai",
+   "chatbot offline",
+   "dil modeli"
+  ],
+  "sha": "40b47f8a273f",
+  "size": 465
+ },
+ {
+  "slug": "load-test",
+  "title": "Check how much traffic a service handles",
+  "keywords": [
+   "yük testi",
+   "load test",
+   "stres testi",
+   "benchmark",
+   "kaç kullanıcı",
+   "performance test"
+  ],
+  "sha": "2997cc1ec35d",
+  "size": 462
+ },
+ {
+  "slug": "locale-errors",
+  "title": "Fix locale and character problems",
+  "keywords": [
+   "locale hatası",
+   "locale error",
+   "karakter bozuk",
+   "türkçe karakter",
+   "utf-8",
+   "encoding",
+   "perl warning setting locale"
+  ],
+  "sha": "020be0898866",
+  "size": 699
+ },
+ {
+  "slug": "locale-keyboard-console",
+  "title": "Console text looks wrong",
+  "keywords": [
+   "konsol karakter",
+   "terminal bozuk",
+   "garip karakterler",
+   "console font"
+  ],
+  "sha": "f20e1ddac318",
+  "size": 293
+ },
+ {
+  "slug": "log2ram",
+  "title": "Reduce SD card writes",
+  "keywords": [
+   "log2ram",
+   "sd kart ömrü",
+   "yazmayı azalt",
+   "ram log",
+   "sd card wear"
+  ],
+  "sha": "2e6d2569f7fb",
+  "size": 316
+ },
+ {
+  "slug": "login-system",
+  "title": "Add user login to a web app",
+  "keywords": [
+   "giriş sistemi",
+   "login",
+   "kullanıcı girişi",
+   "oturum",
+   "authentication"
+  ],
+  "sha": "f1b8ad63b916",
+  "size": 307
+ },
+ {
+  "slug": "logo-design",
+  "title": "Simple logo",
+  "keywords": [
+   "logo",
+   "logo tasarla",
+   "ikon yap",
+   "icon design"
+  ],
+  "sha": "7454eb8b4aa4",
+  "size": 231
+ },
+ {
+  "slug": "long-task-progress",
+  "title": "Run long jobs and report progress",
+  "keywords": [
+   "uzun iş",
+   "long task",
+   "ilerleme",
+   "progress",
+   "saatler süren",
+   "arka plan işi"
+  ],
+  "sha": "494b6abf2e36",
+  "size": 394
+ },
+ {
+  "slug": "lost-password",
+  "title": "Forgot the user password",
+  "keywords": [
+   "şifremi unuttum",
+   "forgot password",
+   "giriş yapamıyorum",
+   "password reset"
+  ],
+  "sha": "f763787d0c36",
+  "size": 428
+ },
+ {
+  "slug": "luanti-creative",
+  "title": "Creative building in Minetest",
+  "keywords": [
+   "minetest yaratıcı",
+   "creative mode",
+   "inşa et",
+   "build house minetest"
+  ],
+  "sha": "2be120c92770",
+  "size": 316
+ },
+ {
+  "slug": "lvm-volumes",
+  "title": "Flexible disk space with LVM",
+  "keywords": [
+   "lvm",
+   "mantıksal disk",
+   "logical volume",
+   "disk genişlet",
+   "volume group"
+  ],
+  "sha": "7170b3632bcd",
+  "size": 390
+ },
+ {
+  "slug": "mail-merge",
+  "title": "Personalized letters in bulk",
+  "keywords": [
+   "toplu mektup",
+   "mail merge",
+   "kişiselleştirilmiş belge"
+  ],
+  "sha": "24aa123e8b56",
+  "size": 258
+ },
+ {
+  "slug": "makefile-tasks",
+  "title": "Automate project tasks with make",
+  "keywords": [
+   "makefile",
+   "make",
+   "task runner",
+   "build script",
+   "otomatik görev"
+  ],
+  "sha": "9295dc1d2736",
+  "size": 294
+ },
+ {
+  "slug": "malware-scan",
+  "title": "Scan files for malware",
+  "keywords": [
+   "virüs taraması",
+   "malware scan",
+   "clamav",
+   "antivirüs"
+  ],
+  "sha": "1d934dda1b26",
+  "size": 321
+ },
+ {
+  "slug": "mariadb",
+  "title": "MariaDB or MySQL database",
+  "keywords": [
+   "mysql",
+   "mariadb",
+   "veritabanı",
+   "database",
+   "sql server",
+   "db kur"
+  ],
+  "sha": "1a26a00b9928",
+  "size": 497
+ },
+ {
+  "slug": "markdown-pandoc",
+  "title": "Convert documents with pandoc",
+  "keywords": [
+   "pandoc",
+   "markdown",
+   "md to pdf",
+   "md to docx",
+   "belge dönüştür"
+  ],
+  "sha": "a5af9bd17238",
+  "size": 346
+ },
+ {
+  "slug": "math-homework",
+  "title": "Solve and explain math problems",
+  "keywords": [
+   "matematik",
+   "problem çöz",
+   "denklem",
+   "hesap",
+   "ödev matematik"
+  ],
+  "sha": "89b32de322e3",
+  "size": 277
+ },
+ {
+  "slug": "mdns-names",
+  "title": "Reach devices by name on the LAN",
+  "keywords": [
+   "mdns",
+   "avahi",
+   "isimle bağlan",
+   "hostname ile eriş"
+  ],
+  "sha": "6f4713125001",
+  "size": 289
+ },
+ {
+  "slug": "media-server",
+  "title": "Personal media server (Jellyfin)",
+  "keywords": [
+   "jellyfin",
+   "plex",
+   "medya sunucusu",
+   "media server",
+   "film izle",
+   "kendi netflix"
+  ],
+  "sha": "0b5c3cd5875d",
+  "size": 479
+ },
+ {
+  "slug": "memory-full",
+  "title": "Out of memory",
+  "keywords": [
+   "bellek dolu",
+   "ram doldu",
+   "out of memory",
+   "oom",
+   "killed",
+   "bellek yetersiz"
+  ],
+  "sha": "a44d2a6adc4e",
+  "size": 392
+ },
+ {
+  "slug": "metronome-practice",
+  "title": "Practice tools for music",
+  "keywords": [
+   "metronom",
+   "tuner",
+   "akort",
+   "müzik pratiği"
+  ],
+  "sha": "3b099ce496b1",
+  "size": 251
+ },
+ {
+  "slug": "migrate-to-ssd",
+  "title": "Move the system to a USB SSD",
+  "keywords": [
+   "ssd'ye taşı",
+   "migrate ssd",
+   "usb ssd boot",
+   "sistemi taşı"
+  ],
+  "sha": "16898f1cfc38",
+  "size": 355
+ },
+ {
+  "slug": "migration-schema",
+  "title": "Change a database structure safely",
+  "keywords": [
+   "veritabanı değişikliği",
+   "migration",
+   "tablo değiştir",
+   "sütun ekle"
+  ],
+  "sha": "0f6d282305e2",
+  "size": 275
+ },
+ {
+  "slug": "minecraft-backup",
+  "title": "Back up a Minecraft world",
+  "keywords": [
+   "minecraft yedek",
+   "world backup",
+   "dünya yedekle",
+   "sunucu yedeği"
+  ],
+  "sha": "46635284993d",
+  "size": 322
+ },
+ {
+  "slug": "minecraft-bedrock-note",
+  "title": "Minecraft Bedrock and Pocket servers",
+  "keywords": [
+   "bedrock",
+   "minecraft pe",
+   "pocket edition",
+   "bedrock server",
+   "mcpe"
+  ],
+  "sha": "7a8e97297ce6",
+  "size": 409
+ },
+ {
   "slug": "minecraft-java-pi",
   "title": "Minecraft Java Edition on a Raspberry Pi",
   "keywords": [
@@ -290,6 +3383,32 @@
   ],
   "sha": "96fce2496aa9",
   "size": 1115
+ },
+ {
+  "slug": "minecraft-performance",
+  "title": "Make a Minecraft server faster on a Pi",
+  "keywords": [
+   "minecraft lag",
+   "sunucu kasıyor",
+   "tps düşük",
+   "performance minecraft",
+   "aikar flags"
+  ],
+  "sha": "eb6e5182ba6b",
+  "size": 367
+ },
+ {
+  "slug": "minecraft-plugins",
+  "title": "Add plugins to a Paper server",
+  "keywords": [
+   "paper plugin",
+   "minecraft eklenti",
+   "essentialsx",
+   "luckperms",
+   "plugin kur"
+  ],
+  "sha": "79a16ec29da0",
+  "size": 380
  },
  {
   "slug": "minecraft-server",
@@ -309,6 +3428,44 @@
   "size": 1298
  },
  {
+  "slug": "mineflayer-bot",
+  "title": "A Minecraft bot with mineflayer",
+  "keywords": [
+   "minecraft bot",
+   "mineflayer",
+   "bot yaz",
+   "node minecraft"
+  ],
+  "sha": "52693251ac1f",
+  "size": 360
+ },
+ {
+  "slug": "minetest-mods",
+  "title": "Add mods to Minetest",
+  "keywords": [
+   "minetest mod",
+   "luanti mod",
+   "eklenti",
+   "mod kur",
+   "contentdb"
+  ],
+  "sha": "5064ac1ee517",
+  "size": 309
+ },
+ {
+  "slug": "minetest-server",
+  "title": "Run a Minetest server",
+  "keywords": [
+   "minetest server",
+   "luanti server",
+   "oyun sunucusu",
+   "multiplayer minetest",
+   "arkadaşlarla oyna"
+  ],
+  "sha": "13378c86cf55",
+  "size": 463
+ },
+ {
   "slug": "minetest",
   "title": "Minetest (Luanti) on a Raspberry Pi",
   "keywords": [
@@ -322,6 +3479,207 @@
   ],
   "sha": "2f315a46fbc8",
   "size": 1068
+ },
+ {
+  "slug": "modbus-device",
+  "title": "Read Modbus devices",
+  "keywords": [
+   "modbus",
+   "rs485",
+   "endüstriyel",
+   "inverter okuma",
+   "enerji sayacı modbus"
+  ],
+  "sha": "6faf5194b1e7",
+  "size": 304
+ },
+ {
+  "slug": "mount-usb",
+  "title": "Mount USB drives and make mounts permanent",
+  "keywords": [
+   "usb bellek",
+   "usb drive",
+   "mount",
+   "bağla",
+   "takılı disk",
+   "fstab",
+   "otomatik bağla",
+   "automount",
+   "harici disk",
+   "external disk"
+  ],
+  "sha": "dab04ae3333f",
+  "size": 746
+ },
+ {
+  "slug": "mouse-lag",
+  "title": "Mouse or Bluetooth lag",
+  "keywords": [
+   "mouse donuyor",
+   "fare gecikmesi",
+   "lag",
+   "bluetooth fare kasıyor"
+  ],
+  "sha": "640daeb8d087",
+  "size": 335
+ },
+ {
+  "slug": "mpu6050-imu",
+  "title": "Motion sensor MPU6050",
+  "keywords": [
+   "mpu6050",
+   "ivmeölçer",
+   "gyroscope",
+   "accelerometer",
+   "eğim sensörü"
+  ],
+  "sha": "6cd6e5d83ee2",
+  "size": 304
+ },
+ {
+  "slug": "mqtt-mosquitto",
+  "title": "MQTT broker with Mosquitto",
+  "keywords": [
+   "mqtt",
+   "mosquitto",
+   "iot",
+   "broker",
+   "sensör verisi",
+   "publish subscribe"
+  ],
+  "sha": "f7e981fb53b0",
+  "size": 465
+ },
+ {
+  "slug": "mqtt-sensor-publish",
+  "title": "Send sensor readings over MQTT",
+  "keywords": [
+   "mqtt gönder",
+   "publish sensor",
+   "paho mqtt",
+   "iot veri gönder"
+  ],
+  "sha": "1112ea8001a0",
+  "size": 351
+ },
+ {
+  "slug": "multi-step-plan",
+  "title": "Break a big task into steps",
+  "keywords": [
+   "büyük görev",
+   "karmaşık iş",
+   "plan yap",
+   "adım adım",
+   "complex task"
+  ],
+  "sha": "bf763c6d23a8",
+  "size": 370
+ },
+ {
+  "slug": "multimedia-codecs",
+  "title": "Play all media formats",
+  "keywords": [
+   "codec",
+   "oynatılmıyor",
+   "video açılmıyor",
+   "format desteklenmiyor",
+   "h265"
+  ],
+  "sha": "47ac8497f444",
+  "size": 326
+ },
+ {
+  "slug": "music-for-video",
+  "title": "Choose music for a video",
+  "keywords": [
+   "video müziği",
+   "arka plan müziği",
+   "telifsiz müzik",
+   "royalty free",
+   "ncs",
+   "uygun müzik"
+  ],
+  "sha": "d379d9e99843",
+  "size": 475
+ },
+ {
+  "slug": "music-midi",
+  "title": "Play or render MIDI music",
+  "keywords": [
+   "midi",
+   "müzik çal",
+   "fluidsynth",
+   "nota",
+   "melodi",
+   "synth"
+  ],
+  "sha": "dd13cc232171",
+  "size": 305
+ },
+ {
+  "slug": "music-player-mpd",
+  "title": "Music server with MPD",
+  "keywords": [
+   "mpd",
+   "müzik sunucusu",
+   "music player daemon",
+   "telefondan müzik kontrol"
+  ],
+  "sha": "f8583e364944",
+  "size": 323
+ },
+ {
+  "slug": "music-tags",
+  "title": "Fix music file tags",
+  "keywords": [
+   "müzik etiketleri",
+   "id3",
+   "şarkı bilgisi",
+   "mp3 tag"
+  ],
+  "sha": "8b35ee128041",
+  "size": 210
+ },
+ {
+  "slug": "nas-usb-disk",
+  "title": "Make a simple NAS with a USB disk",
+  "keywords": [
+   "nas",
+   "ağ diski",
+   "usb disk paylaş",
+   "network storage",
+   "ev sunucusu depolama"
+  ],
+  "sha": "a1a313a7f772",
+  "size": 378
+ },
+ {
+  "slug": "neopixel-ws2812",
+  "title": "Addressable LED strips (WS2812, NeoPixel)",
+  "keywords": [
+   "neopixel",
+   "ws2812",
+   "led şerit",
+   "led strip",
+   "rgb şerit",
+   "addressable led"
+  ],
+  "sha": "f293172be184",
+  "size": 548
+ },
+ {
+  "slug": "network-scan-own",
+  "title": "See devices on your own network",
+  "keywords": [
+   "ağdaki cihazlar",
+   "network devices",
+   "ip bul",
+   "find devices",
+   "arp",
+   "nmap kendi ağım"
+  ],
+  "sha": "8f1ef1ee3d08",
+  "size": 407
  },
  {
   "slug": "network-setup",
@@ -345,6 +3703,194 @@
   ],
   "sha": "9731fe0ad016",
   "size": 943
+ },
+ {
+  "slug": "newline-fix",
+  "title": "Fix Windows line endings",
+  "keywords": [
+   "satır sonu",
+   "crlf",
+   "windows line endings",
+   "dos2unix"
+  ],
+  "sha": "ca04b03fe058",
+  "size": 206
+ },
+ {
+  "slug": "nfs-share",
+  "title": "Share folders between Linux machines (NFS)",
+  "keywords": [
+   "nfs",
+   "nfs share",
+   "linux paylaşım",
+   "network mount"
+  ],
+  "sha": "5651d24f801e",
+  "size": 381
+ },
+ {
+  "slug": "nginx-reverse-proxy",
+  "title": "Put an app behind nginx (reverse proxy)",
+  "keywords": [
+   "reverse proxy",
+   "ters vekil",
+   "proxy_pass",
+   "nginx proxy",
+   "flask nginx",
+   "node nginx",
+   "uygulamayı yayınla"
+  ],
+  "sha": "b8e88118f8fd",
+  "size": 569
+ },
+ {
+  "slug": "nginx-site",
+  "title": "Serve a website with nginx",
+  "keywords": [
+   "nginx",
+   "web sunucusu",
+   "web server",
+   "site yayınla",
+   "host website",
+   "static site",
+   "statik site"
+  ],
+  "sha": "eb5c7bf2485c",
+  "size": 657
+ },
+ {
+  "slug": "no-display",
+  "title": "Nothing on the screen (HDMI)",
+  "keywords": [
+   "ekran gelmiyor",
+   "no display",
+   "hdmi çalışmıyor",
+   "siyah ekran",
+   "black screen",
+   "monitör görüntü yok"
+  ],
+  "sha": "f5a86b28425a",
+  "size": 473
+ },
+ {
+  "slug": "no-sound",
+  "title": "No sound from the Pi",
+  "keywords": [
+   "ses gelmiyor",
+   "no sound",
+   "ses yok",
+   "hoparlör çalışmıyor",
+   "audio not working",
+   "sessiz"
+  ],
+  "sha": "c60b7a066b41",
+  "size": 518
+ },
+ {
+  "slug": "node-red",
+  "title": "Visual automation with Node-RED",
+  "keywords": [
+   "node-red",
+   "nodered",
+   "akış",
+   "flow",
+   "otomasyon",
+   "iot dashboard"
+  ],
+  "sha": "84b14651e044",
+  "size": 488
+ },
+ {
+  "slug": "nodejs-install",
+  "title": "Install Node.js on a Pi",
+  "keywords": [
+   "node",
+   "nodejs",
+   "npm",
+   "javascript runtime",
+   "node kur",
+   "nvm"
+  ],
+  "sha": "e633ef445236",
+  "size": 461
+ },
+ {
+  "slug": "notifications-desktop",
+  "title": "Show desktop notifications",
+  "keywords": [
+   "bildirim göster",
+   "notify-send",
+   "masaüstü bildirimi",
+   "uyarı göster",
+   "popup"
+  ],
+  "sha": "be2608af97cb",
+  "size": 323
+ },
+ {
+  "slug": "ntfy-notifications",
+  "title": "Phone notifications from scripts",
+  "keywords": [
+   "bildirim",
+   "notification",
+   "telefona bildirim",
+   "push notification",
+   "ntfy",
+   "uyarı gönder"
+  ],
+  "sha": "97434fdae87f",
+  "size": 535
+ },
+ {
+  "slug": "ntp-server",
+  "title": "Serve time to other devices",
+  "keywords": [
+   "ntp sunucu",
+   "zaman sunucusu",
+   "chrony"
+  ],
+  "sha": "37fa51a832f2",
+  "size": 249
+ },
+ {
+  "slug": "object-detection",
+  "title": "Detect objects with the camera",
+  "keywords": [
+   "nesne tanıma",
+   "object detection",
+   "yolo",
+   "tensorflow lite",
+   "kamera ai",
+   "insan algılama"
+  ],
+  "sha": "3d30da21aa89",
+  "size": 390
+ },
+ {
+  "slug": "ocr-receipts",
+  "title": "Read receipts and documents",
+  "keywords": [
+   "fiş oku",
+   "fatura okuma",
+   "belge tarama ocr",
+   "receipt scanner"
+  ],
+  "sha": "eda7b3448262",
+  "size": 303
+ },
+ {
+  "slug": "ocr-text",
+  "title": "Read text from images (OCR)",
+  "keywords": [
+   "ocr",
+   "resimden yazı",
+   "metin tanıma",
+   "tesseract",
+   "taranmış belge",
+   "scan to text"
+  ],
+  "sha": "67783ac473f4",
+  "size": 429
  },
  {
   "slug": "office-documents",
@@ -371,6 +3917,599 @@
   "size": 928
  },
  {
+  "slug": "oled-ssd1306",
+  "title": "Small OLED display (SSD1306)",
+  "keywords": [
+   "oled",
+   "ssd1306",
+   "ekran",
+   "mini ekran",
+   "display",
+   "128x64",
+   "i2c ekran"
+  ],
+  "sha": "2497ca0989cf",
+  "size": 502
+ },
+ {
+  "slug": "onfailure-alert",
+  "title": "Get notified when a service fails",
+  "keywords": [
+   "servis çökünce bildir",
+   "onfailure",
+   "hata bildirimi"
+  ],
+  "sha": "e7671caac3bc",
+  "size": 278
+ },
+ {
+  "slug": "open-ports-audit",
+  "title": "Check what is listening",
+  "keywords": [
+   "açık portlar",
+   "open ports",
+   "hangi servis dinliyor",
+   "port listesi",
+   "güvenlik kontrolü"
+  ],
+  "sha": "92cfcbbf01a9",
+  "size": 335
+ },
+ {
+  "slug": "opencv-basics",
+  "title": "Image processing with OpenCV",
+  "keywords": [
+   "opencv",
+   "cv2",
+   "görüntü işleme",
+   "image processing",
+   "kenar bulma",
+   "edge detection",
+   "renk algıla"
+  ],
+  "sha": "c92a149f75d7",
+  "size": 447
+ },
+ {
+  "slug": "openscad-3d",
+  "title": "3D models for printing with OpenSCAD",
+  "keywords": [
+   "openscad",
+   "3d yazıcı",
+   "3d print",
+   "stl",
+   "model tasarla",
+   "cad"
+  ],
+  "sha": "9dda01e52a16",
+  "size": 343
+ },
+ {
+  "slug": "overheating",
+  "title": "The Pi gets too hot",
+  "keywords": [
+   "çok ısınıyor",
+   "overheating",
+   "sıcaklık yüksek",
+   "80 derece",
+   "throttling",
+   "fan yok"
+  ],
+  "sha": "872a04ff7291",
+  "size": 368
+ },
+ {
+  "slug": "pandas-data",
+  "title": "Analyze tables with pandas",
+  "keywords": [
+   "pandas",
+   "csv analizi",
+   "veri analizi",
+   "data analysis",
+   "tablo",
+   "excel oku",
+   "istatistik"
+  ],
+  "sha": "e77a3f5d1217",
+  "size": 564
+ },
+ {
+  "slug": "parental-dns",
+  "title": "Family-friendly internet filtering",
+  "keywords": [
+   "aile filtresi",
+   "çocuk koruma internet",
+   "güvenli dns",
+   "ebeveyn kontrol"
+  ],
+  "sha": "b0ae8e8ce886",
+  "size": 276
+ },
+ {
+  "slug": "password-gen",
+  "title": "Generate strong passwords",
+  "keywords": [
+   "şifre üret",
+   "password generator",
+   "güçlü şifre",
+   "random password"
+  ],
+  "sha": "e5045138a309",
+  "size": 358
+ },
+ {
+  "slug": "pastebin-local",
+  "title": "Local notes or paste service",
+  "keywords": [
+   "not paylaş",
+   "pastebin",
+   "metin paylaş yerel"
+  ],
+  "sha": "f8ee1b1cdb69",
+  "size": 207
+ },
+ {
+  "slug": "pdf-forms",
+  "title": "Fill PDF forms",
+  "keywords": [
+   "pdf form doldur",
+   "form fill",
+   "pdf alanları"
+  ],
+  "sha": "b15faf36a149",
+  "size": 263
+ },
+ {
+  "slug": "pdf-generate",
+  "title": "Create PDF documents from code",
+  "keywords": [
+   "pdf oluştur",
+   "pdf yap",
+   "reportlab",
+   "rapor pdf",
+   "fatura",
+   "pdf generate"
+  ],
+  "sha": "8cb404923f26",
+  "size": 479
+ },
+ {
+  "slug": "pdf-viewer",
+  "title": "Open and work with PDFs",
+  "keywords": [
+   "pdf aç",
+   "pdf görüntüle",
+   "pdf viewer",
+   "pdf birleştir",
+   "pdf böl",
+   "merge pdf"
+  ],
+  "sha": "8525947fd1c1",
+  "size": 414
+ },
+ {
+  "slug": "permission-denied",
+  "title": "Permission denied errors",
+  "keywords": [
+   "permission denied",
+   "erişim reddedildi",
+   "izin hatası",
+   "yetki yok",
+   "operation not permitted"
+  ],
+  "sha": "036358c1b95f",
+  "size": 421
+ },
+ {
+  "slug": "pet-feeder",
+  "title": "Automatic pet feeder",
+  "keywords": [
+   "mama makinesi",
+   "pet feeder",
+   "kedi mama",
+   "köpek mama",
+   "otomatik besleme"
+  ],
+  "sha": "c21322e1565b",
+  "size": 312
+ },
+ {
+  "slug": "photo-editing-gimp",
+  "title": "Edit photos with GIMP",
+  "keywords": [
+   "gimp",
+   "fotoğraf düzenle",
+   "photo edit",
+   "rötuş",
+   "photoshop alternatifi"
+  ],
+  "sha": "ed96a7646531",
+  "size": 357
+ },
+ {
+  "slug": "photo-organize",
+  "title": "Sort photos by date",
+  "keywords": [
+   "fotoğrafları düzenle",
+   "tarihe göre sırala",
+   "organize photos",
+   "albüm"
+  ],
+  "sha": "c5fc7e4ff7dd",
+  "size": 340
+ },
+ {
+  "slug": "photo-restore",
+  "title": "Improve old photos",
+  "keywords": [
+   "eski fotoğraf",
+   "fotoğraf iyileştir",
+   "restore photo"
+  ],
+  "sha": "f083a2aeaaa6",
+  "size": 227
+ },
+ {
+  "slug": "photo-slideshow-frame",
+  "title": "Digital photo frame",
+  "keywords": [
+   "dijital çerçeve",
+   "photo frame",
+   "fotoğraf slayt ekran",
+   "resim çerçevesi"
+  ],
+  "sha": "5d26510ad647",
+  "size": 329
+ },
+ {
+  "slug": "php-site",
+  "title": "Run a PHP site",
+  "keywords": [
+   "php",
+   "php site",
+   "wordpress",
+   "php uygulama",
+   "lamp",
+   "lemp"
+  ],
+  "sha": "268fbbf37b50",
+  "size": 554
+ },
+ {
+  "slug": "pi-as-server-for-whand",
+  "title": "Run the WHand relay server on a Pi or old PC",
+  "keywords": [
+   "whand sunucu",
+   "relay server",
+   "ev sunucusu whand",
+   "render yerine"
+  ],
+  "sha": "dc43c039831f",
+  "size": 403
+ },
+ {
+  "slug": "pi-cluster-ssh",
+  "title": "Control several Pis at once",
+  "keywords": [
+   "birden çok pi",
+   "multiple pis",
+   "cluster",
+   "küme",
+   "parallel ssh",
+   "ansible"
+  ],
+  "sha": "10c5ff7144eb",
+  "size": 370
+ },
+ {
+  "slug": "pi-display-touch",
+  "title": "Official touchscreen and small displays",
+  "keywords": [
+   "dokunmatik ekran",
+   "touchscreen",
+   "7 inç ekran",
+   "dsi display",
+   "ekran döndür",
+   "rotate screen"
+  ],
+  "sha": "5bba96aca98b",
+  "size": 491
+ },
+ {
+  "slug": "pi-power-supply",
+  "title": "Choose and check the power supply",
+  "keywords": [
+   "adaptör",
+   "power supply",
+   "güç kaynağı",
+   "kırmızı led",
+   "under voltage",
+   "düşük voltaj",
+   "şarj aleti"
+  ],
+  "sha": "4dbd471d6a83",
+  "size": 509
+ },
+ {
+  "slug": "pi5-specifics",
+  "title": "Raspberry Pi 5 differences",
+  "keywords": [
+   "raspberry pi 5",
+   "pi 5",
+   "pcie",
+   "nvme",
+   "pi5 fan",
+   "active cooler"
+  ],
+  "sha": "5671fd9634ab",
+  "size": 475
+ },
+ {
+  "slug": "pico-micropython",
+  "title": "Raspberry Pi Pico with MicroPython",
+  "keywords": [
+   "pico",
+   "rp2040",
+   "micropython",
+   "thonny",
+   "pico w",
+   "mikrodenetleyici"
+  ],
+  "sha": "c683c8a9a0c7",
+  "size": 503
+ },
+ {
+  "slug": "pihole-dns",
+  "title": "Network-wide ad blocking with Pi-hole",
+  "keywords": [
+   "pi-hole",
+   "pihole",
+   "reklam engelle",
+   "ad block",
+   "dns sunucusu",
+   "dns server"
+  ],
+  "sha": "551a69a86485",
+  "size": 561
+ },
+ {
+  "slug": "ping-plot",
+  "title": "Graph network latency",
+  "keywords": [
+   "ping grafiği",
+   "gecikme",
+   "latency graph",
+   "internet kalitesi"
+  ],
+  "sha": "8362b52d209b",
+  "size": 215
+ },
+ {
+  "slug": "pip-errors",
+  "title": "pip install fails",
+  "keywords": [
+   "pip hatası",
+   "pip install error",
+   "wheel build failed",
+   "externally managed",
+   "pip sorunu"
+  ],
+  "sha": "a294f74101fc",
+  "size": 467
+ },
+ {
+  "slug": "pir-motion",
+  "title": "Detect motion with a PIR sensor",
+  "keywords": [
+   "pir",
+   "hareket sensörü",
+   "motion sensor",
+   "hareket algıla",
+   "alarm",
+   "presence",
+   "hc-sr501"
+  ],
+  "sha": "552ffa95a868",
+  "size": 597
+ },
+ {
+  "slug": "plant-watering",
+  "title": "Automatic plant watering",
+  "keywords": [
+   "otomatik sulama",
+   "bitki sulama",
+   "saksı",
+   "pompa",
+   "sulama sistemi"
+  ],
+  "sha": "ae0df4e75f27",
+  "size": 329
+ },
+ {
+  "slug": "podcast-record",
+  "title": "Record a podcast or voice-over",
+  "keywords": [
+   "podcast",
+   "seslendirme",
+   "voice over",
+   "mikrofon kayıt",
+   "ses kaydı yap"
+  ],
+  "sha": "7655453192be",
+  "size": 422
+ },
+ {
+  "slug": "port-forward-check",
+  "title": "Check whether the Pi can be reached from the internet",
+  "keywords": [
+   "port forwarding",
+   "port yönlendirme",
+   "dışarıdan erişim",
+   "cgnat",
+   "public ip",
+   "modem ayarı"
+  ],
+  "sha": "0e72b0546032",
+  "size": 542
+ },
+ {
+  "slug": "poster-design",
+  "title": "Design a poster or flyer",
+  "keywords": [
+   "afiş",
+   "poster",
+   "broşür",
+   "flyer",
+   "davetiye tasarla"
+  ],
+  "sha": "be04a1641772",
+  "size": 293
+ },
+ {
+  "slug": "postgresql",
+  "title": "PostgreSQL database",
+  "keywords": [
+   "postgresql",
+   "postgres",
+   "psql",
+   "veritabanı",
+   "relational database"
+  ],
+  "sha": "a5c73ab79f18",
+  "size": 446
+ },
+ {
+  "slug": "power-off-safe",
+  "title": "Shut down or restart safely",
+  "keywords": [
+   "kapat",
+   "shutdown",
+   "yeniden başlat",
+   "reboot",
+   "güvenli kapatma"
+  ],
+  "sha": "f27d796fa462",
+  "size": 335
+ },
+ {
+  "slug": "presence-detect",
+  "title": "Know who is home",
+  "keywords": [
+   "evde kim var",
+   "presence detection",
+   "telefon algılama",
+   "varlık algılama"
+  ],
+  "sha": "f392a0530bbc",
+  "size": 359
+ },
+ {
+  "slug": "presentation-from-notes",
+  "title": "Slides from notes",
+  "keywords": [
+   "notlardan sunum",
+   "slayt hazırla",
+   "ders sunumu"
+  ],
+  "sha": "338e90f0c8a0",
+  "size": 255
+ },
+ {
+  "slug": "printer-not-found",
+  "title": "Printer not found",
+  "keywords": [
+   "yazıcı bulunamadı",
+   "printer not found",
+   "yazdırmıyor",
+   "cups hata"
+  ],
+  "sha": "9f204ab4baa0",
+  "size": 324
+ },
+ {
+  "slug": "printing-cups",
+  "title": "Print documents",
+  "keywords": [
+   "yazdır",
+   "yazıcı",
+   "printer",
+   "print",
+   "cups",
+   "çıktı al"
+  ],
+  "sha": "2982d945ca23",
+  "size": 361
+ },
+ {
+  "slug": "process-management",
+  "title": "Find and control running programs",
+  "keywords": [
+   "process",
+   "işlem",
+   "program kapat",
+   "kill",
+   "durdur",
+   "stop program",
+   "çalışan programlar",
+   "ps",
+   "top",
+   "htop",
+   "cpu kullanımı"
+  ],
+  "sha": "633d89af3de1",
+  "size": 682
+ },
+ {
+  "slug": "profiling",
+  "title": "Make slow code faster",
+  "keywords": [
+   "yavaş kod",
+   "optimize",
+   "profiling",
+   "hızlandır kod",
+   "performance code",
+   "cprofile"
+  ],
+  "sha": "68a1b0a3ea7c",
+  "size": 416
+ },
+ {
+  "slug": "proxy-settings",
+  "title": "Use a proxy for downloads",
+  "keywords": [
+   "proxy",
+   "vekil sunucu",
+   "http_proxy",
+   "kurumsal ağ"
+  ],
+  "sha": "276f7c4630b0",
+  "size": 260
+ },
+ {
+  "slug": "pwa-app",
+  "title": "Installable web app (PWA)",
+  "keywords": [
+   "pwa",
+   "web uygulaması yükle",
+   "ana ekrana ekle",
+   "offline web"
+  ],
+  "sha": "23e5f2c4002e",
+  "size": 241
+ },
+ {
+  "slug": "pwm-hardware",
+  "title": "Hardware PWM on the Pi",
+  "keywords": [
+   "pwm",
+   "hardware pwm",
+   "motor hız",
+   "led parlaklık donanım"
+  ],
+  "sha": "30d109412475",
+  "size": 301
+ },
+ {
   "slug": "pygame-games",
   "title": "Make a small playable game",
   "keywords": [
@@ -391,6 +4530,149 @@
   "size": 889
  },
  {
+  "slug": "pygame-platformer",
+  "title": "Make a simple platform game",
+  "keywords": [
+   "platform oyunu",
+   "platformer",
+   "zıplama oyunu",
+   "mario benzeri"
+  ],
+  "sha": "12f5272951e3",
+  "size": 392
+ },
+ {
+  "slug": "pygame-pong",
+  "title": "Make Pong",
+  "keywords": [
+   "pong",
+   "tenis oyunu",
+   "iki kişilik oyun",
+   "ping pong"
+  ],
+  "sha": "f79a05c2c63b",
+  "size": 326
+ },
+ {
+  "slug": "pygame-shooter",
+  "title": "Make a space shooter",
+  "keywords": [
+   "uzay oyunu",
+   "shooter",
+   "ateş etme oyunu",
+   "space invaders"
+  ],
+  "sha": "ed9c35d8099e",
+  "size": 308
+ },
+ {
+  "slug": "pygame-snake",
+  "title": "Make a Snake game",
+  "keywords": [
+   "yılan oyunu",
+   "snake",
+   "pygame snake"
+  ],
+  "sha": "bbd1edb252e7",
+  "size": 400
+ },
+ {
+  "slug": "pyqt-app",
+  "title": "Desktop apps with Qt (PyQt/PySide)",
+  "keywords": [
+   "pyqt",
+   "pyside",
+   "qt uygulama",
+   "gelişmiş arayüz"
+  ],
+  "sha": "c97632beac1b",
+  "size": 239
+ },
+ {
+  "slug": "python-cli-tool",
+  "title": "Write a command-line tool in Python",
+  "keywords": [
+   "komut satırı aracı",
+   "cli tool",
+   "argparse",
+   "python script yaz",
+   "terminal programı",
+   "command line"
+  ],
+  "sha": "3cffa35b144e",
+  "size": 559
+ },
+ {
+  "slug": "python-config",
+  "title": "Settings files for a program",
+  "keywords": [
+   "config",
+   "ayar dosyası",
+   "settings",
+   "json config",
+   "yaml",
+   "toml",
+   "env file"
+  ],
+  "sha": "3f370c65347b",
+  "size": 467
+ },
+ {
+  "slug": "python-gui-tkinter",
+  "title": "A simple desktop window app with Tkinter",
+  "keywords": [
+   "tkinter",
+   "gui",
+   "pencere uygulaması",
+   "desktop app",
+   "arayüz",
+   "python gui",
+   "buton",
+   "form"
+  ],
+  "sha": "7bd8b556f4f5",
+  "size": 557
+ },
+ {
+  "slug": "python-gui-web",
+  "title": "Turn a script into a small web app",
+  "keywords": [
+   "script web arayüz",
+   "web ui",
+   "streamlit",
+   "gradio",
+   "flask form"
+  ],
+  "sha": "5653f803a123",
+  "size": 348
+ },
+ {
+  "slug": "python-logging",
+  "title": "Good logging in Python programs",
+  "keywords": [
+   "logging",
+   "log tut",
+   "hata kaydı",
+   "debug",
+   "python log"
+  ],
+  "sha": "4c2581c61bfa",
+  "size": 461
+ },
+ {
+  "slug": "python-packaging",
+  "title": "Make a Python project installable",
+  "keywords": [
+   "pyproject",
+   "packaging",
+   "pip install -e",
+   "paket yap",
+   "modül"
+  ],
+  "sha": "13efc0043976",
+  "size": 384
+ },
+ {
   "slug": "python-project",
   "title": "Write and run a Python program",
   "keywords": [
@@ -406,6 +4688,271 @@
   ],
   "sha": "86ff1694b897",
   "size": 934
+ },
+ {
+  "slug": "python-requests-api",
+  "title": "Call a web API from Python",
+  "keywords": [
+   "api çağır",
+   "rest api",
+   "json",
+   "requests",
+   "http isteği",
+   "api key kullan"
+  ],
+  "sha": "15c18cf7b5d5",
+  "size": 431
+ },
+ {
+  "slug": "python-scraping",
+  "title": "Collect data from web pages",
+  "keywords": [
+   "web scraping",
+   "veri çek",
+   "scrape",
+   "beautifulsoup",
+   "requests",
+   "site verisi",
+   "html parse"
+  ],
+  "sha": "9b7a481f8b01",
+  "size": 596
+ },
+ {
+  "slug": "python-serial-device",
+  "title": "Talk to serial devices from Python",
+  "keywords": [
+   "seri cihaz",
+   "pyserial",
+   "serial python",
+   "cihazla haberleş",
+   "at komut"
+  ],
+  "sha": "9d4cec6fbe89",
+  "size": 364
+ },
+ {
+  "slug": "python-testing",
+  "title": "Test Python code with pytest",
+  "keywords": [
+   "test",
+   "pytest",
+   "unit test",
+   "birim testi",
+   "test yaz",
+   "unittest"
+  ],
+  "sha": "0cecbb8f44b0",
+  "size": 380
+ },
+ {
+  "slug": "python-threads",
+  "title": "Do several things at once in Python",
+  "keywords": [
+   "thread",
+   "eşzamanlı",
+   "concurrent",
+   "async",
+   "asyncio",
+   "paralel",
+   "arka planda çalıştır"
+  ],
+  "sha": "c217aa56d893",
+  "size": 532
+ },
+ {
+  "slug": "python-venv",
+  "title": "Isolated Python packages with a venv",
+  "keywords": [
+   "venv",
+   "virtualenv",
+   "sanal ortam",
+   "pip install",
+   "paket kur python",
+   "requirements.txt"
+  ],
+  "sha": "bda228658a98",
+  "size": 605
+ },
+ {
+  "slug": "python-version",
+  "title": "Which Python runs my script",
+  "keywords": [
+   "python sürümü",
+   "python version",
+   "python3 hangisi",
+   "module not found wrong python"
+  ],
+  "sha": "09deba5f7286",
+  "size": 386
+ },
+ {
+  "slug": "qr-code",
+  "title": "Create and read QR codes",
+  "keywords": [
+   "qr kod",
+   "qr code",
+   "karekod",
+   "qr oluştur",
+   "qr oku"
+  ],
+  "sha": "42caffc301e3",
+  "size": 302
+ },
+ {
+  "slug": "qr-wifi",
+  "title": "QR code for Wi-Fi login",
+  "keywords": [
+   "wifi qr",
+   "kablosuz qr kod",
+   "misafir wifi",
+   "wifi paylaş"
+  ],
+  "sha": "4e08dcf6a3a2",
+  "size": 262
+ },
+ {
+  "slug": "quiz-game",
+  "title": "Make a quiz game",
+  "keywords": [
+   "bilgi yarışması",
+   "quiz",
+   "test oyunu",
+   "soru cevap oyunu"
+  ],
+  "sha": "5cc28ddaf068",
+  "size": 363
+ },
+ {
+  "slug": "radio-stream",
+  "title": "Play internet radio",
+  "keywords": [
+   "radyo",
+   "internet radyosu",
+   "radio stream",
+   "müzik dinle",
+   "canlı radyo"
+  ],
+  "sha": "c4077a3da9a2",
+  "size": 307
+ },
+ {
+  "slug": "raid-mdadm",
+  "title": "Mirror two disks (RAID 1)",
+  "keywords": [
+   "raid",
+   "mdadm",
+   "disk aynalama",
+   "mirror",
+   "yedekli disk"
+  ],
+  "sha": "0d52831f9282",
+  "size": 350
+ },
+ {
+  "slug": "raspberry-pi-connect",
+  "title": "Raspberry Pi Connect remote access",
+  "keywords": [
+   "raspberry pi connect",
+   "rpi connect",
+   "uzaktan erişim tarayıcı"
+  ],
+  "sha": "3334efb3f2c9",
+  "size": 385
+ },
+ {
+  "slug": "raspi-config-cli",
+  "title": "Change Raspberry Pi settings from the command line",
+  "keywords": [
+   "raspi-config",
+   "ayarlar",
+   "settings",
+   "enable ssh",
+   "enable camera",
+   "i2c aç",
+   "vnc aç",
+   "boot to desktop",
+   "nonint"
+  ],
+  "sha": "73569f63624e",
+  "size": 677
+ },
+ {
+  "slug": "rate-limit-api",
+  "title": "Protect an API from abuse",
+  "keywords": [
+   "rate limit",
+   "api koruma",
+   "istek sınırı"
+  ],
+  "sha": "78ad9e784aaa",
+  "size": 249
+ },
+ {
+  "slug": "read-only-fs",
+  "title": "File system became read-only",
+  "keywords": [
+   "read-only file system",
+   "salt okunur",
+   "yazılamıyor",
+   "disk kilitlendi"
+  ],
+  "sha": "319b6d22789a",
+  "size": 381
+ },
+ {
+  "slug": "read-only-root",
+  "title": "Protect the system with a read-only file system",
+  "keywords": [
+   "salt okunur sistem",
+   "overlay file system",
+   "read only root",
+   "kiosk koruma"
+  ],
+  "sha": "1d507d22b23b",
+  "size": 368
+ },
+ {
+  "slug": "recipe-book",
+  "title": "Recipe collection",
+  "keywords": [
+   "tarif defteri",
+   "yemek tarifi",
+   "recipe book"
+  ],
+  "sha": "0e20ea9ab48b",
+  "size": 192
+ },
+ {
+  "slug": "regex-text",
+  "title": "Find and change text with regular expressions",
+  "keywords": [
+   "regex",
+   "düzenli ifade",
+   "metin bul",
+   "find replace",
+   "sed",
+   "grep",
+   "text processing"
+  ],
+  "sha": "eb3d53c2d0bc",
+  "size": 451
+ },
+ {
+  "slug": "relay-module",
+  "title": "Switch devices with a relay",
+  "keywords": [
+   "röle",
+   "relay",
+   "lamba aç",
+   "switch lamp",
+   "priz",
+   "outlet",
+   "220v",
+   "prize bağla"
+  ],
+  "sha": "84b27e09266d",
+  "size": 649
  },
  {
   "slug": "remote-access",
@@ -427,6 +4974,181 @@
   ],
   "sha": "6aa3008de56e",
   "size": 987
+ },
+ {
+  "slug": "report-writing",
+  "title": "Write a report or homework document",
+  "keywords": [
+   "rapor yaz",
+   "ödev",
+   "report",
+   "makale",
+   "essay",
+   "döküman hazırla",
+   "proje raporu"
+  ],
+  "sha": "e71c1c7683cf",
+  "size": 434
+ },
+ {
+  "slug": "resume-cv",
+  "title": "Create a CV",
+  "keywords": [
+   "cv",
+   "özgeçmiş",
+   "resume",
+   "iş başvurusu",
+   "curriculum vitae"
+  ],
+  "sha": "212dbb279784",
+  "size": 276
+ },
+ {
+  "slug": "retro-games-legal",
+  "title": "Retro and free games on the Pi",
+  "keywords": [
+   "retro oyun",
+   "emülatör",
+   "emulator",
+   "eski oyunlar",
+   "freedoom",
+   "açık kaynak oyun"
+  ],
+  "sha": "affe3956d408",
+  "size": 433
+ },
+ {
+  "slug": "rfid-rc522",
+  "title": "RFID cards with RC522",
+  "keywords": [
+   "rfid",
+   "rc522",
+   "kart okuyucu",
+   "nfc",
+   "card reader",
+   "mifare"
+  ],
+  "sha": "54b78d8ea0f9",
+  "size": 350
+ },
+ {
+  "slug": "rotary-encoder",
+  "title": "Rotary encoder knob",
+  "keywords": [
+   "rotary encoder",
+   "döner düğme",
+   "knob",
+   "encoder",
+   "ky-040"
+  ],
+  "sha": "6ae4344c89a1",
+  "size": 401
+ },
+ {
+  "slug": "router-info",
+  "title": "Get information from the home router",
+  "keywords": [
+   "modem bilgisi",
+   "router",
+   "bağlı cihazlar modem",
+   "modem arayüzü"
+  ],
+  "sha": "4444594eb178",
+  "size": 313
+ },
+ {
+  "slug": "rss-news",
+  "title": "Read news from RSS feeds",
+  "keywords": [
+   "rss",
+   "haber akışı",
+   "news feed",
+   "haberleri getir",
+   "feed oku"
+  ],
+  "sha": "967cb709ddee",
+  "size": 325
+ },
+ {
+  "slug": "rsync-backup-server",
+  "title": "Back up to another computer over the network",
+  "keywords": [
+   "ağ yedeği",
+   "network backup",
+   "rsync ssh",
+   "uzak yedek",
+   "nas backup"
+  ],
+  "sha": "16ad37094dd5",
+  "size": 434
+ },
+ {
+  "slug": "rtc-clock",
+  "title": "Keep time without internet (RTC)",
+  "keywords": [
+   "rtc",
+   "saat modülü",
+   "real time clock",
+   "ds3231",
+   "saat pili",
+   "offline time"
+  ],
+  "sha": "a1265054c0cd",
+  "size": 454
+ },
+ {
+  "slug": "rust-dev",
+  "title": "Rust on a Raspberry Pi",
+  "keywords": [
+   "rust",
+   "cargo",
+   "rustup",
+   "rust derle",
+   "rust program"
+  ],
+  "sha": "c95bcfd48efb",
+  "size": 358
+ },
+ {
+  "slug": "samba-share",
+  "title": "Share a folder with Windows (Samba)",
+  "keywords": [
+   "samba",
+   "windows paylaşım",
+   "file sharing",
+   "ağ klasörü",
+   "network folder",
+   "smb",
+   "paylaşılan klasör"
+  ],
+  "sha": "f82613d669bd",
+  "size": 599
+ },
+ {
+  "slug": "scan-to-pdf",
+  "title": "Make a searchable PDF from scans",
+  "keywords": [
+   "taranmış pdf",
+   "searchable pdf",
+   "ocrmypdf",
+   "belge arşivi"
+  ],
+  "sha": "9bdb6eb08f6c",
+  "size": 241
+ },
+ {
+  "slug": "scanner-sane",
+  "title": "Scan documents",
+  "keywords": [
+   "tarayıcı",
+   "scanner",
+   "tara",
+   "scan document",
+   "sane",
+   "belge tara"
+  ],
+  "sha": "f8daaee6f154",
+  "size": 325
  },
  {
   "slug": "schedules-services",
@@ -460,6 +5182,457 @@
   "size": 1081
  },
  {
+  "slug": "scratch-coding",
+  "title": "Scratch for beginners",
+  "keywords": [
+   "scratch",
+   "çocuklar için kodlama",
+   "blok kodlama",
+   "scratch 3"
+  ],
+  "sha": "782e5fa93631",
+  "size": 331
+ },
+ {
+  "slug": "screen-blanking",
+  "title": "Stop the screen from turning off",
+  "keywords": [
+   "ekran kapanmasın",
+   "screen blanking",
+   "ekran koruyucu",
+   "screensaver",
+   "uyku modu"
+  ],
+  "sha": "ee063d2986dd",
+  "size": 339
+ },
+ {
+  "slug": "screen-control-tips",
+  "title": "Control the desktop through screenshots",
+  "keywords": [
+   "ekran kontrol",
+   "tıkla",
+   "ekran görüntüsü",
+   "gui otomasyon",
+   "pencereye tıkla"
+  ],
+  "sha": "1bd1de1bd176",
+  "size": 444
+ },
+ {
+  "slug": "screen-resolution",
+  "title": "Change screen resolution and rotation",
+  "keywords": [
+   "çözünürlük",
+   "resolution",
+   "ekran ayarı",
+   "rotate screen",
+   "ekran döndür",
+   "display settings"
+  ],
+  "sha": "824a136bd02b",
+  "size": 446
+ },
+ {
+  "slug": "screenshot-annotate",
+  "title": "Take and mark up screenshots",
+  "keywords": [
+   "ekran görüntüsü",
+   "screenshot",
+   "işaretle",
+   "annotate",
+   "ok çiz"
+  ],
+  "sha": "8dbe5717febc",
+  "size": 321
+ },
+ {
+  "slug": "sd-card-health",
+  "title": "Check SD card or disk health",
+  "keywords": [
+   "sd kart",
+   "sd card",
+   "disk sağlığı",
+   "disk health",
+   "smart",
+   "bozuk sektör",
+   "bad blocks",
+   "read only",
+   "salt okunur"
+  ],
+  "sha": "b000f43b531b",
+  "size": 709
+ },
+ {
+  "slug": "search-files",
+  "title": "Find files by name or content",
+  "keywords": [
+   "dosya bul",
+   "find file",
+   "dosya ara",
+   "içinde geçen",
+   "grep -r"
+  ],
+  "sha": "e808f7ee2272",
+  "size": 308
+ },
+ {
+  "slug": "secrets-in-files",
+  "title": "Keep secrets out of shared places",
+  "keywords": [
+   "gizli bilgi",
+   "secret",
+   "şifre dosyada",
+   "credentials",
+   "env güvenliği"
+  ],
+  "sha": "7ae857cc80dc",
+  "size": 337
+ },
+ {
+  "slug": "security-updates",
+  "title": "Keep the Pi secure",
+  "keywords": [
+   "güvenlik",
+   "security",
+   "güvenli hale getir",
+   "hardening",
+   "güvenlik önlemleri"
+  ],
+  "sha": "00a35865aa34",
+  "size": 381
+ },
+ {
+  "slug": "sensor-alert-thresholds",
+  "title": "Alerts when a value is too high or low",
+  "keywords": [
+   "eşik uyarısı",
+   "alert threshold",
+   "sıcaklık uyarısı",
+   "alarm değeri"
+  ],
+  "sha": "1db079d7690b",
+  "size": 328
+ },
+ {
+  "slug": "serial-plotter",
+  "title": "Plot sensor data live",
+  "keywords": [
+   "canlı grafik",
+   "live plot",
+   "serial plot",
+   "sensör grafiği",
+   "gerçek zamanlı grafik"
+  ],
+  "sha": "5c47a370395b",
+  "size": 393
+ },
+ {
+  "slug": "service-crash-loop",
+  "title": "A service keeps restarting",
+  "keywords": [
+   "servis çöküyor",
+   "service restart loop",
+   "failed service",
+   "servis hatası",
+   "systemctl failed"
+  ],
+  "sha": "b4f35dfc96f7",
+  "size": 499
+ },
+ {
+  "slug": "service-user-mode",
+  "title": "Run a service as a normal user",
+  "keywords": [
+   "user service",
+   "systemctl --user",
+   "kullanıcı servisi",
+   "linger"
+  ],
+  "sha": "b561aab9d55b",
+  "size": 346
+ },
+ {
+  "slug": "servo-motor",
+  "title": "Move a servo motor",
+  "keywords": [
+   "servo",
+   "sg90",
+   "servo motor",
+   "açı",
+   "angle",
+   "döndür",
+   "rotate",
+   "pwm servo"
+  ],
+  "sha": "5cc8178d2f68",
+  "size": 733
+ },
+ {
+  "slug": "site-security-headers",
+  "title": "Basic web security",
+  "keywords": [
+   "web güvenliği",
+   "security headers",
+   "xss",
+   "csrf"
+  ],
+  "sha": "41daa4bfdac6",
+  "size": 286
+ },
+ {
+  "slug": "slow-sd-card",
+  "title": "Everything is slow because of the SD card",
+  "keywords": [
+   "sd kart yavaş",
+   "slow storage",
+   "disk yavaş",
+   "io wait"
+  ],
+  "sha": "cec0cf54b4c9",
+  "size": 305
+ },
+ {
+  "slug": "smart-mirror",
+  "title": "Smart mirror display",
+  "keywords": [
+   "akıllı ayna",
+   "smart mirror",
+   "magic mirror",
+   "ayna ekran"
+  ],
+  "sha": "7fe759f326fe",
+  "size": 289
+ },
+ {
+  "slug": "smart-plug-local",
+  "title": "Control smart plugs on the local network",
+  "keywords": [
+   "akıllı priz",
+   "smart plug",
+   "tasmota",
+   "shelly",
+   "priz kontrol",
+   "lamba aç kapa"
+  ],
+  "sha": "8db68efbc84f",
+  "size": 372
+ },
+ {
+  "slug": "social-post-draft",
+  "title": "Prepare social media posts",
+  "keywords": [
+   "sosyal medya",
+   "paylaşım hazırla",
+   "instagram post",
+   "tweet",
+   "gönderi"
+  ],
+  "sha": "f5eaf5d73a6f",
+  "size": 288
+ },
+ {
+  "slug": "soil-moisture",
+  "title": "Plant watering with a soil moisture sensor",
+  "keywords": [
+   "toprak nemi",
+   "soil moisture",
+   "bitki sulama",
+   "plant watering",
+   "sulama",
+   "pompa",
+   "pump"
+  ],
+  "sha": "d29d3d830284",
+  "size": 571
+ },
+ {
+  "slug": "speech-commands",
+  "title": "Control the Pi with voice commands",
+  "keywords": [
+   "sesli komut",
+   "voice command",
+   "sesle kontrol",
+   "konuşarak yönet"
+  ],
+  "sha": "ec9b2171bc6b",
+  "size": 343
+ },
+ {
+  "slug": "speech-to-text",
+  "title": "Turn speech into text (Whisper)",
+  "keywords": [
+   "konuşmayı yazıya çevir",
+   "speech to text",
+   "transkript",
+   "whisper",
+   "altyazı çıkar",
+   "ses yazıya"
+  ],
+  "sha": "d16c2cdf006c",
+  "size": 425
+ },
+ {
+  "slug": "speed-test",
+  "title": "Measure internet and network speed",
+  "keywords": [
+   "hız testi",
+   "speed test",
+   "internet hızı",
+   "bandwidth",
+   "iperf",
+   "download speed"
+  ],
+  "sha": "7647c78065dc",
+  "size": 437
+ },
+ {
+  "slug": "spi-devices",
+  "title": "SPI devices (displays, ADCs)",
+  "keywords": [
+   "spi",
+   "mcp3008",
+   "adc",
+   "analog",
+   "spi ekran",
+   "tft",
+   "spi device"
+  ],
+  "sha": "f31b8d579fe4",
+  "size": 437
+ },
+ {
+  "slug": "spotify-connect-note",
+  "title": "Play Spotify on the Pi",
+  "keywords": [
+   "spotify",
+   "spotify connect",
+   "raspotify",
+   "müzik çal spotify"
+  ],
+  "sha": "8403986a72bd",
+  "size": 295
+ },
+ {
+  "slug": "sqlite-app",
+  "title": "Use SQLite for app data",
+  "keywords": [
+   "sqlite",
+   "sqlite3",
+   "küçük veritabanı",
+   "local database",
+   "db dosyası"
+  ],
+  "sha": "32127d0e2f7d",
+  "size": 585
+ },
+ {
+  "slug": "sqlite-cli",
+  "title": "Explore an SQLite database",
+  "keywords": [
+   "sqlite komut",
+   "sqlite3 cli",
+   "tablo görüntüle",
+   "sql sorgu",
+   "database explore"
+  ],
+  "sha": "d88097771398",
+  "size": 404
+ },
+ {
+  "slug": "ssh-config-client",
+  "title": "SSH client shortcuts and file copy",
+  "keywords": [
+   "ssh config",
+   "ssh kısayol",
+   "scp",
+   "rsync over ssh",
+   "sftp",
+   "uzak dosya kopyala",
+   "remote copy"
+  ],
+  "sha": "ddbc27992b30",
+  "size": 539
+ },
+ {
+  "slug": "ssh-hardening",
+  "title": "Make SSH safer",
+  "keywords": [
+   "ssh güvenliği",
+   "ssh hardening",
+   "root login kapat",
+   "ssh port"
+  ],
+  "sha": "d151e86cfbc3",
+  "size": 355
+ },
+ {
+  "slug": "ssh-keys",
+  "title": "SSH key login",
+  "keywords": [
+   "ssh key",
+   "ssh anahtarı",
+   "şifresiz ssh",
+   "authorized_keys",
+   "ssh-keygen",
+   "public key",
+   "ssh copy"
+  ],
+  "sha": "26987d2e2778",
+  "size": 833
+ },
+ {
+  "slug": "ssh-refused",
+  "title": "Cannot connect with SSH",
+  "keywords": [
+   "ssh bağlanmıyor",
+   "connection refused",
+   "ssh timeout",
+   "ssh hatası",
+   "permission denied publickey"
+  ],
+  "sha": "85a2a47e2e17",
+  "size": 508
+ },
+ {
+  "slug": "ssh-tunnel",
+  "title": "Reach a service through an SSH tunnel",
+  "keywords": [
+   "ssh tünel",
+   "port forward ssh",
+   "local forward",
+   "uzak servise eriş"
+  ],
+  "sha": "a1405e664df3",
+  "size": 341
+ },
+ {
+  "slug": "ssl-self-signed",
+  "title": "Local HTTPS with a self-signed certificate",
+  "keywords": [
+   "self signed",
+   "https yerel",
+   "local https",
+   "sertifika oluştur",
+   "openssl"
+  ],
+  "sha": "686151625315",
+  "size": 530
+ },
+ {
+  "slug": "static-ip",
+  "title": "Give the Pi a fixed address",
+  "keywords": [
+   "sabit ip",
+   "static ip",
+   "ip adresi sabitle",
+   "dhcp reservation",
+   "ip değişiyor"
+  ],
+  "sha": "6874a8720026",
+  "size": 533
+ },
+ {
   "slug": "static-website",
   "title": "Make a web page or small website",
   "keywords": [
@@ -477,6 +5650,120 @@
   ],
   "sha": "a404d90c2b38",
   "size": 901
+ },
+ {
+  "slug": "stepper-motor",
+  "title": "Drive a stepper motor",
+  "keywords": [
+   "step motor",
+   "stepper",
+   "28byj-48",
+   "uln2003",
+   "a4988",
+   "nema 17",
+   "adım motoru"
+  ],
+  "sha": "f60622cd23aa",
+  "size": 693
+ },
+ {
+  "slug": "study-notes",
+  "title": "Make study notes or flashcards",
+  "keywords": [
+   "ders notu",
+   "özet çıkar",
+   "flashcard",
+   "çalışma kartı",
+   "sınav hazırlık"
+  ],
+  "sha": "5f5630176cb8",
+  "size": 303
+ },
+ {
+  "slug": "sudo-config",
+  "title": "Configure sudo safely",
+  "keywords": [
+   "sudo",
+   "sudoers",
+   "visudo",
+   "şifresiz sudo",
+   "passwordless",
+   "yönetici",
+   "admin rights",
+   "root"
+  ],
+  "sha": "47aedf67dccb",
+  "size": 700
+ },
+ {
+  "slug": "summarize-web",
+  "title": "Summarize a web page or article",
+  "keywords": [
+   "özetle",
+   "summarize",
+   "makale özeti",
+   "haber özeti",
+   "sayfayı özetle"
+  ],
+  "sha": "ec2f9aac6c90",
+  "size": 355
+ },
+ {
+  "slug": "supertuxkart",
+  "title": "SuperTuxKart racing game",
+  "keywords": [
+   "supertuxkart",
+   "yarış oyunu",
+   "kart oyunu",
+   "racing game"
+  ],
+  "sha": "c818837036fc",
+  "size": 327
+ },
+ {
+  "slug": "swap-zram",
+  "title": "More memory with swap or zram",
+  "keywords": [
+   "swap",
+   "zram",
+   "bellek yetmiyor",
+   "out of memory",
+   "ram az",
+   "low memory",
+   "killed",
+   "memory",
+   "takas"
+  ],
+  "sha": "086e572b01bf",
+  "size": 745
+ },
+ {
+  "slug": "symlinks",
+  "title": "Links to files and folders",
+  "keywords": [
+   "symlink",
+   "kısayol",
+   "link",
+   "ln -s",
+   "sembolik bağ",
+   "shortcut",
+   "bağlantı"
+  ],
+  "sha": "3a9b135ef58b",
+  "size": 577
+ },
+ {
+  "slug": "syncthing",
+  "title": "Sync folders between devices with Syncthing",
+  "keywords": [
+   "syncthing",
+   "senkronize",
+   "sync folder",
+   "dosya eşitle",
+   "telefon pc eşitle"
+  ],
+  "sha": "8e867905f2e9",
+  "size": 537
  },
  {
   "slug": "system-diagnosis",
@@ -516,6 +5803,622 @@
   "size": 1157
  },
  {
+  "slug": "system-report",
+  "title": "Full system information report",
+  "keywords": [
+   "sistem raporu",
+   "system report",
+   "donanım bilgisi",
+   "hardware info",
+   "pi bilgileri"
+  ],
+  "sha": "4aefbd19ac93",
+  "size": 471
+ },
+ {
+  "slug": "system-update",
+  "title": "Update the system safely",
+  "keywords": [
+   "güncelle",
+   "update",
+   "upgrade",
+   "apt upgrade",
+   "sistem güncellemesi",
+   "full-upgrade",
+   "yeni sürüm"
+  ],
+  "sha": "3338e7c2a50a",
+  "size": 717
+ },
+ {
+  "slug": "tailscale",
+  "title": "Easy remote access with Tailscale",
+  "keywords": [
+   "tailscale",
+   "mesh vpn",
+   "uzaktan bağlan",
+   "remote ssh",
+   "cgnat"
+  ],
+  "sha": "f457da026ff1",
+  "size": 498
+ },
+ {
+  "slug": "telegram-bot",
+  "title": "A Telegram bot on the Pi",
+  "keywords": [
+   "telegram bot",
+   "telegram",
+   "bot yap",
+   "mesaj gönder",
+   "chat bot",
+   "bildirim botu"
+  ],
+  "sha": "6b98dfb959d6",
+  "size": 515
+ },
+ {
+  "slug": "telegram-camera",
+  "title": "Get camera photos by chat command",
+  "keywords": [
+   "telegram fotoğraf",
+   "uzaktan fotoğraf",
+   "kamera bot",
+   "photo on demand"
+  ],
+  "sha": "71ea1f8539d0",
+  "size": 287
+ },
+ {
+  "slug": "text-editor-gui",
+  "title": "Edit text files in a desktop editor",
+  "keywords": [
+   "metin editörü",
+   "text editor",
+   "mousepad",
+   "geany",
+   "notepad",
+   "dosya düzenle"
+  ],
+  "sha": "1e2bee2ea6f1",
+  "size": 366
+ },
+ {
+  "slug": "text-encoding-fix",
+  "title": "Fix broken text encoding",
+  "keywords": [
+   "bozuk türkçe karakter",
+   "encoding",
+   "iconv",
+   "utf-8 çevir"
+  ],
+  "sha": "bc7cc3ddee4b",
+  "size": 243
+ },
+ {
+  "slug": "thonny-ide",
+  "title": "Thonny for Python beginners",
+  "keywords": [
+   "thonny",
+   "python editör",
+   "python ide",
+   "başlangıç"
+  ],
+  "sha": "44c333e145e6",
+  "size": 328
+ },
+ {
+  "slug": "time-limits-kids",
+  "title": "Screen time limits",
+  "keywords": [
+   "ekran süresi",
+   "zaman sınırı",
+   "çocuk süre sınırı"
+  ],
+  "sha": "3b91174e1314",
+  "size": 261
+ },
+ {
+  "slug": "time-wrong",
+  "title": "Clock is wrong",
+  "keywords": [
+   "saat yanlış",
+   "wrong time",
+   "tarih yanlış",
+   "clock wrong",
+   "ntp çalışmıyor"
+  ],
+  "sha": "8847717315c4",
+  "size": 395
+ },
+ {
+  "slug": "timelapse",
+  "title": "Make a timelapse video",
+  "keywords": [
+   "timelapse",
+   "zaman atlamalı",
+   "hızlandırılmış video",
+   "time lapse",
+   "gün batımı"
+  ],
+  "sha": "2e86bcb292c4",
+  "size": 495
+ },
+ {
+  "slug": "timesheet",
+  "title": "Track working hours",
+  "keywords": [
+   "mesai takibi",
+   "çalışma saati",
+   "timesheet",
+   "puantaj"
+  ],
+  "sha": "50ee4b9fd0eb",
+  "size": 204
+ },
+ {
+  "slug": "timezone-locale",
+  "title": "Time zone, clock and language settings",
+  "keywords": [
+   "saat dilimi",
+   "timezone",
+   "saat yanlış",
+   "wrong time",
+   "locale",
+   "dil ayarı",
+   "language",
+   "tarih",
+   "date",
+   "ntp",
+   "time sync"
+  ],
+  "sha": "35781550dc91",
+  "size": 769
+ },
+ {
+  "slug": "tmux-sessions",
+  "title": "Keep programs running after disconnect with tmux",
+  "keywords": [
+   "tmux",
+   "screen",
+   "ssh kopunca",
+   "keep running",
+   "oturum",
+   "session",
+   "background terminal",
+   "arka planda"
+  ],
+  "sha": "2d953b455fe6",
+  "size": 615
+ },
+ {
+  "slug": "todo-list",
+  "title": "A to-do list the user can keep using",
+  "keywords": [
+   "yapılacaklar listesi",
+   "todo",
+   "görev listesi",
+   "task list",
+   "plan"
+  ],
+  "sha": "0708c75dae5c",
+  "size": 362
+ },
+ {
+  "slug": "todo-web-app",
+  "title": "To-do web app",
+  "keywords": [
+   "yapılacaklar uygulaması",
+   "todo app",
+   "görev uygulaması web"
+  ],
+  "sha": "efc3d650086e",
+  "size": 258
+ },
+ {
+  "slug": "torrent-legal",
+  "title": "BitTorrent for legal content",
+  "keywords": [
+   "torrent",
+   "transmission",
+   "linux iso torrent",
+   "dağıtım indir"
+  ],
+  "sha": "d3128b9cb489",
+  "size": 337
+ },
+ {
+  "slug": "traffic-counter",
+  "title": "Count cars or people with a camera",
+  "keywords": [
+   "trafik sayacı",
+   "araç sayma",
+   "kişi sayma",
+   "people counter"
+  ],
+  "sha": "a40b367c3344",
+  "size": 322
+ },
+ {
+  "slug": "translate-offline",
+  "title": "Translate text offline",
+  "keywords": [
+   "çevrimdışı çeviri",
+   "offline translate",
+   "argos translate"
+  ],
+  "sha": "e653732dd0ec",
+  "size": 306
+ },
+ {
+  "slug": "translate-text",
+  "title": "Translate text or documents",
+  "keywords": [
+   "çeviri",
+   "tercüme",
+   "translate",
+   "ingilizceye çevir",
+   "türkçeye çevir"
+  ],
+  "sha": "e6e190db2d34",
+  "size": 398
+ },
+ {
+  "slug": "tts-piper",
+  "title": "Natural text to speech offline (Piper)",
+  "keywords": [
+   "piper tts",
+   "seslendirme",
+   "text to speech",
+   "doğal ses",
+   "türkçe ses",
+   "metni oku"
+  ],
+  "sha": "5f83818f8fb4",
+  "size": 456
+ },
+ {
+  "slug": "uart-serial",
+  "title": "Serial communication (UART, USB serial)",
+  "keywords": [
+   "serial",
+   "seri port",
+   "uart",
+   "ttyUSB",
+   "ttyACM",
+   "arduino serial",
+   "pyserial",
+   "baud"
+  ],
+  "sha": "c9a54b0246a5",
+  "size": 593
+ },
+ {
+  "slug": "ultrasonic-distance",
+  "title": "Measure distance with HC-SR04",
+  "keywords": [
+   "hc-sr04",
+   "mesafe",
+   "distance",
+   "ultrasonik",
+   "ultrasonic",
+   "uzaklık sensörü"
+  ],
+  "sha": "c2c0786ea09b",
+  "size": 540
+ },
+ {
+  "slug": "unattended-upgrades",
+  "title": "Automatic security updates",
+  "keywords": [
+   "otomatik güncelleme",
+   "automatic updates",
+   "unattended-upgrades",
+   "security updates",
+   "güvenlik güncellemesi"
+  ],
+  "sha": "71cafde0abfa",
+  "size": 571
+ },
+ {
+  "slug": "unit-convert-code",
+  "title": "Quick calculations and conversions",
+  "keywords": [
+   "hesapla",
+   "calculate",
+   "birim çevir",
+   "unit conversion",
+   "matematik",
+   "hesap makinesi"
+  ],
+  "sha": "ae7b7b51de9f",
+  "size": 374
+ },
+ {
+  "slug": "unit-system-info",
+  "title": "Quick facts about the Pi for the user",
+  "keywords": [
+   "pi hakkında",
+   "kaç gb ram",
+   "hangi model",
+   "işletim sistemi ne",
+   "bilgi ver"
+  ],
+  "sha": "09ab70138fcc",
+  "size": 260
+ },
+ {
+  "slug": "unit-test-shell",
+  "title": "Quickly check a result from the shell",
+  "keywords": [
+   "sonucu kontrol et",
+   "verify",
+   "test et",
+   "doğrula",
+   "check output"
+  ],
+  "sha": "6a648116f17c",
+  "size": 350
+ },
+ {
+  "slug": "unity-note",
+  "title": "Game engines on a Pi",
+  "keywords": [
+   "unity",
+   "unreal",
+   "godot",
+   "oyun motoru",
+   "game engine"
+  ],
+  "sha": "7b4fcc875cc4",
+  "size": 330
+ },
+ {
+  "slug": "ups-battery",
+  "title": "Battery backup for the Pi",
+  "keywords": [
+   "ups",
+   "pil",
+   "battery",
+   "güç kesintisi",
+   "power outage",
+   "powerbank"
+  ],
+  "sha": "eb53169e5b68",
+  "size": 403
+ },
+ {
+  "slug": "uptime-monitor",
+  "title": "Check that websites and services are up",
+  "keywords": [
+   "uptime",
+   "site çalışıyor mu",
+   "monitoring",
+   "servis izleme",
+   "health check",
+   "kesinti"
+  ],
+  "sha": "e2ebf09a67fe",
+  "size": 497
+ },
+ {
+  "slug": "url-shortener",
+  "title": "Small link shortener",
+  "keywords": [
+   "link kısalt",
+   "url shortener",
+   "kısa link"
+  ],
+  "sha": "483416c09787",
+  "size": 212
+ },
+ {
+  "slug": "usb-not-detected",
+  "title": "USB device not recognized",
+  "keywords": [
+   "usb tanınmıyor",
+   "usb not detected",
+   "cihaz görünmüyor",
+   "lsusb",
+   "usb sorunu"
+  ],
+  "sha": "e024431e06bf",
+  "size": 401
+ },
+ {
+  "slug": "user-files-location",
+  "title": "Where to put results for the user",
+  "keywords": [
+   "masaüstüne kaydet",
+   "desktop",
+   "sonuç nereye",
+   "dosya nerede",
+   "kaydet"
+  ],
+  "sha": "529ec4a2f439",
+  "size": 337
+ },
+ {
+  "slug": "vector-inkscape",
+  "title": "Vector graphics with Inkscape",
+  "keywords": [
+   "inkscape",
+   "vektör",
+   "svg düzenle",
+   "logo",
+   "vector graphics"
+  ],
+  "sha": "36d99600c9b4",
+  "size": 349
+ },
+ {
+  "slug": "verify-before-done",
+  "title": "Check the result before saying done",
+  "keywords": [
+   "bitti mi kontrol",
+   "doğrula",
+   "test et sonucu",
+   "done check"
+  ],
+  "sha": "e854061dad13",
+  "size": 322
+ },
+ {
+  "slug": "video-archive",
+  "title": "Organize a video collection",
+  "keywords": [
+   "video arşivi",
+   "video düzenle",
+   "klasörle videolar"
+  ],
+  "sha": "2b04887ffcb1",
+  "size": 216
+ },
+ {
+  "slug": "video-audio-mix",
+  "title": "Mix voice, music and effects",
+  "keywords": [
+   "ses karıştır",
+   "mix audio",
+   "voice and music",
+   "efekt ekle",
+   "ses miksaj"
+  ],
+  "sha": "bc8b4366b3a8",
+  "size": 419
+ },
+ {
+  "slug": "video-compress",
+  "title": "Make a video smaller (WhatsApp, email)",
+  "keywords": [
+   "video küçült",
+   "compress video",
+   "boyut düşür",
+   "whatsapp video",
+   "sıkıştır"
+  ],
+  "sha": "3906537c29a2",
+  "size": 530
+ },
+ {
+  "slug": "video-concat",
+  "title": "Join several videos",
+  "keywords": [
+   "video birleştir",
+   "merge videos",
+   "concat",
+   "videoları birleştir",
+   "art arda ekle"
+  ],
+  "sha": "8c9d48373b70",
+  "size": 520
+ },
+ {
+  "slug": "video-convert",
+  "title": "Convert video formats",
+  "keywords": [
+   "video çevir",
+   "convert video",
+   "mkv to mp4",
+   "avi",
+   "mov",
+   "format değiştir"
+  ],
+  "sha": "aafbc0652577",
+  "size": 452
+ },
+ {
+  "slug": "video-extract-audio",
+  "title": "Get the sound out of a video",
+  "keywords": [
+   "sesi ayır",
+   "extract audio",
+   "mp3 yap",
+   "videodan ses",
+   "müziği çıkar"
+  ],
+  "sha": "20a208bb5263",
+  "size": 365
+ },
+ {
+  "slug": "video-fix-sync",
+  "title": "Fix audio that is out of sync",
+  "keywords": [
+   "ses kayması",
+   "audio sync",
+   "dudak senkron",
+   "ses gecikmesi",
+   "out of sync"
+  ],
+  "sha": "0678645d6442",
+  "size": 430
+ },
+ {
+  "slug": "video-from-screen",
+  "title": "Record a screen tutorial",
+  "keywords": [
+   "ekran kaydı",
+   "screen recording",
+   "eğitim videosu",
+   "tutorial video",
+   "ekranı kaydet"
+  ],
+  "sha": "188b82f0091b",
+  "size": 560
+ },
+ {
+  "slug": "video-gif",
+  "title": "Make a GIF from a video",
+  "keywords": [
+   "gif yap",
+   "gif",
+   "hareketli resim",
+   "video to gif",
+   "meme gif"
+  ],
+  "sha": "3f763c5e2fde",
+  "size": 310
+ },
+ {
+  "slug": "video-green-screen",
+  "title": "Replace a green background",
+  "keywords": [
+   "yeşil ekran",
+   "green screen",
+   "chroma key",
+   "arka plan değiştir video"
+  ],
+  "sha": "a81262b7e700",
+  "size": 417
+ },
+ {
+  "slug": "video-pip",
+  "title": "Picture in picture and side by side",
+  "keywords": [
+   "picture in picture",
+   "pip",
+   "yan yana video",
+   "split screen",
+   "iki video"
+  ],
+  "sha": "b826fc9d610f",
+  "size": 426
+ },
+ {
+  "slug": "video-quality-check",
+  "title": "Check a video before delivering it",
+  "keywords": [
+   "video kontrol",
+   "kalite kontrol",
+   "video check",
+   "donuk video",
+   "sessiz video",
+   "yanıp sönme"
+  ],
+  "sha": "3bd1728e7b3a",
+  "size": 446
+ },
+ {
   "slug": "video-short",
   "title": "Make a short video (YouTube Short, Reels, TikTok)",
   "keywords": [
@@ -544,6 +6447,286 @@
   "size": 1460
  },
  {
+  "slug": "video-slideshow",
+  "title": "Video slideshow from photos",
+  "keywords": [
+   "slayt gösterisi",
+   "slideshow",
+   "fotoğraflardan video",
+   "photo video",
+   "anı videosu"
+  ],
+  "sha": "d4ebea88d0be",
+  "size": 577
+ },
+ {
+  "slug": "video-speed",
+  "title": "Speed up, slow down or reverse",
+  "keywords": [
+   "hızlandır video",
+   "slow motion",
+   "ağır çekim",
+   "ters oynat",
+   "reverse",
+   "timelapse video"
+  ],
+  "sha": "bf1e91aa4e35",
+  "size": 461
+ },
+ {
+  "slug": "video-stabilize",
+  "title": "Stabilize shaky video",
+  "keywords": [
+   "titreme",
+   "stabilize",
+   "sabitle",
+   "shaky video",
+   "vidstab"
+  ],
+  "sha": "b8ecdcb93606",
+  "size": 360
+ },
+ {
+  "slug": "video-subtitles",
+  "title": "Add subtitles to a video",
+  "keywords": [
+   "altyazı",
+   "subtitle",
+   "srt",
+   "altyazı ekle",
+   "burn subtitles",
+   "caption"
+  ],
+  "sha": "81c1b53d184d",
+  "size": 557
+ },
+ {
+  "slug": "video-thumbnail",
+  "title": "YouTube thumbnail image",
+  "keywords": [
+   "thumbnail",
+   "kapak resmi",
+   "küçük resim",
+   "youtube kapak",
+   "cover image"
+  ],
+  "sha": "4e124b313047",
+  "size": 357
+ },
+ {
+  "slug": "video-trim",
+  "title": "Cut a part out of a video",
+  "keywords": [
+   "video kes",
+   "trim video",
+   "kırp",
+   "video kısalt",
+   "cut video",
+   "parça al"
+  ],
+  "sha": "7b033466eadd",
+  "size": 459
+ },
+ {
+  "slug": "video-vertical-short",
+  "title": "Turn a wide video into a vertical short",
+  "keywords": [
+   "dikey video",
+   "vertical",
+   "shorts",
+   "reels",
+   "tiktok formatı",
+   "9:16"
+  ],
+  "sha": "7f4d74e3b232",
+  "size": 463
+ },
+ {
+  "slug": "video-watermark",
+  "title": "Add a logo or text to a video",
+  "keywords": [
+   "filigran",
+   "watermark",
+   "logo ekle",
+   "yazı ekle video",
+   "overlay"
+  ],
+  "sha": "6aac832f216a",
+  "size": 452
+ },
+ {
+  "slug": "vlc-player",
+  "title": "Play videos and music with VLC",
+  "keywords": [
+   "vlc",
+   "video oynat",
+   "müzik çal",
+   "medya oynatıcı",
+   "media player",
+   "film izle"
+  ],
+  "sha": "4b2429f1b642",
+  "size": 312
+ },
+ {
+  "slug": "vnc-black",
+  "title": "VNC shows a black or tiny screen",
+  "keywords": [
+   "vnc siyah ekran",
+   "vnc black screen",
+   "vnc çalışmıyor",
+   "uzak masaüstü sorunu"
+  ],
+  "sha": "2c1dcbadbc76",
+  "size": 361
+ },
+ {
+  "slug": "vnc-remote",
+  "title": "Remote desktop with VNC",
+  "keywords": [
+   "vnc",
+   "uzak masaüstü",
+   "remote desktop",
+   "realvnc",
+   "wayvnc",
+   "ekranı uzaktan gör"
+  ],
+  "sha": "3a11b25821f3",
+  "size": 443
+ },
+ {
+  "slug": "voice-assistant",
+  "title": "Simple voice assistant",
+  "keywords": [
+   "sesli asistan",
+   "voice assistant",
+   "konuşan asistan",
+   "mikrofon komut",
+   "wake word"
+  ],
+  "sha": "4f571b368629",
+  "size": 398
+ },
+ {
+  "slug": "vpn-client",
+  "title": "Connect the Pi to a VPN",
+  "keywords": [
+   "vpn bağlan",
+   "openvpn",
+   "wireguard client",
+   "vpn istemci"
+  ],
+  "sha": "67c665ecc21e",
+  "size": 338
+ },
+ {
+  "slug": "vscode-pi",
+  "title": "VS Code on a Raspberry Pi",
+  "keywords": [
+   "vs code",
+   "visual studio code",
+   "kod editörü",
+   "editor",
+   "ide",
+   "code editor"
+  ],
+  "sha": "e3414a749bea",
+  "size": 343
+ },
+ {
+  "slug": "wake-on-lan",
+  "title": "Wake a computer over the network",
+  "keywords": [
+   "wake on lan",
+   "bilgisayarı uzaktan aç",
+   "wol",
+   "magic packet"
+  ],
+  "sha": "7b56dc69d8be",
+  "size": 301
+ },
+ {
+  "slug": "wallpaper-theme",
+  "title": "Change wallpaper and theme",
+  "keywords": [
+   "duvar kağıdı",
+   "wallpaper",
+   "arka plan resmi",
+   "tema",
+   "theme",
+   "dark mode",
+   "karanlık mod"
+  ],
+  "sha": "b75a410ae8b9",
+  "size": 366
+ },
+ {
+  "slug": "watchdog-hardware",
+  "title": "Reboot automatically when the Pi hangs",
+  "keywords": [
+   "watchdog",
+   "donunca yeniden başlat",
+   "otomatik reboot"
+  ],
+  "sha": "e9ba26337237",
+  "size": 268
+ },
+ {
+  "slug": "wayland-tools",
+  "title": "Desktop tools on Wayland",
+  "keywords": [
+   "wayland",
+   "labwc",
+   "wayfire",
+   "wlr-randr",
+   "grim",
+   "wtype"
+  ],
+  "sha": "3bc0a158449d",
+  "size": 333
+ },
+ {
+  "slug": "weather-report",
+  "title": "Get the weather",
+  "keywords": [
+   "hava durumu",
+   "weather",
+   "sıcaklık bugün",
+   "yağmur",
+   "forecast",
+   "tahmin"
+  ],
+  "sha": "d9cc99235dd4",
+  "size": 450
+ },
+ {
+  "slug": "weather-station",
+  "title": "Build a weather station",
+  "keywords": [
+   "hava istasyonu",
+   "weather station",
+   "sıcaklık nem basınç",
+   "meteoroloji"
+  ],
+  "sha": "f52a37554f16",
+  "size": 368
+ },
+ {
+  "slug": "web-api-flask",
+  "title": "A small JSON API",
+  "keywords": [
+   "api",
+   "rest api",
+   "json api",
+   "endpoint",
+   "flask api",
+   "fastapi",
+   "web servis"
+  ],
+  "sha": "e95bbbf938d3",
+  "size": 473
+ },
+ {
   "slug": "web-app-flask",
   "title": "Build and run a small web app (Flask)",
   "keywords": [
@@ -562,6 +6745,46 @@
   ],
   "sha": "742448f85932",
   "size": 1029
+ },
+ {
+  "slug": "web-form-save",
+  "title": "A web form that saves answers",
+  "keywords": [
+   "form",
+   "anket",
+   "survey",
+   "kayıt formu",
+   "başvuru formu"
+  ],
+  "sha": "a1f881cecf01",
+  "size": 328
+ },
+ {
+  "slug": "web-frontend",
+  "title": "Build a nicer web interface",
+  "keywords": [
+   "frontend",
+   "arayüz tasarımı",
+   "css",
+   "responsive",
+   "web tasarım",
+   "ui",
+   "buton tasarımı"
+  ],
+  "sha": "ecf340a8000f",
+  "size": 437
+ },
+ {
+  "slug": "web-performance",
+  "title": "Make a website load faster",
+  "keywords": [
+   "site yavaş",
+   "hızlandır web",
+   "sayfa hızı",
+   "page speed"
+  ],
+  "sha": "8c9640740375",
+  "size": 229
  },
  {
   "slug": "web-research",
@@ -590,5 +6813,160 @@
   ],
   "sha": "8756b79ed444",
   "size": 1054
+ },
+ {
+  "slug": "web-scraper-schedule",
+  "title": "Check a web page for changes",
+  "keywords": [
+   "sayfa değişikliği",
+   "web page change",
+   "fiyat takip",
+   "price tracker",
+   "stok takip"
+  ],
+  "sha": "40bbee3ef083",
+  "size": 329
+ },
+ {
+  "slug": "website-portfolio",
+  "title": "Personal portfolio website",
+  "keywords": [
+   "portfolyo",
+   "kişisel site",
+   "portfolio website",
+   "cv sitesi"
+  ],
+  "sha": "6d35e98bd01f",
+  "size": 293
+ },
+ {
+  "slug": "websocket-server",
+  "title": "Real-time updates with websockets",
+  "keywords": [
+   "websocket",
+   "canlı veri",
+   "real time",
+   "gerçek zamanlı",
+   "socket.io",
+   "live update"
+  ],
+  "sha": "06ea14bf9042",
+  "size": 468
+ },
+ {
+  "slug": "wifi-captive-portal",
+  "title": "Wi-Fi with a login page (hotel, school)",
+  "keywords": [
+   "captive portal",
+   "otel wifi",
+   "okul wifi",
+   "giriş sayfası wifi"
+  ],
+  "sha": "3dd713533a08",
+  "size": 361
+ },
+ {
+  "slug": "wifi-drops",
+  "title": "Wi-Fi keeps disconnecting",
+  "keywords": [
+   "wifi kopuyor",
+   "wifi drops",
+   "bağlantı kesiliyor",
+   "internet gidip geliyor",
+   "unstable wifi"
+  ],
+  "sha": "7ce40d289cb6",
+  "size": 454
+ },
+ {
+  "slug": "wifi-hotspot",
+  "title": "Turn the Pi into a Wi-Fi hotspot",
+  "keywords": [
+   "hotspot",
+   "access point",
+   "erişim noktası",
+   "wifi yayını",
+   "kablosuz ağ oluştur"
+  ],
+  "sha": "5ac49c183f5f",
+  "size": 564
+ },
+ {
+  "slug": "wireguard-vpn",
+  "title": "Private access from outside with WireGuard",
+  "keywords": [
+   "wireguard",
+   "vpn",
+   "uzaktan erişim",
+   "remote access",
+   "ev ağına bağlan",
+   "home vpn"
+  ],
+  "sha": "771166d7d0ca",
+  "size": 656
+ },
+ {
+  "slug": "x11-switch",
+  "title": "Switch the desktop between Wayland and X11",
+  "keywords": [
+   "x11'e geç",
+   "wayland kapat",
+   "x11 session",
+   "masaüstü oturumu"
+  ],
+  "sha": "60f2a3f3419b",
+  "size": 316
+ },
+ {
+  "slug": "xml-parse",
+  "title": "Read XML and HTML data",
+  "keywords": [
+   "xml",
+   "xml parse",
+   "rss",
+   "html veri",
+   "lxml",
+   "elementtree"
+  ],
+  "sha": "a12304ca638a",
+  "size": 316
+ },
+ {
+  "slug": "youtube-upload-note",
+  "title": "Upload videos to YouTube",
+  "keywords": [
+   "youtube yükle",
+   "video yükle",
+   "upload youtube",
+   "kanal"
+  ],
+  "sha": "50082f17ce45",
+  "size": 314
+ },
+ {
+  "slug": "yt-dlp-download",
+  "title": "Download online videos the user may save",
+  "keywords": [
+   "video indir",
+   "youtube indir",
+   "yt-dlp",
+   "download video",
+   "müzik indir"
+  ],
+  "sha": "97fc1262d691",
+  "size": 440
+ },
+ {
+  "slug": "zigbee-dongle",
+  "title": "Zigbee devices with a USB dongle",
+  "keywords": [
+   "zigbee",
+   "zigbee2mqtt",
+   "sensör kablosuz",
+   "zigbee usb",
+   "akıllı ev sensör"
+  ],
+  "sha": "4b8ea7c22a33",
+  "size": 330
  }
 ]

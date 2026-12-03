@@ -26,6 +26,7 @@ LANGS = {"tr": "Turkish", "de": "German", "fr": "French", "es": "Spanish", "ru":
 MODELS = [m for m in os.environ.get("TRANSLATE_MODELS",
           "gemini-3.1-flash-lite,gemini-3.5-flash-lite,gemini-2.5-flash-lite,gemini-3.5-flash,gemini-2.5-flash").split(",") if m]
 START = time.time()
+PB_SHARE = float(os.environ.get("PLAYBOOK_SHARE", "0.25"))   # playbooks may use at most this share of the run
 BUDGET = float(os.environ.get("MAX_MINUTES", "50")) * 60   # whole run; each language gets an equal share, then saves
 MAX_PER_RUN = int(os.environ.get("MAX_PER_RUN", "800"))
 BATCH = 40
@@ -94,7 +95,7 @@ def translate_playbooks(key):
             out = os.path.join(ROOT, "i18n", "playbooks", code, os.path.basename(f))
             if os.path.exists(out) and open(out, encoding="utf-8").read().startswith(tag):
                 continue                                   # up to date
-            if not key or time.time() > START + BUDGET:
+            if not key or time.time() > START + BUDGET * PB_SHARE:
                 continue
             res = gemini(PB_PROMPT.format(lang=name, n=len(lines), text=en), key)
             got = res.get("lines") if isinstance(res, dict) else None
