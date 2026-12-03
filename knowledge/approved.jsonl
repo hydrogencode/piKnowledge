@@ -8614,3 +8614,66 @@
 {"id": "e20afcafd6e0", "cat": "files", "tip": "rsync's --dry-run flag previews exactly what would be copied or deleted before it actually happens.", "n": 0, "a": "seed"}
 {"id": "6ad06b448f9a", "cat": "forms", "tip": "A web form's autocomplete attribute can be set to off for fields that shouldn't be remembered by the browser.", "n": 0, "a": "seed"}
 {"id": "3d5d4fbe5627", "cat": "general", "tip": "Labeling cables and ports with small tags saves time when troubleshooting a tangle of similar wires.", "n": 0, "a": "seed"}
+{"id": "f1fd6d8d894a", "cat": "python", "tip": "Jupyter notebooks mix code, output and markdown text in one document, handy for exploring data step by step.", "n": 0, "a": "seed"}
+{"id": "dbc08e611754", "cat": "python", "tip": "BeautifulSoup parses HTML and lets you search tags by name, attribute or CSS selector.", "n": 0, "a": "seed"}
+{"id": "bf33c03f5be0", "cat": "python", "tip": "Scrapy is a full web crawling framework with built-in handling for following links and throttling requests.", "n": 0, "a": "seed"}
+{"id": "d0e1afcacc42", "cat": "python", "tip": "Selenium automates a real browser, which helps when a page needs JavaScript to render its content.", "n": 0, "a": "seed"}
+{"id": "b109f8897372", "cat": "python", "tip": "SQLAlchemy's ORM lets you work with database rows as Python objects instead of writing raw SQL for every query.", "n": 0, "a": "seed"}
+{"id": "7948a91d1b36", "cat": "python", "tip": "Redis stores data in memory as key-value pairs, which makes it a common choice for caching and simple queues.", "n": 0, "a": "seed"}
+{"id": "47fb5a3c92dd", "cat": "python", "tip": "Celery runs background tasks outside the main process, useful for jobs too slow to run during a web request.", "n": 0, "a": "seed"}
+{"id": "55c65a49b6ea", "cat": "python", "tip": "Django's admin site is generated automatically from your models, giving a working interface without extra code.", "n": 0, "a": "seed"}
+{"id": "315ad9a14323", "cat": "python", "tip": "NumPy arrays store numbers in a single contiguous block of memory, which makes elementwise operations much faster than plain lists.", "n": 0, "a": "seed"}
+{"id": "f4aecad9ba5c", "cat": "python", "tip": "Pandas' groupby splits a dataframe into groups and lets you apply an aggregation like sum or mean to each one.", "n": 0, "a": "seed"}
+{"id": "d4e5c567a0ee", "cat": "python", "tip": "Matplotlib's subplots function creates a grid of axes in one call, convenient for comparing several charts side by side.", "n": 0, "a": "seed"}
+{"id": "9f7c7c5b928e", "cat": "python", "tip": "A virtual environment's pip freeze output can be saved to a requirements file so others can recreate the same setup.", "n": 0, "a": "seed"}
+{"id": "ec8f104e521b", "cat": "python", "tip": "The unittest module's assertRaises checks that a specific exception is raised, which is useful for testing error handling.", "n": 0, "a": "seed"}
+{"id": "92bb2dd7abec", "cat": "python", "tip": "Python's enumerate function gives both the index and the value while looping, avoiding a separate counter variable.", "n": 0, "a": "seed"}
+{"id": "06b03d6fd400", "cat": "python", "tip": "Type hints don't change runtime behavior by themselves, but tools like mypy can use them to catch mismatched types before running the code.", "n": 0, "a": "seed"}
+{"id": "62029131780c", "cat": "raspberry-pi", "tip": "The Raspberry Pi's config.txt file under /boot/firmware controls hardware settings like camera and display overlays on Bookworm.", "n": 0, "a": "seed"}
+{"id": "ee8c1e8d822c", "cat": "raspberry-pi", "tip": "raspi-config can enable or disable interfaces like SPI, I2C and the camera without manually editing configuration files.", "n": 0, "a": "seed"}
+{"id": "8f09ade2b6ca", "cat": "raspberry-pi", "tip": "A Pi running headless can still be configured before first boot by editing files on the SD card from another computer.", "n": 0, "a": "seed"}
+{"id": "0c3a8df1b772", "cat": "raspberry-pi", "tip": "The Pi's GPIO pins operate at 3.3 volts; connecting a 5 volt signal directly can damage the board.", "n": 0, "a": "seed"}
+{"id": "eb67e4770428", "cat": "network", "tip": "A mesh wifi system uses multiple nodes that cooperate to extend coverage, unlike a simple range extender that rebroadcasts the same signal.", "n": 0, "a": "seed"}
+{"id": "f30397652305", "cat": "network", "tip": "DNS over HTTPS encrypts domain lookups, which can prevent a local network from seeing which sites a device is resolving.", "n": 0, "a": "seed"}
+{"id": "1088450659f1", "cat": "network", "tip": "A VLAN separates traffic logically on the same physical network, often used to isolate guest devices from the main network.", "n": 0, "a": "seed"}
+{"id": "1a99b639a3f1", "cat": "network", "tip": "Port forwarding on a router maps an external port to a device's internal address, needed to reach a home server from outside.", "n": 0, "a": "seed"}
+{"id": "30a6302008a3", "cat": "network", "tip": "A reverse DNS lookup finds the hostname associated with an IP address, the opposite of a normal DNS query.", "n": 0, "a": "seed"}
+{"id": "fe0f67df18c6", "cat": "files", "tip": "Hard links share the same underlying data as the original file, while symbolic links just point to a path.", "n": 0, "a": "seed"}
+{"id": "1b0151b2a231", "cat": "files", "tip": "The find command can combine -name, -mtime and -size filters to locate files matching several conditions at once.", "n": 0, "a": "seed"}
+{"id": "d8989871b934", "cat": "files", "tip": "Checksumming a file with sha256sum before and after a transfer confirms the copy wasn't corrupted.", "n": 0, "a": "seed"}
+{"id": "b7b0181a2ab8", "cat": "git", "tip": "git blame shows which commit last changed each line of a file, useful for tracking down when a bug was introduced.", "n": 0, "a": "seed"}
+{"id": "172a079cb7d9", "cat": "git", "tip": "A .gitattributes file can force consistent line endings across different operating systems in a shared repository.", "n": 0, "a": "seed"}
+{"id": "dfce54966137", "cat": "git", "tip": "git worktree lets you check out another branch into a separate folder without needing a second clone of the repository.", "n": 0, "a": "seed"}
+{"id": "8a1210936c51", "cat": "shell", "tip": "The xargs command builds and runs commands from piped input, useful for applying one command to many files at once.", "n": 0, "a": "seed"}
+{"id": "cca7d3641af1", "cat": "shell", "tip": "Command substitution with $(...) captures a command's output directly into a variable or another command's arguments.", "n": 0, "a": "seed"}
+{"id": "f1f4d9f99b64", "cat": "shell", "tip": "The tee command writes output to a file while still passing it through to the next command in a pipeline.", "n": 0, "a": "seed"}
+{"id": "d93c004706a3", "cat": "gui", "tip": "A window manager's keyboard shortcuts for snapping windows to half the screen can speed up working with two apps side by side.", "n": 0, "a": "seed"}
+{"id": "1eada0d680ec", "cat": "gui", "tip": "GIMP's script-fu console lets you automate repetitive image editing tasks with a scripting interface.", "n": 0, "a": "seed"}
+{"id": "7b2e3201482c", "cat": "general", "tip": "Keeping a simple changelog file for a personal project makes it much easier to remember why a change was made later.", "n": 0, "a": "seed"}
+{"id": "ad44b7209669", "cat": "general", "tip": "Labeling a project's test data clearly as test data prevents it from accidentally being treated as real production data.", "n": 0, "a": "seed"}
+{"id": "c67548f18d70", "cat": "apt", "tip": "The apt autoremove command clears out packages that were installed as dependencies but are no longer needed.", "n": 0, "a": "seed"}
+{"id": "ec6f8dfeec1d", "cat": "systemd", "tip": "systemd-resolved manages DNS resolution on many modern Linux systems and can be queried with resolvectl.", "n": 0, "a": "seed"}
+{"id": "7fe4750f60d7", "cat": "network", "tip": "A network switch operates at a lower layer than a router and simply forwards traffic between devices on the same network.", "n": 0, "a": "seed"}
+{"id": "6d8e66104012", "cat": "python", "tip": "The zipfile module can create and extract zip archives without needing an external command-line tool.", "n": 0, "a": "seed"}
+{"id": "ed1e8ca7c0cd", "cat": "python", "tip": "Python's statistics module provides mean, median and standard deviation functions for small datasets without needing NumPy.", "n": 0, "a": "seed"}
+{"id": "e32e53d3c67a", "cat": "flask", "tip": "Flask's Blueprint feature lets you split a large application's routes into separate reusable modules.", "n": 0, "a": "seed"}
+{"id": "cc0462710594", "cat": "flask", "tip": "Flask-Migrate wraps Alembic to manage database schema changes alongside a Flask-SQLAlchemy project.", "n": 0, "a": "seed"}
+{"id": "9cac949a03c1", "cat": "chromium", "tip": "Chromium's Lighthouse panel in developer tools audits a page's performance, accessibility and best practices.", "n": 0, "a": "seed"}
+{"id": "ecb5db7ea578", "cat": "chromium", "tip": "Chromium can save a page as a single self-contained file, bundling images and styles for offline viewing.", "n": 0, "a": "seed"}
+{"id": "386dd6235a42", "cat": "raspberry-pi", "tip": "The Raspberry Pi Imager tool can preconfigure wifi credentials and enable SSH before the first boot.", "n": 0, "a": "seed"}
+{"id": "6209c1de1fff", "cat": "raspberry-pi", "tip": "libcamera and the rpicam-* commands replaced the older raspistill and raspivid tools on current Raspberry Pi OS.", "n": 0, "a": "seed"}
+{"id": "06deaae798b4", "cat": "network", "tip": "A network's MTU setting controls the largest packet size allowed; mismatched MTU between devices can cause odd connection stalls.", "n": 0, "a": "seed"}
+{"id": "2a2e9883d423", "cat": "files", "tip": "The du command with -h and --max-depth can quickly show which folders are using the most disk space.", "n": 0, "a": "seed"}
+{"id": "902a19dca11d", "cat": "git", "tip": "git log --graph --oneline gives a compact visual summary of branch history and merges.", "n": 0, "a": "seed"}
+{"id": "37ce6fddf917", "cat": "shell", "tip": "The watch command repeatedly runs another command and shows its output, useful for monitoring a value that changes over time.", "n": 0, "a": "seed"}
+{"id": "a990dd344ea1", "cat": "python", "tip": "Python's textwrap module can wrap long strings to a fixed width, useful for formatting console output neatly.", "n": 0, "a": "seed"}
+{"id": "edc9d81cae56", "cat": "python", "tip": "The random module's seed function makes pseudo-random sequences reproducible, which is useful for debugging and testing.", "n": 0, "a": "seed"}
+{"id": "5bb499be009a", "cat": "general", "tip": "Writing a short README for a personal project, even a one-paragraph one, saves time when returning to it months later.", "n": 0, "a": "seed"}
+{"id": "76b082776487", "cat": "apt", "tip": "The command apt-cache policy shows which repository a package would be installed from and its available versions.", "n": 0, "a": "seed"}
+{"id": "32aa0d4342bb", "cat": "systemd", "tip": "A systemd service's Restart=on-failure setting makes it restart automatically only when it exits with an error.", "n": 0, "a": "seed"}
+{"id": "316e1dcf6de0", "cat": "files", "tip": "Comparing two directories with diff -rq quickly lists which files differ or are missing between them.", "n": 0, "a": "seed"}
+{"id": "d2add0d721c0", "cat": "network", "tip": "Jumbo frames increase the Ethernet payload size for better throughput, but every device on the path must support the same setting.", "n": 0, "a": "seed"}
+{"id": "ac54d58c141e", "cat": "python", "tip": "The shutil module can copy, move and remove whole directory trees, complementing the lower-level os module functions.", "n": 0, "a": "seed"}
+{"id": "681bf5d8757f", "cat": "python", "tip": "Python's collections.Counter tallies how many times each item appears in an iterable in a single line.", "n": 0, "a": "seed"}
+{"id": "947f61d0b809", "cat": "git", "tip": "git cherry-pick applies a specific commit from one branch onto another without merging the whole branch.", "n": 0, "a": "seed"}
+{"id": "483229466419", "cat": "shell", "tip": "The history command's reverse search, triggered with ctrl-r, finds a previous command by typing part of it.", "n": 0, "a": "seed"}
