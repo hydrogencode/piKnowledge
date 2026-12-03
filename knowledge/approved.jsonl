@@ -8253,3 +8253,63 @@
 {"id": "387b2e777486", "cat": "python", "tip": "plotly makes interactive HTML charts that open in the browser.", "n": 0, "a": "seed"}
 {"id": "0e133ad227f5", "cat": "python", "tip": "seaborn makes statistical plots on top of matplotlib with less code.", "n": 0, "a": "seed"}
 {"id": "835c02a1bc66", "cat": "python", "tip": "wordcloud creates word cloud images from text frequencies.", "n": 0, "a": "seed"}
+{"id": "cefe014af46a", "cat": "general", "tip": "Arduino: millis() based timing lets several things happen at once without blocking.", "n": 0, "a": "seed"}
+{"id": "b171fd84e234", "cat": "general", "tip": "Arduino: Serial.begin baud must match the serial monitor or Pi script, or text is garbled.", "n": 0, "a": "seed"}
+{"id": "a781ba8b76f7", "cat": "general", "tip": "Arduino: analogRead returns 0 to 1023 on 5V boards; map() converts to other ranges.", "n": 0, "a": "seed"}
+{"id": "1fd5b3f9a653", "cat": "general", "tip": "Arduino: use INPUT_PULLUP for buttons so no external resistor is needed; pressed reads LOW.", "n": 0, "a": "seed"}
+{"id": "1a93bc557185", "cat": "general", "tip": "Arduino: the built-in LED is on pin 13 on Uno and Nano boards.", "n": 0, "a": "seed"}
+{"id": "aacfc38c5b25", "cat": "general", "tip": "Arduino: Servo library disables PWM on pins 9 and 10 on Uno-class boards.", "n": 0, "a": "seed"}
+{"id": "97e5845ffdad", "cat": "general", "tip": "Arduino: tone() plays a frequency on a buzzer pin.", "n": 0, "a": "seed"}
+{"id": "08d2a788db15", "cat": "general", "tip": "Arduino: EEPROM library stores small settings that survive power loss.", "n": 0, "a": "seed"}
+{"id": "c38f35e6068d", "cat": "general", "tip": "Arduino: avoid String objects in long-running sketches; they fragment memory.", "n": 0, "a": "seed"}
+{"id": "33935b720b35", "cat": "general", "tip": "Arduino: F() macro keeps constant strings in flash to save RAM.", "n": 0, "a": "seed"}
+{"id": "dd6ae9b5ba70", "cat": "general", "tip": "Arduino Nano clones often need the 'ATmega328P (Old Bootloader)' processor option to upload.", "n": 0, "a": "seed"}
+{"id": "205dfe938143", "cat": "general", "tip": "Arduino upload errors 'not in sync' usually mean wrong board, port or bootloader setting.", "n": 0, "a": "seed"}
+{"id": "b30f05e56846", "cat": "general", "tip": "ESP32: GPIO 34 to 39 are input only and have no pull-ups.", "n": 0, "a": "seed"}
+{"id": "1b395fcd3c2a", "cat": "general", "tip": "ESP32: ADC2 pins do not work while Wi-Fi is active; use ADC1 pins.", "n": 0, "a": "seed"}
+{"id": "fdd9fe142e2e", "cat": "general", "tip": "ESP32: deep sleep cuts power use to microamps for battery sensors.", "n": 0, "a": "seed"}
+{"id": "9d4176e4875f", "cat": "general", "tip": "ESP8266 boards run at 3.3V logic; do not feed 5V signals.", "n": 0, "a": "seed"}
+{"id": "ecd437f58331", "cat": "general", "tip": "Raspberry Pi Pico W supports Wi-Fi in MicroPython with the network module.", "n": 0, "a": "seed"}
+{"id": "56d0078d060c", "cat": "general", "tip": "Pico: machine.Pin(25, machine.Pin.OUT) is the onboard LED on the original Pico; Pico W uses 'LED'.", "n": 0, "a": "seed"}
+{"id": "575f78443522", "cat": "general", "tip": "MicroPython: time.sleep_ms and time.ticks_ms help with precise small delays.", "n": 0, "a": "seed"}
+{"id": "78bf833e3e5a", "cat": "general", "tip": "MicroPython: boot.py runs before main.py; put Wi-Fi setup in boot.py.", "n": 0, "a": "seed"}
+{"id": "9a5f0ea9bbea", "cat": "general", "tip": "Servos: SG90 servos take 1 to 2 ms pulses every 20 ms; 1.5 ms is center.", "n": 0, "a": "seed"}
+{"id": "a44bc794873e", "cat": "general", "tip": "Servos draw current spikes; a capacitor across the servo supply reduces resets.", "n": 0, "a": "seed"}
+{"id": "ce9ee09f5c50", "cat": "general", "tip": "Brushless motors need an ESC; arm it by sending minimum throttle for a few seconds at start.", "n": 0, "a": "seed"}
+{"id": "377a57c414a8", "cat": "general", "tip": "Always test motors and propellers with them removed or secured.", "n": 0, "a": "seed"}
+{"id": "c79af3dbb907", "cat": "general", "tip": "LiPo batteries need proper chargers and should never be punctured or overcharged.", "n": 0, "a": "seed"}
+{"id": "4e5a09acb9c5", "cat": "general", "tip": "18650 cells need protection circuits; use holders made for them.", "n": 0, "a": "seed"}
+{"id": "ad13ccc13499", "cat": "general", "tip": "A buck converter steps voltage down efficiently, better than linear regulators for batteries.", "n": 0, "a": "seed"}
+{"id": "7eaac2f2a9fd", "cat": "general", "tip": "Common ground is needed between a Pi and any external power supply driving connected parts.", "n": 0, "a": "seed"}
+{"id": "f37aafddee98", "cat": "general", "tip": "LEDs need current-limiting resistors; 220 to 330 ohms is typical at 3.3V.", "n": 0, "a": "seed"}
+{"id": "b3aa894a7f50", "cat": "general", "tip": "Use a transistor or MOSFET to drive loads above a few milliamps from GPIO.", "n": 0, "a": "seed"}
+{"id": "295f197f77f8", "cat": "general", "tip": "Flyback diodes protect transistors when switching coils like relays and motors.", "n": 0, "a": "seed"}
+{"id": "8f90d017b7ca", "cat": "general", "tip": "Pull-up resistors of 4.7k are typical for I2C and 1-Wire lines.", "n": 0, "a": "seed"}
+{"id": "d9b76f12593c", "cat": "general", "tip": "Keep I2C wires short; long cables cause read errors.", "n": 0, "a": "seed"}
+{"id": "56e3c7b07ca7", "cat": "general", "tip": "SPI needs four wires: clock, MOSI, MISO and chip select.", "n": 0, "a": "seed"}
+{"id": "034e424d632c", "cat": "general", "tip": "UART connections cross TX to RX and RX to TX.", "n": 0, "a": "seed"}
+{"id": "cff1bf79fcfa", "cat": "general", "tip": "3D printed cases should have vents for the Pi's CPU area.", "n": 0, "a": "seed"}
+{"id": "703c4f6e9959", "cat": "general", "tip": "PLA softens around 60 C; use PETG for parts near warm electronics.", "n": 0, "a": "seed"}
+{"id": "e072ab62cf11", "cat": "general", "tip": "Hot glue holds wires but can trap heat; use cable ties where possible.", "n": 0, "a": "seed"}
+{"id": "e3fa3c7b8213", "cat": "general", "tip": "Label GPIO wires with tape and pin numbers during prototyping.", "n": 0, "a": "seed"}
+{"id": "454e0bc5ae21", "cat": "general", "tip": "Take a photo of wiring before disassembling a working setup.", "n": 0, "a": "seed"}
+{"id": "8cb30bef0243", "cat": "general", "tip": "Use a breadboard for testing before soldering anything permanent.", "n": 0, "a": "seed"}
+{"id": "3a92e633bbdf", "cat": "general", "tip": "Check component datasheets for voltage and current limits before connecting.", "n": 0, "a": "seed"}
+{"id": "c16fa0579f5d", "cat": "general", "tip": "A multimeter continuity test finds broken wires and bad solder joints.", "n": 0, "a": "seed"}
+{"id": "6425dcddf9df", "cat": "general", "tip": "Measure supply voltage at the Pi's GPIO 5V pin under load to spot power drops.", "n": 0, "a": "seed"}
+{"id": "769cb116ecc1", "cat": "general", "tip": "Electrolytic capacitors have polarity; reversing them can make them fail.", "n": 0, "a": "seed"}
+{"id": "3ea131053134", "cat": "general", "tip": "Never work on mains voltage circuits without proper training.", "n": 0, "a": "seed"}
+{"id": "a380be9b9f24", "cat": "general", "tip": "Use enclosures and strain relief for anything left running long term.", "n": 0, "a": "seed"}
+{"id": "306c8d565010", "cat": "general", "tip": "Ventilation matters when soldering; flux fumes are irritating.", "n": 0, "a": "seed"}
+{"id": "0a7f75064870", "cat": "general", "tip": "Lead-free solder needs a hotter iron, around 350 C.", "n": 0, "a": "seed"}
+{"id": "9a237d10f926", "cat": "general", "tip": "Clean the soldering iron tip often for good heat transfer.", "n": 0, "a": "seed"}
+{"id": "e2794d5bc1f8", "cat": "general", "tip": "Heat shrink tubing insulates joints better than tape.", "n": 0, "a": "seed"}
+{"id": "2c333c3ede21", "cat": "general", "tip": "Keep a small kit of spare resistors, LEDs, jumper wires and fuses.", "n": 0, "a": "seed"}
+{"id": "a28dfee3543a", "cat": "general", "tip": "Fuses on battery outputs prevent fires from short circuits.", "n": 0, "a": "seed"}
+{"id": "02f8c5a5257e", "cat": "general", "tip": "Stepper drivers get hot; add heatsinks and set the current limit.", "n": 0, "a": "seed"}
+{"id": "012eb34aeff1", "cat": "general", "tip": "Ultrasonic sensors struggle with soft or angled surfaces.", "n": 0, "a": "seed"}
+{"id": "4d0e06bcc37c", "cat": "general", "tip": "IR sensors are affected by sunlight; test in the real environment.", "n": 0, "a": "seed"}
+{"id": "b9d75c3e55fd", "cat": "general", "tip": "Hall effect sensors detect magnets, useful for counting rotations.", "n": 0, "a": "seed"}
+{"id": "090c65f0801d", "cat": "general", "tip": "Rotary encoders need debounce or interrupt-based reading to avoid missed steps.", "n": 0, "a": "seed"}
+{"id": "61f994b165bd", "cat": "general", "tip": "Load cells need stable mounting; flex in the frame causes drift.", "n": 0, "a": "seed"}
+{"id": "fa73c68eaafb", "cat": "general", "tip": "Temperature sensors near the Pi read high from its heat; use a cable to move them away.", "n": 0, "a": "seed"}
