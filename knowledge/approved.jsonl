@@ -7694,3 +7694,179 @@
 {"id": "11d943fc0901", "cat": "raspberry-pi", "tip": "Bookworm moved the boot partition mount to /boot/firmware; old guides say /boot.", "n": 0, "a": "seed"}
 {"id": "c6c9a6d818a7", "cat": "raspberry-pi", "tip": "Wayland is the default desktop on Pi 4 and 5 with Bookworm; X11 can be chosen in raspi-config.", "n": 0, "a": "seed"}
 {"id": "9c50380b7c11", "cat": "raspberry-pi", "tip": "labwc replaced Wayfire as the default compositor in newer Raspberry Pi OS releases.", "n": 0, "a": "seed"}
+{"id": "dab32932af14", "cat": "browser", "tip": "Before clicking, read the page text to find the exact button label instead of guessing positions.", "n": 0, "a": "seed"}
+{"id": "81237175a127", "cat": "browser", "tip": "Pages often load in steps; wait until the element you need is visible before acting.", "n": 0, "a": "seed"}
+{"id": "bf92008a281b", "cat": "browser", "tip": "If a click does nothing, the element may be covered by a banner; scroll it into view or close the overlay.", "n": 0, "a": "seed"}
+{"id": "bde2b5576c75", "cat": "browser", "tip": "Use the site's own search box rather than guessing deep URLs that may have changed.", "n": 0, "a": "seed"}
+{"id": "b780fc77d4ac", "cat": "browser", "tip": "Downloads go to the Downloads folder of the browser user; check there after clicking a download link.", "n": 0, "a": "seed"}
+{"id": "4a74107f5c7c", "cat": "browser", "tip": "When a site asks to log in, ask the user to do it themselves rather than handling their password.", "n": 0, "a": "seed"}
+{"id": "5a1efab7ea5a", "cat": "browser", "tip": "Respect a site's terms; do not mass-download or scrape behind logins without permission.", "n": 0, "a": "seed"}
+{"id": "4cc5a97874ee", "cat": "browser", "tip": "For forms, fill fields in order and check each one after typing; autocomplete can change values.", "n": 0, "a": "seed"}
+{"id": "f943d2f5b62d", "cat": "browser", "tip": "Dropdowns sometimes need clicking the visible box and then the option text, not typing.", "n": 0, "a": "seed"}
+{"id": "3f07301a379e", "cat": "browser", "tip": "Date pickers often accept typed dates in the format shown in the placeholder.", "n": 0, "a": "seed"}
+{"id": "587fd239e587", "cat": "browser", "tip": "After submitting a form, read the confirmation message to verify it actually went through.", "n": 0, "a": "seed"}
+{"id": "991fa19106d5", "cat": "browser", "tip": "A CAPTCHA means the site wants a human; tell the user, do not try to solve or bypass it.", "n": 0, "a": "seed"}
+{"id": "26f76fa05b58", "cat": "browser", "tip": "If a page shows a cookie consent dialog, choose the minimal option and continue.", "n": 0, "a": "seed"}
+{"id": "c0a28afceca8", "cat": "browser", "tip": "Pop-up windows open as new tabs; switch to them to continue the flow.", "n": 0, "a": "seed"}
+{"id": "cfd0b383712b", "cat": "browser", "tip": "Ctrl+F in the browser highlights text on the page, useful for long documents.", "n": 0, "a": "seed"}
+{"id": "99ecfdf722f2", "cat": "browser", "tip": "Ctrl+L focuses the address bar; typing a URL there is faster than navigating menus.", "n": 0, "a": "seed"}
+{"id": "cbad2b14e8ad", "cat": "browser", "tip": "Zooming out (Ctrl+minus) shows more of a page in one screenshot.", "n": 0, "a": "seed"}
+{"id": "98cf759ca753", "cat": "browser", "tip": "Reader mode or printing to PDF strips clutter from articles for saving.", "n": 0, "a": "seed"}
+{"id": "5357e28baa7f", "cat": "browser", "tip": "Video sites need the page to be active; background tabs may pause playback.", "n": 0, "a": "seed"}
+{"id": "c9b3def34a47", "cat": "browser", "tip": "If a page looks broken, reload with Ctrl+Shift+R to bypass the cache.", "n": 0, "a": "seed"}
+{"id": "945583e7f9fc", "cat": "browser", "tip": "Check the URL carefully before entering data; look-alike domains are a phishing sign.", "n": 0, "a": "seed"}
+{"id": "5e44d9bbde51", "cat": "browser", "tip": "Browser developer tools (F12) show network errors and console messages for debugging your own pages.", "n": 0, "a": "seed"}
+{"id": "43dda4e96a4b", "cat": "browser", "tip": "Opening a local HTML file uses a file address; some features like fetch need a local server instead.", "n": 0, "a": "seed"}
+{"id": "1589e08ccb6c", "cat": "browser", "tip": "A page that works on desktop but not on the Pi may need more memory; close other tabs.", "n": 0, "a": "seed"}
+{"id": "85c3fa9e2207", "cat": "browser", "tip": "Chromium flag --kiosk opens fullscreen without UI; --app=URL opens a minimal window.", "n": 0, "a": "seed"}
+{"id": "1681f83012bf", "cat": "browser", "tip": "Chromium --incognito avoids saving history for one-off sessions.", "n": 0, "a": "seed"}
+{"id": "dcffcc3cd662", "cat": "browser", "tip": "Firefox on the Pi uses less memory than Chromium for some sites but not all.", "n": 0, "a": "seed"}
+{"id": "de315c1ca02e", "cat": "browser", "tip": "Hardware video decoding in Chromium on the Pi works best with H.264 at up to 1080p.", "n": 0, "a": "seed"}
+{"id": "1927af225764", "cat": "browser", "tip": "Clearing the browser cache can fix stale page versions after you update your own site.", "n": 0, "a": "seed"}
+{"id": "ab7a0bec623d", "cat": "chromium", "tip": "chromium --remote-debugging-port lets automation tools control the browser; never expose it on the network.", "n": 0, "a": "seed"}
+{"id": "61db80c7c948", "cat": "chromium", "tip": "Playwright and Selenium can automate Chromium on the Pi; use the system Chromium binary.", "n": 0, "a": "seed"}
+{"id": "e028c9b76e23", "cat": "chromium", "tip": "Headless Chromium can print pages to PDF with --headless --print-to-pdf=out.pdf URL.", "n": 0, "a": "seed"}
+{"id": "01b958ee4c48", "cat": "chromium", "tip": "chromium --headless --screenshot --window-size=1280,800 URL saves a screenshot of a page.", "n": 0, "a": "seed"}
+{"id": "6b6d88ea499a", "cat": "chromium", "tip": "Profiles keep separate logins; use --user-data-dir to pick a folder for automation.", "n": 0, "a": "seed"}
+{"id": "39391c9e89f5", "cat": "chromium", "tip": "Disable the 'restore pages' bubble in kiosk mode with --disable-session-crashed-bubble.", "n": 0, "a": "seed"}
+{"id": "3f49c0780c1a", "cat": "chromium", "tip": "--noerrdialogs and --disable-infobars keep kiosk screens clean.", "n": 0, "a": "seed"}
+{"id": "201f87746966", "cat": "chromium", "tip": "Chromium uses a lot of RAM per tab; limit tabs on 1 to 2 GB boards.", "n": 0, "a": "seed"}
+{"id": "629aebe4f7be", "cat": "chromium", "tip": "If Chromium will not start after a crash, delete the Singleton lock files in its profile folder.", "n": 0, "a": "seed"}
+{"id": "422bc05a1e0c", "cat": "chromium", "tip": "The Chromium on Raspberry Pi OS is packaged as chromium (older releases used chromium-browser).", "n": 0, "a": "seed"}
+{"id": "69a99dcc39b2", "cat": "gui", "tip": "On Wayland, use wtype to type text and ydotool for mouse actions where allowed.", "n": 0, "a": "seed"}
+{"id": "8946d1a496dc", "cat": "gui", "tip": "wlrctl or the compositor's IPC can list and focus windows on wlroots compositors.", "n": 0, "a": "seed"}
+{"id": "ace1ea83343c", "cat": "gui", "tip": "xdotool search --name 'Title' windowactivate brings a window to front on X11.", "n": 0, "a": "seed"}
+{"id": "6d03edd6f9b4", "cat": "gui", "tip": "xdotool key ctrl+s sends a key combo to the focused window on X11.", "n": 0, "a": "seed"}
+{"id": "0811f2f765df", "cat": "gui", "tip": "wmctrl -r 'Title' -b add,maximized_vert,maximized_horz maximizes a window on X11.", "n": 0, "a": "seed"}
+{"id": "86c091261032", "cat": "gui", "tip": "Give a newly opened app a few seconds before taking a screenshot; windows draw gradually.", "n": 0, "a": "seed"}
+{"id": "c66f000df914", "cat": "gui", "tip": "Check which window is focused before typing; text may go to the wrong place.", "n": 0, "a": "seed"}
+{"id": "67799ac8bfb3", "cat": "gui", "tip": "Use keyboard shortcuts over clicks when possible; they are more reliable than coordinates.", "n": 0, "a": "seed"}
+{"id": "a8e30e4e5478", "cat": "gui", "tip": "Dialog boxes may appear behind other windows; take a screenshot to confirm they are visible.", "n": 0, "a": "seed"}
+{"id": "1151e0d8eceb", "cat": "gui", "tip": "Screen scaling changes coordinates; take screenshots at the real resolution when computing clicks.", "n": 0, "a": "seed"}
+{"id": "411d9e47ebb2", "cat": "gui", "tip": "File open dialogs usually accept typing a full path after pressing Ctrl+L.", "n": 0, "a": "seed"}
+{"id": "bf8d0e2ae4df", "cat": "gui", "tip": "Many apps can be started with a file argument directly, avoiding the open dialog.", "n": 0, "a": "seed"}
+{"id": "5c348aba1b67", "cat": "gui", "tip": "Close apps you opened when the task is done unless the user wants them left open.", "n": 0, "a": "seed"}
+{"id": "d3dc8e0b8eb0", "cat": "gui", "tip": "A frozen window can be closed with xkill on X11 or the compositor's close shortcut.", "n": 0, "a": "seed"}
+{"id": "d0fda543a14d", "cat": "gui", "tip": "Notifications may cover parts of the screen; wait for them to fade before clicking there.", "n": 0, "a": "seed"}
+{"id": "0c1d6de0539d", "cat": "gui", "tip": "The terminal emulator on Raspberry Pi OS is lxterminal; start commands in it with -e.", "n": 0, "a": "seed"}
+{"id": "d17cf71036e0", "cat": "gui", "tip": "Desktop files describe app launchers and live in the applications folders.", "n": 0, "a": "seed"}
+{"id": "6867dfc0a05a", "cat": "gui", "tip": "gtk-launch NAME starts an app by its desktop file name.", "n": 0, "a": "seed"}
+{"id": "d8d592b8d06a", "cat": "gui", "tip": "xdg-open FILE opens a file with its default app from a script.", "n": 0, "a": "seed"}
+{"id": "0afa04751fd3", "cat": "gui", "tip": "For games, keys often need to be held, not tapped; use keydown, wait, keyup.", "n": 0, "a": "seed"}
+{"id": "2f5b95215566", "cat": "shell", "tip": "Quote variables (\"$file\") everywhere; unquoted names with spaces break commands.", "n": 0, "a": "seed"}
+{"id": "6ca72e64bba6", "cat": "shell", "tip": "Use [[ ]] in bash for tests; it handles empty strings and patterns more safely than [ ].", "n": 0, "a": "seed"}
+{"id": "3e13107b627d", "cat": "shell", "tip": "$(( 3 * 4 )) does integer math in bash; use bc or python for decimals.", "n": 0, "a": "seed"}
+{"id": "d9900a1e3a53", "cat": "shell", "tip": "${var%.*} removes the extension from a file name; ${var##*/} keeps only the base name.", "n": 0, "a": "seed"}
+{"id": "0c2c87c98bb8", "cat": "shell", "tip": "${var,,} lowercases and ${var^^} uppercases a bash variable.", "n": 0, "a": "seed"}
+{"id": "88727aac1fbe", "cat": "shell", "tip": "for f in *.jpg; do ...; done loops over files; add shopt -s nullglob to skip when none match.", "n": 0, "a": "seed"}
+{"id": "b78730f344bc", "cat": "shell", "tip": "Use \"$@\" to pass all script arguments through unchanged.", "n": 0, "a": "seed"}
+{"id": "5f61f9dad5ba", "cat": "shell", "tip": "trap 'cleanup' EXIT runs a cleanup function whenever the script ends.", "n": 0, "a": "seed"}
+{"id": "7860f2c8feaa", "cat": "shell", "tip": "exit codes: 0 means success; check $? right after a command.", "n": 0, "a": "seed"}
+{"id": "8565664938db", "cat": "shell", "tip": "cmd1 && cmd2 runs cmd2 only if cmd1 succeeded; cmd1 || cmd2 runs it only on failure.", "n": 0, "a": "seed"}
+{"id": "1d7426ded8ac", "cat": "shell", "tip": "Use read -p 'Question: ' answer to ask for input in interactive scripts.", "n": 0, "a": "seed"}
+{"id": "e6e3d37cbaa7", "cat": "shell", "tip": "case \"$1\" in start) ... ;; stop) ... ;; esac handles subcommands cleanly.", "n": 0, "a": "seed"}
+{"id": "f3cab521b6b7", "cat": "shell", "tip": "declare -A creates associative arrays (dictionaries) in bash 4+.", "n": 0, "a": "seed"}
+{"id": "0cb05db9b65a", "cat": "shell", "tip": "Use #!/usr/bin/env bash as the first line so the script finds bash on any system.", "n": 0, "a": "seed"}
+{"id": "808c63e16094", "cat": "shell", "tip": "Scripts need chmod +x to run as ./script; otherwise call bash script.", "n": 0, "a": "seed"}
+{"id": "93d470f2c1ee", "cat": "shell", "tip": "env lists environment variables; env -i runs a command with a clean environment.", "n": 0, "a": "seed"}
+{"id": "5c34b873affe", "cat": "shell", "tip": "which -a NAME shows every matching program on PATH, revealing shadowed versions.", "n": 0, "a": "seed"}
+{"id": "d39d706b09f5", "cat": "shell", "tip": "type NAME tells if a name is an alias, function, builtin or file.", "n": 0, "a": "seed"}
+{"id": "6be054f77eb5", "cat": "shell", "tip": "watch -n 2 cmd reruns a command every 2 seconds, useful for monitoring.", "n": 0, "a": "seed"}
+{"id": "0a65f55a015f", "cat": "shell", "tip": "sleep 0.5 accepts decimals on Linux.", "n": 0, "a": "seed"}
+{"id": "0c828d2189a9", "cat": "shell", "tip": "seq 1 5 | xargs -I{} echo item {} builds commands from a list.", "n": 0, "a": "seed"}
+{"id": "56b3c314e5b7", "cat": "shell", "tip": "parallel (GNU parallel) runs jobs concurrently with nicer syntax than xargs -P.", "n": 0, "a": "seed"}
+{"id": "c5f44f910838", "cat": "shell", "tip": "flock -n /tmp/job.lock cmd prevents two copies of a scheduled job from running at once.", "n": 0, "a": "seed"}
+{"id": "9c60b3fb2c7b", "cat": "shell", "tip": "nohup cmd > out.log 2>&1 & keeps a command running after logout and captures output.", "n": 0, "a": "seed"}
+{"id": "710946196c64", "cat": "shell", "tip": "jobs, fg and bg manage commands started in the current shell.", "n": 0, "a": "seed"}
+{"id": "edd57054156b", "cat": "shell", "tip": "Ctrl+Z pauses a running command; bg continues it in the background.", "n": 0, "a": "seed"}
+{"id": "b608c03b540a", "cat": "shell", "tip": "Ctrl+C stops a command; Ctrl+D ends input or closes the shell.", "n": 0, "a": "seed"}
+{"id": "8c3a90d93f08", "cat": "shell", "tip": "tmux new -s name starts a session; Ctrl+B D detaches; tmux attach -t name returns.", "n": 0, "a": "seed"}
+{"id": "95f084bc6e77", "cat": "shell", "tip": "screen -S name and screen -r name do the same as tmux for older setups.", "n": 0, "a": "seed"}
+{"id": "2c2e3c3f3d43", "cat": "shell", "tip": "script -q log.txt records a whole terminal session to a file.", "n": 0, "a": "seed"}
+{"id": "284dcfe6409b", "cat": "shell", "tip": "date -d '2 days ago' +%F computes relative dates with GNU date.", "n": 0, "a": "seed"}
+{"id": "3cc080537954", "cat": "shell", "tip": "date +%s gives Unix seconds; date -d @SECONDS converts back.", "n": 0, "a": "seed"}
+{"id": "62f23572f3ae", "cat": "shell", "tip": "cal shows a calendar; ncal -w adds week numbers.", "n": 0, "a": "seed"}
+{"id": "ae9fb2439ae9", "cat": "shell", "tip": "factor NUMBER prints prime factors, a quick sanity tool.", "n": 0, "a": "seed"}
+{"id": "a898d7791d50", "cat": "shell", "tip": "shuf -n 1 picks a random line from input.", "n": 0, "a": "seed"}
+{"id": "bf3d6da32638", "cat": "shell", "tip": "tr 'a-z' 'A-Z' uppercases ASCII text; tr -d '\\r' removes Windows carriage returns.", "n": 0, "a": "seed"}
+{"id": "96e41257a376", "cat": "shell", "tip": "nl numbers lines of a file.", "n": 0, "a": "seed"}
+{"id": "27979890a018", "cat": "shell", "tip": "fold -w 80 wraps long lines; fmt reflows paragraphs.", "n": 0, "a": "seed"}
+{"id": "3b300289dba3", "cat": "shell", "tip": "iconv -f cp1254 -t utf-8 old.txt > new.txt converts Turkish Windows text to UTF-8.", "n": 0, "a": "seed"}
+{"id": "fd543d5443ea", "cat": "shell", "tip": "base names with spaces: use find -print0 | xargs -0 to handle them safely.", "n": 0, "a": "seed"}
+{"id": "a3fca87af64c", "cat": "shell", "tip": "curl -L follows redirects; -o saves with a chosen name; -O keeps the remote name.", "n": 0, "a": "seed"}
+{"id": "c2ebbba91f9a", "cat": "shell", "tip": "wget -c resumes interrupted downloads.", "n": 0, "a": "seed"}
+{"id": "7426a088741d", "cat": "shell", "tip": "yes | cmd answers yes to every prompt; use carefully.", "n": 0, "a": "seed"}
+{"id": "8367ff99c09b", "cat": "shell", "tip": "time cmd shows how long a command took.", "n": 0, "a": "seed"}
+{"id": "916e85ef61b3", "cat": "shell", "tip": "ulimit -n shows the open file limit; raise it for servers with many connections.", "n": 0, "a": "seed"}
+{"id": "8ff654d8c6d6", "cat": "shell", "tip": "dmesg -w follows kernel messages live, useful when plugging in USB devices.", "n": 0, "a": "seed"}
+{"id": "7c280330e2d8", "cat": "shell", "tip": "lsblk -f shows disks with file system types, labels and mount points.", "n": 0, "a": "seed"}
+{"id": "24d3a3e9ed60", "cat": "shell", "tip": "blkid shows UUIDs of partitions for use in fstab.", "n": 0, "a": "seed"}
+{"id": "f18a5c9263df", "cat": "shell", "tip": "mount | column -t shows current mounts in a readable table.", "n": 0, "a": "seed"}
+{"id": "70eb8e799d18", "cat": "shell", "tip": "findmnt TARGET shows which disk a folder lives on.", "n": 0, "a": "seed"}
+{"id": "552372be542c", "cat": "flask", "tip": "Use Blueprints to split a growing Flask app into modules.", "n": 0, "a": "seed"}
+{"id": "82f838948d00", "cat": "flask", "tip": "app.config.from_prefixed_env() loads FLASK_ prefixed environment variables into the config.", "n": 0, "a": "seed"}
+{"id": "0b0d22c11d42", "cat": "flask", "tip": "Set SECRET_KEY from an environment variable; sessions and CSRF depend on it staying secret.", "n": 0, "a": "seed"}
+{"id": "46f656f3c98f", "cat": "flask", "tip": "session['user_id'] stores small data in a signed cookie; do not store secrets there.", "n": 0, "a": "seed"}
+{"id": "0310db66523d", "cat": "flask", "tip": "flask --app app run --debug is for development only.", "n": 0, "a": "seed"}
+{"id": "2aa18d6072c0", "cat": "flask", "tip": "send_file and send_from_directory serve files safely; never build paths from raw user input.", "n": 0, "a": "seed"}
+{"id": "1e7c4a97c826", "cat": "flask", "tip": "werkzeug.utils.secure_filename cleans uploaded file names.", "n": 0, "a": "seed"}
+{"id": "fe894e97fda3", "cat": "flask", "tip": "Limit upload size with app.config['MAX_CONTENT_LENGTH'].", "n": 0, "a": "seed"}
+{"id": "8ff82f0d06d7", "cat": "flask", "tip": "Flask-WTF adds CSRF protection to forms.", "n": 0, "a": "seed"}
+{"id": "6fb8a5e6f66a", "cat": "flask", "tip": "Jinja2 auto-escapes HTML in templates; only use |safe for content you fully control.", "n": 0, "a": "seed"}
+{"id": "0ac5cba0a11f", "cat": "flask", "tip": "Template inheritance with {% extends 'base.html' %} keeps layout in one place.", "n": 0, "a": "seed"}
+{"id": "7b754e522087", "cat": "flask", "tip": "url_for('route_name') builds links that stay correct if routes change.", "n": 0, "a": "seed"}
+{"id": "35b4a15a5fe0", "cat": "flask", "tip": "flash() shows one-time messages after redirects; render them in the base template.", "n": 0, "a": "seed"}
+{"id": "88c59de59a6f", "cat": "flask", "tip": "Use redirect after POST to avoid duplicate form submissions on refresh.", "n": 0, "a": "seed"}
+{"id": "2e0ef6152869", "cat": "flask", "tip": "request.args.get('q', '') reads query parameters with a default.", "n": 0, "a": "seed"}
+{"id": "ac6ca188e776", "cat": "flask", "tip": "request.form.get reads form fields; request.files reads uploads.", "n": 0, "a": "seed"}
+{"id": "7cc849f1f1c9", "cat": "flask", "tip": "Return (jsonify(data), 201) to set a status code with JSON.", "n": 0, "a": "seed"}
+{"id": "bc38b79d08b6", "cat": "flask", "tip": "CORS for APIs can be added with flask-cors, limited to the needed origins.", "n": 0, "a": "seed"}
+{"id": "671406463a3a", "cat": "flask", "tip": "Flask-SQLAlchemy integrates database models and sessions with the app.", "n": 0, "a": "seed"}
+{"id": "3c9bc4f6e729", "cat": "flask", "tip": "Use Flask-Migrate (Alembic) to change database tables without losing data.", "n": 0, "a": "seed"}
+{"id": "887ab617ac87", "cat": "flask", "tip": "Flask-Login handles login sessions; hash passwords with werkzeug.security.generate_password_hash.", "n": 0, "a": "seed"}
+{"id": "83bdaebfe70f", "cat": "flask", "tip": "before_request hooks can check login for groups of routes.", "n": 0, "a": "seed"}
+{"id": "b57dc8e99089", "cat": "flask", "tip": "Static files go in the static folder; reference them with url_for('static', filename=...).", "n": 0, "a": "seed"}
+{"id": "6ede7b303c62", "cat": "flask", "tip": "Run gunicorn as a systemd service and put nginx in front for HTTPS.", "n": 0, "a": "seed"}
+{"id": "a0bc456169c9", "cat": "flask", "tip": "ProxyFix middleware corrects client IPs and schemes behind nginx.", "n": 0, "a": "seed"}
+{"id": "cecfac5dd1c9", "cat": "flask", "tip": "Server-sent events give simple live updates from Flask to the browser.", "n": 0, "a": "seed"}
+{"id": "b7cc1ad95427", "cat": "flask", "tip": "Flask-SocketIO adds WebSockets; use eventlet or gevent workers.", "n": 0, "a": "seed"}
+{"id": "3ff085bb7c19", "cat": "flask", "tip": "Use app.logger for logs that appear in the server output and journal.", "n": 0, "a": "seed"}
+{"id": "25e04321e332", "cat": "flask", "tip": "Keep heavy work out of requests; use a background thread or task queue and show progress.", "n": 0, "a": "seed"}
+{"id": "454778e1f595", "cat": "flask", "tip": "For a small JSON API, FastAPI gives validation and docs automatically; Flask is simpler for HTML pages.", "n": 0, "a": "seed"}
+{"id": "27ebb7e2ce0f", "cat": "flask", "tip": "PythonAnywhere free accounts can host small Flask apps; check its allowed outbound sites list.", "n": 0, "a": "seed"}
+{"id": "a4b0425cad54", "cat": "flask", "tip": "Render free web services sleep after inactivity; the first request after sleep is slow.", "n": 0, "a": "seed"}
+{"id": "de83e40b472b", "cat": "forms", "tip": "Label every input so users and screen readers know what to type.", "n": 0, "a": "seed"}
+{"id": "b577b85db39b", "cat": "forms", "tip": "Use type=email, type=tel and type=number so phones show the right keyboard.", "n": 0, "a": "seed"}
+{"id": "b859b2fd8b8a", "cat": "forms", "tip": "required and pattern attributes give instant checks, but always validate on the server too.", "n": 0, "a": "seed"}
+{"id": "9a97e75bb57f", "cat": "forms", "tip": "autocomplete attributes like name, email, street-address help browsers fill forms correctly.", "n": 0, "a": "seed"}
+{"id": "34c7cbfd5ac3", "cat": "forms", "tip": "Show errors next to the field that has the problem, in plain language.", "n": 0, "a": "seed"}
+{"id": "11b48e7ca8b6", "cat": "forms", "tip": "Keep forms short; ask only for what you really need.", "n": 0, "a": "seed"}
+{"id": "c9be4584303d", "cat": "forms", "tip": "Disable the submit button after clicking to prevent double submissions.", "n": 0, "a": "seed"}
+{"id": "837de3061d08", "cat": "forms", "tip": "Use POST for forms that change data and GET for searches.", "n": 0, "a": "seed"}
+{"id": "98d9679425f8", "cat": "forms", "tip": "File inputs can use accept='image/*' to suggest image files.", "n": 0, "a": "seed"}
+{"id": "ef980b96ce14", "cat": "forms", "tip": "For multi-step forms, save progress so users do not lose data on reload.", "n": 0, "a": "seed"}
+{"id": "3b91a434aff3", "cat": "forms", "tip": "Radio buttons for one choice among few, checkboxes for multiple, select for long lists.", "n": 0, "a": "seed"}
+{"id": "74e037ac2d83", "cat": "forms", "tip": "Placeholder text is not a label; it disappears while typing.", "n": 0, "a": "seed"}
+{"id": "c08bc168dd65", "cat": "forms", "tip": "Date inputs show different pickers per browser; accept a typed fallback format too.", "n": 0, "a": "seed"}
+{"id": "597c903296d4", "cat": "forms", "tip": "Store form submissions with a timestamp and validate again before using them.", "n": 0, "a": "seed"}
+{"id": "60f5e61e13bb", "cat": "forms", "tip": "Do not collect personal data without saying why and how long you keep it.", "n": 0, "a": "seed"}
+{"id": "cf0df566dbe7", "cat": "general", "tip": "Break a big task into checkable steps and verify each before moving on.", "n": 0, "a": "seed"}
+{"id": "88690593b968", "cat": "general", "tip": "When a command fails, read the exact error message before trying something else.", "n": 0, "a": "seed"}
+{"id": "0eb0c92b4c80", "cat": "general", "tip": "Search the error message in quotes; the exact phrase finds the right answers.", "n": 0, "a": "seed"}
+{"id": "c83ee78bb57c", "cat": "general", "tip": "Prefer official documentation over random blog posts for current versions.", "n": 0, "a": "seed"}
+{"id": "0ff2ad984c60", "cat": "general", "tip": "Note the version of software when following guides; commands change between releases.", "n": 0, "a": "seed"}
+{"id": "136e662e9541", "cat": "general", "tip": "Make a backup before editing system files or running bulk changes.", "n": 0, "a": "seed"}
+{"id": "c89acdbcd126", "cat": "general", "tip": "Test destructive commands on a copy or with a dry-run option first.", "n": 0, "a": "seed"}
+{"id": "d00c734b349d", "cat": "general", "tip": "Keep notes of what you changed so you can undo it.", "n": 0, "a": "seed"}
+{"id": "398d3fcd4441", "cat": "general", "tip": "A clear short summary of what was done and what was checked is better than a long log.", "n": 0, "a": "seed"}
+{"id": "1d713655cb98", "cat": "general", "tip": "If something cannot be done, say so plainly and explain what would be needed.", "n": 0, "a": "seed"}
+{"id": "e23b5c79131c", "cat": "general", "tip": "Ask the user only for things they must decide or do themselves.", "n": 0, "a": "seed"}
+{"id": "a88d524197b0", "cat": "general", "tip": "Time-box experiments; if an approach fails twice, try a different one.", "n": 0, "a": "seed"}
+{"id": "e843ba2d62ee", "cat": "general", "tip": "Measure before optimizing; guesses about slowness are often wrong.", "n": 0, "a": "seed"}
+{"id": "adbacae461ef", "cat": "general", "tip": "Small working results first, then improve; avoid building everything at once.", "n": 0, "a": "seed"}
+{"id": "8e98ef13fcb8", "cat": "general", "tip": "Name files and folders clearly so the user can find results later.", "n": 0, "a": "seed"}
+{"id": "6a92836383e9", "cat": "general", "tip": "Clean up temporary files you created when finished.", "n": 0, "a": "seed"}
+{"id": "0bd7517dfec1", "cat": "general", "tip": "Respect privacy: do not read or share personal files unrelated to the task.", "n": 0, "a": "seed"}
+{"id": "7cdae423bd37", "cat": "general", "tip": "Never invent data or fake outputs to look successful.", "n": 0, "a": "seed"}
+{"id": "ae89dcbba794", "cat": "general", "tip": "When unsure what the user means, pick the most reasonable reading and state it.", "n": 0, "a": "seed"}
+{"id": "214dc89a3257", "cat": "general", "tip": "Leave the system in a working state even if the task is unfinished.", "n": 0, "a": "seed"}
