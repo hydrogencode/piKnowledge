@@ -7279,3 +7279,53 @@
 {"id": "736d7b6c9f0e", "cat": "gui", "tip": "Close a window politely with wmctrl -c NAME or the program's quit command before using pkill, so it can save its data.", "n": 0, "a": "seed"}
 {"id": "9427b047caee", "cat": "general", "tip": "When the user names a pin, file, folder or network, use exactly that; ask instead of guessing when an important detail is missing and cannot be found.", "n": 0, "a": "seed"}
 {"id": "c96db14cb129", "cat": "general", "tip": "Report what was really checked: say which commands or screenshots confirmed the result, and say plainly what could not be confirmed.", "n": 0, "a": "seed"}
+{"id": "c6262d8249dd", "cat": "shell", "tip": "Use 'command -v NAME' to check if a program exists in a script; it returns non-zero when missing and works in plain sh, unlike which.", "n": 0, "a": "seed-verified"}
+{"id": "40feee8aebc1", "cat": "shell", "tip": "printf is safer than echo for output with backslashes or leading dashes: printf '%s\\n' \"$var\" prints the value exactly.", "n": 0, "a": "seed-verified"}
+{"id": "e704fb83c81a", "cat": "shell", "tip": "Use 'set -euo pipefail' at the top of bash scripts so they stop on the first error, on unset variables and on failures inside pipes.", "n": 0, "a": "seed"}
+{"id": "911e66fccb14", "cat": "shell", "tip": "Run a command with a time limit using 'timeout 30 cmd'; exit status 124 means it was stopped because time ran out.", "n": 0, "a": "seed-verified"}
+{"id": "1a849e5565a1", "cat": "shell", "tip": "seq -w 1 10 prints zero-padded numbers (01 to 10), handy for naming files so they sort correctly.", "n": 0, "a": "seed-verified"}
+{"id": "2fb7d22ee43e", "cat": "shell", "tip": "Use mktemp -d to create a private temporary folder instead of guessing names under /tmp.", "n": 0, "a": "seed-verified"}
+{"id": "c92570943c7d", "cat": "shell", "tip": "date +%F gives the date as YYYY-MM-DD and date +%F_%H%M a sortable timestamp for file names.", "n": 0, "a": "seed-verified"}
+{"id": "82260839fd5e", "cat": "shell", "tip": "xargs -P 4 runs up to four commands in parallel; combine with -n 1 to give each one argument.", "n": 0, "a": "seed"}
+{"id": "c5279f9443b1", "cat": "shell", "tip": "numfmt --to=iec 1048576 turns a byte count into a readable size (1.0M).", "n": 0, "a": "seed-verified"}
+{"id": "d7784d2a85e6", "cat": "shell", "tip": "Use 'stat -c %s file' to get a file's size in bytes inside a script.", "n": 0, "a": "seed-verified"}
+{"id": "31776d49e2cb", "cat": "files", "tip": "find . -newer ref.txt lists files changed after ref.txt; find -mmin -10 lists files changed in the last 10 minutes.", "n": 0, "a": "seed"}
+{"id": "f1ce590102a5", "cat": "files", "tip": "Use 'du -sh * | sort -h' to see which folders take the most space, smallest to largest.", "n": 0, "a": "seed"}
+{"id": "5ff9d9d6c3b8", "cat": "files", "tip": "file NAME tells the real type of a file from its contents, even when the extension is wrong or missing.", "n": 0, "a": "seed"}
+{"id": "4a38c5ff4d1b", "cat": "files", "tip": "To compare two folders use diff -rq dirA dirB; it lists only the files that differ or exist on one side.", "n": 0, "a": "seed"}
+{"id": "43e1e875ef0c", "cat": "files", "tip": "tar -tf archive.tar.gz lists the contents without extracting; check it before unpacking unknown archives.", "n": 0, "a": "seed"}
+{"id": "fbf0edb7b5a3", "cat": "files", "tip": "Use rsync -a --dry-run SRC DST first to see what would be copied before a large copy.", "n": 0, "a": "seed"}
+{"id": "dd509d6c7354", "cat": "files", "tip": "sha256sum -c sums.txt checks downloaded files against a list of checksums and prints OK or FAILED per file.", "n": 0, "a": "seed"}
+{"id": "7b7a0e90a3f9", "cat": "files", "tip": "Hidden files start with a dot; ls -a shows them and globs like * skip them unless dotglob is set in bash.", "n": 0, "a": "seed"}
+{"id": "c21c085c1525", "cat": "python", "tip": "Use json.dump(data, f, ensure_ascii=False, indent=2) to save readable JSON that keeps Turkish and other non-ASCII letters.", "n": 0, "a": "seed-verified"}
+{"id": "54d6e17950e0", "cat": "python", "tip": "Open text files with encoding='utf-8' explicitly so the script behaves the same on every system.", "n": 0, "a": "seed"}
+{"id": "e63f6fe3ff24", "cat": "python", "tip": "statistics.mean and statistics.median give quick averages without installing anything.", "n": 0, "a": "seed-verified"}
+{"id": "fa2d80781adc", "cat": "python", "tip": "Use collections.Counter(words).most_common(5) to get the five most frequent items in a list.", "n": 0, "a": "seed-verified"}
+{"id": "1f6193a3e707", "cat": "python", "tip": "argparse gives scripts proper --help and options with a few lines; prefer it over reading sys.argv by hand.", "n": 0, "a": "seed"}
+{"id": "32b6dafe3083", "cat": "python", "tip": "csv.DictReader reads each row as a dict keyed by the header line, which avoids index mistakes.", "n": 0, "a": "seed"}
+{"id": "810b6bfa10a1", "cat": "python", "tip": "Use 'python3 -m http.server 8000' to share a folder over the LAN quickly; stop it when done because it has no password.", "n": 0, "a": "seed"}
+{"id": "abe02a68fc45", "cat": "raspberry-pi", "tip": "A Pi 4 with a USB SSD needs a good 5V 3A supply; a laptop USB port often causes undervoltage and disk I/O errors.", "n": 0, "a": "seed"}
+{"id": "24fd3fe19f5d", "cat": "raspberry-pi", "tip": "pinout (from python3-gpiozero) prints the GPIO header map of the current board in the terminal.", "n": 0, "a": "seed"}
+{"id": "69a5c8958acc", "cat": "raspberry-pi", "tip": "Boot settings live in config.txt in the boot partition (bookworm and later: under /boot/firmware); edit, then reboot.", "n": 0, "a": "seed"}
+{"id": "b14e1438989b", "cat": "network", "tip": "ss -tlnp lists listening TCP ports and the program behind each; use it to see why a port is busy.", "n": 0, "a": "seed"}
+{"id": "29da322f04b8", "cat": "network", "tip": "getent hosts NAME resolves a name the same way programs do, including the hosts file and mDNS.", "n": 0, "a": "seed-verified"}
+{"id": "9ec06f64cce4", "cat": "network", "tip": "When DNS fails but pinging an IP works, check resolvectl status or the resolv.conf file for the DNS server.", "n": 0, "a": "seed"}
+{"id": "fc835fa5b8b0", "cat": "systemd", "tip": "systemctl --failed lists units that failed; start debugging there after a bad boot.", "n": 0, "a": "seed"}
+{"id": "f0864f7a357c", "cat": "systemd", "tip": "systemd-analyze blame lists which services slowed down booting the most.", "n": 0, "a": "seed"}
+{"id": "1b23d841ae00", "cat": "systemd", "tip": "Use Restart=on-failure and RestartSec=5 in a service so it comes back after a crash without restart loops every second.", "n": 0, "a": "seed"}
+{"id": "d3b5ae6bd732", "cat": "git", "tip": "git log --oneline --graph -15 shows recent history compactly with branches.", "n": 0, "a": "seed"}
+{"id": "4f4a2c8e31fc", "cat": "git", "tip": "git stash keeps uncommitted changes aside; git stash pop brings them back after a pull or branch switch.", "n": 0, "a": "seed"}
+{"id": "384c69460828", "cat": "git", "tip": "git restore FILE undoes local changes in one file; git restore --staged FILE unstages it.", "n": 0, "a": "seed"}
+{"id": "61945c1f487d", "cat": "git", "tip": "Add a .gitignore before the first commit so secrets, env files and build folders never enter history.", "n": 0, "a": "seed"}
+{"id": "6c5b3f46e484", "cat": "apt", "tip": "apt list --upgradable shows what an upgrade would change before running it.", "n": 0, "a": "seed"}
+{"id": "7c5e0f695194", "cat": "apt", "tip": "sudo apt autoremove removes packages that were only needed by removed software and frees space.", "n": 0, "a": "seed"}
+{"id": "4e70054d90e1", "cat": "general", "tip": "Before a risky change, copy the file it touches (cp file file.bak) so it can be restored in one step.", "n": 0, "a": "seed"}
+{"id": "24f4cf8920cf", "cat": "general", "tip": "Change one thing at a time when debugging, and test after each change, so you know which change fixed it.", "n": 0, "a": "seed"}
+{"id": "77926db555ec", "cat": "general", "tip": "When a task asks for a file, check it at the end: it exists, has a sensible size and opens correctly.", "n": 0, "a": "seed"}
+{"id": "1dc7a71aedef", "cat": "general", "tip": "Do not claim a result you have not checked; say what was verified and what was not.", "n": 0, "a": "seed"}
+{"id": "dc58654e61fa", "cat": "browser", "tip": "If a page loads content slowly, wait for a specific element to appear rather than a fixed sleep.", "n": 0, "a": "seed"}
+{"id": "d94ef6aa1e16", "cat": "browser", "tip": "Close cookie banners and pop-ups before clicking page content; they often cover the target.", "n": 0, "a": "seed"}
+{"id": "ea83860849d5", "cat": "gui", "tip": "Take a new screenshot after every click; windows move and dialogs appear, so old coordinates go stale.", "n": 0, "a": "seed"}
+{"id": "63ae9d2d3c19", "cat": "gui", "tip": "wmctrl -l lists open windows and wmctrl -a NAME brings one to the front.", "n": 0, "a": "seed"}
+{"id": "c0fd8389b86c", "cat": "flask", "tip": "Run Flask with debug off in anything reachable from other machines; the debugger allows running code.", "n": 0, "a": "seed"}
+{"id": "ba617803ec6c", "cat": "flask", "tip": "Use url_for('static', filename='x.css') in templates so asset links keep working if the app moves.", "n": 0, "a": "seed"}

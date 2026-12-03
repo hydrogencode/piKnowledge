@@ -2671,3 +2671,15 @@
 {"id": "62e969182d34", "cmd": "SDL_VIDEODRIVER=dummy python3 -c \"import pygame; pygame.init(); pygame.display.set_mode((10,10)); print('ok')\" 2>/dev/null | tail -1", "expect": "ok"}
 {"id": "be969d978683", "cmd": "echo a > x && mkdir d && echo b > d/x && mv -n x d/ ; cat d/x", "expect": "b"}
 {"id": "fed97820ab35", "cmd": "echo s > a && echo s > b && echo t > c && sha256sum a b c | sort | uniq -w64 -d | wc -l", "expect": "1"}
+{"id": "c6262d8249dd", "cmd": "command -v ls >/dev/null && echo yes", "expect": "yes"}
+{"id": "40feee8aebc1", "cmd": "v='-n'; printf '%s\\n' \"$v\"", "expect": "-n"}
+{"id": "911e66fccb14", "cmd": "timeout 1 sleep 3; echo $?", "expect": "124"}
+{"id": "1a849e5565a1", "cmd": "seq -w 1 10 | head -1", "expect": "01"}
+{"id": "2fb7d22ee43e", "cmd": "d=$(mktemp -d) && test -d \"$d\" && echo ok", "expect": "ok"}
+{"id": "c92570943c7d", "cmd": "date +%F | grep -c -- -", "expect": "1"}
+{"id": "c5279f9443b1", "cmd": "numfmt --to=iec 1048576", "expect": "1.0M"}
+{"id": "d7784d2a85e6", "cmd": "printf abc > /tmp/st.t; stat -c %s /tmp/st.t", "expect": "3"}
+{"id": "c21c085c1525", "cmd": "python3 -c \"import json;print(json.dumps('ş',ensure_ascii=False))\"", "expect": "\"ş\""}
+{"id": "e63f6fe3ff24", "cmd": "python3 -c \"import statistics;print(statistics.median([1,5,3]))\"", "expect": "3"}
+{"id": "fa2d80781adc", "cmd": "python3 -c \"from collections import Counter;print(Counter('aab').most_common(1))\"", "expect": "[('a', 2)]"}
+{"id": "29da322f04b8", "cmd": "getent hosts localhost | grep -c .", "expect": "1"}
