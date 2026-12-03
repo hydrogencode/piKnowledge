@@ -2141,6 +2141,7 @@
 {"id": "8fd2fee87060", "tip": "systemd-analyze timestamp \"2026-12-31 23:59\" は、UTC形式やそこまでの時間を含め、systemd が時間をどのように読み取るかを示します。"}
 {"id": "c0fa625ab773", "tip": "systemd-escape \"a b\" は、スペースが \\x20 に変換されたユニット安全な名前を返します。systemd-escape -p /var/log は var-log を返します。"}
 {"id": "429588ef0732", "tip": "systemd-path は、systemd が認識している標準フォルダーを一覧表示します。たとえば、ユーザーユニットの場合は systemd-path user-configuration です。"}
+{"id": "3b502ce39d98", "tip": "/etc/tmpfiles.d 内のファイルから起動時に systemd-tmpfiles がフォルダーを作成およびクリーンアップできます。行 d /run/name 0755 user group - は起動ごとにRAM内にフォルダーを作成します。"}
 {"id": "a441e34b9929", "tip": "サービスの RuntimeDirectory=name は、起動時にサービスユーザーが所有する /run/name を作成し、停止時に削除します。スクリプト内の mkdir よりも優れています。"}
 {"id": "ea0e6cc58733", "tip": "StateDirectory=name は永続データ用に /var/lib/name を作成し、CacheDirectory=name は /var/cache/name を作成します。LogsDirectory=name は /var/log/name を作成し、すべて適切な所有者が設定されます。"}
 {"id": "bc5238348043", "tip": "Unit セクションの ConditionPathExists=/path は、ファイルが欠落している場合にサービスをサイレントにスキップします。AssertPathExists は代わりに起動を失敗させます。"}
@@ -2187,3 +2188,279 @@
 {"id": "d1df287dcfaa", "tip": "空の値を持つCapabilityBoundingSet=は、サービスからすべてのLinuxケイパビリティを削除します。低いポートのみを許可するには、AmbientCapabilities=CAP_NET_BIND_SERVICEを追加します。"}
 {"id": "b55c95e7d79f", "tip": "RestrictAddressFamilies=AF_INET AF_INET6はサービスがIPソケットのみを使用できるようにし、IPAddressDeny=anyとIPAddressAllow=localhostはサービスの他のすべてのネットワークトラフィックをブロックします。"}
 {"id": "3e3d0f9053a9", "tip": "シェルからのulimit設定はサービスに適用されないため、LimitNOFILE=65536はサービスのオープンファイル制限を引き上げます。"}
+{"id": "d0e4f286129a", "tip": "TasksMax=100 はサービスのプロセスとスレッドの数を制限し、暴走するフォークに対する保護となります。"}
+{"id": "1beb767300c2", "tip": "MemoryHigh=200M は MemoryMax が強制終了する前にサービスの速度を落とします。これは小型コンピューター向けの緩やかな制限です。"}
+{"id": "4603069a1ca7", "tip": "Slice=name.slice はサービスを共通のリソース制限の下にグループ化します。systemd-cgtop はグループごとのCPU、メモリ、IOをライブで表示します。"}
+{"id": "21c3a9f055be", "tip": "ユーザーサービスは ~/.config/systemd/user に配置され、systemctl --user enable --now name で開始します。ログインなしで実行するには loginctl enable-linger が必要です。"}
+{"id": "c7501d1be228", "tip": "journalctl --user -u name はユーザーサービスのログを表示し、systemctl --user daemon-reload はユニットの変更を適用します。"}
+{"id": "352388d12c75", "tip": "graphical-session.target はデスクトップを必要とするユーザーサービスにとって適切な依存関係です: PartOf=graphical-session.target および After=graphical-session.target。"}
+{"id": "30745efd4fd1", "tip": "ソケットユニットは最初の接続でサービスを開始できます。name.socket 内の ListenStream=8080 は、誰かが接続したときに name.service を開始します。"}
+{"id": "10d1384cf919", "tip": "ソケットユニット内の Accept=yes は接続ごとに1つのサービスインスタンスを開始し、Accept=no はソケットを1つの長時間実行サービスに渡します。"}
+{"id": "ec29eb3fe7d3", "tip": "systemctl list-sockets は、systemdがサービスのためにリッスンしているポートと、それらが開始するユニットを表示します。"}
+{"id": "3ef6a81e198c", "tip": "パスユニットの PathExists=/file はファイルが出現したときにサービスを開始し、PathModified はコンテンツの変更を監視します。忘れずに .path ユニットを有効にしてください。"}
+{"id": "3c049a9eeb64", "tip": "マウントユニットの名前はパスに由来します：/mnt/data は mnt-data.mount になり、/etc/fstab 内のエントリは起動時に自動的にユニットに変換されます。"}
+{"id": "897efcaf2dfd", "tip": "fstab オプションの x-systemd.automount は初回アクセス時にドライブをマウントし、x-systemd.device-timeout=10 はドライブの欠落による起動の1分半の遅延を防ぎます。"}
+{"id": "8c1af16debae", "tip": "fstab の nofail は、ドライブがない場合でも起動を継続させます。これがないと、USB ディスクの紛失により Pi が緊急モードに陥る可能性があります。"}
+{"id": "d4f9734e6ed0", "tip": "systemd-fsck は起動時にファイルシステムチェックを実行し、カーネルコマンドラインの fsck.mode=force は強制的に一度チェックを実行させます。"}
+{"id": "40743b5f63bb", "tip": "スワップファイルもユニットにできます：swapon --show はスワップの一覧を表示し、dphys-swapfile は Raspberry Pi OS 上でファイルを管理します。"}
+{"id": "d8f3a673c170", "tip": "systemctl daemon-reexec は再起動なしで systemd 自体を再起動します。めったに必要ありませんが、フリーズしたマネージャーを解放できます。"}
+{"id": "4b717bcb804e", "tip": "coredumpctl gdb は gdb で最後のクラッシュを開き、coredumpctl list はシグナルと時刻とともにクラッシュしたプログラムを表示します。"}
+{"id": "f67a379cb580", "tip": "systemd-run --pty command は端末付きの一時サービスでコマンドを開始し、--property=MemoryMax=100M はサービスのようにそれを制限します。"}
+{"id": "27f675857003", "tip": "systemd-run --on-calendar=\"*-*-* 03:00\" command はファイルを書き込まずに一時的なタイマーを作成します。systemctl list-timers で表示されます。"}
+{"id": "4dd9a6405d8c", "tip": "systemctl --state=failed --no-legend は失敗したユニット名のみを出力するため、監視スクリプトで数えるのが簡単です。"}
+{"id": "cc01796d736e", "tip": "systemctl status はサービスの最後のログ行を表示します。さらに増やすには -n 50 を追加するか、journalctl -u name -n 50 --no-pager を使用します。"}
+{"id": "4406b4276e83", "tip": "After= と Requires= は異なります：After= は順序付けのみを行い、Requires= は依存関係を作成します。サービスが別のサービスを先に実行する必要がある場合は両方を使用します。"}
+{"id": "436ef1f943fe", "tip": "Wants= は、他のサービスが失敗しても自分のサービスを停止させない弱い依存関係です。BindsTo= は、他のサービスが終了すると停止させます。"}
+{"id": "095893025feb", "tip": "/etc/systemd/system 内のユニットは /lib/systemd/system 内の同名のユニットを上書きし、systemctl cat はどのファイルが使用されているかを示します。"}
+{"id": "7961ecf8fab0", "tip": "systemctl revert name はユニットに対するすべての上書きを削除し、パッケージ版に戻します。"}
+{"id": "a77b6717b742", "tip": "多くのサービスには Reload が存在しません。ExecReload=/bin/kill -HUP $MAINPID はそれを定義し、サービスに設定を再読み込みさせる標準的な方法です。"}
+{"id": "30f9d3c467c8", "tip": "ExecReload と ExecStop 内の $MAINPID はメインプロセス番号に置き換えられるため、ユニットは自身のプログラムにシグナルを送ることができます。"}
+{"id": "3d65fbe97900", "tip": "シェル機能が必要でありながらプログラムをメインプロセスにしたい場合は、ExecStart=/bin/bash -c 'exec python3 /path/app.py' を使用します。"}
+{"id": "31ab5faeb59a", "tip": "Restart=on-abnormal はシグナル、タイムアウト、ウォッチドッグの失敗後に再起動しますが、通常の終了エラーの後では再起動せず、on-failure と always の中間的な方法です。"}
+{"id": "a661605065af", "tip": "TimeoutStartSec=infinity を指定すると、大きなデータベースなどの低速なサービスが、デフォルトの90秒の制限によって強制終了されることなく起動できるようになります。"}
+{"id": "ad1da47fef12", "tip": "Raspberry Pi OS は Debian ベースです。Bookworm リリースでは Debian 12、NetworkManager、デスクトップ上の Wayland、およびジャーナル専用ログが使用されており、Bullseye のガイドとは異なります。"}
+{"id": "c040c27d76b0", "tip": "インストールガイドに従う前に、cat /etc/os-release で Raspberry Pi OS のバージョンを、uname -r でカーネルを確認してください。"}
+{"id": "3a728dbf27b6", "tip": "64 ビット Raspberry Pi OS では dpkg --print-architecture は arm64 を返します。多くのプログラムは arm64 と armhf で別々のダウンロードを提供しているため、適切な方を選んでください。"}
+{"id": "1e4c5d435303", "tip": "4 GB以上の RAM を搭載した Raspberry Pi 4 は 64 ビットシステムでうまく動作します。Pi Zero、Pi 1、およびメモリが非常に少ない場合は 32 ビットイメージの方が適しています。"}
+{"id": "ae71b45ff7d8", "tip": "Pi Zero 2 W は 4 コアですが 512 MB の RAM しかありません。コンパイラ用にスワップまたは zram を追加し、フルブラウザとモデルサーバーを同時に実行することは避けてください。"}
+{"id": "e0ac34152da1", "tip": "Raspberry Pi で大きなプログラムをコンパイルするのは遅く、メモリ不足になる可能性があります。1 GB のボードでは -j4 の代わりに make -j2 を使用するか、PC でクロスコンパイルしてください。"}
+{"id": "5b24cd1bdf92", "tip": "Raspberry Pi での pip install は、numpy などのパッケージがコンパイルされるため時間がかかることがあります。Raspberry Pi OS のデフォルトの追加インデックスである piwheels は、準備済みのホイールを提供します。"}
+{"id": "1057c169fbfa", "tip": "Raspberry Pi OS は /etc/pip.conf で piwheels を設定しているため、存在する場合は Pi 用のビルド済みパッケージを pip がダウンロードします。インストールが予期せずコンパイルされる場合はそのファイルを確認してください。"}
+{"id": "125ca1fbae23", "tip": "Raspberry Pi は公式電源または優れた 5 V 3 A の電源から給電する必要があります。vcgencmd get_throttled の throttled フラグは電圧降下があったかどうかを示します。"}
+{"id": "fe909ba5f0d5", "tip": "Pi 4 の USB-C 電源ポートは、GPIO ヘッダーまたはスプリッターから給電されている場合にのみ USB ガジェットモードのデータポートとしても機能します。通常のセットアップでは、両方にホストケーブルを使用してください。"}
+{"id": "418385062d7e", "tip": "Pi の USB ガジェットモードにより、コンピュータ上でシリアルポート、ネットワークカード、またはストレージとして表示させることができます。dtoverlay=dwc2 と cmdline.txt 内の適切なモジュール、またはガジェットスクリプトが必要です。"}
+{"id": "fa61bebbb5b7", "tip": "cmdline.txt 内の modules-load=dwc2,g_serial は、起動時に Pi を USB シリアルデバイスに変えます。1行であるため、スペースを入れて既存の行に追加し、2行目を絶対作成しないでください。"}
+{"id": "aaa3527a5d22", "tip": "cmdline.txt は1行のままでなければなりません。途中の不要な改行により、Pi はその後のすべてを無視し、起動が停止する可能性があります。"}
+{"id": "9039dd0ba809", "tip": "cmdline.txt と config.txt はコピーを作成してから編集してください。入力ミスで Pi が起動しなくなる可能性がありますが、ブートパーティションは通常の FAT であるため、別のコンピュータで SD カードを修復できます。"}
+{"id": "b25d1f24fc86", "tip": "Pi SD カードのブートパーティションは、Windows および macOS では小さなドライブとして表示されます。そこに配置された ssh および userconf ファイルにより、初回起動時に SSH が有効になり、ユーザーが作成されます。"}
+{"id": "ac19aee6aa9f", "tip": "ブートパーティション内の ssh という名前の空ファイルは初回起動時に SSH サーバーを有効にし、userconf.txt は openssl passwd -6 で作成されたユーザー名とパスワードハッシュを保持します。"}
+{"id": "777e04fec56b", "tip": "ブートパーティション内の wpa_supplicant.conf は Bookworm では Wi-Fi を設定しなくなりました。代わりに Raspberry Pi Imager または nmcli を使用してください。"}
+{"id": "34423578394c", "tip": "nmcli device wifi connect name password pass --ifname wlan0 は Bookworm で Wi-Fi ネットワークに接続し、nmcli connection show は保存されているものを一覧表示します。"}
+{"id": "a910810144c8", "tip": "nmcli connection modify name connection.autoconnect-priority 10 は、複数の保存済み Wi-Fi ネットワークが範囲内にある場合に、特定のネットワークを他のネットワークよりも優先させます。"}
+{"id": "6f9e2d88920b", "tip": "Pi上のWi-Fi節電機能によりSSHセッションの動作が遅く感じられる場合があります。iw dev wlan0 set power_save offを実行すると次の起動まで無効になり、NetworkManagerの設定を行うことで恒久的に無効化できます。"}
+{"id": "cc4a522018f7", "tip": "Piにはハードウェア時計が内蔵されていません。ネットワーク時刻が同期されている場合はtimedatectlでSystem clock synchronized: yesと表示され、時刻が狂っているとHTTPSやaptが正常に動作しなくなります。"}
+{"id": "217670f1c1dd", "tip": "sudo raspi-config nonint get_sshを使用するとSSHが有効かどうかを確認でき（0は有効を意味します）、do_ssh 0で有効化できます。nonintモードはセットアップスクリプトに適しています。"}
+{"id": "48a46aade087", "tip": "raspi-config nonint do_boot_behaviour B4は自動ログイン付きのデスクトップで起動するように設定し、B2は自動ログイン付きのコンソールに設定します。B1はパスワード付きのコンソールです。"}
+{"id": "b433dac141bd", "tip": "raspi-config nonint do_i2c 0でI2Cバスが有効になり、do_spi 0でSPIバスが有効になります。nonintインターフェースでは0が有効、1が無効を意味します。"}
+{"id": "0fcab5e11d86", "tip": "raspi-config nonint do_expand_rootfsは、SDカード全体を使用するようにルートパーティションを拡張します。一部のイメージにおいて、小さいイメージを大きなカードに書き込んだ後に必要となります。"}
+{"id": "3bc819295bdc", "tip": "df -h /を実行するとSDカードの使用量を確認できます。書き込み後にルートファイルシステムが小さく見える場合は、raspi-configで拡張してください。"}
+{"id": "49590b8040f4", "tip": "Raspberry Pi OS Liteはテキストコンソールで起動し、アイドル時のRAM使用量は約100MBです。必要に応じてブラウザを使用するエージェントにとって優れたベースとなります。"}
+{"id": "4e0193de734c", "tip": "デスクトップ環境を使用する場合、Pi 4は300〜500MBのRAMを使用します。Chromiumだけでも重いタブ1つあたり500MB以上を消費するため、自動化スクリプトではタブを閉じるようにしてください。"}
+{"id": "dec5c9a37cdd", "tip": "キオスク端末や自動化用のPiでは、マウスカーソルの非表示、画面ブランクの無効化、ロック画面の無効化を行う必要があります。これを行わないと、画面がスリープ状態になった際にスクリーンショットの撮影がブロックされます。"}
+{"id": "5c6f4748d5fa", "tip": "X11環境では、xset s off、xset -dpms、xset s noblankによってスクリーンセーバーと省電力機能が無効になります。Wayland環境ではコンポジターの設定で同様の処理を行います。"}
+{"id": "8772af51c4fd", "tip": "X11イメージでは、raspi-configのDisplay OptionsにあるScreen Blankingで画面ブランクを無効化できます。Waylandのlabwc環境では、デスクトップのアイドル設定で処理されます。"}
+{"id": "a28a206db25d", "tip": "HDMIオーディオ、ヘッドフォンジャック、USBサウンドカードはそれぞれ異なるデバイスです。aplay -lでデバイスの一覧を表示し、デスクトップの設定またはalsamixerでデフォルトを選択します。"}
+{"id": "ab731c7db990", "tip": "Piでは、arecord -D plughw:1,0 -f cd test.wavを使用してUSBマイクを使用できます。録音が無音にならないよう、alsamixerで音量を確認してください。"}
+{"id": "754a2e761517", "tip": "Piにはマイク入力が内蔵されていません。音声を録音するための最も簡単な方法は、USBサウンドカードまたはUSBマイクを使用することです。"}
+{"id": "26d8077d457c", "tip": "Raspberry Pi Camera ModuleはBookworm上でrpicamツールを使用して動作します。従来のraspistillやレガシーカメラスタックは廃止されたため、古いスクリプトは更新する必要があります。"}
+{"id": "fcac27240fd5", "tip": "libcameraおよびrpicam-appsには最新のカーネルが必要です。アップデート後にrpicam-helloでカメラが検出されない場合は、リボンケーブルを確認し、sudo apt full-upgradeを実行してください。"}
+{"id": "226430706d67", "tip": "GPIOの番号付けには、GPIO17のようなBCM番号とピン11のような物理ピン番号の2つの方式があります。gpiozeroはデフォルトでBCM番号を使用するため、これらを混同するのはよくある配線ミスです。"}
+{"id": "6d05c6558cd7", "tip": "gpiozeroがインストールされている場合、ターミナルでpinoutを実行するとGPIOヘッダーの図が表示されるため、印刷された表を用意する必要はありません。"}
+{"id": "900766cbced6", "tip": "5VデバイスとPiのGPIOピンの間にはレベルシフターを使用するか、入力に対して2つの抵抗器による分圧回路を使用してください。5Vを直接接続しては絶対にいけません。"}
+{"id": "1fda2fc00eda", "tip": "I2Cデバイスは2本の線を共有し、それぞれアドレスを持っています。i2cdetect -y 1でそれらを確認できます。同じアドレスを持つ2つのデバイスを使用するには、マルチプレクサまたは異なるアドレス設定が必要です。"}
+{"id": "c1055cfe585a", "tip": "SPIデバイスを使用するには、raspi-configでSPIバスを有効にし、それぞれにチップセレクトピンが必要です。Pythonからはspidevでspidev.SpiDev()を使用してアクセスできます。"}
+{"id": "1c86e81c9703", "tip": "PiのPWMについて：ピン12、13、18、19にはハードウェアPWMが備わっています。gpiozeroによるソフトウェアPWMは負荷がかかるとジッタが発生するため、サーボが揺れる原因になります。"}
+{"id": "1d0397172227", "tip": "サーボモーターには共通のグランドを持つ専用の5V電源を供給する必要があります。モーター起動時にPiの5Vピンから電源供給を行うと、Piの電圧降下（ブラウンアウト）を引き起こす可能性があります。"}
+{"id": "5cec36ecf7bc", "tip": "ボタンのチャタリング対策は、ソフトウェアまたは小さなコンデンサで行います。gpiozeroのButtonは、bounce_timeを設定することで自動的にチャタリングを防止します。"}
+{"id": "ac96e059128b", "tip": "サービスからのGPIOアクセスには適切なグループが必要です。古いシステムではユーザーがgpioグループに所属している必要があり、Bookwormでは/dev/gpiochipデバイスが使用されます。"}
+{"id": "cdf8575f8508", "tip": "Piはモニターなしで稼働できますが、一部のリモートデスクトップやスクリーンショットツールではHDMIダミープラグが必要です。ディスプレイがない場合、グラフィックスセッションに画面が存在しないためです。"}
+{"id": "519954bff18e", "tip": "Pi上のVNCについて：sudo raspi-config nonint do_vnc 0でサーバーが有効になり、ヘッドレスPiにはraspi-configのDisplay Optionsで固定解像度を設定する必要があります。"}
+{"id": "3c96fceed819", "tip": "Bookworm上のRealVNCはwayvncを介してWaylandで動作します。X11イメージでは従来のRealVNCサーバーが使用されるため、環境に一致するビューアを選択してください。"}
+{"id": "9073f8cfebcc", "tip": "xrdpを通じたリモートデスクトップはX11セッションで動作します。xrdpパッケージとXセッションが必要であり、HDMI画面に表示されているデスクトップとは別のセッションが共有されます。"}
+{"id": "14015e0e1a61", "tip": "ssh -X user@piを使用すると手元のコンピューターに単一のグラフィカルプログラムを表示でき、-Xでエラーが発生する場合はssh -Yを使用します。プログラムはPi上で実行され、画面に描画されます。"}
+{"id": "0bdf43e79c32", "tip": "オンライン状態のPiでは、月に1回程度sudo apt update && sudo apt full-upgrade -yを実行してください。カーネルやファームウェアが変更された場合は、その後再起動してください。"}
+{"id": "009d375ab06c", "tip": "sudo apt install unattended-upgradesを実行すると自動セキュリティアップデートが有効になります。予期せぬ再起動を絶対に避ける必要があるデバイスでは、Automatic-Rebootをfalseに設定してください。"}
+{"id": "bab754a9f35e", "tip": "dpkg -l | grep raspberrypiを実行すると、ファームウェアとカーネルを含むパッケージが表示されます。apt-mark holdでこれらを固定することで、稼働中のシステムでの予期せぬトラブルを防げます。"}
+{"id": "8a9fcab439c4", "tip": "アップデート後に動作しなくなったPiは、古いカーネルで起動することで復旧できることがよくあります。以前のカーネルイメージを戻すか、SDカードのバックアップを復元してください。"}
+{"id": "1cca1ae3eb99", "tip": "/etc、/home、/optをrsyncでバックアップし、迅速に再構築できるようにdpkg --get-selections > packages.txtでインストール済みパッケージのリストを保持しておくことで、稼働中のPiをバックアップできます。"}
+{"id": "7c0ded52cdd7", "tip": "Piの最高のバックアップは動作確認後の完全なSDカードイメージです。別のパソコンに保存し、日付のラベルを貼りましょう。"}
+{"id": "eba8b2742baa", "tip": "SDカードを2枚用意し、1枚はテスト用、もう1枚は稼働システム用にします。カードの差し替えの方が、失敗した実験を元に戻すより早いです。"}
+{"id": "a1fde77c9b45", "tip": "信頼する前に、Linux上のf3やbadblocksを使用して新しいSDカードの偽装容量をテストしてください。偽物のカードは容量がいっぱいになるとデータを失います。"}
+{"id": "276b10de5b7f", "tip": "Raspberry Pi ImagerまたはbalenaEtcherを使用してOSイメージを書き込み、verifyオプションを使用します。書き込みの失敗はランダムエラーの一般的な原因です。"}
+{"id": "16794429c5e4", "tip": "Piがフリーズしたときに自動的に再起動するように、/etc/systemd/system.confに dtparam=watchdog=on と RuntimeWatchdogSec=15 を設定してハードウェアウォッチドッグを有効にします。"}
+{"id": "27bb5614fd93", "tip": "UPS HATや小型バッテリーを使用すると、短い停電の間もPiを稼働させ、クリーンシャットダウンを行うことができます。突然の電源喪失は、SDカード破損の主な原因です。"}
+{"id": "3d3cbd6d340f", "tip": "Pi 4のCPU、RAM、USBコントローラーにヒートシンクを取り付けてください。USBコントローラーも熱くなり、サーマルスロットリング時にUSBエラーを引き起こす可能性があります。"}
+{"id": "d33f5cf7d7df", "tip": "Pi 5のファームウェア制御によるファンはデフォルトで50度で動作します。温度の段階は dtparam=fan_temp0 およびconfig.txt内の関連行で変更できます。"}
+{"id": "ffb4027ef16e", "tip": "cronやタイマーで vcgencmd measure_temp を使用して値を記録します。1日を通したグラフを見ると、負荷時に冷却が十分かどうか分かります。"}
+{"id": "adcb832e31e5", "tip": "Pi 5には電源ボタンとRTCバッテリーコネクターがあります。小型バッテリーを接続しておけば、ネットワークなしでも時計が時刻を維持します。"}
+{"id": "27bafe582caf", "tip": "Pi 5には3.5mmオーディオジャックやアナログビデオ出力がなく、USBガジェットモードはUSB-Cポートでのみ機能します。"}
+{"id": "acb71fbdbb27", "tip": "Pi 5はHAT経由のNVMe SSDからより高速に起動します。raspi-configで起動順序を設定し、config.txtで dtparam=pciex1 を有効にします。"}
+{"id": "0ce5a290ffda", "tip": "Pi 4でUSB 3 SSDを使用する場合は、適切なケースやアダプターを使用してください。アダプターによっては、UASで動作させるために cmdline.txt に usb-storage.quirks=VID:PID:u のquirksオプションが必要です。"}
+{"id": "28b5834e3b5b", "tip": "ブートローダーが最新であれば、Pi 4はUSBから起動できます。 sudo rpi-eeprom-update でバージョンが表示され、raspi-configでUSB起動を選択できます。"}
+{"id": "95311e2c60a6", "tip": "キーボードを接続した状態でしか起動しないPiは、通常、電源または起動順序に問題があります。別の電源と最小限の config.txt を試してください。"}
+{"id": "51205ee0e6d1", "tip": "ルーターのDHCP予約により固定アドレスを使用することで、再起動後もPiが同じアドレスを維持できるようにします。そのため、Pi自体には静的設定は不要です。"}
+{"id": "a9496e3bf20d", "tip": "Piでwlan0が表示されない場合は、 rflink list を実行してWi-Fiの国を設定してください。新規インストールでは、無線が無効になっていることが一般的な原因です。"}
+{"id": "1b44eb37acae", "tip": "Raspberry Pi OSは、無線がオンになる前にWi-Fiの国を設定する必要があります。raspi-configの Localisation Options の WLAN Country で行うか、国を設定した後に nmcli radio wifi on を実行します。"}
+{"id": "8bc92df761de", "tip": "Bluetoothキーボードやスピーカーは bluetoothctl でペアリングします：power on、agent on、scan on、pair、trust、connect。trustを設定すると再起動後も自動で再接続されます。"}
+{"id": "5f979a19f5e3", "tip": "PiでのBluetoothオーディオには pipewire-audio または pulseaudio-module-bluetooth のインストールが必要です。これがないと、接続されたスピーカーから音声が出力されません。"}
+{"id": "4a4821fabb35", "tip": "USBケーブル経由でインターネットを共有するPiにはネットワークガジェットが必要です。 g_ether を使用すると、ホストコンピューターから新しいネットワークカードとして認識され、Piは 169.254 や静的アドレスを使用します。"}
+{"id": "6e5d818775dd", "tip": "NetworkManagerを使用すると、Piをアクセスポイントにすることができます： nmcli device wifi hotspot ifname wlan0 ssid name password pass を実行すると、Bookwormで追加のパッケージなしで作成できます。"}
+{"id": "f8269a05d4ca", "tip": "初回セットアップを迅速に行うには、Raspberry Pi ImagerのOSカスタマイズ機能を使用します。ホスト名、ユーザー、Wi-Fi、ロケール、SSHキーが設定されるため、初回起動時からPiにアクセスできます。"}
+{"id": "74d55bf2812c", "tip": "Piのホスト名、ユーザー、およびアクセス方法をメモしておきましょう。画面のないPiは、アドレスが変わると追跡が困難になります。"}
+{"id": "9dd4958abe9b", "tip": "str.strip('abc') はテキスト 'abc' ではなく、両端から文字 a、b、c のいずれも削除します。これは多くの人を驚かせます。"}
+{"id": "a0703a7bbd43", "tip": "str.split(None, 1) は空白文字でのみ1回分割し、 str.rsplit(',', 1) は右側から1回分割します。ファイル名とその拡張子を扱うのに便利です。"}
+{"id": "c3e86ededfbf", "tip": "str.splitlines() はあらゆる種類の改行文字で分割し、 split('\\n') と違って空の最後の要素を残しません。"}
+{"id": "9e2d8110d72c", "tip": "str.zfill(5) は数値テキストの左側にゼロを埋め込み、符号を保持します。例えば '42'.zfill(5) は 00042 になります。"}
+{"id": "0fd3a7b4eab3", "tip": "str.isdigit() は上付きの2などの文字に対してもTrueを返します。実際の数字が必要な場合は、 str.isdecimal() または正規表現を使用してください。"}
+{"id": "26c641ca1298", "tip": "str.maketrans を伴う str.translate は、複数の単一文字を一度に置換し、多数の replace 呼び出しよりも高速です。"}
+{"id": "e9f32938fb79", "tip": "str.format_map(dict) は辞書からプレースホルダーを埋め込み、キーが存在しない場合に備えて defaultdict とも連携するため、テンプレートに便利です。"}
+{"id": "ea481d3ed7ee", "tip": "int('0x1f', 16) と int('1f', 16) はどちらも 31 を返し、 int('0b101', 0) はプレフィックスから基数を検出し、 hex()、bin()、oct() はその逆を行います。"}
+{"id": "ce40ba78e1c0", "tip": "Pythonの整数にはサイズ制限がないため 2**1000 も動作しますが、巨大な整数を浮動小数点数に変換すると OverflowError が発生します。"}
+{"id": "b60315970444", "tip": "浮動小数点数において 0.1 + 0.2 は 0.3ではありません。表示には round を、比較には math.isclose を、金額には decimal.Decimal を使用してください。"}
+{"id": "79002b919a9c", "tip": "decimal.Decimal('1.10') + Decimal('2.20') は正確に 3.30 です。Decimalは浮動小数点数からではなく、必ず文字列から作成してください。"}
+{"id": "8cb372c32a87", "tip": "fractions.Fraction(1, 3) keeps exact fractions, and Fraction('0.25') gives 1/4, useful for exact ratios."}
+{"id": "6688365e2250", "tip": "round(2.5) gives 2 and round(3.5) gives 4, because Python rounds half to even; use Decimal with ROUND_HALF_UP for school rounding."}
+{"id": "0219f9a737e4", "tip": "math.floor, math.ceil and int differ for negative numbers: int(-1.5) is -1, math.floor(-1.5) is -2."}
+{"id": "6ca83c7a3a6e", "tip": "a // b rounds down toward minus infinity and a % b has the sign of b, so -7 // 2 is -4 and -7 % 2 is 1."}
+{"id": "8595a4f5ac87", "tip": "statistics.mean, median and stdev give simple statistics without numpy; statistics.median_low and median_high pick real data points."}
+{"id": "ddb6a989f9e8", "tip": "random.sample(items, 3) picks three different items, random.choice picks one and random.shuffle shuffles a list in place; use random.seed(1) to repeat a test."}
+{"id": "87ca501bef38", "tip": "random.choices(items, weights=[5,1], k=3) picks with replacement and weights, for example for a loot table in a game."}
+{"id": "afec40dfa5f9", "tip": "math.hypot(x, y) gives the distance from the origin and math.dist(p, q) the distance between two points, with fewer rounding errors than a hand made formula."}
+{"id": "fa32e9154899", "tip": "math.atan2(y, x) gives the angle of a direction in all four quadrants; math.degrees converts it, a basic tool for aiming in games and robots."}
+{"id": "8fb9716afc22", "tip": "Clamp a value with max(low, min(high, x)); a small function clamp(x, lo, hi) keeps sensor values and slider positions inside limits."}
+{"id": "d8d1a944faf8", "tip": "Linear interpolation is a + (b - a) * t with t from 0 to 1; map a value from one range to another with (x - a1) / (a2 - a1) * (b2 - b1) + b1."}
+{"id": "f8529350b49a", "tip": "bisect.bisect_left(sorted_list, x) finds a place in a sorted list in logarithmic time, and bisect.insort inserts and keeps the order."}
+{"id": "264d683cb694", "tip": "heapq.nsmallest(3, items) and nlargest return the extremes without sorting everything, and heapq.heappush with heappop makes a priority queue."}
+{"id": "ee8b3e9df183", "tip": "sorted(items, key=str.lower) sorts ignoring case, and sorted with a tuple key such as (-score, name) sorts by score descending and name ascending."}
+{"id": "02eae489ce24", "tip": "list.sort() returns None and changes the list; sorted() returns a new list; assigning x = x.sort() loses the list."}
+{"id": "e16a010826ae", "tip": "list.index(x) raises ValueError if x is missing; check with x in list first or catch the error, and use enumerate when you need positions of all matches."}
+{"id": "e1ea2db51a3b", "tip": "dict.pop(key, None) removes a key and never raises; del d[key] raises KeyError for a missing key."}
+{"id": "cb93ce51c083", "tip": "Dictionaries keep insertion order since Python 3.7; sorted(d.items(), key=lambda kv: kv[1]) gives a sorted view, and dict(sorted(...)) a sorted copy."}
+{"id": "6350c960acd2", "tip": "dict.fromkeys(items) removes duplicates and keeps the order: list(dict.fromkeys([3,1,3,2])) gives [3, 1, 2], while set() loses the order."}
+{"id": "61d4539ff3eb", "tip": "collections.ChainMap(a, b) looks up a key in several dictionaries in order without copying them, a clean way to layer settings."}
+{"id": "aff2b7eb8ad7", "tip": "collections.namedtuple('P', 'x y') makes light read-only records with names; typing.NamedTuple adds type hints, and dataclasses add mutability."}
+{"id": "a27b53df367a", "tip": "A tuple with one item needs a comma: (1,) is a tuple and (1) is only the number one in parentheses."}
+{"id": "127eeb97794d", "tip": "Unpacking with a star takes the rest: first, *rest = [1, 2, 3] gives rest as [2, 3], and a, b = b, a swaps two variables."}
+{"id": "cacd1e896c0f", "tip": "The underscore is the usual name for a value you ignore: a, _ = pair, and in a loop for _ in range(3) repeats three times."}
+{"id": "fe7572a52395", "tip": "set.add, set.discard and set.remove: remove raises KeyError for a missing item, discard does not."}
+{"id": "73981f687bb7", "tip": "frozenset can be a dictionary key or a set item, because it is hashable; a normal set cannot."}
+{"id": "48938a8f6360", "tip": "Compare floats and sequences carefully: [1,2] == [1,2] is True, [1,2] is [1,2] is False because is compares identity."}
+{"id": "a699c47e125b", "tip": "Small integers and some strings are cached, so a is b can be True by accident; never use is to compare values."}
+{"id": "e74ef4209d89", "tip": "Chained comparisons work: 0 < x < 10 is the same as 0 < x and x < 10, and x is evaluated once."}
+{"id": "eb9771cb5682", "tip": "and and or return one of their operands, not only True or False: name = user_input or 'default' picks the default for empty text."}
+{"id": "8d105d3b33b8", "tip": "Values that count as false are None, 0, 0.0, empty text, empty lists, dicts and sets; if items: tests for non empty, but 0 is false too, so use is None for missing."}
+{"id": "9720dd5268a6", "tip": "The conditional expression a if cond else b is an expression; nest it only once, because chains become hard to read."}
+{"id": "4672d4b35cb9", "tip": "Use range(len(x)) only when you really need the index; otherwise iterate over the items directly or with enumerate."}
+{"id": "aeb7fc322a5a", "tip": "reversed(items) and sorted(items, reverse=True) are iterators and lists; reversed works on sequences and does not copy them."}
+{"id": "0a80563b8ea4", "tip": "itertools.product('ab', repeat=2) makes all combinations with repetition, permutations orders items and combinations picks subsets."}
+{"id": "2749cd090fc9", "tip": "itertools.accumulate([1,2,3]) gives running totals 1, 3, 6, and itertools.pairwise(items) (Python 3.10) gives neighbouring pairs."}
+{"id": "c6bcd99628d6", "tip": "itertools.cycle repeats an iterable forever, itertools.repeat(x, n) repeats a value n times and itertools.count(10, 5) counts 10, 15, 20 and so on."}
+{"id": "539e0238ed7d", "tip": "itertools.zip_longest(a, b, fillvalue=0) pairs lists of different length and fills the missing places instead of cutting."}
+{"id": "6323611b38ba", "tip": "itertools.takewhile and dropwhile cut a stream at a condition, itertools.filterfalse keeps the items that fail the test."}
+{"id": "8363f0d975f5", "tip": "functools.partial(func, 2) fixes the first argument and returns a new function, a clean replacement for small lambdas in callbacks."}
+{"id": "a653937e7df2", "tip": "functools.reduce(lambda a, b: a*b, items, 1) はリストを1つの値にまとめます。合計や積には sum や math.prod の方が適しています。"}
+{"id": "c80c81fc8723", "tip": "遅延バインディングの罠：ループ内で作成された lambda はすべてループ変数の最後の値を見ます。デフォルト引数 lambda i=i: i でバインドしてください。"}
+{"id": "53150dd75d81", "tip": "typing.TypedDict は型チェッカー向けに dict のキーを記述し、typing.Protocol は継承なしで振る舞いを記述し、typing.Literal は値を指定された定数に制限します。"}
+{"id": "08c5776f1477", "tip": "from __future__ import annotations は型ヒントの評価を遅延させるため、クラスが自身のメソッド内で自分自身を参照できます。"}
+{"id": "93f8ad329e69", "tip": "sys.stdin.read() はすべての入力を読み込み、for line in sys.stdin は1行ずつ読み込むため、スクリプトをパイプ内で動作させることができます。"}
+{"id": "1c3720c8020b", "tip": "print(*items, sep=', ', end='') は改行なしで区切り文字付きで出力し、file=sys.stderr はテキストを標準エラー出力に送信します。"}
+{"id": "61326192951a", "tip": "input() は常にテキストを返します。int() や float() で変換して ValueError をキャッチし、strip() で改行とスペースを削除します。"}
+{"id": "f4fffc2c674a", "tip": "Path.suffix, stem, name および parent はパスを分割します。Path('/a/b.tar.gz').suffix は .gz で、suffixes は ['.tar', '.gz'] を返します。"}
+{"id": "6be9893bc8c7", "tip": "Path.with_suffix('.bak') と with_name('x.txt') は、文字列操作を行わずに古いパスから新しいパスを構築します。"}
+{"id": "d8c165878613", "tip": "Path.resolve() はリンクが解決された絶対パスを与え、Path.home() はホームフォルダーを与えます。Path.cwd() は現在のフォルダーです。"}
+{"id": "fee0ea4d3177", "tip": "os.environ['NAME'] は変数が見つからない場合に KeyError を発生させ、os.environ.get は None を返します。os.getenv は get と同じ動作をします。"}
+{"id": "b5690e1b4922", "tip": "os.path.expanduser('~/x') はチルダをホームフォルダーに変換し、os.path.expandvars('$HOME/x') は環境変数を展開します。"}
+{"id": "0a0bfb5d74ed", "tip": "os.makedirs(path, exist_ok=True) は古い方法で、Path.mkdir(parents=True, exist_ok=True) は不足しているすべてのフォルダーを作成する新しい方法です。"}
+{"id": "911119c098a4", "tip": "os.getpid() はプロセス番号を与え、os.kill(pid, 0) はプロセスが存在するかどうかをテストします。psutil を使うと、どのシステムでもより多くの情報が得られます。"}
+{"id": "a51c1d68fa5c", "tip": "os.urandom(16) はシステムからのランダムなバイト列を与え、secrets.token_bytes(16) は機密情報に対してより明確な名前を持つ同じものです。"}
+{"id": "3c74520405a5", "tip": "time.strftime('%Y-%m-%d %H:%M:%S') はローカル時刻をフォーマットし、time.gmtime() は UTC を与えます。datetime.strptime はテキストを datetime にパースします。"}
+{"id": "8181a6dc4562", "tip": "datetime.timestamp() は1970年からの秒数を与え、datetime.fromtimestamp(ts, tz=timezone.utc) はそこからタイムゾーン認識された datetime を構築します。"}
+{"id": "0e92b8e00d60", "tip": "calendar.monthrange(2026, 2) は初日の曜日と日数を返すため、2026年2月の最終日は28日です。"}
+{"id": "18e6d5fed205", "tip": "datetime.date.today().isocalendar() は ISO 年、週番号、曜日を与え、date.weekday() は月曜日を 0 として数えます。"}
+{"id": "681a93456e80", "tip": "dateutil.relativedelta は月を正しく加算しますが、timedelta ではできません。1月31日に1ヶ月足すと2月28日になります。python-dateutil をインストールしてください。"}
+{"id": "8e4219f07c3e", "tip": "GIL により1つのスレッドしか同時に Python コードを実行できません。スレッドはネットワークやディスクの待機に役立ち、マルチプロセッシングは CPU 負荷の高いループに役立ちます。"}
+{"id": "387a7f54266d", "tip": "if __name__ == '__main__': は Windows および macOS でマルチプロセッシングコードの周囲に必要です。子プロセスがファイルを再びインポートするためです。"}
+{"id": "65375752b790", "tip": "shlex.quote(text) はシェルコマンドラインに対して値を安全にし、shlex.split(line) はシェルが行うようにコマンドラインを分割します。ユーザー入力での shell=True は避けてください。"}
+{"id": "cae81f0d34ca", "tip": "signal.alarm(5) は Linux で5秒後に SIGALRM を発生させます。これはコードブロックの簡単なタイムアウトですが、Windows には存在しません。"}
+{"id": "4a7b95474b22", "tip": "socket.gethostname() と socket.gethostbyname(name) はホスト名と IPv4 アドレスを与えます。socket.getaddrinfo は IPv6 を含むすべてのgetAddress を返します。"}
+{"id": "ed745f7821e3", "tip": "TCP ストリームにはメッセージの境界がありません。recv(1024) は半分のメッセージや2つのメッセージを返すことがあります。struct.pack('>I', n) などの長さのプレフィックスや改行を送信し、それが届くまで読み込んでください。"}
+{"id": "a8e9e37eccb7", "tip": "selectors または select.select はスレッドなしで一度に多くのソケットを待ち受けます。asyncio は同じシステムコールの上に構築されており、新しいコードにとってより簡単です。"}
+{"id": "0a49786dd167", "tip": "http.client と urllib.request は追加のパッケージを必要としません。urllib.request.urlopen(url, timeout=10).read() でページを取得できますが、ヘッダー、セッション、JSON には requests の方が簡単です。"}
+{"id": "1c7b5ff94abd", "tip": "JSON にはタプル、セット、バイト列がなく、キーは常にテキストです。json.dumps({1: 'a'}) は {\"1\": \"a\"} を与えるため、整数のキーはテキストとして戻ってきます。"}
+{"id": "9d93ac4765d1", "tip": "tomllib.loads(text) は Python 3.11 以降の標準ライブラリで TOML を dict にパースしますが、読み取り専用です。書き込みには tomli-w などのパッケージが必要です。"}
+{"id": "bc8d992dc67f", "tip": "pickle は他のユーザーからのデータに対して安全ではなく、Python のバージョン間で壊れます。単純なローカルストレージには shelve と sqlite3、交換には json がより適しています。"}
+{"id": "11fad9bd0b31", "tip": "binascii.hexlify と bytes.hex は16進テキストを与えます。int.from_bytes(b, 'little') はほとんどのマイコンで使用されるリトルエンディアンの数値を読み取ります。"}
+{"id": "c24fbebe3607", "tip": "zlib.crc32(data) などのチェックサムはデータの偶発的な破損を見つけますが、セキュリティチェックではありません。セキュリティには hashlib.sha256 または HMAC を使用してください。"}
+{"id": "a793b9c080f8", "tip": "hmac.new(key, msg, 'sha256').hexdigest() は共有シークレットでメッセージに署名し、hmac.compare_digest はタイミング攻撃のリークなしでそれをチェックします。"}
+{"id": "dda84297b0d3", "tip": "secrets.choice(alphabet) と secrets.token_hex(16) は、random が予測可能であるため、パスワードとトークンに適したツールです。"}
+{"id": "b30e328a34c8", "tip": "パスワードは、ソルト付きの低速ハッシュとして保存する必要があります。ランダムなソルトと高いコストを持つ hashlib.scrypt または pbkdf2_hmac を使用し、パスワード単体の平文 sha256 は絶対に使用しないでください。"}
+{"id": "8efa6047768f", "tip": "importlib.import_module('name') はテキスト名でモジュールをロードし、importlib.util.find_spec('name') はインポートせずにモジュールがインストールされているかどうかを伝えます。"}
+{"id": "bfc0dc5b1018", "tip": "sys.version_info >= (3, 9) はコード内で Python のバージョンをテストし、sys.platform は linux、win32、または darwin で始まります。"}
+{"id": "20a3224c0beb", "tip": "python3 -m site はパッケージがインストールされているフォルダーを表示し、python3 -m pip --version は pip がどの Python に属しているかを示します。これは間違った Python 用にパッケージがインストールされる問題の修正です。"}
+{"id": "44017b5d2db8", "tip": "python3 -c 'import sys; print(sys.executable)' はどのインタプリタが実行されているかを表示し、仮想環境やサービス内で役立ちます。"}
+{"id": "570f4f5d14be", "tip": "python3 -m venv .venv の実行後に .venv/bin/python script.py とすると、有効化せずにパッケージ付きでスクリプトを実行できます。サービスではこのフルパスを使用すべきです。"}
+{"id": "c9def7158cb3", "tip": "pip install --no-cache-dir はSDカードの容量を節約し、pip cache purge はキャッシュを空にします。pip download -d folder はオフラインインストール用のホイールを取得します。"}
+{"id": "6d63d89ccdea", "tip": "pip show name はインストール済みパッケージのバージョン、場所、依存関係を表示し、pip show -f はそのファイル一覧を表示します。"}
+{"id": "4318c41bdecf", "tip": "name==1.2.3 のような requirements.txt の行は正確なバージョンを固定します。決して変更してはならないインストールのために、pip-compile --generate-hashes でハッシュを追加してください。"}
+{"id": "0cdd3bfeb61a", "tip": "pyproject.toml は現代のプロジェクトファイルです。[project] に名前、バージョン、依存関係を記述し、[build-system] に setuptools や hatchling などのビルドツールを指定します。"}
+{"id": "0cebbf8b26bc", "tip": "python3 -m build は pyproject.toml からホイールとソースアーカイブを作成し、twine upload はそれらをパッケージインデックスに送信します。最初に TestPyPI でテストしてください。"}
+{"id": "0c6d296a1627", "tip": "python3 -m compileall folder はプロジェクト内の全ファイルのバイトコードコンパイルを行い、すべてのファイルの構文エラーを一度に報告します。"}
+{"id": "d57b0ae9ead8", "tip": "python3 -W ignore script.py は警告を非表示にし、python3 -W error は警告を例外に変えます。warnings モジュールを使うとコード内で特定のカテゴリをフィルタリングできます。"}
+{"id": "23a80dd32f56", "tip": "python3 -O は assert 文を削除し、python3 -OO はさらにドキュメント文字列も削除します。常に実行されなければならないチェックには assert を決して頼らないでください。"}
+{"id": "8dc7dcb6f07b", "tip": "python3 -i script.py はスクリプトを実行した後にすべての変数を残したまま対話型プロンプトに入るため、状態をデバッグする手軽な方法です。"}
+{"id": "bbc5f5bf7894", "tip": "python3 -m pydoc name はターミナルでモジュールのドキュメントを表示し、python3 -m pydoc -k word はモジュールの概要を検索します。"}
+{"id": "061b4ec2dad5", "tip": "help(object) と dir(object) はプロンプトでライブラリを探索する最速の方法です。vars(obj) は属性を辞書として表示します。"}
+{"id": "efe96169193a", "tip": "inspect.signature(func) は関数の引数を表示し、inspect.getsource(func) はそのソースコードを出力します。どちらもドキュメントが不足している場合に役立ちます。"}
+{"id": "2bb111c485d7", "tip": "sys.excepthook はメインスレッドのすべての未捕捉エラーをキャッチしてログに記録でき、threading.excepthook はスレッドに対しても同様の処理を行うため、バックグラウンドのエラーが失われません。"}
+{"id": "89572905ef11", "tip": "faulthandler.enable() はインタプリタがクラッシュしたりシグナルでハングしたりしたときにトレースバックを出力し、faulthandler.dump_traceback_later(30) はプログラムがどこでスタックしているかを表示します。"}
+{"id": "fedd28776b75", "tip": "gc.collect() は参照サイクルのクリーンアップを強制し、gc.get_count() は世代カウンターを表示します。手動呼び出しが役立つことは稀ですが、リークのテストでは有用です。"}
+{"id": "4ad9b2e7a390", "tip": "深い継承よりもコンポジションを好んでください：オブジェクトを属性として保持し、そのメソッドを呼び出します。テストしやすく、後からの変更も容易になります。"}
+{"id": "3c0d4bb3830a", "tip": "from module import * がエクスポートする公開名をリストするためにモジュール内で __all__ = ['name'] を使用し、プライベートなヘルパー名はアンダースコアで始めてください。"}
+{"id": "70e66d8cca40", "tip": "共有コードを3番目のモジュールに移動するか、関数内でインポートすることで循環インポートを避けてください。「cannot import name」というエラーは、モジュールが半分しかロードされていなかったことを意味します。"}
+{"id": "e96eba768963", "tip": "モジュールレベルのコードは最初のインポート時に一度だけ実行されます。テストでのモジュールのインポートを安全にするため、ネットワーク呼び出しなどの副作用を持たせないようにしてください。"}
+{"id": "e359d712433f", "tip": "定数は大文字で、クラスは CapWords（アッパーキャメルケース）で、関数や変数は snake_case で命名してください。PEP 8 は一般的なスタイルであり、ruff や black がコードを自動整形します。"}
+{"id": "a83ad1d24821", "tip": "zip(a, b, strict=True) は、長い方を黙って切り捨てる代わりに、リストの長さが異なる場合にエラーを発生させます。Python 3.10 以降が必要です。"}
+{"id": "d6568401956c", "tip": "一時的な名前で書き込んでから os.replace を呼び出すことで、ファイルを安全に書き込んでください。replace はアトミックであるため、電源が失われても書きかけのファイルが残ることはありません。"}
+{"id": "c43bbd3e369c", "tip": "action='store_true' を指定した argparse は、デフォルトで False であり、指定されると True になるフラグを作成します。"}
+{"id": "c601d9cec1d5", "tip": "dataclasses.dataclass はシンプルなデータクラスのために __init__、__repr__、比較を自動生成します。field(default_factory=list) はリストのデフォルト値を持つための正しい方法です。"}
+{"id": "d512fc54184a", "tip": "def f(x=[]) のようなミュータブルなデフォルト引数は絶対に使用しないでください。同じリストがすべての呼び出しで共有されます。代わりに None を使用し、関数内でリストを作成してください。"}
+{"id": "1e8ab28ec02a", "tip": "functools.lru_cache(maxsize=None) は純粋関数の結果をキャッシュし、cache_clear() はそれを空にします。"}
+{"id": "6a190ba68ccb", "tip": "itertools.groupby は隣接する等しい項目のみをグループ化するため、最初に同じキーでデータをソートしてください。"}
+{"id": "ce990599cf9a", "tip": "値と条件判定を同時に行う必要がある場合はセイウチ演算子を使用してください：if (n := len(items)) > 10: print(n)。"}
+{"id": "9c2c309a0225", "tip": "Python 3.10 以降の match 文は構造を比較します：match command.split(): case ['go', direction]: ..."}
+{"id": "236e7a96540b", "tip": "int(x) は不正なテキストに対して ValueError を発生させます。負の数で失敗する isdigit() でテストする代わりに、ユーザー入力を try/except ValueError で囲んでください。"}
+{"id": "1818acb46b50", "tip": "raise NewError('text') from err は、元のエラーをトレースバック内の原因として保持します。"}
+{"id": "7c3d059b272d", "tip": "try/except/else/finally において、else はエラーが発生しなかった場合にのみ実行され、finally は常に実行されます。リソースを解放するのに適した場所です。"}
+{"id": "aa97a10ff90a", "tip": "@contextlib.contextmanager と yield を使用して独自のコンテキストマネージャーを作成してください。yield の後のコードは終了時に実行され、try/finally を使用していればエラー発生後にも実行されます。"}
+{"id": "0ee75ad40477", "tip": "tempfile.TemporaryDirectory() は with ブロックが終了したときに削除されるフォルダを作成します。テストに最適です。"}
+{"id": "007d19322efd", "tip": "csv.writer(f).writerow(row) はフィールドを正しくクォートします。データ内のカンマによって壊れてしまうため、join で CSV 行を絶対に構築しないでください。"}
+{"id": "25a294646a9a", "tip": "row_factory としての sqlite3.Row を使うと、row[0] の代わりに row['name'] のように名前で列を読み込むことができます。"}
+{"id": "378e5da67093", "tip": "SQLiteのPRAGMA journal_mode=WALは書き込み中の読み込みを許可し、ほとんどのシステムで高速になります。小型サーバーの優れたデフォルト設定です。"}
+{"id": "1330d0c037da", "tip": "sqlite3でwith conn:を使用すると、成功時にコミットし例外時にロールバックします。接続は閉じられません。"}
+{"id": "e9cd902113b7", "tip": "sqlite3のexecutemanyは1回の呼び出しで多くの行を挿入し、毎回executeとcommitでループするよりもはるかに高速です。"}
+{"id": "62f4e742e4d8", "tip": "threading.Eventはワーカースレッドのクリーンな停止シグナルです。while not stop.is_set():でループし、time.sleep(1)の代わりにstop.wait(1)を使用します。"}
+{"id": "7140efc7c683", "tip": "queue.Queueはスレッドセーフです。あるスレッドでアイテムをputし、別のスレッドでgetし、task_doneとjoinを使用して作業の終了を待ちます。"}
+{"id": "a32970d47c9f", "tip": "バックグラウンドスレッドにdaemon=Trueを指定してプログラムの終了をブロックしないようにします。作業を完了させなければならない場合は通常のスレッドを使用します。"}
+{"id": "3da1df567a00", "tip": "concurrent.futures.ThreadPoolExecutorはmapを使用して多くのI/Oタスクを並列実行します。CPU集約型の作業にはProcessPoolExecutorを使用します。"}
+{"id": "3b4218d08c71", "tip": "withブロック内のthreading.Lockは共有データを保護します。これがないと、2つのスレッドが同時に同じカウンターを更新して変更が失われる可能性があります。"}
+{"id": "4d277f833702", "tip": "asyncio.run(main())はプログラムの先頭でイベントループを1回だけ開始します。実行中のループの内側から呼び出してはなりません。"}
+{"id": "ae705c04330f", "tip": "asyncio.gather(*tasks)はコルーチンを同時に実行し、順序通りに結果を返します。1つの失敗が他の失敗を隠さないようにreturn_exceptions=Trueを追加します。"}
+{"id": "71e9b63e0e64", "tip": "asyncio.wait_for(coro, timeout=5)はTimeoutErrorを使用して5秒後にコルーチンをキャンセルします。ネットワーク呼び出しを制限する標準的な方法です。"}
+{"id": "a32451a6834f", "tip": "非同期コード内でtime.sleepやrequests.getなどのブロッキング関数を絶対に呼び出さないでください。asyncio.sleepと非同期クライアントを使用するか、asyncio.to_threadで実行してください。"}
+{"id": "c6fc775c0bde", "tip": "asyncio.Semaphore(5)は、例えば5つの並列ダウンロードなど、同時に実行されるタスクの数を制限します。"}
+{"id": "f426dda73f57", "tip": "asyncio.Queueはイベントループ内でプロデューサーとコンシューマーを接続します。putとgetはawait可能であり、maxsizeを尊重します。"}
+{"id": "14d43650f6e4", "tip": "signal.signal(signal.SIGTERM, handler)を使用すると、systemdが停止したときにプログラムがファイルと接続をクリーンに閉じることができます。"}
+{"id": "6df62ac4f390", "tip": "atexit.register(function)はインタープリターが正常終了するときにクリーンアップコードを実行します。強制終了やクラッシュの後には実行されません。"}
+{"id": "623b71517ba4", "tip": "unittest.mock.patchはテスト中に関数を置き換えるため、テストに実際のネットワークやハードウェアは必要ありません。"}
+{"id": "fb1a551a7edb", "tip": "関数内でyieldを使用して値を1つずつ生成します。関数はコンシューマーが要求した分だけ実行されるため、巨大なファイルの読み込みに最適です。"}
+{"id": "5bbba9dec0cb", "tip": "copy.deepcopyはネストされたデータを完全にコピーします。list.copy()とスライスは外側のリストのみをコピーし、内側のリストは共有されたままになります。"}
+{"id": "d79fb156feea", "tip": "socket.settimeout(5)は、永遠に待つ代わりに、ブロッキング読み込みを5秒後に失敗させます。作成するすべてのソケットに設定してください。"}
+{"id": "5a33e333b731", "tip": "socket.setsockopt(SOL_SOCKET, SO_REUSEADDR, 1)を使用すると、アドレスが既に使用されているというエラーなしでサーバーをすぐに再起動できます。"}
+{"id": "8e1574c935f6", "tip": "テストサーバーをポート0にバインドすると、システムが空きポートを選択します。getsockname()[1]で読み取ります。"}
+{"id": "5a210e3a092c", "tip": "os.chmod(path, 0o600)はファイルを所有者のみに制限します。他の人に読み取られないように、os.open(path, os.O_CREAT|os.O_WRONLY, 0o600)で秘密ファイルを作成してください。"}
+{"id": "1809fa694f8f", "tip": "os.walk(path)はフォルダツリーを走査します。.gitなどのフォルダをスキップするには、dirnamesをその場で変更します。"}
+{"id": "da801a7e197f", "tip": "ロックファイルに対するfcntl.flockは、Linux上でスクリプトの2つのコピーが同時に実行されるのを防ぎます。"}
+{"id": "afc71fba758c", "tip": "memoryviewとbytearrayは、大きなバイナリバッファを処理してスライスするときにコピーを回避します。"}
+{"id": "dfb7f0b7bb27", "tip": "enum.Enumは安全な比較が可能な名前付き定数を提供します。手動で数値を割り当てないようにauto()を使用します。"}
+{"id": "64c0f8cd10f8", "tip": "@propertyはメソッドを属性に変換し、呼び出し元がobj.nameと書きながら、値を計算または検証できるようにします。"}
+{"id": "7f893550ff5d", "tip": "@staticmethodと@classmethod: Config.from_file(path)などの代替コンストラクターにはclassmethodを使用します。"}
+{"id": "7d5e821de786", "tip": "sqlite3 db.sqlite '.backup copy.sqlite'は、使用中のデータベースの一貫したコピーを作成します。cpでファイルをコピーすると壊れたコピーになる可能性があります。"}
+{"id": "eed53e3d0629", "tip": "sqlite3 db 'PRAGMA integrity_check;'は、データベースが健全な場合にokを出力します。Raspberry Piで電源が失われた後に実行してください。"}
+{"id": "b664358f0969", "tip": "SQLiteのVACUUMはファイルを再構築し、削除された行のスペースを解放します。データベースのサイズと同程度の空きディスク容量が必要です。"}
+{"id": "0a12a82399a2", "tip": "フィルターまたはソートする列にCREATE INDEXを設定すると、クエリが大幅に高速化されます。EXPLAIN QUERY PLANはSQLiteがそれを使用するかどうかを示します。"}
+{"id": "b4e48d7136ce", "tip": "末尾のバックスラッシュは次の行にコマンドを継続させ、行末のパイプや&&もバックスラッシュなしで同様に動作します。"}
+{"id": "a4f4d4bc43ed", "tip": "bytesとstrは異なる型です。b'a' + 'a'はTypeErrorを発生させます。送信前に.encode()でテキストをエンコードし、bytesを.decode()でデコードしてください。"}
+{"id": "2c7956ce1c28", "tip": "collections.deque(maxlen=n)とsum(d) / len(d)を使用した過去n個の値の移動平均は、すべての履歴を保存せずにノイズの多いセンサーデータを平滑化します。"}
+{"id": "10216df308e0", "tip": "Pythonのソートは安定しているため、1つのキーでソートしてから別のキーでソートすると、等しいアイテム間での最初の順序が維持されます。最初にマイナーキーでソートしてください。"}
+{"id": "ee4fb8f62194", "tip": "ループ中にリストからアイテムを削除すると、アイテムがスキップされます。コピーに対してループするか、内包表記で新しいリストを作成してください。"}
+{"id": "68fe4ddc79c6", "tip": "dict.setdefault(key, []).append(x)は初使用時にリストを作成する1行のグループ化パターンであり、defaultdict(list)も同様に行います。"}

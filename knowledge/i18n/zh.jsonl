@@ -1714,6 +1714,7 @@
 {"id": "93e0bb6f1f20", "tip": "umask 077 makes new files private to the owner; check the current value by typing umask."}
 {"id": "8dd9a5ab8dc7", "tip": "id shows your user and groups, groups name shows another user's groups and usermod -aG group user adds a user to a group; log in again to apply."}
 {"id": "71c36a894304", "tip": "sudo -u user command runs a command as another user and sudo -i opens a root shell; visudo checks the syntax of the sudoers file before saving."}
+{"id": "ab63109717c7", "tip": "带 sudo 的重定向：sudo echo x > /root/file 会失败，因为重定向是以你的身份运行的；请改用 echo x | sudo tee /root/file。"}
 {"id": "231bbd1ece62", "tip": "cron 任务的环境变量极少：请使用完整路径，使用 >> /path/log 2>&1 重定向输出，并先用 env -i 测试命令。"}
 {"id": "7b467f0d38bd", "tip": "flock -n /tmp/job.lock command 可防止 cron 任务在上一次运行尚未结束时再次启动。"}
 {"id": "723ccdb5c99c", "tip": "rsync -a --delete source/ dest/ 使 dest 成为 source 的精确副本；源路径末尾的斜杠很重要，rsync -n 可先预览更改内容。"}
@@ -1792,6 +1793,41 @@
 {"id": "e4cabe6c579c", "tip": "麦克风和摄像头 API 需要安全上下文和用户权限；权限按源存储，因此地址更改后会再次询问。"}
 {"id": "253c885f1748", "tip": "iframe 内的页面需要 iframe 标签上有 allow=\"microphone; camera\" 才能使用这些设备，且父页面也必须被允许。"}
 {"id": "81896941a223", "tip": "Content-Security-Policy 限制了脚本、框架和连接的来源；阅读控制台消息以查看是哪个指令拦截了请求。"}
+{"id": "f166ea185abc", "tip": "localStorage 按来源（origin）保存数据，容量约为 5 MB 且无过期时间；sessionStorage 一直到标签页关闭时失效；两者对于机密信息都不安全。"}
+{"id": "07dbb7940245", "tip": "IndexedDB 在浏览器中存储大型结构化数据并支持处理文件；当需要超过几兆字节时，请使用它代替 localStorage。"}
+{"id": "f06b25328cf6", "tip": "fetch 对于 404 或 500 等 HTTP 错误不会抛出 reject；请自行检查 response.ok 并在 catch 中处理网络错误。"}
+{"id": "a5926201429a", "tip": "结合 fetch 使用 AbortController 可以取消请求或设置超时：在 setTimeout 之后调用 controller.abort()。"}
+{"id": "a38ad09db8e4", "tip": "WebSocket 连接不受 CORS 限制；请在服务器上检查 Origin 标头，以防其他站点利用访问者的 Cookie 使用你的 Socket。"}
+{"id": "efd64da3efd0", "tip": "navigator.clipboard.writeText 需要安全上下文以及点击或按键触发；旧版回退方案使用隐藏的 textarea 和 document.execCommand('copy')。"}
+{"id": "e75176b6b563", "tip": "Web Speech API 语音识别在 Chrome 和 Edge 中有效，但会将音频发送到厂商服务器且在无网络时会失败；Firefox 中不支持此功能。"}
+{"id": "44b39c732a94", "tip": "navigator.mediaDevices.getUserMedia({audio:true}) 用于请求麦克风权限；出错时读取 err.name：NotAllowedError 表示拒绝，NotFoundError 表示无设备。"}
+{"id": "d5bfd1089191", "tip": "声音的自动播放会被阻止，直到用户点击或轻触页面一次；请从按钮处理程序中启动音频。"}
+{"id": "d9467750e34b", "tip": "设置 meta viewport width=device-width, initial-scale=1，这样页面在手机上就不会显示为微小的桌面页面。"}
+{"id": "e1d1d7ea284f", "tip": "在手机上进行全屏布局时，请使用 100dvh 代替 100vh；100vh 会忽略移动的地址栏并裁剪内容。"}
+{"id": "ea55dfa6a2d3", "tip": "CSS 中的 prefers-color-scheme: dark 遵循系统主题，而 html 元素上的 data-theme 属性则允许用户覆盖它。"}
+{"id": "9a49e3662e7c", "tip": "在 :root 上定义的 CSS 自定义属性（例如 --bg 和 --fg）让浅色和深色主题的切换变成只需更改几个值。"}
+{"id": "b566653843d7", "tip": "字体大小使用 rem 单位和 clamp()，这样文本可以随用户设置和屏幕宽度缩放，而无需媒体查询。"}
+{"id": "a0204c1e8476", "tip": "按钮必须是真正的 button 元素；它们支持键盘和屏幕阅读器，而可点击的 div 则不支持。"}
+{"id": "917284f779c5", "tip": "每个图片都需要替代文本（alt），每个表单字段都需要标签（label）；这两项修正解决了大部分无障碍问题。"}
+{"id": "1a774457aa55", "tip": "普通文本的颜色对比度至少为 4.5 比 1 才能保持可读性；开发人员工具会在颜色选择器中显示该比率。"}
+{"id": "67c32aa8d28a", "tip": "网页可以通过清单（manifest）和 Service Worker 安装为应用；在 Android 上，Chrome 会显示“安装”，独立模式会隐藏地址栏。"}
+{"id": "e7e21b55d1ae", "tip": "对于带有网页界面的 Windows 应用，WebView2 提供了已内置于 Windows 11 和大多数 Windows 10 系统中的嵌入式 Chromium 浏览器。"}
+{"id": "0f5815074c61", "tip": "在 Android WebView 中，开启 JavaScript、开启 DOM 存储，且仅在需要时允许混合内容；Service Worker 需要安全来源，可能不适用于自定义方案。"}
+{"id": "99b7eace0fc7", "tip": "chromium-browser --kiosk url 可以全屏启动且没有任何工具栏，这是在 Raspberry Pi 显示屏上展示仪表盘的常用方法。"}
+{"id": "6fd77b9af307", "tip": "在 kiosk 命令中添加 --noerrdialogs --disable-infobars --check-for-update-interval=31536000 以隐藏错误气泡和更新通知。"}
+{"id": "ba202458626b", "tip": "--user-data-dir=/path 使用自己的配置文件文件夹启动 Chromium，因此 kiosk 的设置和登录信息不会与其他用途混淆。"}
+{"id": "b48faa1a2f0b", "tip": "--autoplay-policy=no-user-gesture-required 允许 kiosk 页面无需点击即可播放声音。"}
+{"id": "5d6ab586ef26", "tip": "--use-fake-ui-for-media-stream 会自动接受麦克风权限；仅在受控设备上且使用固定地址时使用它。"}
+{"id": "7166f2d983da", "tip": "--remote-debugging-port=9222 在本地主机上打开用于自动化的调试接口；切勿将该端口暴露给网络。"}
+{"id": "9f88edc24cd2", "tip": "带 --screenshot=file.png url 的 --headless=new 可以在没有窗口的情况下截取屏幕截图，非常便于在服务器上测试页面。"}
+{"id": "9bf38a092c04", "tip": "Raspberry Pi 4 上的 Chromium 需要启用硬件加速并有足够的内存；关闭其他程序并使用轻量页面以获得流畅效果。"}
+{"id": "ec21642a510c", "tip": "使用 --disable-features=Translate 隐藏翻译气泡，使用 --password-store=basic 避免在 kiosk 上出现钥匙串提示。"}
+{"id": "54644618b93b", "tip": "断电后出现的崩溃消息“Chromium 未正确关闭”（\"Chromium didn't shut down correctly\"），可以在下次启动前通过将配置文件 Preferences 文件中的 exit_type 设置为 Normal 来消除。"}
+{"id": "85cc96a62d0f", "tip": "Playwright 可以从 Python 或 Node.js 控制 Chromium：page.goto、page.click、page.screenshot；在服务器上以无头模式运行它。"}
+{"id": "0b478960e2a2", "tip": "Playwright 可以模拟手机：browser.new_context(**playwright.devices['Pixel 5']) 会设置尺寸、用户代理和触控。"}
+{"id": "cd2d19328882", "tip": "Playwright 通过 context.grant_permissions(['microphone']) 授予权限，并且可以使用伪造媒体流标志来伪造设备。"}
+{"id": "9b6fd955bd91", "tip": "在 Playwright 中使用 context.storage_state(path='state.json') 来保存登录状态，以便后续重用，无需再次登录。"}
+{"id": "8884ce059653", "tip": "xdotool 需要 X11，它在 Wayland 下无法工作。在 Raspberry Pi OS Bookworm 上，请在使用它之前在 raspi-config 中切换到 X11。"}
 {"id": "6b7e1327a55b", "tip": "xdotool type --delay 50 'text' 会在按键之间加上短暂的延迟来键入文本，这有助于解决丢弃快速输入的程序。"}
 {"id": "6e3f5d110bcc", "tip": "xdotool key ctrl+c 发送组合键，xdotool key Return 按下回车键；名称遵循 X 键符号。"}
 {"id": "eecb57fbfd25", "tip": "xdotool mousemove 100 200 click 1 移动指针并左键点击；xdotool getmouselocation 打印当前位置。"}
@@ -1978,3 +2014,613 @@
 {"id": "90dc7228f8e1", "tip": "将删除的文件移动到回收站而不是直接移除：安装 trash-cli 并使用 trash-put file、trash-list 和 trash-restore。"}
 {"id": "7ed839fa117b", "tip": "把你经常运行的脚本放到 ~/bin 或 /usr/local/bin 中并赋予它们可执行权限；使用 echo $PATH 检查该文件夹是否在 PATH 变量中。"}
 {"id": "29f16e42d441", "tip": "Cron 使用系统时区；请用 timedatectl 检查，并记住在时钟调整的那天，02:30 的任务可能会被跳过或重复执行。"}
+{"id": "48119beb0db0", "tip": "在许多系统中，会打印信惯的 cron 任务会通过邮件发送；对于频绯运行的任务，请添加 >/dev/null 2>&1 或日志文件。"}
+{"id": "b58194b504de", "tip": "systemd 定时器是 cron 的现代替代品：它们会记录日志，可以通过 Persistent=true 在停机后补运，并通过 systemctl list-timers 显示下一次运行时间。"}
+{"id": "89f58fb15eda", "tip": "at now + 10 minutes 可在延迟后运行一次命令，atq 用于列出等待中的任务；它需要 atd 服务，适用于单次任务。"}
+{"id": "f524a3dda396", "tip": "id -un 打印你的用户名，whoami 也有相同的效果；id -u 打印用户 ID 数字，0 表示 root。"}
+{"id": "995ed553aa03", "tip": "getent passwd name 显示包括家目录和 shell 在内的账号条目；getent group name 列出组的成员。"}
+{"id": "aa7d93eaff4b", "tip": "useradd -m -s /bin/bash name 创建一个带有家目录的用户，passwd name 设置密码；在 Debian 上 adduser 会代替你提问。"}
+{"id": "8f250dc355fa", "tip": "usermod -aG sudo name 为 Debian 和 Ubuntu 用户授予管理员权限；用户必须重新登录，可用 id name 检查。"}
+{"id": "6e9c49d07c69", "tip": "无法登录的服务账号：useradd -r -s /usr/sbin/nologin name；它可以拥有文件并运行服务，但没人能以它的身份登录。"}
+{"id": "368a7cc2a4d4", "tip": "sudo -l 显示你可以用 sudo 运行的命令，visudo 用于编辑 sudoers 文件并带有语法检查，以防把自己锁在外面。"}
+{"id": "83467b380df6", "tip": "last 显示最近的登录和重启记录，lastb 显示失败的登录（需要 root 权限），w 显示当前谁在登录以及他们在运行什么。"}
+{"id": "dbf14a789a50", "tip": "who -b 打印上次启动的时间，uptime -p 以文字形式打印运行时间。"}
+{"id": "109573468929", "tip": "dmesg -T 显示带有可读时间的内核消惯，dmesg --level=err,warn 则仅显示问题。"}
+{"id": "0beb090f3f18", "tip": "journalctl -k -b 列出本次启动的内核消惯，是查看 USB、磁盘和电源问题的好地方。"}
+{"id": "fe621d5d9239", "tip": "lsmod 列出已加载的内核模块，modprobe name 加载一个，modprobe -r name 删除它；modinfo name 显示其参数。"}
+{"id": "942e6f3e8fc2", "tip": "sysctl -a | grep name 搜索内核设置，sysctl -w name=value 修改某个设置直到下次启动，/etc/sysctl.d 中的文件则使其永久生效。"}
+{"id": "635d263177e0", "tip": "sysctl vm.swappiness 显示 Linux 交换内存的积极程度；像 10 这样的低值可以使程序在 RAM 中保留更长时间，并对 SD 卡更友好。"}
+{"id": "3fb65007a749", "tip": "/proc/meminfo 包含所有内存数据；MemAvailable 是关于程序还能使用多少内存的最佳答案，比 free 列更好。"}
+{"id": "5c7ec25d15a7", "tip": "/proc/loadavg 显示过去 1、5 和 15 分钟的负载；负载超过核心数字意味着进程在等待。"}
+{"id": "30055ad14bc1", "tip": "nproc 打印程序可以使用的处理器核心数，这是用来与平均负载进行比较的数字。"}
+{"id": "b0d037ee392d", "tip": "/proc/PID/status 和 /proc/PID/cmdline 显示运行中进程的状态和完整命令行；tr '\\0' ' ' < /proc/PID/cmdline 可以使参数可读。"}
+{"id": "964abc27fb6f", "tip": "ls -l /proc/PID/exe 显示进程实际运行的程序文件，ls -l /proc/PID/cwd 显示其工作目录。"}
+{"id": "55a82f88e67d", "tip": "ps -eo pid,ppid,%cpu,%mem,etime,cmd --sort=-%mem | head 显示内存占用最高的进程及其运行时间。"}
+{"id": "ae582c190a43", "tip": "ps -o pid,ni,cmd -p PID 显示单个进程的 nice 傼，ps -ejH 或 pstree -p 显示进程树。"}
+{"id": "8be067400d99", "tip": "kill PID 发送 SIGTERM，让程序有机会清理；kill -9 PID 无法被捕获，应作为最后选择。"}
+{"id": "fd5a619d3017", "tip": "kill -0 PID 不发送任何信号，仅通过退出码時告诉进程是启存在以及是启可以接收信号。"}
+{"id": "27b3faefcbf8", "tip": "kill -HUP PID 使许多守护进程重载配置，kill -USR1 被某些程序用于轮换日志或打印状态。"}
+{"id": "b997d998be2f", "tip": "僵尸进程是已经结束但父进程未收集的子进程；它不占用内存，当父进程结束或重启时会消失。"}
+{"id": "946bc440a646", "tip": "脚本中的 wait 等待所有后台任务，wait PID 等待指定任务；$! 保存上个后台任务的 PID。"}
+{"id": "1a1239dde5a7", "tip": "使用 & 和 wait 或 xargs -P 在脚本中并行运行命令；限制数量以免小板子过载。"}
+{"id": "6552074f9cb3", "tip": "command & disown 可以在终端关闭后保持任务继续运行；setsid command 会在一个独立的会话中启动它，因此不会收到挂断信号。"}
+{"id": "21d89314503b", "tip": "exec 在脚本中用程序替换 shell，因此不会留存多余的进程；这非常适合放在启动脚本的末尾。"}
+{"id": "d78367fee19b", "tip": "使用here string向命令输入文本：grep -c a <<< \"banana\" 避免了管道和额外的 echo。"}
+{"id": "5a18a12d6a45", "tip": "在 bash 中，set -o pipefail 会使管道在任何一部分失败时即失败，否则默认只计算最后一个命令的退出状态。"}
+{"id": "539aa2d14fe0", "tip": "PIPESTATUS 是一个包含 bash 中上一条管道各个部分退出状态的数组：false | true; echo ${PIPESTATUS[@]} 会打印 1 0。"}
+{"id": "3d1a59fbb927", "tip": "在启用 set -u 的脚本中，使用 [[ -n \"$var\" ]] 来检测非空值，并在内部使用 ${var:-}，这样未设置的变量就不会中断脚本。"}
+{"id": "9c10e2806330", "tip": "bash 中的算术运算：((i++)) 在旧值为 0 时返回状态 1，这会在 set -e 下终止脚本；请改用 i=$((i+1))。"}
+{"id": "4621644c7471", "tip": "不要解析 ls；请使用通配符、带有 read -d '' 的 find -print0 或 find -exec。文件名可能包含空格和换行符。"}
+{"id": "a929c8916cde", "tip": "find -print0 | while IFS= read -r -d '' f; do ...; done 可以循环处理所有可能的文件名。"}
+{"id": "11cb13e1be27", "tip": "括号中的子 shell 在其自己的环境中运行：(cd /tmp && command) 不会改变脚本当前的工作目录。"}
+{"id": "b75d542dd928", "tip": "函数只能通过输出返回文本；使用 result=$(function) 来捕获它，而 return 仅用于 0 到 255 的状态码。"}
+{"id": "eb2e85a100e4", "tip": "使用 readarray 或 mapfile -t 将行读取到数组中，并带双引号使用 \"${arr[@]}\" 来传递它们而不进行单词拆分。"}
+{"id": "37a1374743c8", "tip": "printf -v var '%s-%s' a b 将格式化文本存储在变量中而无需子 shell，比在循环中使用 var=$(printf ...) 更快。"}
+{"id": "ecb69e85d90a", "tip": "declare -p name 可以打印变量的定义方式（包括数组），这有助于调试脚本。"}
+{"id": "9cf070325628", "tip": "type name 用于判断一个词是别名、函数、内置命令还是文件；type -a name 按顺序显示所有匹配项。"}
+{"id": "634f931e2f40", "tip": "bash -n script 仅检查语法而不运行任何内容，shellkscript 则用于查找常见错误。"}
+{"id": "68a198ac9a01", "tip": "bash -u script 和 set -u 会在首次使用未设置的变量时停止，这有助于发现变量名中的拼写错误。"}
+{"id": "d5d770ce7834", "tip": "在脚本中，cd \"$(dirname \"$0\")\" 会切换到脚本自身的文件夹，因此无论当前文件夹在哪里，相对路径都能正常工作。"}
+{"id": "e7be0ef14fd7", "tip": "readlink -f \"$0\" 可以给出脚本的真实路径（即使它是通过链接调用的），这是查找与其同级文件的基础。"}
+{"id": "f18f92d33809", "tip": "在需要 root 权限的脚本开头进行检查：if [ \"$(id -u)\" -ne 0 ]; then echo \"run with sudo\"; exit 1; fi。"}
+{"id": "6e72734787b4", "tip": "echo \"text\" >&2 将消息发送到标准错误，因此它不会与脚本返回给其他程序的输出混在一起。"}
+{"id": "610180bbe52d", "tip": "在脚本中始终如一地使用退出码：0 表示成功，不同的失败对应不同的数字，以便调用者和 systemd 能够做出反应。"}
+{"id": "7ac0227a387b", "tip": "使用 mkdir 的锁文件是原子的：if mkdir /tmp/job.lock 2>/dev/null; then ...; rmdir /tmp/job.lock; fi 可以在没有额外工具的情况下同时阻止两次运行。"}
+{"id": "3578a86decc5", "tip": "sleep infinity 保持进程存活而不消耗 CPU，这作为容器或测试的主命令非常有用。"}
+{"id": "850181705fdf", "tip": "seq -f '%03g' 1 3 打印带前导零的数字，seq 10 -2 0 按步长倒计时。"}
+{"id": "13bf61d28884", "tip": "printf '%s\\n' {a..e} 打印从 a 到 e 的字母，每行一个，是制作测试数据的快捷方法。"}
+{"id": "ee2060f13037", "tip": "使用 shell 内置的数字测试：[[ $x =~ ^[0-9]+$ ]] 仅在值完全由数字组成时为真。"}
+{"id": "17bfecdece92", "tip": "BASH_REMATCH 保存了上一次 =~ 匹配的分组，因此你无需使用 sed 即可从字符串中提取部分内容。"}
+{"id": "ee30d07b286a", "tip": "使用 sort -V 比较版本：printf '%s\\n' 1.10 1.9 | sort -V | tail -1 打印 1.10，因为比较是按数字部分进行的。"}
+{"id": "99be1a0f9e9b", "tip": "du -sb file 精确打印字节大小，stat -c %s file 也有相同效果；在脚本中用它们代替解析 ls。"}
+{"id": "3c00c853564e", "tip": "numfmt --to=iec 123456789 将字节数转换为可读的大小，numfmt --from=iec 2K 则反向转换。"}
+{"id": "6b376f9200c2", "tip": "date -d \"2026-12-25\" +%A 打印日期的星期几，date -d \"+3 days\" +%F 在脚本中计算未来日期。"}
+{"id": "6b30b689f9ef", "tip": "date -u +%Y-%m-%dT%H:%M:%SZ 以日志和 API 使用的 ISO 8601 UTC 格式打印时间。"}
+{"id": "4ac4b6cfd40e", "tip": "TZ=Europe/Istanbul date 仅为单个命令显示另一个时区的的时间，而不改变系统设置。"}
+{"id": "58f57bfb9565", "tip": "expr 和 bc 可以进行计算，但 shell 本身可以通过 $(( )) 进行整数数学运算；对于浮点数，请使用 awk 'BEGIN{print 10/4}'。"}
+{"id": "af491c1162e9", "tip": "awk -v name=value 安全地将 shell 值传递到 awk 中；切勿通过将变量粘贴到 awk 程序中来构建它。"}
+{"id": "2b50819bc9ca", "tip": "awk 'NR==FNR{a[$1]=$2; next} $1 in a {print $0, a[$1]}' file1 file2 无需排序即可按第一列连接两个文件。"}
+{"id": "a39a8b113e4f", "tip": "awk '{ $1=\"\"; print substr($0,2) }' 删除第一列并保持行其余部分不变。"}
+{"id": "b6bb833581cc", "tip": "awk 'END{print NR}' 用于计算行数，awk 'length($0)>m{m=length($0)} END{print m}' 用于查找最长的一行。"}
+{"id": "541e2e2127ca", "tip": "sed -n '$p' 打印最后一行，sed '1d' 删除第一行，sed '$!N;s/\\n/ /' 将每两行合并为一行。"}
+{"id": "12599ba56dd5", "tip": "sed -E 's/([0-9]+)-([0-9]+)/\\2-\\1/' 使用分组交换两个数字；-E 启用扩展正则表达式且无需反斜杠。"}
+{"id": "ac303b04310f", "tip": "sed '/start/,/end/d' 删除两个标记行之间的块，sed '/pattern/a new line' 在每个匹配项后添加一行。"}
+{"id": "3e9ad41d4cb6", "tip": "sed 's/[[:space:]]*$//' 移除每行末尾的空格，sed 's/^[[:space:]]*//' 移除开头空格。"}
+{"id": "e42849ee2b25", "tip": "sed -i '/^$/N;/^\\n$/D' file 将多个空行压缩为一个，用于清理日志和文本文件。"}
+{"id": "a77b846ee70a", "tip": "grep -c '' file 即使最后一行没有换行符也能统计行数，而 wc -l 做不到这一点。"}
+{"id": "5c4a5ff2f939", "tip": "grep -rl text folder 列出包含该文本的文件，grep -rL text folder 列出不包含的文件。"}
+{"id": "58b2d771f1e3", "tip": "grep --exclude-dir=.git --exclude-dir=node_modules -r text . 跳过仅浪费时间的文件夹。"}
+{"id": "c37b20d40bbd", "tip": "grep -P 在 GNU grep 中使用支持前瞻和 \\d 的 Perl 正则表达式：grep -oP '(?<=id=)\\d+' 仅打印 id= 后面的数字。"}
+{"id": "e526885fe5e7", "tip": "grep -m1 pattern 在首次匹配后停止，可提升大文件的速度；grep -x 仅匹配整行。"}
+{"id": "524d39523a6b", "tip": "zgrep 和 zcat 直接读取压缩的日志文件，因此无需解压即可搜索旧的轮转日志。"}
+{"id": "4d3211082f1f", "tip": "tr -s '\\n' 移除空行，tr '[:upper:]' '[:lower:]' 将纯 ASCII 文本转为小写；土耳其语带点字母需要其他工具。"}
+{"id": "798edb1cc61f", "tip": "uniq 仅移除相邻的重复项，所以需先排序；sort -u 同时完成这两项，uniq -d 仅显示重复行。"}
+{"id": "383d4f74ac97", "tip": "sort -t, -k2,2nr 按数字大小逆序对 CSV 的第二列排序；-k2,2 将键限制为单列。"}
+{"id": "fa528f28b392", "tip": "head -c 100 file 打印前 100 字节，tail -c 100 打印最后 100 字节；用于查看大文件或二进制文件。"}
+{"id": "a2062b333901", "tip": "head -n -1 打印除最后一行外的内容，tail -n +2 打印除第一行外的内容。"}
+{"id": "ce737ca17684", "tip": "split -l 1000 file part_ 将文本文件切分为每份 1000 行的小文件，csplit 可按模式分割。"}
+{"id": "d37905523bb0", "tip": "wc -L file 打印最长行的长度，wc -m 统计字符数而非字节数。"}
+{"id": "70d6d0610fcb", "tip": "fmt -w 60 text 按指定宽度自动折行段落，fold -s -w 60 在空格处断开长行。"}
+{"id": "b3d46422372b", "tip": "od -An -tx1 file 以十六进制无地址形式打印字节，od -An -c 显示控制字符，用于快速查看文件。"}
+{"id": "0060ea1b15d4", "tip": "printf 和 echo -n 在不同 shell 中表现不同；在脚本中请使用 printf '%s' 输出不带换行符的文本。"}
+{"id": "15f345cec642", "tip": "在 bash 中使用 $'...' 表示特殊字符：$'\\t' 表示制表符，$'\\n' 表示换行符，在 tr 和 cut 中非常方便。"}
+{"id": "6a7049e9a315", "tip": "大括号展开发生在变量解析之前，因此 {1..$n} 无效；请使用 seq 或 for ((i=1;i<=n;i++)) 循环。"}
+{"id": "d2b059df8a09", "tip": "trap 'echo error on line $LINENO' ERR 可以在 set -e 终止脚本时显示失败的具体位置。"}
+{"id": "d52d3e010622", "tip": "trap '' INT 在脚本某段中忽略 Ctrl+C，trap - INT 恢复默认设置。"}
+{"id": "70adea0e9eff", "tip": "getopts 是内置命令且可处理短选项；对于诸如 --name 的长选项，请配合 while 循环以及对 $1 和 shift 的 case 判断使用。"}
+{"id": "4aebae58cecb", "tip": "在脚本顶部使用 ${1:?usage: script file} 以便在缺少必需参数时带提示信息退出。"}
+{"id": "5e05d56c1eac", "tip": "在用量提示消息中使用 basename \"$0\" 获取程序名，使用 \"$#\" 获取参数个数。"}
+{"id": "708bca0e12d3", "tip": "在 bash 中，$SECONDS 计算自 shell 启动以来的秒数，是一个无需 date 命令的简易计时器。"}
+{"id": "ac4d54700d4b", "tip": "通过更改区域设置运行命令以获得稳定输出：LC_ALL=C sort 可确保在每台计算机上获得字节顺序和相同的结"}
+{"id": "328a5d03b86f", "tip": "在大 ASCII 文件中搜索时使用 LC_ALL=C grep 速度更快；UTF-8 区域设置会使 grep 变慢。"}
+{"id": "528aa57969c6", "tip": "env -i bash --noprofile --norc 启动一个干净的 shell，这是在不带个人设置的情况下测试脚本的快捷方式。"}
+{"id": "be2ecf0a383e", "tip": "Shell 选项：shopt -s extglob 启用 !(*.log) 和 +(a|b) 等模式；shopt -s dotglob 使 * 也能匹配隐藏文件。"}
+{"id": "db2cde6e5e14", "tip": "启用 shopt -s globstar 后，** 可递归匹配文件夹：ls **/*.py 列出所有子目录中的 Python 文件。"}
+{"id": "dd154514f269", "tip": "cp --reflink=auto 和 cp --sparse=always 在支持的文件系统上节省空间；在 ext4 上它们没有特殊效果但也无害。"}
+{"id": "c44da2ab8e09", "tip": "install -m 755 file /usr/local/bin/ 一步完成文件复制与权限设置；install -d 用于创建带权限的文件夹。"}
+{"id": "b6e9969bfb8e", "tip": "truncate -s 0 file 在不删除文件的情况下将其清空，使保持打开状态的程序继续写入同一文件；truncate -s 1G 创建稀疏文件。"}
+{"id": "5daa361aec6d", "tip": "tee -a log 用于追加日志，command 2>&1 | tee log 可在屏幕上显示输出的同时将其保存，这对于长时间的安装非常方便。"}
+{"id": "809a56600af8", "tip": "script -q -c \"command\" log 在伪终端中运行命令并记录一切，对没有终端时表现不同的程序很有用。"}
+{"id": "0eb43022c357", "tip": "stdbuf -oL command 使程序逐行刷新输出，因此管道或日志会立即显示各行，而不是攒成大块输出。"}
+{"id": "9f9a6141368b", "tip": "使用 expect 软件包中的 unbuffer 或 python3 -u 修复管道中的延迟输出；否则向管道写入的程序会对其输出进行缓冲。"}
+{"id": "6ec15530c1c0", "tip": "yes '' | head -n 3 | wc -l prints three empty lines; yes y | command answers every question of an installer with y."}
+{"id": "0b047a0d7267", "tip": "A program that asks for input can be fed with printf 'a\\nb\\n' | program, and with expect when it needs a real terminal."}
+{"id": "61c8fb826112", "tip": "watch -n1 'command' repeats every second; watch -g stops when the output changes, which suits waiting for a state."}
+{"id": "237bb42d77d2", "tip": "timeout --foreground 5 command works for commands that read from the terminal, and timeout -k 2 5 command sends a kill two seconds after the first stop signal fails."}
+{"id": "ad2f3c3bd128", "tip": "nohup writes to nohup.out when output is not redirected; always redirect with nohup command >log 2>&1 & to control the file."}
+{"id": "3cbed762dd42", "tip": "pidof name prints the process numbers of a program by exact name, and pgrep -x name does the same with matching on the exact name."}
+{"id": "098c227d7090", "tip": "killall name ends all processes with that exact name, pkill -f pattern matches the whole command line; check with pgrep -af first."}
+{"id": "e6be20c667ac", "tip": "lsof -i :8000 shows which process listens on a port, and fuser -n tcp 8000 does the same; ss -ltnp is usually already installed."}
+{"id": "cde2a4c2a980", "tip": "A process that listens on a port should be started by a service manager; if you started it by hand in a terminal it ends when the terminal closes."}
+{"id": "00b2d175839b", "tip": "ulimit -a lists the limits of the shell; ulimit -u shows the process limit, and a fork bomb protection sets it low for normal users."}
+{"id": "3f506ad1662c", "tip": "ionice -c3 command runs with idle disk priority and nice -n 19 with the lowest CPU priority, ideal for backups on a Raspberry Pi."}
+{"id": "57b2d9f7a5fe", "tip": "taskset -c 0 command pins a process to the first CPU core, and taskset -p PID shows the current mask; this helps measure or limit a program."}
+{"id": "5f610c38d952", "tip": "free -m shows megabytes and free -h shows human sizes; the available column counts memory that can be freed, so a low free value alone is no problem."}
+{"id": "6f69a67cacf7", "tip": "vmstat 1 5 prints memory, swap, disk and CPU activity every second five times; a high si and so means the system is swapping."}
+{"id": "6223c15fea41", "tip": "uptime shows the load averages; on a four core computer a load of 4 means all cores are fully used."}
+{"id": "95536043534b", "tip": "lscpu shows the processor model, number of cores and architecture, and lsblk shows disks; lspci and lsusb list the devices on those buses."}
+{"id": "1bd78b3384e3", "tip": "hostname -I prints all IP addresses of the computer in one line, the quickest way to find the address of a Pi."}
+{"id": "cd8ca7843105", "tip": "uname -a prints kernel version and architecture; uname -m alone gives aarch64, armv7l or x86_64, the first thing to check before downloading a program."}
+{"id": "e76bf9c46ea4", "tip": "cat /etc/os-release shows the distribution and version, and lsb_release -a does the same where installed; look here before you follow a guide."}
+{"id": "393761f0230d", "tip": "systemd-analyze verify checks every unit it is given, also for dependencies that do not exist; an error such as Unit not found names the missing unit."}
+{"id": "e427709d36ec", "tip": "Unit file section and key names are case sensitive: ExecStart is right and execstart is ignored with a warning in the journal."}
+{"id": "45ea20164a15", "tip": "systemd-analyze calendar \"Sat,Sun 22:00\" shows the next weekend evenings; use it before you trust an OnCalendar line."}
+{"id": "d0c60a6d8525", "tip": "OnBootSec=2min starts a timer two minutes after boot and OnUnitActiveSec=1h repeats it one hour after the last run, a plain interval without calendar times."}
+{"id": "8fd2fee87060", "tip": "systemd-analyze timestamp \"2026-12-31 23:59\" shows how systemd reads a time, including the UTC form and how long until then."}
+{"id": "c0fa625ab773", "tip": "systemd-escape \"a b\" gives a name safe for units with spaces turned into \\x20; systemd-escape -p /var/log gives var-log."}
+{"id": "429588ef0732", "tip": "systemd-path lists the standard folders systemd knows, for example systemd-path user-configuration for user units."}
+{"id": "3b502ce39d98", "tip": "systemd-tmpfiles can create and clean folders at boot from files in /etc/tmpfiles.d; a line d /run/name 0755 user group - creates a folder in RAM each start."}
+{"id": "a441e34b9929", "tip": "RuntimeDirectory=name in a service creates /run/name owned by the service user at start and removes it at stop, better than mkdir in a script."}
+{"id": "ea0e6cc58733", "tip": "StateDirectory=name creates /var/lib/name for persistent data and CacheDirectory=name creates /var/cache/name; LogsDirectory=name creates /var/log/name, all with the right owner."}
+{"id": "bc5238348043", "tip": "ConditionPathExists=/path in the Unit section skips a service silently when a file is missing; AssertPathExists makes the start fail instead."}
+{"id": "ea7ce196cfd4", "tip": "ConditionACPower=true starts a service only on mains power and ConditionHost=name only on one computer; the Condition lines never make a unit fail, they skip it."}
+{"id": "cf1023ab2844", "tip": "ExecCondition=/path/test runs before ExecStart and a non-zero exit below 255 skips the service without marking it as failed."}
+{"id": "c26c315f861d", "tip": "ExecStopPost=/path runs after the service ended whatever the reason, a place for cleanup that must always happen."}
+{"id": "b26d1ddcc176", "tip": "SuccessExitStatus=143 treats exit code 143 (stopped by SIGTERM) as success so systemctl stop does not leave a failed state for programs that return it."}
+{"id": "683a8775337c", "tip": "RestartPreventExitStatus=2 stops restart loops for an exit code that means a configuration error, so a broken service does not retry forever."}
+{"id": "7dd5f05e1e0c", "tip": "StartLimitIntervalSec=0 in the Unit section turns off the start rate limit, but fix the cause of the crash loop instead."}
+{"id": "45266a9fd701", "tip": "OnFailure=name.service starts another unit when this one fails, for example to send a message or restart a dependency."}
+{"id": "571ca7082c9b", "tip": "Type=notify lets a program tell systemd when it is ready through sd_notify; Type=exec waits until the program is really started."}
+{"id": "702a5f3dbcec", "tip": "WatchdogSec=30 expects the program to send a keep-alive within 30 seconds, otherwise systemd restarts it; the program must call sd_notify WATCHDOG=1."}
+{"id": "28afdadc0745", "tip": "Environment variables of a running service are shown by systemctl show -p Environment name and in /proc/PID/environ."}
+{"id": "8aa30a2af083", "tip": "systemctl show -p MainPID --value name 仅打印服务的进程号，适合在脚本中使用。"}
+{"id": "515e52562bc6", "tip": "systemctl show -p ActiveEnterTimestamp --value name 打印服务上一次变为活动状态的时间。"}
+{"id": "c0f78e2de4ab", "tip": "systemctl show --property=NRestarts name 显示自启动以来 systemd 重启该服务的次数，是衡量服务是否频繁崩溃的快速指标。"}
+{"id": "2e57325409c1", "tip": "systemctl is-failed name 在单元处于失败状态时返回 0；结合 journalctl -u name 使用是排查每个服务问题的第一步。"}
+{"id": "3ac1acc10b19", "tip": "systemctl list-units --type=service --state=running 列出正在运行的服务，--state=failed 仅列出崩溃的服务。"}
+{"id": "74bd7ab90355", "tip": "systemctl list-unit-files --state=enabled 列出在开机时启动的服务，帮助总览系统实际运行的内容。"}
+{"id": "82e83f313699", "tip": "systemctl get-default 显示启动目标，而 systemctl isolate multi-user.target 可无需重启立即切换到文本模式。"}
+{"id": "3e42fbab71e8", "tip": "systemctl rescue 和 systemctl emergency 会启动带有 root shell 的恢复模式；它们需要 root 密码并会停止大多数服务。"}
+{"id": "57f1e632838f", "tip": "在树莓派的 cmdline.txt 中添加 systemd.unit=rescue.target 到内核命令行，以便在正常启动失败时进入修复 shell。"}
+{"id": "9b8ad9ef6602", "tip": "systemd-analyze plot > boot.svg 将启动过程绘制为时间图表，你可以在浏览器中打开它。"}
+{"id": "13064c1d2a06", "tip": "在无头树莓派上，使用 systemctl mask 屏蔽你永远不需要的服务（如 bluetooth.service 或 ModemManager.service）；这可以节省内存和启动时间。"}
+{"id": "06a5b297005b", "tip": "在有线无头树莓派上不需要 ModemManager 和 wpa_supplicant 服务；停止未使用的服务是最省钱的加速方式。"}
+{"id": "2dadc35f979b", "tip": "systemd-networkd 和 NetworkManager 都可以管理网络；不要在同一个接口上运行两个管理器，否则它们的设置会冲突。"}
+{"id": "e7299cad34c8", "tip": "systemd-timesyncd 是一个用于网络时间的简单客户端；timedatectl timesync-status 显示服务器和时间偏移量。"}
+{"id": "7edeb77f72bf", "tip": "journalctl --since today --until \"1 hour ago\" -u name 用于限定日志搜索的时间范围，而 journalctl -r 会先显示最新的日志行。"}
+{"id": "5e759dd0705a", "tip": "journalctl --list-boots 会列出带编号的启动记录，因此 journalctl -b -2 可以查看倒数第三次的启动日志。"}
+{"id": "3046143a1f41", "tip": "journalctl -u name --output=short-iso 打印可排序的 ISO 时间，-o json-pretty 显示条目的每个字段以便调试。"}
+{"id": "3246d87496b4", "tip": "journalctl _PID=1234 或 _COMM=python3 按条目字段进行过滤；journalctl -F _SYSTEMD_UNIT 列出字段的所有值。"}
+{"id": "bf5585960bc4", "tip": "journalctl --vacuum-time=7d 删除一周前的日志条目，--vacuum-files=5 保留五个日志文件。"}
+{"id": "cd7ad6afa4ec", "tip": "journalctl --verify 检查日志文件是否损坏，在 SD 卡遭遇断电后非常有用。"}
+{"id": "5e0838eecb37", "tip": "在 journald.conf 中，Storage=volatile 仅将日志保存在内存中，这减少了 SD 卡写入但会在重启时丢失日志；Storage=persistent 则会持久保存。"}
+{"id": "9fd067ec2b05", "tip": "journald.conf 中的 RateLimitIntervalSec 和 RateLimitBurst 决定了何时丢弃吵闹服务的消息；随后日志中会显示 Suppressed messages。"}
+{"id": "f2c605ac6a43", "tip": "loginctl list-sessions 显示登录会话，loginctl terminate-session id 结束指定会话；loginctl show-session id 显示类型是 x11 还是 wayland。"}
+{"id": "91941f52edb1", "tip": "loginctl lock-sessions 锁定所有桌面会话，loginctl poweroff 通过 logind 关闭计算机。"}
+{"id": "9f6b292d9272", "tip": "systemd-inhibit --what=sleep command 命令可防止计算机在命令运行期间进入睡眠状态；systemd-inhibit --list 显示谁在阻止睡眠。"}
+{"id": "47dcf03186a5", "tip": "systemctl suspend、hibernate 和 hybrid-sleep 存在于 PC 上；树莓派没有睡眠功能，因此只能关机或让其保持运行。"}
+{"id": "a988d746c29e", "tip": "systemctl mask sleep.target suspend.target hibernate.target 阻止 PC 进入睡眠状态，对于运行在笔记本上的家庭服务器非常有用。"}
+{"id": "95e0e3338375", "tip": "hostnamectl 在一个视图中显示主机名、机器 ID、内核、架构和虚拟化信息，是新系统上的一个优秀首选命令。"}
+{"id": "e727625a1c45", "tip": "localectl set-locale LANG=tr_TR.UTF-8 设置系统语言，localectl set-keymap tr 设置控制台键盘布局。"}
+{"id": "2ca2eebc2195", "tip": "timedatectl show -p Timezone --value 仅打印时区名称，在脚本中很方便。"}
+{"id": "4470f6460355", "tip": "systemd-analyze security --no-pager name 显示从 0 到 10 的暴露评分；分值越低越好，每行都解释了一个可能的加固设置。"}
+{"id": "1fa83a6638cc", "tip": "DynamicUser=yes 允许 systemd 为服务创建一个临时用户，因此无需手动创建账户。"}
+{"id": "d1df287dcfaa", "tip": "带空值的 CapabilityBoundingSet= 会从服务中移除所有 Linux 能力；添加 AmbientCapabilities=CAP_NET_BIND_SERVICE 仅允许低端口。"}
+{"id": "b55c95e7d79f", "tip": "RestrictAddressFamilies=AF_INET AF_INET6 让服务仅使用 IP 套接字，IPAddressDeny=any 配合 IPAddressAllow=localhost 阻止服务的所有其他网络流量。"}
+{"id": "3e3d0f9053a9", "tip": "LimitNOFILE=65536 提高服务的打开文件数限制，因为来自 shell 的 ulimit 设置不适用于服务。"}
+{"id": "d0e4f286129a", "tip": "TasksMax=100 限制服务的进程和线程数量，作为防止失控派生的保护措施。"}
+{"id": "1beb767300c2", "tip": "MemoryHigh=200M 在 MemoryMax 杀死服务之前将其减速，这是针对小型计算机的更温和限制。"}
+{"id": "4603069a1ca7", "tip": "Slice=name.slice 将服务组合在一个公共资源限制下；systemd-cgtop 实时显示每个组的 CPU、内存和 IO。"}
+{"id": "db61501dee66", "tip": "systemctl set-property name MemoryMax=500M 可立即更改运行中服务的限制并将其保留在 drop-in 中；添加 --runtime 可使其成为临时的。"}
+{"id": "21c3a9f055be", "tip": "用户服务位于 ~/.config/systemd/user 并通过 systemctl --user enable --now name 启动；它需要 loginctl enable-linger 才能在没有登录的情况下运行。"}
+{"id": "c7501d1be228", "tip": "journalctl --user -u name 显示用户服务的日志，systemctl --user daemon-reload 应用单元更改。"}
+{"id": "352388d12c75", "tip": "graphical-session.target 是需要桌面的用户服务的正确依赖项：PartOf=graphical-session.target 和 After=graphical-session.target。"}
+{"id": "30745efd4fd1", "tip": "套接字单元可以在第一次连接时启动服务：name.socket 中的 ListenStream=8080 会在有人连接时启动 name.service。"}
+{"id": "10d1384cf919", "tip": "套接字单元中的 Accept=yes 为每个连接启动一个服务实例，Accept=no 将套接字交由一个长期运行的服务处理。"}
+{"id": "ec29eb3fe7d3", "tip": "systemctl list-sockets 显示 systemd 正在为服务监听的端口以及它们启动的单元。"}
+{"id": "3ef6a81e198c", "tip": "路径单元 PathExists=/file 会在文件出现时启动服务，PathModified 监视内容更改；记得启用 .path 单元。"}
+{"id": "3c049a9eeb64", "tip": "挂载单元以路径命名：/mnt/data 变为 mnt-data.mount；/etc/fstab 中的条目在启动时会自动转换为单元。"}
+{"id": "897efcaf2dfd", "tip": "fstab 选项中的 x-systemd.automount 会在首次访问时挂载驱动器，x-systemd.device-timeout=10 可防止丢失的驱动器将启动延迟一分半钟。"}
+{"id": "8c1af16debae", "tip": "fstab 中的 nofail 允许在驱动器丢失时继续启动；如果没有它，丢失的 USB 磁盘可能会将 Pi 置于紧急模式。"}
+{"id": "d4f9734e6ed0", "tip": "systemd-fsck 在启动时运行文件系统检查，内核命令行中的 fsck.mode=force 会强制检查一次。"}
+{"id": "40743b5f63bb", "tip": "交换文件也可以是一个单元：swapon --show 列出交换空间，dphys-swapfile 在 Raspberry Pi OS 上管理该文件。"}
+{"id": "d8f3a673c170", "tip": "systemctl daemon-reexec 会在不重启的情况下重新启动 systemd 本身，这很少需要，但可以释放卡住的管理进程。"}
+{"id": "4b717bcb804e", "tip": "coredumpctl gdb 在 gdb 中打开最近一次崩溃，coredumpctl list 显示崩溃的程序及其信号和时间。"}
+{"id": "4dd9a6405d8c", "tip": "systemctl --state=failed --no-legend 仅打印失败的单元名称，便于在监控脚本中计数。"}
+{"id": "cc01796d736e", "tip": "systemctl status 显示服务的最后几行日志；添加 -n 50 查看更多，或者使用 journalctl -u name -n 50 --no-pager。"}
+{"id": "4406b4276e83", "tip": "After= 和 Requires= 是不同的：After= 仅排序，Requires= 创建依赖关系；当服务需要另一个服务先运行同时使用两者。"}
+{"id": "436ef1f943fe", "tip": "Wants= 是一种弱依赖关系，当另一个服务失败时不会停止您的服务；BindsTo= 会在另一个服务结束时停止它。"}
+{"id": "114a15468ea7", "tip": "drop-in 中的 Before= 和 After= 无需编辑原始文件即可更改启动顺序；记得运行 daemon-reload。"}
+{"id": "095893025feb", "tip": "/etc/systemd/system 中的单元会覆盖 /lib/systemd/system 中同名的单元，systemctl cat 显示使用的是哪个文件。"}
+{"id": "7961ecf8fab0", "tip": "systemctl revert name 会删除对单元的所有覆盖并恢复到打包版本。"}
+{"id": "a77b6717b742", "tip": "许多服务不存在 Reload；ExecReload=/bin/kill -HUP $MAINPID 定义了它，这是使服务重新读取其配置的标准方法。"}
+{"id": "30f9d3c467c8", "tip": "ExecReload 和 ExecStop 中的 $MAINPID 会被替换为主进程号，因此单元可以向其自己的程序发送信号。"}
+{"id": "3d65fbe97900", "tip": "当您需要 shell 功能但仍希望程序成为主进程时，请使用 ExecStart=/bin/bash -c 'exec python3 /path/app.py'。"}
+{"id": "31ab5faeb59a", "tip": "Restart=on-abnormal 在信号、超时和看门狗失败后重启，但在正常错误退出后不重启，这是 on-failure 和 always 之间折中的方式。"}
+{"id": "a661605065af", "tip": "TimeoutStartSec=infinity 允许诸如大型数据库之类的慢速服务启动，而不会被默认的 90 秒限制杀死。"}
+{"id": "ad1da47fef12", "tip": "Raspberry Pi OS 基于 Debian；Bookworm 版本使用 Debian 12、NetworkManager、桌面上的 Wayland 以及纯日志系统，这与 Bullseye 指南不同。"}
+{"id": "c040c27d76b0", "tip": "在按照安装指南操作之前，请使用 cat /etc/os-release 检查 Raspberry Pi OS 的版本，并使用 uname -r 检查内核。"}
+{"id": "3a728dbf27b6", "tip": "在 64 位 Raspberry Pi OS 上，dpkg --print-architecture 会给出 arm64；许多程序为 arm64 和 armhf 提供单独的下载，请选择正确的版本。"}
+{"id": "1e4c5d435303", "tip": "具有 4 GB 或更多 RAM 的 Raspberry Pi 4 在 64 位系统上运行良好；32 位镜像更适合 Pi Zero、Pi 1 以及内存极小的设备。"}
+{"id": "ae71b45ff7d8", "tip": "Pi Zero 2 W 有四个核心但只有 512 MB 的 RAM；为编译器添加 swap 或 zram，并避免同时运行完整的浏览器和模型服务器。"}
+{"id": "e0ac34152da1", "tip": "在 Raspberry Pi 上编译大型程序很慢并且可能会耗尽内存；在 1 GB 的板上使用 make -j2 而不是 -j4，或者在 PC 上交叉编译。"}
+{"id": "5b24cd1bdf92", "tip": "Raspberry Pi 上的 pip install 可能需要很长时间，因为诸如 numpy 之类的包需要编译；Raspberry Pi OS 上的默认额外索引 piwheels 提供了现成的 wheel。"}
+{"id": "1057c169fbfa", "tip": "Raspberry Pi OS 在 /etc/pip.conf 中配置了 piwheels，因此 pip 会在存在时为 Pi 下载预构建的包；如果安装意外编译，请检查该文件。"}
+{"id": "125ca1fbae23", "tip": "Raspberry Pi 应该通过官方电源或好的 5 V 3 A 电源供电；vcgencmd get_throttled 中的 throttled 标志表示电压是否下降。"}
+{"id": "fe909ba5f0d5", "tip": "仅当通过 GPIO 头或分离器供电时，Pi 4 USB-C 电源端口才能用作 USB 小工具模式的数据端口；使用常规设置时，请使用主机电缆同时用于这两者。"}
+{"id": "418385062d7e", "tip": "Pi 的 USB gadget 模式可让其在计算机上显示为串口、网卡或存储设备；它需要在 cmdline.txt 中或通过 gadget 脚本配置 dtoverlay=dwc2 和正确的模块。"}
+{"id": "fa61bebbb5b7", "tip": "在 cmdline.txt 中设置 modules-load=dwc2,g_serial 会使 Pi 在启动时变成一个 USB 串口设备；由于只有一行，请通过空格把它加到现有的一行中，绝不要创建第二行。"}
+{"id": "aaa3527a5d22", "tip": "cmdline.txt 必须保持单行；中间多出一个换行符会使 Pi 忽略其后面的所有内容，并可能导致无法启动。"}
+{"id": "9039dd0ba809", "tip": "修改 cmdline.txt 和 config.txt 之前务必先备份；拼写错误可能会导致 Pi 无法启动，但由于引导分区是普通的 FAT 格式，可以在另一台计算机上修复 SD 卡。"}
+{"id": "b25d1f24fc86", "tip": "Pi SD 卡的引导分区在 Windows 和 macOS 上显示为一个小型驱动器；放在那里的 ssh 和 userconf 文件可在首次启动时启用 SSH 并创建用户。"}
+{"id": "ac19aee6aa9f", "tip": "引导分区中名为 ssh 的空文件会在首次启动时开启 SSH 服务器，而 userconf.txt 则包含用户名和用 openssl passwd -6 创建的密码哈希。"}
+{"id": "777e04fec56b", "tip": "在 Bookworm 上，引导分区中的 wpa_supplicant.conf 不再用于设置 Wi-Fi；请改用 Raspberry Pi Imager 或 nmcli。"}
+{"id": "34423578394c", "tip": "nmcli device wifi connect name password pass --ifname wlan0 用于在 Bookworm 上加入 Wi-Fi 网络，而 nmcli connection show 用于列出已保存的连接。"}
+{"id": "a910810144c8", "tip": "当有多个已保存的 Wi-Fi 网络在范围内时，nmcli connection modify name connection.autoconnect-priority 10 可使其中一个网络优先于其他网络。"}
+{"id": "6f9e2d88920b", "tip": "Wi-Fi 节能模式可能会让 Pi 上的 SSH 会话感到卡顿；iw dev wlan0 set power_save off 可将其关闭直至下次启动，而 NetworkManager 设置可使其永久生效。"}
+{"id": "cc4a522018f7", "tip": "Pi 没有硬件时钟；当获取到网络时间时，timedatectl 会显示 System clock synchronized: yes，而错误的时钟会破坏 HTTPS 和 apt。"}
+{"id": "217670f1c1dd", "tip": "使用 sudo raspi-config nonint get_ssh 来读取 SSH 是否开启（0 表示已启用），并使用 do_ssh 0 来开启它；nonint 模式适合安装脚本。"}
+{"id": "48a46aade087", "tip": "raspi-config nonint do_boot_behaviour B4 将启动项设为带自动登录的桌面，B2 设为带自动登录的控制台；B1 是带密码的控制台。"}
+{"id": "b433dac141bd", "tip": "raspi-config nonint do_i2c 0 启用 I2C 总线，do_spi 0 启用 SPI 总线；在 nonint 接口中，0 表示开启，1 表示关闭。"}
+{"id": "0fcab5e11d86", "tip": "raspi-config nonint do_expand_rootfs 会扩展根分区以填满 SD 卡，在某些镜像中，将小镜像写入大卡后需要执行此操作。"}
+{"id": "3bc819295bdc", "tip": "df -h / 显示 SD 卡的使用情况；如果烧录后根文件系统看起来很小，请用 raspi-config 扩展它。"}
+{"id": "49590b8040f4", "tip": "Raspberry Pi OS Lite 启动进入文本控制台，闲置时占用约 100 MB 内存，对于仅按需使用浏览器的代理来说是一个很好的基础。"}
+{"id": "4e0193de734c", "tip": "带有桌面的 Pi 4 占用 300 到 500 MB 内存；仅 Chromium 每一个重负载标签页就可能需要 500 MB 或更多内存，因此请在自动化中关闭标签页。"}
+{"id": "dec5c9a37cdd", "tip": "用于 kiosk 或自动化的 Pi 应隐藏鼠标指针、关闭屏幕空白并禁用锁屏，否则休眠的屏幕会阻挡截图。"}
+{"id": "5c6f4748d5fa", "tip": "xset s off、xset -dpms 和 xset s noblank 用于在 X11 下关闭屏幕保护程序和节能；在 Wayland 上由合成器设置来实现。"}
+{"id": "8772af51c4fd", "tip": "raspi-config 的 Display Options 中的 Screen Blanking 用于关闭 X11 镜像上的屏幕空白；在 Wayland labwc 上由桌面的空闲设置处理。"}
+{"id": "a28a206db25d", "tip": "HDMI 音频、耳机插孔和 USB 声卡是不同的设备；aplay -l 会列出它们，桌面环境中的设置或 alsamixer 可用于选择默认设备。"}
+{"id": "ab731c7db990", "tip": "Pi 可以使用带有 arecord -D plughw:1,0 -f cd test.wav 的 USB 麦克风；请在 alsamixer 中检查音量级别，以免录音无声音。"}
+{"id": "754a2e761517", "tip": "Pi 没有内置麦克风输入；USB 声卡或 USB 麦克风是录制声音最简单的方法。"}
+{"id": "26d8077d457c", "tip": "Raspberry Pi Camera Module 在 Bookworm 上配合 rpicam 工具使用；旧的 raspistill 和旧版相机栈已被废弃，因此旧脚本需要更新。"}
+{"id": "fcac27240fd5", "tip": "libcamera 和 rpicam-apps 需要较新的内核；如果在更新后 rpicam-hello 显示没有相机，请检查排线并运行 sudo apt full-upgrade。"}
+{"id": "226430706d67", "tip": "GPIO 编号有两种方案：诸如 GPIO17 的 BCM 编号和诸如引脚 11 的物理引脚编号；gpiozero 默认使用 BCM 编号，因此混淆它们是一个常见的接线错误。"}
+{"id": "6d05c6558cd7", "tip": "安装 gpiozero 后，pinout 会在终端中显示 GPIO 引脚排布图，因此你不需要打印图表。"}
+{"id": "900766cbced6", "tip": "在 5 V 设备和 Pi GPIO 引脚之间使用电平转换器，或者在输入端使用带两个电阻的分压器；切勿直接连接 5 V。"}
+{"id": "1fda2fc00eda", "tip": "I2C 设备共享两根线且各有地址；i2cdetect -y 1 会显示它们，两个地址相同的设备需要多路复用器或不同的地址设置。"}
+{"id": "c1055cfe585a", "tip": "SPI 设备需要在 raspi-config 中启用 SPI 总线且各自需要一个片选引脚；spidev 允许从 Python 中通过 spidev.SpiDev() 进行访问。"}
+{"id": "1c86e81c9703", "tip": "Pi 上的 PWM：引脚 12、13、18 和 19 拥有硬件 PWM；来自 gpiozero 的软件 PWM 在负载下会产生抖动，导致舵机晃动。"}
+{"id": "1d0397172227", "tip": "舵机应获得其自己的 5 V 电源并共地；当电机启动时，如果从 Pi 的 5 V 引脚供电可能会导致 Pi 欠压。"}
+{"id": "5cec36ecf7bc", "tip": "通过软件或使用小电容对按钮进行消抖；当你设置了 bounce_time 时，gpiozero Button 已经具备消抖功能。"}
+{"id": "ac96e059128b", "tip": "服务中的 GPIO 访问需要正确的组；在旧系统中用户必须在 gpio 组中，而在 Bookworm 上则使用 /dev/gpiochip 设备。"}
+{"id": "cdf8575f8508", "tip": "Pi 可以在没有显示器的情况下运行，但某些远程桌面和截图工具需要 HDMI 虚拟插头，因为没有显示器时图形会话没有屏幕。"}
+{"id": "519954bff18e", "tip": "树莓派上的 VNC：sudo raspi-config nonint do_vnc 0 用于开启服务器，且无头模式的树莓派需要在 raspi-config 的 Display Options 中设置一个固定的分辨率。"}
+{"id": "3c96fceed819", "tip": "Bookworm 上的 RealVNC 通过 wayvnc 与 Wayland 配合使用；在 X11 镜像上则使用较旧的 RealVNC 服务器，因此请选择与之匹配的查看器。"}
+{"id": "9073f8cfebcc", "tip": "通过 xrdp 进行远程桌面适用于 X11 会话；它需要 xrdp 软件包和一个 X 会话，且不会共享 HDMI 屏幕上的桌面。"}
+{"id": "14015e0e1a61", "tip": "使用 ssh -X user@pi 在你自己的计算机上显示单个图形程序，如果 -X 报错则使用 -Y；该程序在树莓派上运行，但在你的屏幕上渲染。"}
+{"id": "0bdf43e79c32", "tip": "在联网的树莓派上大约每月使用一次 sudo apt update && sudo apt full-upgrade -y；如果内核或固件发生更改，请随后重启。"}
+{"id": "009d375ab06c", "tip": "sudo apt install unattended-upgrades 启用自动安全更新；对于绝不能意外重启的设备，请将 Automatic-Reboot 设置为 false。"}
+{"id": "bab754a9f35e", "tip": "dpkg -l | grep raspberrypi 显示包含固件和内核的软件包；使用 apt-mark hold 锁定它们可避免在工作的系统上出现意外。"}
+{"id": "8a9fcab439c4", "tip": "更新后停止工作且原本正常的树莓派通常可以通过引导旧内核来修复：拷回先前的内核镜像或恢复 SD 卡备份。"}
+{"id": "1cca1ae3eb99", "tip": "使用 rsync 备份 /etc、/home 和 /opt 来备份运行中的树莓派，并使用 dpkg --get-selections > packages.txt 保留已安装软件包的列表以便快速重建。"}
+{"id": "7c0ded52cdd7", "tip": "树莓派的最佳备份是在设置工作正常后制作完整的 SD 卡镜像；将其存放在另一台计算机上并标上日期。"}
+{"id": "eba8b2742baa", "tip": "使用两张 SD 卡，一张用于测试，一张用于工作系统；更换卡片比撤销一个糟糕的实验更快。"}
+{"id": "a1fde77c9b45", "tip": "在 Linux 上使用 f3 或 badblocks 在信任新 SD 卡之前测试其虚假容量；虚假卡在满时会丢失数据。"}
+{"id": "276b10de5b7f", "tip": "使用 Raspberry Pi Imager 或 balenaEtcher 写入 OS 镜像并使用 verify 选项；写入失败是随机错误常见的原因。"}
+{"id": "16794429c5e4", "tip": "在 /etc/systemd/system.conf 中启用带有 dtparam=watchdog=on 和 RuntimeWatchdogSec=15 的硬件看门狗，以便树莓派在冻结时自行重启。"}
+{"id": "27bb5614fd93", "tip": "UPS HAT 或小型电池可保持树莓派在短暂停电期间运行并允许干净的关机；突然断电是损坏 SD 卡的主要原因。"}
+{"id": "3d3cbd6d340f", "tip": "在树莓派 4 的 CPU、RAM 和 USB 控制器上放置散热片；USB 控制器也很热，并在降频时可能导致 USB 错误。"}
+{"id": "d33f5cf7d7df", "tip": "由树莓派 5 固件控制的风扇默认在 50 度时启动；温度步进可以通过 dtparam=fan_temp0 以及 config.txt 中的相关行进行更改。"}
+{"id": "ffb4027ef16e", "tip": "在 cron 或 timer 中使用 vcgencmd measure_temp 并记录该值；一整天的图表显示你的冷却在负载下是否足够。"}
+{"id": "adcb832e31e5", "tip": "树莓派 5 有一个电源按钮和一个 RTC 电池连接器；连接小型电池后，时钟无需网络即可保持时间。"}
+{"id": "27bafe582caf", "tip": "树莓派 5 不提供 3.5 毫米音频插孔或模拟视频输出，其 USB gadget 模式仅在 USB-C 端口上工作。"}
+{"id": "acb71fbdbb27", "tip": "树莓派 5 通过 HAT 从 NVMe SSD 引导更快；使用 raspi-config 设置引导顺序并在 config.txt 中通过 dtparam=pciex1 启用 PCIe。"}
+{"id": "0ce5a290ffda", "tip": "在树莓派 4 上使用带好外壳或适配器的 USB 3 SSD；某些适配器需要 cmdline.txt 中的 quirks 选项 usb-storage.quirks=VID:PID:u 才能与 UAS 一起工作。"}
+{"id": "28b5834e3b5b", "tip": "当引导加载程序最新时，树莓派 4 可以从 USB 引导；sudo rpi-eeprom-update 显示版本，raspi-config 让你选择 USB 引导。"}
+{"id": "95311e2c60a6", "tip": "只能在连接键盘时引导的树莓派通常有电源或引导顺序问题；尝试另一个电源和一个最小化的 config.txt。"}
+{"id": "51205ee0e6d1", "tip": "通过路由器中的 DHCP 保留使用固定地址，以便树莓派在重启后保持相同的地址；此时树莓派本身不需要静态设置。"}
+{"id": "a9496e3bf20d", "tip": "如果 wlan0 没有出现在树莓派上，请运行 rfkill list 并设置 Wi-Fi 国家/地区；被阻断的无线电是全新安装上的常见原因。"}
+{"id": "1b44eb37acae", "tip": "树莓派 OS 需要在无线电开启之前设置 Wi-Fi 国家/地区；raspi-config Localisation Options, WLAN Country 可以做到，或者在设置国家/地区后使用 nmcli radio wifi on。"}
+{"id": "8bc92df761de", "tip": "蓝牙键盘或扬声器与 bluetoothctl 配对：power on、agent on、scan on、pair、trust 和 connect；trust 使其在重启后重新连接。"}
+{"id": "5f979a19f5e3", "tip": "树莓派上的蓝牙音频需要安装 pipewire-audio 或 pulseaudio-module-bluetooth；没有它，连接的扬声器将显示无声音输出。"}
+{"id": "4a4821fabb35", "tip": "通过 USB 电缆共享互联网的树莓派需要一个网络 gadget；使用 g_ether，宿主机看到一个新网卡，树莓派使用地址 169.254 或静态地址。"}
+{"id": "6e5d818775dd", "tip": "树莓派可以使用 NetworkManager 成为接入点：nmcli device wifi hotspot ifname wlan0 ssid name password pass 在 Bookworm 上无需额外软件包即可创建一个。"}
+{"id": "f8269a05d4ca", "tip": "为了快速进行首次设置，请使用 Raspberry Pi Imager 的 OS 自定义：它设置主机名、用户、Wi-Fi、区域设置和 SSH 密钥，以便树莓派在首次引导时即可访问。"}
+{"id": "74d55bf2812c", "tip": "记录树莓派的主机名、用户以及你如何访问它；没有屏幕的树莓派在地址改变时很容易失去追踪。"}
+{"id": "9dd4958abe9b", "tip": "str.strip('abc') 从两端删除任何字符 a、b 和 c，而不是文本 abc；这让很多人感到意外。"}
+{"id": "a0703a7bbd43", "tip": "str.split(None, 1) 仅在任何空白符上分割一次，str.rsplit(',', 1) 从右侧分割一次，非常适合文件名及其扩展名。"}
+{"id": "c3e86ededfbf", "tip": "str.splitlines() 在所有类型的换行符处分割，并且不会像 split('\\n') 那样留下一个空的最后一项。"}
+{"id": "9e2d8110d72c", "tip": "str.zfill(5) 在数字文本左侧填充零并保持符号：'42'.zfill(5) 给出 00042。"}
+{"id": "93c1373e5a2f", "tip": "str.center、ljust 和 rjust 用于在固定宽度中对齐文本；f\"{text:^20}\" 和 f\"{text:<20}\" 在 f-string 中实现相同效果。"}
+{"id": "0fd3a7b4eab3", "tip": "str.isdigit() 对上标二等字符返回 True；当需要真正的数字时，请使用 str.isdecimal() 或正则表达式。"}
+{"id": "26c641ca1298", "tip": "结合 str.maketrans 使用 str.translate 可以一次性替换许多单字符，比多次调用 replace 更快。"}
+{"id": "e9f32938fb79", "tip": "str.format_map(dict) 从字典中填充占位符，并可配合 defaultdict 处理缺失的键，非常适合模板。"}
+{"id": "ea481d3ed7ee", "tip": "int('0x1f', 16) 和 int('1f', 16) 的结果都是 31，int('0b101', 0) 会根据前缀自动检测进制，而 hex()、bin() 和 oct() 则相反。"}
+{"id": "ce40ba78e1c0", "tip": "Python 中的整数没有大小限制，因此 2**1000 可以正常工作；但超大整数转换为浮点数会引发 OverflowError。"}
+{"id": "b60315970444", "tip": "浮点数：0.1 + 0.2 不等于 0.3；显示时使用 round，比较时使用 math.isclose，处理金钱时使用 decimal.Decimal。"}
+{"id": "79002b919a9c", "tip": "decimal.Decimal('1.10') + Decimal('2.20') 精确等于 3.30；务必使用字符串创建 Decimal，而不是浮点数。"}
+{"id": "8cb372c32a87", "tip": "fractions.Fraction(1, 3) 保持精确的分数，Fraction('0.25') 得到 1/4，这对于精确比例非常有用。"}
+{"id": "6688365e2250", "tip": "round(2.5) 结果为 2，round(3.5) 结果为 4，因为 Python 采用四舍六入五成双；若需学校常用的四舍五入，请配合 ROUND_HALF_UP 使用 Decimal。"}
+{"id": "0219f9a737e4", "tip": "math.floor、math.ceil 和 int 在处理负数时有所不同：int(-1.5) 为 -1，math.floor(-1.5) 为 -2。"}
+{"id": "6ca83c7a3a6e", "tip": "a // b 向负无穷方向向下取整，a % b 的符号与 b 相同，因此 -7 // 2 为 -4，-7 % 2 为 1。"}
+{"id": "8595a4f5ac87", "tip": "statistics 中的 mean、median 和 stdev 无需 numpy 即可提供简单的统计功能；statistics.median_low 和 median_high 可挑选真实的数据点。"}
+{"id": "ddb6a989f9e8", "tip": "random.sample(items, 3) 随机抽取三个不同的项，random.choice 抽取一项，random.shuffle 就地打乱列表；使用 random.seed(1) 可以重复测试。"}
+{"id": "87ca501bef38", "tip": "random.choices(items, weights=[5,1], k=3) 支持带权重的放回抽样，例如用于游戏中的掉落表。"}
+{"id": "afec40dfa5f9", "tip": "math.hypot(x, y) 给出到原点的距离，math.dist(p, q) 给出两点间的距离，与手写公式相比舍入误差更小。"}
+{"id": "fa32e9154899", "tip": "math.atan2(y, x) 给出四个象限中方向的角度；math.degrees 对其进行单位转换，这是游戏和机器人中瞄准的基本工具。"}
+{"id": "8fb9716afc22", "tip": "使用 max(low, min(high, x)) 限制数值范围；一个简单的函数 clamp(x, lo, hi) 可以将传感器值和滑块位置保持在限制之内。"}
+{"id": "d8d1a944faf8", "tip": "线性插值公式为 a + (b - a) * t，其中 t 从 0 到 1；使用 (x - a1) / (a2 - a1) * (b2 - b1) + b1 可以将一个范围的值映射到另一个范围。"}
+{"id": "f8529350b49a", "tip": "bisect.bisect_left(sorted_list, x) 在对数时间内在有序列表中找到插入位置，bisect.insort 则进行插入并保持顺序。"}
+{"id": "264d683cb694", "tip": "heapq.nsmallest(3, items) 和 nlargest 无需对全部内容排序即可返回极值，heapq.heappush 配合 heappop 可构建优先队列。"}
+{"id": "ee8b3e9df183", "tip": "sorted(items, key=str.lower) 在排序时忽略大小写，而通过如 (-score, name) 的元组键进行排序可以实现按分数降序和名称升序排列。"}
+{"id": "02eae489ce24", "tip": "list.sort() 返回 None 并修改原列表；sorted() 返回一个新列表；赋值 x = x.sort() 会丢失列表数据。"}
+{"id": "e16a010826ae", "tip": "如果缺少 x，list.index(x) 会引发 ValueError；请先用 x in list 检查或捕获错误，当需要所有匹配项的位置时使用 enumerate。"}
+{"id": "e1ea2db51a3b", "tip": "dict.pop(key, None) 移除键且绝不报错；del d[key] 在键不存在时会引发 KeyError。"}
+{"id": "cb93ce51c083", "tip": "自 Python 3.7 起字典会保留插入顺序；sorted(d.items(), key=lambda kv: kv[1]) 提供排序视图，dict(sorted(...)) 提供排序后的副本。"}
+{"id": "6350c960acd2", "tip": "dict.fromkeys(items) 可以去除重复项并保持顺序：list(dict.fromkeys([3,1,3,2])) 得到 [3, 1, 2]，而 set() 会丢失顺序。"}
+{"id": "61d4539ff3eb", "tip": "collections.ChainMap(a, b) 无需复制即可按顺序在多个字典中查找键，这是一种分层设置的干净方法。"}
+{"id": "a27b53df367a", "tip": "包含一个项的元组需要逗号：(1,) 是元组，而 (1) 仅仅是带括号的数字一。"}
+{"id": "127eeb97794d", "tip": "带星号的解包会获取剩余部分：first, *rest = [1, 2, 3] 将 rest 设为 [2, 3]，a, b = b, a 用于交换两个变量。"}
+{"id": "cacd1e896c0f", "tip": "下划线通常用于命名要忽略的值：a, _ = pair，在循环中 for _ in range(3) 用于重复三次。"}
+{"id": "fe7572a52395", "tip": "set.add、set.discard 和 set.remove：remove 在找不到项时引发 KeyError，而 discard 不会。"}
+{"id": "73981f687bb7", "tip": "frozenset 是可哈希的，因此可以作为字典键或集合中的项；而普通集合则不行。"}
+{"id": "48938a8f6360", "tip": "仔细比较浮点数和序列：[1,2] == [1,2] 为 True，[1,2] is [1,2] 为 False，因为 is 比较的是身份。"}
+{"id": "a699c47e125b", "tip": "小整数和部分字符串会被缓存，因此 a is b 有时可能会意外为 True；切勿使用 is 来比较值。"}
+{"id": "e74ef4209d89", "tip": "链式比较有效：0 < x < 10 等同于 0 < x 且 x < 10，并且 x 只会被求值一次。"}
+{"id": "eb9771cb5682", "tip": "and 和 or 返回其操作数之一，而不仅仅是 True 或 False：name = user_input or 'default' 会在文本为空时选取默认值。"}
+{"id": "8d105d3b33b8", "tip": "被视为假的植有：None、0、0.0、空文本、空列表、字典和集合；if items: 用于检查非空，但 0 也是假的，因此检查缺失值时请使用 is None。"}
+{"id": "9720dd5268a6", "tip": "条件表达式 a if cond else b 是一个表达式；只嵌套一次，因为链式结构会变得难以阅读。"}
+{"id": "4672d4b35cb9", "tip": "仅当真正需要索引时才使用 range(len(x))；否则直接遍历项或使用 enumerate。"}
+{"id": "aeb7fc322a5a", "tip": "reversed(items) 和 sorted(items, reverse=True) 是迭代器和列表；reversed 适用于序列且不会复制它们。"}
+{"id": "0a80563b8ea4", "tip": "itertools.product('ab', repeat=2) 生成带重复的所有组合，permutations 对项进行排序，combinations 选择子集。"}
+{"id": "2749cd090fc9", "tip": "itertools.accumulate([1,2,3]) 提供运行总和 1, 3, 6，而 itertools.pairwise(items) (Python 3.10) 提供相邻对。"}
+{"id": "c6bcd99628d6", "tip": "itertools.cycle 永远重复一个可迭代对象，itertools.repeat(x, n) 将一个值重复 n 次，itertools.count(10, 5) 从 10, 15, 20 等开始计数。"}
+{"id": "539e0238ed7d", "tip": "itertools.zip_longest(a, b, fillvalue=0) 配对不同长度的列表并填充缺失的位置，而不是截断。"}
+{"id": "6323611b38ba", "tip": "itertools.takewhile 和 dropwhile 在条件处截断流，itertools.filterfalse 保留未通过测试的项。"}
+{"id": "8363f0d975f5", "tip": "functools.partial(func, 2) 固定第一个参数并返回一个新函数，是回调中小型 lambda 的简洁替代方案。"}
+{"id": "a653937e7df2", "tip": "functools.reduce(lambda a, b: a*b, items, 1) 将列表折叠为一个值；对于求和与乘积，请优先使用 sum 和 math.prod。"}
+{"id": "c80c81fc8723", "tip": "晚绑定陷阱：在循环中创建的 lambda 都会看到循环变量的最后那个值；用默认参数将其绑定：lambda i=i: i。"}
+{"id": "53150dd75d81", "tip": "typing.TypedDict 为类型检查器描述字典的键，typing.Protocol 描述不需要继承的行为，typing.Literal 将值限制为给定的常量。"}
+{"id": "08c5776f1477", "tip": "from __future__ import annotations 延迟对类型提示的求值，因此类可以在其自己的方法中引用自身。"}
+{"id": "93f8ad329e69", "tip": "sys.stdin.read() 读取所有输入，而 for line in sys.stdin 逐行读取，这使脚本可以在管道中工作。"}
+{"id": "1c3720c8020b", "tip": "print(*items, sep=', ', end='') 打印时不换行并带有分隔符；file=sys.stderr 将文本发送到标准错误。"}
+{"id": "61326192951a", "tip": "input() 总是返回文本；用 int() 或 float() 转换并捕获 ValueError，strip() 会删除换行符和空格。"}
+{"id": "f4fffc2c674a", "tip": "Path.suffix、stem、name 和 parent 分割路径：Path('/a/b.tar.gz').suffix 是 .gz，suffixes 返回 ['.tar', '.gz']。"}
+{"id": "6be9893bc8c7", "tip": "Path.with_suffix('.bak') 和 with_name('x.txt') 从旧路径构建新路径，而无需进行字符串操作。"}
+{"id": "d8c165878613", "tip": "Path.resolve() 提供解析了链接的绝对路径，Path.home() 提供主目录；Path.cwd() 是当前目录。"}
+{"id": "fee0ea4d3177", "tip": "os.environ['NAME'] 在变量缺失时会引发 KeyError，而 os.environ.get 返回 None；os.getenv 的作用与 get 相同。"}
+{"id": "b5690e1b4922", "tip": "os.path.expanduser('~/x') 将波浪号转换为家目录，os.path.expandvars('$HOME/x') 填充环境变量。"}
+{"id": "0a0bfb5d74ed", "tip": "os.makedirs(path, exist_ok=True) 是旧方法，Path.mkdir(parents=True, exist_ok=True) 是创建所有缺失文件夹的新方法。"}
+{"id": "911119c098a4", "tip": "os.getpid() 提供进程号，os.kill(pid, 0) 测试进程是否存在；psutil 在任何系统上都能提供更多信息。"}
+{"id": "a51c1d68fa5c", "tip": "os.urandom(16) 从系统提供随机字节，secrets.token_bytes(16) 相同，但对于安全用途名称更清晰。"}
+{"id": "3c74520405a5", "tip": "time.strftime('%Y-%m-%d %H:%M:%S') 格式化本地时间，time.gmtime() 提供 UTC 时间；datetime.strptime 将文本解析回 datetime。"}
+{"id": "8181a6dc4562", "tip": "datetime.timestamp() 提供自 1970 年以来的秒数，datetime.fromtimestamp(ts, tz=timezone.utc) 据此构建一个带时区的 datetime。"}
+{"id": "0e92b8e00d60", "tip": "calendar.monthrange(2026, 2) 返回第一天的星期几和天数，因此 2026 年 2 月的最后一天是 28 日。"}
+{"id": "18e6d5fed205", "tip": "datetime.date.today().isocalendar() 提供 ISO 年份、周数和星期几，date.weekday() 将星期一计为 0。"}
+{"id": "681a93456e80", "tip": "dateutil.relativedelta 可以正确地加减月份，这是 timedelta 做不到的；1月31日加一个月得到2月28日；请安装 python-dateutil。"}
+{"id": "8e4219f07c3e", "tip": "GIL 允许每次只有一个线程运行 Python 代码；线程有助于等待网络和磁盘，而多进程有助于 CPU 密集型循环。"}
+{"id": "387a7f54266d", "tip": "Windows 和 macOS 上的多进程代码周围需要加上 if __name__ == '__main__':，因为子进程会重新导入该文件。"}
+{"id": "65375752b790", "tip": "shlex.quote(text) 使值在 shell 命令行中安全，shlex.split(line) 像 shell 一样拆分命令行；避免在有用户输入时使用 shell=True。"}
+{"id": "cae81f0d34ca", "tip": "signal.alarm(5) 在 Linux 上五秒后引发 SIGALRM，这是代码块的简单超时；它在 Windows 上不存在。"}
+{"id": "4a7b95474b22", "tip": "socket.gethostname() 和 socket.gethostbyname(name) 提供主机名和 IPv4 地址；socket.getaddrinfo 返回所有地址，也包括 IPv6。"}
+{"id": "ed745f7821e3", "tip": "TCP 流没有消息边界：recv(1024) 可能返回半条消息或两条；发送长度前缀（如 struct.pack('>I', n)）或换行符并读取直到其到达。"}
+{"id": "a8e9e37eccb7", "tip": "selectors 或 select.select 无需线程即可同时等待多个套接字；asyncio 构建在相同的系统调用之上，对于新代码更容易使用。"}
+{"id": "0a49786dd167", "tip": "http.client 和 urllib.request 不需要额外的包：urllib.request.urlopen(url, timeout=10).read() 可以获取页面，但 requests 对于标头、会话和 JSON 更容易使用。"}
+{"id": "1c7b5ff94abd", "tip": "JSON 没有元组、集合或字节，其键始终是文本：json.dumps({1: 'a'}) 给出 {\"1\": \"a\"}，因此整数键会作为文本返回。"}
+{"id": "9d93ac4765d1", "tip": "tomllib.loads(text) 将 TOML 解析为 Python 3.11 及更高版本标准库中的字典，并且它仅供读取；写入需要诸如 tomli-w 之类的包。"}
+{"id": "bc8d992dc67f", "tip": "pickle 对来自其他人的数据不安全，并且在不同 Python 版本之间会损坏；shelve 和 sqlite3 更适合简单的本地存储，json 更适合交换。"}
+{"id": "11fad9bd0b31", "tip": "binascii.hexlify 和 bytes.hex 会提供十六进制文本；int.from_bytes(b, 'little') 用于读取大多数微控制器使用的小端数字。"}
+{"id": "c24fbebe3607", "tip": "诸如 zlib.crc32(data) 的校验和用于发现数据中的意外损坏，而非安全检查；请使用 hashlib.sha256 或 HMAC 来确保安全。"}
+{"id": "a793b9c080f8", "tip": "hmac.new(key, msg, 'sha256').hexdigest() 用于通过共享密钥对消息进行签名，而 hmac.compare_digest 则可在没有计时泄露的情况下对其进行检查。"}
+{"id": "dda84297b0d3", "tip": "secrets.choice(alphabet) 和 secrets.token_hex(16) 是生成密码和令牌的正确工具，因为 random 是可预测的。"}
+{"id": "b30e328a34c8", "tip": "密码必须存储为加盐的慢速哈希：使用 hashlib.scrypt 或带有随机盐和高计算成本的 pbkdf2_hmac，切勿仅对密码使用普通的 sha256。"}
+{"id": "8efa6047768f", "tip": "importlib.import_module('name') 通过文本名称加载模块，而 importlib.util.find_spec('name') 则无需导入即可判断模块是否已安装。"}
+{"id": "bfc0dc5b1018", "tip": "sys.version_info >= (3, 9) 用于在代码中测试 Python 版本，且 sys.platform 以 linux、win32 或 darwin 开头。"}
+{"id": "20a3224c0beb", "tip": "python3 -m site 显示安装包的文件夹，python3 -m pip --version 显示 pip 属于哪个 Python，这是解决安装到错误 Python 的包的方法。"}
+{"id": "44017b5d2db8", "tip": "python3 -c 'import sys; print(sys.executable)' 显示运行的解释器，这在虚拟环境和后台服务中非常有用。"}
+{"id": "570f4f5d14be", "tip": "python3 -m venv .venv 然后使用 .venv/bin/python script.py 可以在不激活环境的情况下运行带有其包的脚本；后台服务应当使用此完整路径。"}
+{"id": "c9def7158cb3", "tip": "pip install --no-cache-dir 可节省 SD 卡上的空间，pip cache purge 用于清空缓存；pip download -d folder 获取离线安装的 wheel 包。"}
+{"id": "6d63d89ccdea", "tip": "pip show name 用于打印已安装包的版本、位置和依赖项，而 pip show -f 用于列出其文件。"}
+{"id": "4318c41bdecf", "tip": "诸如 name==1.2.3 的 requirements.txt 行用于锁定精确版本；对于绝不能更改的安装，可使用 pip-compile --generate-hashes 添加哈希。"}
+{"id": "0cdd3bfeb61a", "tip": "pyproject.toml 是现代项目文件：[project] 包含名称、版本和依赖项，[build-system] 指定诸如 setuptools 或 hatchling 的构建工具。"}
+{"id": "0cebbf8b26bc", "tip": "python3 -m build 从 pyproject.toml 创建 wheel 和源码包，twine upload 将它们发送到包索引；请先在 TestPyPI 上进行测试。"}
+{"id": "0c6d296a1627", "tip": "python3 -m compileall folder 将所有文件编译为字节码，并一次性报告项目中每个文件的语法错误。"}
+{"id": "d57b0ae9ead8", "tip": "python3 -W ignore script.py 用于隐藏警告，python3 -W error 将其转换为异常；warnings 模块可以在代码中过滤某个类别。"}
+{"id": "23a80dd32f56", "tip": "python3 -O 会移除 assert 语句，python3 -OO 还会移除文档字符串；切勿依赖 assert 来进行必须始终执行的检查。"}
+{"id": "8dc7dcb6f07b", "tip": "python3 -i script.py 运行脚本后会停留在带有所有变量的交互式提示符中，这是调试状态的一种快捷方法。"}
+{"id": "bbc5f5bf7894", "tip": "python3 -m pydoc name 在终端中显示模块的文档，python3 -m pydoc -k word 搜索模块摘要。"}
+{"id": "061b4ec2dad5", "tip": "help(object) 和 dir(object) 是在提示符中探索库的最快方法；vars(obj) 将属性显示为字典。"}
+{"id": "efe96169193a", "tip": "inspect.signature(func) 显示函数的参数，inspect.getsource(func) 打印其源码；当文档缺失时，这两者都很有用。"}
+{"id": "2bb111c485d7", "tip": "sys.excepthook 可以捕获主线程的每个未捕获错误以进行记录；threading.excepthook 对线程执行相同操作，因此后台错误不会丢失。"}
+{"id": "89572905ef11", "tip": "faulthandler.enable() 在解释器崩溃或因信号挂起时打印回溯信息；faulthandler.dump_traceback_later(30) 显示程序卡住的位置。"}
+{"id": "fedd28776b75", "tip": "gc.collect() 强制清理引用循环，gc.get_count() 显示生成计数器；手动调用很少有帮助，但在测试内存泄漏时很有用。"}
+{"id": "4ad9b2e7a390", "tip": "优先使用组合而非深层继承：将对象作为属性并调用其方法；这样更容易测试且以后更易于修改。"}
+{"id": "3c0d4bb3830a", "tip": "在模块中使用 __all__ = ['name'] 列出 from module import * 导出的公共名称，并以下划线开头的私有辅助名称。"}
+{"id": "70e66d8cca40", "tip": "通过将共享代码移至第三个模块或在函数内部导入来避免循环导入；报错 says cannot import name 是因为模块只加载了一半。"}
+{"id": "e96eba768963", "tip": "模块级代码在首次导入时运行一次；保持其没有副作用（如网络调用），以便在测试中导入该模块是安全的。"}
+{"id": "e359d712433f", "tip": "常量使用大写字母命名，类使用 CapWords，函数和变量使用 snake_case；PEP 8 是通用风格，ruff 或 black 可以自动格式化代码。"}
+{"id": "a83ad1d24821", "tip": "zip(a, b, strict=True) 会在列表长度不同时引发错误，而不是默默截断较长的列表；它需要 Python 3.10 或更高版本。"}
+{"id": "d6568401956c", "tip": "通过写入临时名称然后调用 os.replace 来安全地写入文件；replace 是原子的，因此断电绝不会留下写了一半的文件。"}
+{"id": "c43bbd3e369c", "tip": "带 action='store_true' 的 argparse 创建一个默认情况下为 False 且在给定时间为 True 的标志。"}
+{"id": "c601d9cec1d5", "tip": "dataclasses.dataclass 为简单数据类创建 __init__、__repr__ 和比较；field(default_factory=list) 是设置列表默认值的正确方法。"}
+{"id": "d512fc54184a", "tip": "切勿使用可变默认值，例如 def f(x=[])；所有调用将共享同一个列表。请使用 None 并在内部创建列表。"}
+{"id": "1e8ab28ec02a", "tip": "functools.lru_cache(maxsize=None) 缓存纯函数的结果；cache_clear() 用于清空它。"}
+{"id": "6a190ba68ccb", "tip": "itertools.groupby 仅对相邻的相等项进行分组，因此请先按相同的键对数据进行排序。"}
+{"id": "ce990599cf9a", "tip": "当你需要同时获取值和进行测试时，请使用海象运算符：if (n := len(items)) > 10: print(n)。"}
+{"id": "9c2c309a0225", "tip": "Python 3.10 及更高版本中的 match 语句用于比较结构：match command.split(): case ['go', direction]: ..."}
+{"id": "236e7a96540b", "tip": "当输入文本错误时，int(x) 会引发 ValueError；请使用 try/except ValueError 包装用户输入，而不是用 isdigit() 测试，因为 isdigit() 对负数会失效。"}
+{"id": "1818acb46b50", "tip": "raise NewError('text') from err 会在回溯中保留原始错误作为原因。"}
+{"id": "7c3d059b272d", "tip": "try/except/else/finally：else 仅在没有发生错误时运行，finally 总是运行，是释放资源的好地方。"}
+{"id": "aa97a10ff90a", "tip": "使用 @contextlib.contextmanager 和 yield 编写你自己的上下文管理器；yield 之后代码在退出时运行，如果使用了 try/finally 则在发生错误后也会运行。"}
+{"id": "0ee75ad40477", "tip": "tempfile.TemporaryDirectory() 创建一个文件夹，该文件夹在 with 块结束时会被删除，非常适合用于测试。"}
+{"id": "007d19322efd", "tip": "csv.writer(f).writerow(row) 可以正确给字段加引号；切勿使用 join 构建 CSV 行，因为数据中的逗号会破坏格式。"}
+{"id": "25a294646a9a", "tip": "使用 sqlite3.Row 作为 row_factory 可以让你通过名称读取列：使用 row['name'] 而不是 row[0]。"}
+{"id": "378e5da67093", "tip": "SQLite 中的 PRAGMA journal_mode=WAL 允许在写入时进行读取，在大多数系统上速度更快；它是小型服务器的良好默认设置。"}
+{"id": "1330d0c037da", "tip": "在 sqlite3 中使用 with conn: 可以在成功时提交并在发生异常时回滚；它不会关闭连接。"}
+{"id": "e9cd902113b7", "tip": "sqlite3 executemany 可在一次调用中插入多行，比每次循环执行 execute 和 commit 要快得多。"}
+{"id": "62f4e742e4d8", "tip": "threading.Event 是工作线程的清晰停止信号：使用 while not stop.is_set(): 循环，并使用 stop.wait(1) 代替 time.sleep(1)。"}
+{"id": "7140efc7c683", "tip": "queue.Queue 是线程安全的；在一个线程中放入项目并在另一个线程中获取它们，配合 task_done 和 join 来等待工作完成。"}
+{"id": "a32970d47c9f", "tip": "将后台线程标记为 daemon=True，这样它们就不会阻塞程序退出；当线程必须完成其工作时，请使用普通线程。"}
+{"id": "3da1df567a00", "tip": "concurrent.futures.ThreadPoolExecutor 使用 map 并行运行许多 I/O 任务；对于 CPU 密集型工作，请使用 ProcessPoolExecutor。"}
+{"id": "3b4218d08c71", "tip": "with 块中的 threading.Lock 可以保护共享数据；如果没有它，两个线程可以同时更新同一个计数器并丢失更改。"}
+{"id": "4d277f833702", "tip": "asyncio.run(main()) 在程序顶层启动一次事件循环；切勿从正在运行的循环内部调用它。"}
+{"id": "ae705c04330f", "tip": "asyncio.gather(*tasks) 同时运行协程并按顺序返回结果；添加 return_exceptions=True 可以防止一个失败掩盖其他失败。"}
+{"id": "71e9b63e0e64", "tip": "asyncio.wait_for(coro, timeout=5) 会在五秒后通过 TimeoutError 取消协程，这是限制网络调用时间的标准方法。"}
+{"id": "a32451a6834f", "tip": "切勿在异步代码内部调用诸如 time.sleep 或 requests.get 等阻塞函数；请使用 asyncio.sleep 和异步客户端，或者使用 asyncio.to_thread 运行它们。"}
+{"id": "c6fc775c0bde", "tip": "asyncio.Semaphore(5) 限制同时运行的任务数量，例如五个并行下载。"}
+{"id": "f426dda73f57", "tip": "asyncio.Queue 在事件循环内连接生产者和消费者；put 和 get 是可等待的（awaitable）并且遵循 maxsize。"}
+{"id": "14d43650f6e4", "tip": "signal.signal(signal.SIGTERM, handler) 让程序在 systemd 停止它时干净地关闭文件和连接。"}
+{"id": "6df62ac4f390", "tip": "atexit.register(function) 在解释器正常退出时运行清理代码；在被 kill 或崩溃后它不会运行。"}
+{"id": "623b71517ba4", "tip": "unittest.mock.patch 在测试期间替换函数，因此测试不需要真实的网络或硬件。"}
+{"id": "fb1a551a7edb", "tip": "在函数中使用 yield 逐个产生值；函数仅按消费者的要求运行，非常适合读取大文件。"}
+{"id": "5bbba9dec0cb", "tip": "copy.deepcopy 完全复制嵌套数据；list.copy() 和切片仅复制外层列表，内层列表仍然是共享的。"}
+{"id": "d79fb156feea", "tip": "socket.settimeout(5) 使阻塞读取在五秒后失败而不是永远等待；在你创建的每个套接字上设置它。"}
+{"id": "5a33e333b731", "tip": "socket.setsockopt(SOL_SOCKET, SO_REUSEADDR, 1) 允许服务器立即重启，而不会出现地址已被使用的错误。"}
+{"id": "8e1574c935f6", "tip": "将测试服务器绑定到端口 0，系统会选择一个空闲端口；使用 getsockname()[1] 读回它。"}
+{"id": "5a210e3a092c", "tip": "os.chmod(path, 0o600) 将文件限制为其所有者；使用 os.open(path, os.O_CREAT|os.O_WRONLY, 0o600) 创建秘密文件，这样它们就不会被其他人读取。"}
+{"id": "1809fa694f8f", "tip": "os.walk(path) 遍历文件夹树；原地修改 dirnames 以跳过诸如 .git 之类的文件夹。"}
+{"id": "da801a7e197f", "tip": "锁文件上的 fcntl.flock 可以防止在 Linux 上同时运行脚本的两个副本。"}
+{"id": "afc71fba758c", "tip": "当你处理大型二进制缓冲区并对其进行切片时，memoryview 和 bytearray 可以避免复制。"}
+{"id": "dfb7f0b7bb27", "tip": "enum.Enum 提供带有安全比较的命名常量；使用 auto() 这样你就不用手动给值编号了。"}
+{"id": "64c0f8cd10f8", "tip": "@property 将方法转换为属性，该属性可以计算或验证值，同时调用者仍然可以编写 obj.name。"}
+{"id": "7f893550ff5d", "tip": "@staticmethod 和 @classmethod：对于替代构造函数（例如 Config.from_file(path)），请使用 classmethod。"}
+{"id": "7d5e821de786", "tip": "sqlite3 db.sqlite '.backup copy.sqlite' 可以对正在使用的数据库进行一致的复制；用 cp 复制文件可能会得到损坏的副本。"}
+{"id": "eed53e3d0629", "tip": "sqlite3 db 'PRAGMA integrity_check;' 打印 ok 表示数据库健康；在 Raspberry Pi 上断电后运行它。"}
+{"id": "b664358f0969", "tip": "SQLite 中的 VACUUM 会重建文件并释放已删除行占用的空间；它需要大约相当于数据库大小的可用磁盘空间。"}
+{"id": "0a12a82399a2", "tip": "对进行过滤或排序的列创建 CREATE INDEX 可以大大加快查询速度；EXPLAIN QUERY PLAN 显示 SQLite 是否使用了它。"}
+{"id": "b4e48d7136ce", "tip": "行尾的反斜杠会在下一行继续命令，行尾的管道符或 && 也可以实现相同效果而无需反斜杠。"}
+{"id": "a4f4d4bc43ed", "tip": "bytes 和 str 是不同的类型：b'a' + 'a' 会引发 TypeError；发送前用 .encode() 编码文本，接收后用 .decode() 解码字节。"}
+{"id": "2c7956ce1c28", "tip": "使用 collections.deque(maxlen=n) 和 sum(d) / len(d) 对最后 n 个值求移动平均值，可以在不存储完整历史记录的情况下平滑带噪声的传感器数据。"}
+{"id": "10216df308e0", "tip": "Python 的排序是稳定的，因此先按一个键再按另一个键排序可以在相等项之间保留第一个排序顺序；请先按次要键排序。"}
+{"id": "ee4fb8f62194", "tip": "在循环列表的同时从列表中删除项会跳过一些项；请遍历副本，或者使用推导式构建新列表。"}
+{"id": "68fe4ddc79c6", "tip": "dict.setdefault(key, []).append(x) 会在首次使用时创建列表，这是一种单行分组模式；defaultdict(list) 的作用相同。"}
+{"id": "712d90ae31bf", "tip": "在修改字典的同时使用 dict.items() 会引发 RuntimeError；删除键时请遍历 list(d.items())。"}
+{"id": "9dc85e35079c", "tip": "只有可哈希的对象才能作为字典键或集合成员；列表和字典不是，请改用元组或 frozensets。"}
+{"id": "cf89cc5105d2", "tip": "定义了 __eq__ 但没有定义 __hash__ 的类是不可哈希的；当对象需要在集合中工作并作为键时，请同时定义这两者。"}
+{"id": "d8fe74e192ce", "tip": "for ... else 仅在循环未遇到 break 时运行 else 块，这是搜索循环的一个巧妙模式。"}
+{"id": "31ded484339d", "tip": "while True 搭配 break 对于需要先执行一次的循环很好；海象运算符可以消除重复读取：while (line := f.readline()):。"}
+{"id": "dc9bbde9ed2d", "tip": "functools.cache 是 Python 3.9 及更高版本中 lru_cache(maxsize=None) 的更短名称，而 functools.cached_property 每个对象计算一次属性。"}
+{"id": "d5d2c158400f", "tip": "装饰器内部的 functools.wraps(func) 会保留被包装函数的名称和文档字符串，因此日志和 help 会显示正确的名称。"}
+{"id": "7313bd10030c", "tip": "带有参数的装饰器需要三层函数：外层接收参数，中间层接收函数，内层是包装器。"}
+{"id": "b3c7eb26de07", "tip": "闭包保持对周围函数变量的访问；使用 nonlocal 来修改它们，否则赋值会创建一个新的局部变量。"}
+{"id": "ce490bc8822c", "tip": "*args 在元组中收集额外的位置参数，**kwargs 在字典中收集额外的关键字参数；签名中的裸 * 使后面的参数成为纯关键字参数。"}
+{"id": "3937bd1d350d", "tip": "函数签名中的斜杠 def f(a, /, b) 使其前面的参数成为纯位置参数（Python 3.8 及更高版本）。"}
+{"id": "d75f04b8d6c6", "tip": "使用 f(*args, **kwargs) 通过参数列表或字典调用函数；星号将列表解包为位置参数。"}
+{"id": "d373c8a0d586", "tip": "三引号中的文档字符串在运行时可作为 func.__doc__ 使用，并通过 help(func) 访问；先写一行摘要可以使工具很好地显示它。"}
+{"id": "acfe1a873bce", "tip": "带有 @abstractmethod 的 abc.ABC 创建了一个基类，在子类实现这些方法之前无法实例化。"}
+{"id": "ef9fabc0d97c", "tip": "__repr__ 应该有助于调试，__str__ 应该有助于用户；先定义 __repr__，因为 print 会回退到它。"}
+{"id": "8fabcb0d4ec3", "tip": "__eq__、__lt__ 和 functools.total_ordering 通过两个方法为你提供所有比较；dataclass(order=True) 从字段实现相同的功能。"}
+{"id": "c9e22ece0560", "tip": "dataclass(frozen=True) 使实例不可变且可哈希，因此它们可以用作字典键。"}
+{"id": "f1e318e06722", "tip": "dataclasses.asdict(obj) 将数据类转换为字典，dataclasses.replace(obj, x=5) 创建一个修改后的副本。"}
+{"id": "8a2f65543d5c", "tip": "__enter__ 和 __exit__ 使类能够在 with 块中使用；__exit__ 获取错误详细信息，并且仅在需要隐藏错误时返回 True。"}
+{"id": "5123842552c8", "tip": "迭代器需要 __iter__ 和 __next__；生成器函数更短，并且 yield from 会传递另一个可迭代对象的项。"}
+{"id": "3c6919edb78d", "tip": "生成器可以使用 send() 接收值：x = yield value；这是协程的基础，但在新代码中很少需要，请使用 asyncio。"}
+{"id": "0d80be4d4169", "tip": "open(path, 'a') 用于追加，'x' 用于创建并在文件存在时失败，'rb' 和 'wb' 处理字节且不需要编码。"}
+{"id": "ae19a4cec009", "tip": "Path('f').read_text(encoding='utf-8') 和 write_text(text, encoding='utf-8') 是 open 和 read 的单行替代方案；两者都会为你关闭文件。"}
+{"id": "11c6d30e6727", "tip": "Path.iterdir() 列出文件夹，Path.rglob('*.py') 在其下方搜索，Path.stat().st_size给出字节大小。"}
+{"id": "73f4d0f51d9f", "tip": "Path.unlink(missing_ok=True) 删除文件且在文件不存在时不报错，shutil.rmtree 删除整个文件夹树；请先检查路径。"}
+{"id": "cf500d050298", "tip": "shutil.copy2 保留时间，shutil.copytree 在 Python 3.8 及更高版本中通过 dirs_exist_ok=True 复制文件夹，shutil.move 跨驱动器工作。"}
+{"id": "5baf943c6868", "tip": "shutil.make_archive('name', 'zip', 'folder') 通过一次调用创建文件夹的 zip 压缩包，shutil.unpack_archive 解压已知格式。"}
+{"id": "10d9610053b9", "tip": "当你需要文件类型或大小时，os.scandir(path) 比 os.listdir 更快，因为它无需额外调用即可获取该信息。"}
+{"id": "9928a0712303", "tip": "os.replace(src, dst) 原子地覆盖目标，当目标存在时 os.rename 在 Windows 上可能会失败。"}
+{"id": "831163671bf9", "tip": "在 f.flush() 之后使用 os.fsync(f.fileno()) 强制将数据写入磁盘，当断电不能丢失写入时需要这样做；将其与写入临时文件和 os.replace 结合使用。"}
+{"id": "54ca593f732c", "tip": "time.sleep 接受浮点数；要等待某个条件，请使用 threading.Event.wait(timeout)，以便等待可以提前结束。"}
+{"id": "c509751aeb44", "tip": "不要比较naive和aware的datetime：这会引发TypeError；请到处使用aware时间或用astimezone进行转换。"}
+{"id": "31bb259083d2", "tip": "threading.Timer(5, func).start()在延迟后调用一次函数，.cancel()会停止它；对于重复的任务，请用Event.wait(interval)写一个循环。"}
+{"id": "55f82365d91b", "tip": "守护线程在退出时会被直接杀掉，可能会留下写了一半的文件；请join普通线程并使用停止Event来实现干净的关闭。"}
+{"id": "3729e836a4a5", "tip": "multiprocessing.Pool(2).map(func, items)在并行进程中运行一个函数；该函数必须在模块级别定义，以便它可以被pickle。"}
+{"id": "1bba63f6ec63", "tip": "queue.Queue(maxsize=10)在满时会阻塞生产者，这提供了自然的背压；get(timeout=1)让工作线程可以定期检查停止标志。"}
+{"id": "ff5698fe2687", "tip": "concurrent.futures.as_completed(futures)在结果完成时产出结果，future.result(timeout=5)带限制进行等待；异常会在result()中被抛出。"}
+{"id": "5ec0b7a621f6", "tip": "使用socket.create_connection((host, port), timeout=5)以超时连接；它会为你尝试该名称的所有地址。"}
+{"id": "08dab07d49c7", "tip": "socket.sendall(data)发送所有数据并在失败时报错，而send可能只发送一部分；对于TCP，请始终使用sendall。"}
+{"id": "ff2eb884da5e", "tip": "socket.socketpair()在一个程序内部制作两个连接的套接字，这是在没有网络的情况下测试协议代码的便捷方法。"}
+{"id": "4f2e8b57bc47", "tip": "json.loads(text)会引发带错误行号和列号的json.JSONDecodeError，因此请捕获它并向发送者显示清晰的消息。"}
+{"id": "16ad48fa7ad3", "tip": "json.dump(obj, f, indent=2, sort_keys=True)写入在git中diff效果很好的稳定文件；default=str通过将未知类型转换为文本来让json写入日期。"}
+{"id": "42652b9b0cad", "tip": "NaN和Infinity不是合法的JSON；json.dumps(float('nan'), allow_nan=False)会引发错误，这可以保护其他解析器免受坏数据的侵害。"}
+{"id": "98021d4c032f", "tip": "configparser读取INI文件：parser.read('a.ini')，parser['section']['key']以及parser.getint、getboolean转换类型；tomllib在Python 3.11及更高版本中读取TOML。"}
+{"id": "0a9550404d76", "tip": "traceback.format_exc()返回当前异常的文本，traceback.print_exc()打印它；请在except块内部使用logging.exception记录它。"}
+{"id": "767cd7092e52", "tip": "tracemalloc.start()然后tracemalloc.take_snapshot().statistics('lineno')显示哪些行分配了最多内存，这是查找泄漏的工具。"}
+{"id": "d273c6a937df", "tip": "weakref.ref(obj)保留一个不会阻止对象被释放的引用；WeakValueDictionary用于制作能自我清理的缓存。"}
+{"id": "8177e9198482", "tip": "诸如items = []的可变类属性会被所有实例共享；请在__init__中设置列表或使用dataclass的field(default_factory=list)。"}
+{"id": "981adeb40bdb", "tip": "带有setter的属性会在赋值时验证值：@x.setter def x(self, v): ...；对错误的输入引发ValueError。"}
+{"id": "274ab437bdf4", "tip": "继承顺序遵循MRO：ClassName.__mro__会显示它，super()会按该顺序调用下一个类，这在有多个父类时很重要。"}
+{"id": "0a8099d01f4b", "tip": "/24的子网掩码意味着256个地址，其中254个可用主机；/16意味着65536个地址，/30仅给出2个可用主机。"}
+{"id": "0288ab0fa8f2", "tip": "两台计算机只有在两个地址都处于同一子网时才能直接通信；否则流量会去网关，因此错误的掩码会使同一网线上的设备无法访问。"}
+{"id": "08a246158da6", "tip": "IPv6地址用带冒号的十六进制编写，::1是本地回环（localhost），fe80::/10是链路本地（link-local）；当连接到链路本地地址时，请用%wlan0指定作用域。"}
+{"id": "1e639e82bc0a", "tip": "端口号从0到65535：0到1023是知名端口，1024到49151是注册端口，49152到65535用于临时客户端端口。"}
+{"id": "8b374d335aa1", "tip": "常见端口：22 SSH，53 DNS，80 HTTP，123 NTP，443 HTTPS，1883 MQTT，3306 MySQL，5432 PostgreSQL，5900 VNC以及3389远程桌面。"}
+{"id": "c9c26cf904ac", "tip": "TCP通过重传保证顺序和交付，UDP不保证；实时音频、游戏和发现使用UDP，文件、网页和命令使用TCP。"}
+{"id": "419f8b415a30", "tip": "大于约1472字节的UDP数据包在以太网会被分片且经常丢失；为了在互联网上安全交付，请将数据报保持在1200字节以下。"}
+{"id": "ca267cbf7195", "tip": "通常的以太网MTU是1500字节，一个TCP段随后承载最多1460字节的数据；VPN和PPPoE会降低MTU，这会导致大传输时连接挂起。"}
+{"id": "86da87a6b23a", "tip": "DNS名称不区分大小写，每个标签最多可有63个字符，整个名称最多253个；主机名中不允许使用下划线。"}
+{"id": "aba7804daaae", "tip": "DNS应答有一个TTL，说明它可以被缓存多久；更改记录后，旧地址可能仍然会被使用那么长时间。"}
+{"id": "e98753a24bb7", "tip": "记录类型：A是IPv4地址，AAAA是IPv6地址，CNAME是别名，MX是邮件服务器，TXT是诸如SPF之类的文本，NS是一个区域的名称服务器。"}
+{"id": "644fece67c41", "tip": "dig +short TXT name显示文本记录，dig +trace name从根跟踪委托，这可以找出错误应答的来源。"}
+{"id": "0685c900f3b8", "tip": "nslookup name在Windows和Linux上均可用于快速查询；nslookup name server向选定的DNS服务器（例如公共解析器）询问，以比较应答。"}
+{"id": "40970ac58167", "tip": "如果一个网站通过地址能打开但通过名称不能打开，说明是DNS的问题；如果它在一台计算机上能通过名称打开而在另一台不能，请检查DNS服务器设置和hosts文件。"}
+{"id": "ced0edf7133d", "tip": "hosts文件条目会覆盖该计算机上的DNS：在Windows上是C:\\Windows\\System32\\drivers\\etc\\hosts，在Linux上是/etc/hosts，每行一个地址和名称。"}
+{"id": "4e1ed9741a8d", "tip": "以.local结尾的mDNS名称通过本地网络上的多播解析，在Linux上需要avahi，在macOS上需要Bonjour；Windows 10和11也支持它们。"}
+{"id": "5070bc293399", "tip": "Wi-Fi频道1、6和11在2.4 GHz上不重叠；请从中挑选最不拥挤的一个，并在那里使用20 MHz带宽，因为40 MHz会与邻居重叠。"}
+{"id": "76aa7314c58d", "tip": "5 GHz Wi-Fi拥有更多频道和更少干扰但范围更短；检测到雷达时，DFS频道可能会切换，这会中断连接一分钟。"}
+{"id": "80012e334204", "tip": "mesh或第二个接入点应使用相同的SSID和密码但不同的频道，并且在可能的情况下通过网线连接，因为无线回程会使速度减半。"}
+{"id": "b93a93879bf4", "tip": "带有长密码的WPA2或WPA3可以保护Wi-Fi；WEP和开放网络是不安全的，带有PIN码的WPS应在路由器中关闭。"}
+{"id": "8ae327ba4a61", "tip": "访客网络可以将访客和廉价的物联网设备与你的计算机隔离开来；在其上启用客户端隔离，以便设备无法互相访问。"}
+{"id": "1cf343d150f6", "tip": "路由器的列表中的 Wi-Fi 速度是链路速率，不是实际吞吐量；在实践中预计大约是其一半，并用两台设备之间的 iperf3 来测量。"}
+{"id": "1c6855899a8d", "tip": "以太网提供更低的延迟和稳定的速度；千兆网络需要 Cat5e 或更好的网线以及所有四对线，受损的网线通常会降级到 100 Mbit。"}
+{"id": "2dee414f9c65", "tip": "ethtool eth0 显示网线连接的链路速度和双工模式；千兆端口上显示 100Mb/s 指向劣质网线或不佳的交换机端口。"}
+{"id": "067e169f4013", "tip": "电力猫和 USB 以太网适配器对于远端房间里的 Pi 效果很好；避免使用带浪涌保护器的延长线，这会阻断电力猫的信号。"}
+{"id": "5c1a17e436b0", "tip": "交换机连接同一个网络中的设备并根据 MAC 地址转发，路由器通过 IP 地址连接网络；家用路由器将两者与防火墙和 DHCP 结合在一起。"}
+{"id": "834827ab4119", "tip": "DHCP 在租期内为设备提供地址、掩码、网关和 DNS 服务器；在旧系统上使用 sudo dhclient -r && sudo dhclient 续租，或者在 NetworkManager 上使用 nmcli connection up name。"}
+{"id": "75c9a8d77a1b", "tip": "同一个网络中的两个 DHCP 服务器（例如路由器和被遗忘的接入点）会导致随机地址冲突；在第二台设备上关闭 DHCP。"}
+{"id": "f19daac8db5f", "tip": "重复的 IP 地址会导致两台计算机随机断开连接；arping -D -I eth0 address 用于测试某个地址是否已被使用。"}
+{"id": "13f78dfa28ef", "tip": "NAT 让许多私有设备共享一个公网地址；来自外部的传入连接需要端口转发、UPnP 或隧道，因为路由器不知道该把它们发送到哪里。"}
+{"id": "0e51c102adee", "tip": "双向 NAT（Hairpin NAT）问题：从外部通过公网名称可访问的服务从同一网络内部可能会失败；请在家里使用本地地址或分离式 DNS。"}
+{"id": "44706388ea5e", "tip": "诸如 ssh -R 9000:localhost:22 user@server 的反向隧道可以让 NAT 背后的计算机通过服务器被访问；autossh 会在隧道断开时重启它。"}
+{"id": "aaf8a2151025", "tip": "Cloudflare Tunnel 和类似服务从你的设备向外连接，因此不需要打开任何路由器端口；流量会经过提供商，因此你应用中的端到端加密依然重要。"}
+{"id": "d54c03e033a5", "tip": "WebSocket 为双向消息保持一个连接打开；代理和移动网络会关闭空闲连接，因此每隔 20 到 30 秒发送一次 ping。"}
+{"id": "e7bcf837fb2a", "tip": "HTTP 状态码：2xx 成功，3xx 重定向，4xx 客户端出错，5xx 服务器失败；401 表示未登录，403 无权限，429 请求过多，502 和 504 表示网关服务器不良或缓慢。"}
+{"id": "eb877b3a9890", "tip": "HTTP 方法：GET 用于读取且绝不能更改数据，POST 用于创建，PUT 用于替换，PATCH 用于更改资源的一部分，DELETE 用于移除；OPTIONS 被浏览器用于 CORS 检查。"}
+{"id": "b8460d1bf06d", "tip": "301 重定向是永久的并会被浏览器缓存，302 和 307 是临时的；307 和 308 保持请求方法不变，301 和 302 可能会将 POST 转为 GET。"}
+{"id": "f4dc541c8399", "tip": "HTTP 缓存：Cache-Control: max-age=3600 允许响应被复用一小时，no-store 禁止缓存，带 If-None-Match 的 ETag 允许服务器回答 304 Not Modified。"}
+{"id": "3d369bc19e60", "tip": "使用 Content-Encoding gzip 或 br 进行压缩可以将文本传输减少 70% 甚至更多；在反向代理中启用它，切勿压缩已经压缩过的图像或视频。"}
+{"id": "08dd28ccdd70", "tip": "HTTP/2 在一个连接上多路复用多个请求并且在浏览器中需要 HTTPS；HTTP/3 使用 UDP 并对有损的移动网络有帮助，两者都在反向代理中开启。"}
+{"id": "1553ff230e0b", "tip": "分块传输编码（Chunked transfer encoding）在预先不知道大小时发送响应；每个块以其十六进制长度开头，结尾是一个零长度块。"}
+{"id": "e1a5ecfa56fc", "tip": "服务器发送事件（Server-sent events）通过带 Content-Type text/event-stream 的普通 HTTP 响应发送以 data: 开头的文本行；浏览器会自行重新连接，且 EventSource 不需要库。"}
+{"id": "0167eec5a082", "tip": "长轮询（Long polling）请求在服务器上等待直到数据到达然后返回；它能穿透所有代理，在 WebSocket 被阻止时是一种备用方案。"}
+{"id": "3f62fb248ecd", "tip": "Keep-alive 连接为多个请求复用一个 TCP 连接；每个请求打开一个新连接的客户端会在握手上浪费时间，因此请使用会话对象。"}
+{"id": "a001b1aae194", "tip": "公开站点的证书最多在 398 天后过期，Let's Encrypt 提供 90 天的证书，可以通过 certbot 或 caddy 自动续期。"}
+{"id": "fe7fe39a51e2", "tip": "HSTS 告诉浏览器在给定时间内仅通过 HTTPS 访问网站（Strict-Transport-Security: max-age=31536000）；仅在该名称的各处都通过 HTTPS 正常工作时才设置它。"}
+{"id": "4429b6c43677", "tip": "Host 标头允许一台服务器响应多个名称；对没有正确 Host 标头的地址的请求将到达默认站点。"}
+{"id": "fa47c2bc8d16", "tip": "X-Forwarded-For 和 X-Forwarded-Proto 由反向代理设置且可以被客户端伪造，因此请只信任来自你自己的代理的标头并进行显式配置。"}
+{"id": "148c59d0925f", "tip": "在代理处按用户或地址进行速率限制；带 Retry-After 标头的 429 会告诉表现良好的客户端何时重试。"}
+{"id": "74a43a1e38aa", "tip": "仅在路由器上打开你需要的端口，并首选 VPN 进行管理访问；暴露给互联网的服务（如 SSH）会在几分钟内受到攻击。"}
+{"id": "717880d94cdf", "tip": "不要把修改 SSH 端口作为单一的安全措施；密钥、禁用的密码登录和 fail2ban 才重要，更改端口只能减少日志噪声。"}
+{"id": "4bc38f05840f", "tip": "sshd_config 中的 PermitRootLogin no 和 AllowUsers name 减少了攻击面；当你更改 SSH 设置时，在关闭第一个会话之前先测试第二个会话。"}
+{"id": "791517d4f247", "tip": "ssh -v user@host 打印连接和身份验证的进行过程；-vvv 显示更多信息，是密钥不被接受时的首选工具。"}
+{"id": "27482d197e21", "tip": "ssh-agent 将已解锁的密钥保留在内存中，因此你只需输入一次密码短语；ssh-add -l 列出已加载的密钥，ssh -A 转发代理，你应当只将其用于可信主机。"}
+{"id": "c69526ebbd51", "tip": "scp 具有带弱点的旧协议；通过 SSH 的 sftp 或 rsync 更好，近期的 scp 版本内部会使用 sftp。"}
+{"id": "1c69b43f2541", "tip": "sftp user@host 打开一个带有 get、put、ls、cd 和 lcd 的交互式会话；添加 -b file 以在脚本中运行来自文件的命令。"}
+{"id": "b65a0e905dca", "tip": "反向 SSH 隧道加上保活（keep-alive）可以让你远程访问 NAT 背后的树莓派，但托管隧道或 VPN 更容易保持安全。"}
+{"id": "7776f4197b46", "tip": "ssh user@host command 运行单个命令而不启动 shell 会话；给命令加上引号，这样你的本地 shell 在发送它之前就不会扩展通配符或变量。"}
+{"id": "464f5bc39399", "tip": "ssh -t user@host sudo command 分配一个终端，这是 sudo 请求密码所需要的；如果没有 -t，你会看到关于没有 tty 存在的提示。"}
+{"id": "c86c105dfca6", "tip": "当 SSH 在登录时挂起时，sshd_config 中的 UseDNS no 和服务器上正常工作的 DNS 可以消除反向查找的延迟。"}
+{"id": "4ee8caf43e59", "tip": "使用 etherwake 或 wakeonlan 以及 MAC 地址唤醒计算机；目标设备需要在固件中启用 Wake-on-LAN，在 Linux 上使用 ethtool -s eth0 wol g。"}
+{"id": "26bc71405388", "tip": "神奇数据包（magic packet）由六个 0xFF 字节后跟重复十六次的 condam 目标 MAC 地址组成，作为 UDP 广播发送，通常发送至端口 9。"}
+{"id": "821273715122", "tip": "MAC 地址有六个字节；前三个字节标识制造商；许多手机对每个 Wi-Fi 网络使用随机私有地址，因此路由器列表在重置后可能会显示一个新设备。"}
+{"id": "ed96ef08d221", "tip": "arp -n 和 ip neigh 显示最近看到的邻居及其 MAC 地址的表；当设备更换网卡时，ip neigh flush all 会清除该表。"}
+{"id": "60720bc91bf0", "tip": "nmap -sT -p 22,80,443 host 仅检查三个端口；未经许可扫描别人的网络可能是非法的，因此请扫描您自己的设备。"}
+{"id": "b71f9dd562ad", "tip": "nmap -sV host 尝试查找服务版本，-O 猜测操作系统；在您自己的 Pi 上运行它，以查看它向网络暴露了什么。"}
+{"id": "ea190fc8c4a6", "tip": "curl --interface wlan0 url 通过一块网卡发送请求，当计算机同时拥有以太网和 Wi-Fi 时，这会测试每个连接。"}
+{"id": "4e7f31f496d2", "tip": "ip route 中的度量值（metrics）决定了当两个路由匹配时哪个路由胜出：首选较低的值，因此在大多数系统上以太网默认获得比 Wi-Fi 更低的度量值。"}
+{"id": "afe1b34d1f1e", "tip": "如果一台计算机有两个网络，而错误的那个承载了互联网流量，请在责怪路由器之前检查 ip route 和默认路由度量值。"}
+{"id": "ece0423a48c8", "tip": "网桥（bridge）、绑定（bond）和 VLAN 设置属于 NetworkManager 或 systemd-networkd；请从控制台测试它们，因为错误的设置会切断您用于更改它的 SSH 会话。"}
+{"id": "9274926508d4", "tip": "VLAN 向以太网帧添加标记，以便一根电缆承载多个独立的网络；必须将交换机端口配置为 trunk 或 access 以进行匹配。"}
+{"id": "49c4eb127333", "tip": "网络时间：NTP 使用 UDP 端口 123；chrony 或 systemd-timesyncd 将时钟保持在毫秒以内，timedatectl 显示时钟是否已同步。"}
+{"id": "c2708f755994", "tip": "默认情况下，Syslog 使用 UDP 端口 514；远程日志服务器（如 rsyslog）或日志上传可保留发生故障的设备的日志。"}
+{"id": "b528488476c7", "tip": "MQTT 是端口 1883（带 TLS 的 8883）上的轻量级发布和订阅协议，非常适合 Pi 上的传感器；mosquitto 是常用的代理，mosquitto_pub 和 mosquitto_sub 用于测试它。"}
+{"id": "a4999ce31361", "tip": "MQTT 主题使用斜杠，如 home/livingroom/temperature，+ 匹配一个级别，# 匹配以下所有级别；保留消息（retained messages）可让新订阅者立即获取最新值。"}
+{"id": "fcc3cb9aabd5", "tip": "当代理可在您自己的网络之外访问时，请使用 MQTT 用户名、密码和 TLS；互联网上的开放代理会被陌生人利用。"}
+{"id": "6e8f4f22eabd", "tip": "Home Assistant、Node-RED 和 Grafana 在 Raspberry Pi 4 上运行良好，并通过 MQTT 连接到传感器；为每个传感器分配一个固定地址并备份其配置文件夹。"}
+{"id": "763674d88709", "tip": "强制门户（captive portal）会拦截公共 Wi-Fi 上的第一个网页请求；打开一个纯 http 站点（例如系统的连接检查地址）以获取登录页面。"}
+{"id": "164b306701d6", "tip": "在脚本中通过连接到具有短超时的已知小端点来测试互联网访问，而不是仅通过 ping，因为某些网络上会阻止 ICMP。"}
+{"id": "2e1cc0a04da4", "tip": "ping 使用经常被防火墙丢弃的 ICMP；缺少 ping 响应并不能证明主机或其服务已关闭。"}
+{"id": "81a5983b738c", "tip": "当路由器不响应时，traceroute 会显示星号；路由仍然可以工作，因此请根据响应的最后几跳和 mtr 中的丢包情况来判断。"}
+{"id": "12b246642b40", "tip": "超过 1% 的丢包会损害语音和视频，超过 5% 会使 TCP 变慢；mtr 显示丢包从哪一跳开始，但只有持续到结束的丢包才算数。"}
+{"id": "57c5a24202ed", "tip": "Bufferbloat 会导致连接在负载下变慢；具有智能队列管理（SQM, fq_codel）的路由器在下载运行时保持低延迟。"}
+{"id": "fe35418b12bf", "tip": "速度测试仅测量到一台服务器的连接；测试多台服务器，并在家中用 iperf3 进行测量，以将 Wi-Fi 限制与互联网连接区分开来。"}
+{"id": "0071511edcc0", "tip": "延迟数字：低于 20 毫秒极佳，50 到 100 毫秒对于大多数事情来说很好，高于 150 毫秒会使远程桌面和语音通话感觉缓慢。"}
+{"id": "4f21d2fa20a3", "tip": "带宽以位（bits）为单位测量，文件以字节（bytes）为单位：100 Mbit/s 的线路每秒最多传输 12.5 兆字节，除以 8 即可。"}
+{"id": "b2a9b20a6142", "tip": "以全速（1000 * 8 / 50）通过 50 Mbit/s 传输 1 GB 文件大约需要 160 秒，由于协议开销，实际上会多一点。"}
+{"id": "41869a8168d8", "tip": "使用 ss -tp 或 nethogs 检查哪个程序使用了网络；在 Windows 上，资源监视器和 netstat -b 显示相同的内容。"}
+{"id": "735d1f1bed57", "tip": "在 Windows 上，netstat -ano 列出带有进程号的连接，tasklist | findstr PID 显示程序；ipconfig /all 显示完整的适配器设置。"}
+{"id": "2c271fb86260", "tip": "在 Windows 上，ipconfig /flushdns 清除 DNS 缓存，ipconfig /release 和 /renew 刷新 DHCP 租约，netsh winsock reset 修复损坏的网络栈，随后需要重新启动。"}
+{"id": "dce5c698c3c5", "tip": "当程序首次在端口上监听时，Windows Defender 防火墙会询问；仅将其用于专用网络，并在不再使用程序时删除 wf.msc 中的旧规则。"}
+{"id": "9980b8d85f36", "tip": "在 PowerShell 中使用 Test-NetConnection host -Port 22 从 Windows 测试端口；它显示 TCP 连接是否成功。"}
+{"id": "16de7e2fe8b9", "tip": "手机热点是 Pi 的快速网络：Pi 作为 Wi-Fi 加入它，手机的已连接设备列表会显示地址。"}
+{"id": "df7e66ab421f", "tip": "Android 和 iOS 应用程序可能会阻止纯 http 流量；本地设备通常需要 http，因此与其通信的应用程序需要明文异常或安全隧道。"}
+{"id": "ad9e0525b3bd", "tip": "使用移动数据的手机无法访问您家的 192.168.x.x 地址；请使用 VPN、隧道服务或您的设备连接的中继服务器。"}
+{"id": "e6b939032913", "tip": "同一 Wi-Fi 上的网站可以通过 IP 访问，但会被路由器中的客户端隔离阻止；请在承载您自己的设备的网络上关闭隔离。"}
+{"id": "22b4417ce81f", "tip": "CSS box-sizing: border-box 使宽度包含内边距和边框，这是更合理的默认值；使用 *, *::before, *::after 为所有元素设置它。"}
+{"id": "2b974d8ef409", "tip": "Flexbox 可以轻松居中内容：display: flex; align-items: center; justify-content: center; 并且 gap 设置子项之间的间距，无需外边距。"}
+{"id": "4fdc8299bf3d", "tip": "带有 grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) 的 CSS grid 无需媒体查询即可制作响应式卡片布局。"}
+{"id": "b07b366ed00d", "tip": "flex 或 grid 子项上的 min-width: 0 使长文本能够收缩而不是溢出；没有它，长单词会把布局撑得比屏幕还宽。"}
