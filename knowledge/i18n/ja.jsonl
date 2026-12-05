@@ -4708,6 +4708,7 @@
 {"id": "c900bb8d8a3a", "tip": "du -sh * | sort -hとdf -hはディスク容量の通常のコマンドです。ncduは同じことをインタラクティブに表示し、最大のフォルダを数秒で見つけます。"}
 {"id": "09d9d8442510", "tip": "tail -n +1 file1 file2はヘッダー付きで複数のファイルを出力し、head -n -1は最後の行を除くすべてを出力します。tail -c 100は改行なしでファイルの最後のバイトを表示します。"}
 {"id": "95742487c7cd", "tip": "tail -Fは名前でファイルを追跡しログローテーションを生き延びますが、tail -fはオープンされたファイルを追跡しローテーションで停止します。ログには-Fを使用してください。"}
+{"id": "8fed3a781222", "tip": "less -Rは色を表示し、less +Gは末尾にジャンプし、/は検索を行います。less内でFを押すとtail -fのように追跡し、Ctrl+Cで追跡を停止します。"}
 {"id": "8ac770565edb", "tip": "cut -cおよび--output-delimiter付きのcut -fで列を再フォーマットし、pasteでファイルを並べて結合します。これらを組み合わせて別々のリストからテーブルを構築します。"}
 {"id": "e97df9c9058d", "tip": "sort -k2,2 -t,は2番目のカンマ区切りフィールドでソートし、-rは逆順にし、-nは数値を比較し、-sは等しい行の元の順序を維持します。"}
 {"id": "21ad5aa2cf41", "tip": "wc -l < fileは数値のみを出力し、wc -l fileは数値と名前を出力します。変数に数値のみが必要な場合はリダイレクト形式を使用してください。"}
@@ -4912,3 +4913,355 @@
 {"id": "e25c8c17af7c", "tip": "WebSocket によるプレゼンス: 接続時にデバイスをオンラインとしてマークし、すべてのメッセージで last_seen を更新し、切断時またはハートビートの欠落後にオフラインにします。切断イベントだけに頼らないようにしてください。"}
 {"id": "107723890f64", "tip": "多数の WebSocket クライアントへのブロードキャストは、タイムアウトを設定して各タスクで個別に送信し、失敗したものをドロップする必要があるため、1 つの遅いクライアントが他のすべてをブロックしないようにします。"}
 {"id": "f8b980846f3f", "tip": "サーバー側のメッセージサイズ制限によりメモリが保護されます: aiohttp の WebSocketResponse(max_msg_size=...) や websockets の max_size は、大きすぎるフレームを拒否します。"}
+{"id": "cff8a031afd5", "tip": "ブラウザからのWebSocket接続のOriginヘッダーを確認し、他のサイトが訪問者のCookieを使用してソケットを開くのを防ぎます（クロスサイトWebSocketハイジャック対策）。"}
+{"id": "8a4553d57d1e", "tip": "最初にプロトコルバージョンを含む小さなハローメッセージを送信し、一致しない場合は明確なコードで閉じます。WebSocketの終了コード1008および4000以降は、ポリシーおよびカスタムエラーに使用されます。"}
+{"id": "93440f538898", "tip": "コマンドにはメッセージIDと確認応答を使用します。送信者はタイムアウト付きの保留中マップを保持し、受信者は同じIDで応答し、応答のないIDはエラーになります。"}
+{"id": "6b997fc87394", "tip": "オフラインデバイス向けのコマンドには有効期限付きのキューに入れ、デバイスが再接続したときに有効である場合のみ実行することで、古い停止コマンドが来週実行されないようにします。"}
+{"id": "7c1af374ee98", "tip": "permessage-deflateによるWebSocketメッセージの圧縮はテキストの帯域幅を節約しますが、接続ごとにCPUとメモリを消費します。小規模サーバーでは多数のクライアントに対して無効にしてください。"}
+{"id": "20204a5a0f77", "tip": "すべてのエージェント接続にTLSを使用し、サーバー名をピン留めしてください。通常のws://接続は、経路上のすべてのユーザーにトークンとコマンドを露出させます。"}
+{"id": "6cbfe3f7d8a3", "tip": "エージェントのトークン認証: 最初のメッセージまたはAuthorizationヘッダーでトークンを送信し、サーバーにはハッシュのみを保存し、単一デバイスの失効を許可します。"}
+{"id": "6a8262e464b4", "tip": "短いコードを使用した新しいデバイスのペアリングは、パスワードを入力するよりも安全です。サーバーが一度限りのコードを作成し、ユーザーがログイン済みのWebページでそれを入力すると、デバイスがトークンを受信します。"}
+{"id": "9ea58c934555", "tip": "デバイスのトークンは長くランダムな文字列にし、一度だけ表示するようにしてください。それぞれのラベルと最終使用日時を保持することで、ユーザーが使用していないデバイスを確認して削除できるようにします。"}
+{"id": "7a6356b1c851", "tip": "ペアリングおよびログインのエンドポイントに対して、アドレスごとおよびアカウントごとにレートリミットを適用し、繰り返し失敗した場合は遅延を追加します。短い数値コードには厳しい試行回数の制限が必要です。"}
+{"id": "b51640851ee0", "tip": "トークン、コード、完全なAuthorizationヘッダーをログに記録しないでください。エントリを照合する必要がある場合は短いプレフィックスまたはハッシュをログに記録し、エラーレポートでは値をマスクしてください。"}
+{"id": "af3b2b2e6c2f", "tip": "ConfigParserの補間は%記号を使用するため、パーセント記号を含むパスワードはエラーの原因になります。パーセント文字を含む値には、RawConfigParserまたはinterpolation=Noneを使用してください。"}
+{"id": "f7afb3f96d7b", "tip": "os.replaceは同じファイルシステム上でアトミックであり、Windowsでも動作します。ターゲットが存在する場合にWindowsで失敗するos.renameとは異なります。"}
+{"id": "54ea8cf02fe1", "tip": "プロセスIDを記述したPIDファイルを作成し、finallyブロックまたはatexitハンドラーで削除してください。クラッシュ後の古いPIDファイルは、プロセスが存在するかどうかを確認して検出する必要があります。"}
+{"id": "7da603fd730a", "tip": "fcntl.flockによるファイルロックはアドバイザリ（推奨）です。flockも呼び出すプログラムのみがそれを尊重し、ファイルが閉じられるかプロセスが終了するとロックが解放されます。"}
+{"id": "88bc383794e9", "tip": "os.makedirs(path, exist_ok=True)は複数のプロセスから同時に呼び出しても安全ですが、最初にos.path.existsを確認してから作成する方法には競合状態があります。"}
+{"id": "ddd98da472c7", "tip": "ignore_errors=Trueを使用したshutil.rmtreeは失敗を隠します。Windowsでロックされたファイルがある場合など、クリーンアップが機能したかどうかを知る必要がある場合は、onerrorを使用するか例外をキャッチしてください。"}
+{"id": "ed93fcb13c4c", "tip": "os.statはリンクを追跡しますが、os.lstatは追跡しません。ユーザーが書き込み可能なフォルダ内のファイルを削除する場合など、リンクを検出しなければならないときはlstatを使用してください。"}
+{"id": "dcf957a03bd9", "tip": "tempfile.mkstempはモード600のファイルを作成し、オープンな記述子を返します。これは、他のユーザーがリンクとして事前作成する可能性がある/tmpに名前を構築するよりも安全です。"}
+{"id": "bfb067b7082d", "tip": "zipfile.ZipFile.extractallは、古いPythonバージョンではアーカイブ内の名前を信頼します。他人のアーカイブを展開する前に、各名前に絶対パスや..が含まれていないか確認してください。"}
+{"id": "cd5880afb9ce", "tip": "Python 3.12以降のfilter='data'を指定したtarfile.extractallは危険なメンバーをブロックします。古いバージョンでは、名前とリンク先の手動確認が必要です。"}
+{"id": "3de9babcef03", "tip": "書き込み中のファイルに対するjson.loadは、半分書き込まれたファイルによって失敗する可能性があります。一時名に書き込んでからリネームするか、別のプロセスが更新する場合はリトライして読み取ってください。"}
+{"id": "d06bef487c54", "tip": "JSONファイルを使用した単純なキーバリューストアは小規模なデータに適しています。開始時にロードし、メモリ上で変更し、ロック下ですべての変更後にアトミックに保存します。"}
+{"id": "8e18cbe0eebf", "tip": "JSONファイルでは収まらないストアにはshelveまたはsqlite3を使用してください。sqlite3は、手書きのどのファイル形式よりも優れた同時実行アクセスとクラッシュ処理を備えています。"}
+{"id": "e21d6b427563", "tip": "csv.Snifferは未知のCSVファイルの区切り文字を推測しますが、ツールで文書化された固定の前提の方が、ユーザーのアップロードに対する推測よりも信頼性が高くなります。"}
+{"id": "e4a7b73f33ae", "tip": "followlinks=Falseを指定したos.walkがデフォルトであり、シンボリックリンクによるループを回避します。ツリーに循環がないことが分かっている場合のみ、リンクをたどってください。"}
+{"id": "3a46c83f771f", "tip": "os.path.getsizeはファイルシステムからサイズを読み取りますが、書き込みが続いているファイルではサイズが増加します。ドロップされたファイルを処理する前に、サイズが変化しなくなるまで待機してください。"}
+{"id": "ce036c93de1c", "tip": "最小限のサービスユニットには3つのパーツがあります。[Unit]（Description付き）、[Service]（ExecStartおよびRestart付き）、[Install]（WantedBy付き）。実際の問題により多くが必要になるまでは、これほど短く保ってください。"}
+{"id": "e15663dd558b", "tip": "インタプリタへのフルパスを指定して ExecStart=/usr/bin/python3 -u /opt/app/main.py を使用し、WorkingDirectory=/opt/app を設定してプログラム内の相対ファイル名が機能するようにします。"}
+{"id": "ef134486b64f", "tip": "systemctl statusは最後のログ行のみを表示します。journalctl -u name -n 100 --no-pagerはより多くを表示し、-o catはタイムスタンプなしのプレーンなメッセージを出力するため簡単にコピーできます。"}
+{"id": "5e00e274c0d7", "tip": "終了コード203/EXECの失敗状態にあるサービスは、systemdがプログラムを実行できなかったことを意味します。パスが間違っている、ファイルが実行可能ではない、またはインタプリタ行が壊れています。"}
+{"id": "ea2d7ff568ba", "tip": "終了ステータス217/USERはユニット内のUser=が存在しないことを意味し、200/CHDIRはWorkingDirectoryが欠落していることを意味します。ステータス行の数値が原因を示しています。"}
+{"id": "439cba6311f0", "tip": "ステータス226/NAMESPACEまたは218/CAPABILITIESは、ハードニングオプションにカーネルまたはコンテナが提供していない機能が必要な場合に表示されます。原因を見つけるためにオプションを1つずつ削除してください。"}
+{"id": "1c5b904b56de", "tip": "ステータスcode=killed, signal=KILLは、多くの場合、カーネルがメモリ不足のためにプロセスを強制終了したことを意味します。コードを見る前に、dmesgとMemoryMaxの設定を確認してください。"}
+{"id": "4bfd350f2c83", "tip": "サービスがループで再起動する場合、journalctl -u name -fには各起動とそれを終了させるエラーが表示されます。RestartSec=10はループを遅くし、ログを読むための時間を与えてくれます。"}
+{"id": "b2d29a50d251", "tip": "systemctl show -p ActiveState,SubState,MainPID nameは、要求したフィールドのみを正確に出力するため、人間の読み取り可能なステータス出力とは異なり、スクリプトで簡単に解析できます。"}
+{"id": "02a5804ba5de", "tip": "systemctl list-unit-files --state=enabledは起動時に開始されるものを一覧表示し、systemctl list-units --type=service --state=runningは現在実行中のものを一覧表示します。"}
+{"id": "46a216c41e86", "tip": "~/.config/systemd/userにあるデスクトップセッション用のユーザーサービスは、systemctl --userで管理されます。enable-lingerは、ログインがなくても起動時にそれを開始します。"}
+{"id": "fbb05535be22", "tip": "グラフィカルセッションを必要とするサービスは、graphical-session.targetの後に開始されるユーザーサービス、またはデスクトップの自動起動エントリである必要があります。システムサービスは、追加の変数なしではユーザーのディスプレイにアクセスできません。"}
+{"id": "f79f68703031", "tip": "After=network-online.targetだけでは待機しません。ユニットにはWants=network-online.targetも必要であり、NetworkManagerシステムではNetworkManager-wait-online.serviceが有効化されている必要があります。"}
+{"id": "ac380a79fb5e", "tip": "マウントされたUSBディスクを待機する必要があるサービスはRequiresMountsFor=/mnt/dataを使用できます。これにより、正しい順序付けとマウントユニットへの依存関係が自動的に追加されます。"}
+{"id": "9c1393370697", "tip": "ConditionPathExists=/path/fileは、ファイルが欠落している場合にユニットの起動を静かにスキップさせ、AssertPathExistsは大きなエラーを出して失敗させます。ファイルがないことが正常であるかどうかによって選択してください。"}
+{"id": "d288734f02c6", "tip": "ExecStartPre=/bin/sleep 5は粗雑な待機です。必要なユニットに対する適切な依存関係や、プログラム内のリトライループの方が、固定のsleepよりも信頼性が高くなります。"}
+{"id": "953246f87037", "tip": "ExecStopはsystemdがメインプロセスにSIGTERMを送信するため任意であり、シグナルでは実行できない正常終了用コマンドにのみ使用します。"}
+{"id": "cf0bee64d763", "tip": "TimeoutStartSecは、低速なサービスの起動をsystemdが待機する時間を増やします。デフォルトの90秒は、Piで大きなモデルやデータベースをロードするプログラムには短すぎます。"}
+{"id": "fee0b0504afb", "tip": "Type=notifyを使用すると、sd_notifyによってプログラムが本当に準備完了したことをsystemdに通知できるようになり、依存サービスがプロセスの起動だけでなく準備完了まで待機するようになります。"}
+{"id": "7f57b239371f", "tip": "Type=notifyと組み合わせたWatchdogSec=30は、ウォッチドッグのping送信を停止したサービスをsystemdに再起動させます。これはクラッシュせずにフリーズするプログラムのためのセーフティネットです。"}
+{"id": "d692be70b747", "tip": "Restart=on-failureは正常終了の終了コード0では再起動せず、シグナルや非ゼロのコードでは再起動します。絶対に停止したままにしてはならないサービスにはRestart=alwaysを使用してください。"}
+{"id": "8f975a7b215d", "tip": "systemd-run --user --unit=test sleep 100は使い捨てのサービスを起動し、systemctl --user stop testはそれを終了します。ユニットファイルを書かずにリソース制限をテストするのに便利です。"}
+{"id": "a2ad6c3dd716", "tip": "ユニット内のMemoryMax=300M、CPUQuota=50%、TasksMap=100などのリソース制御により、暴走したプログラムがPi全体をフリーズさせるのを防ぎます。効果はsystemd-cgtopで確認してください。"}
+{"id": "b95eab93ca02", "tip": "systemd-cgtopはサービスごとのCPU、メモリ、入出力を表示します。1台のデバイスで多くのサービスを実行する場合、topよりもリソース使用状況の全体像を把握しやすくなります。"}
+{"id": "d356f5eca139", "tip": "PrivateTmp=trueはサービスに独自の/tmpを与えてファイルが他のものと衝突しないようにし、ProtectHome=trueはホームフォルダーを隠します。そこにファイルを必要とするプログラムは動かなくなるため、明示的に許可してください。"}
+{"id": "74cd4a3e4be0", "tip": "StateDirectory=name、CacheDirectory=name、LogsDirectory=nameは、サービスユーザーに適した所有者を持つフォルダを/varの下に作成するため、手動のmkdirやchownは不要です。"}
+{"id": "e6cf9bfea3db", "tip": "RuntimeDirectory=nameは、サービスユーザーが所有するソケットおよびPIDファイル用の/run/nameを作成し、停止時にそれを削除します。ランタイムファイルのクリーンな置き場所です。"}
+{"id": "5925e495105e", "tip": "EnvironmentFile=/etc/name/envはモード600のファイルから変数を読み込みます。これにより、systemctl catで誰でも読めるユニットファイルに機密情報を含めずに済みます。"}
+{"id": "0f9bceaac4a8", "tip": "LoadCredentialとsystemd-credsは、新しいバージョンのsystemdで保護された方法でサービスに機密情報を提供します。古いバージョンの場合は、厳格なパーミッションを持つ環境ファイルが実用的な選択肢です。"}
+{"id": "bc43f082edcb", "tip": "systemd-analyze verify /etc/systemd/system/name.serviceは、未知の設定や誤ったパスを見つけます。設定名の誤字は、通常はログ行が出力されるだけで無視されてしまいます。"}
+{"id": "c828b3fe483a", "tip": "journalctl -b -1は前のブートを表示します。ここにはクラッシュや電源切断の原因が記録されています。永続的なジャーナルにはStorage=persistentまたは/var/log/journalフォルダが必要です。"}
+{"id": "386ec3f3b52f", "tip": "journalctl --since 'today' --until '1 hour ago' -p warningは時間と優先度でフィルタリングし、新しいバージョンではjournalctl -g patternでメッセージをgrepできます。"}
+{"id": "56aa5bdacd8d", "tip": "journalctl -o json-prettyは、ユニット、プロセスID、優先度を含むエントリーのすべてのフィールドを表示します。ジャーナルを読み取るツールを構築する際に便利です。"}
+{"id": "b1789568f3be", "tip": "journalctl -f -u a -u bは複数のユニットを同時に追跡し、アプリとそのヘルパー間のイベントの順序を示します。"}
+{"id": "156b29d0f84d", "tip": "Systemdタイマーには、OnCalendarやOnBootSecを持つname.timerと、ジョブを持つname.serviceの2つのパーツがあります。サービスではなくタイマーを有効にして開始し、systemctl list-timersを確認してください。"}
+{"id": "7adeb75723ee", "tip": "OnUnitActiveSec=10minは最後に開始してから10分後にジョブを繰り返し、OnBootSec=2minは起動後の最初の実行を遅らせるため、ジョブがブートプロセスと競合しません。"}
+{"id": "0b2b0b0bee08", "tip": "RandomizedDelaySec=10minはタイマーの開始を数分間に分散させるため、多数のデバイスが同じ秒にサーバーにアクセスすることがなくなります。"}
+{"id": "732da4366899", "tip": "AccuracySec=1sはデフォルトの1分よりもタイマーの精度を高めます。これは正確な秒に開始する必要があるジョブにとって重要です。"}
+{"id": "8ae8716739c0", "tip": "Persistent=trueを持つタイマーは、逃したジョブを次回の起動時に実行します。また、インターバルよりも時間がかかったジョブは、サービスがまだアクティブであるため、同時に2回開始されることはありません。"}
+{"id": "96e93cdf089d", "tip": "systemctl start name.serviceはタイマーのジョブを今すぐ1回実行します。これはスケジュールを待たずにテストする方法です。"}
+{"id": "f577996451fe", "tip": "systemdパスユニットはファイルを監視します。PathChanged=/pathはファイルが変更されたときに一致するサービスを開始し、ループ内でポーリングするスクリプトのクリーンな代替手段となります。"}
+{"id": "54473cdfdadc", "tip": "systemdソケットアクティベーションは、最初の接続が到着したときにサービスを開始し、オープンソケットを渡します。これにより起動が高速化され、めったに使用されないツールのメモリが節約されます。"}
+{"id": "5e1a17af5174", "tip": "/etc/tmpfiles.dの小さな設定ファイルから一時フォルダを作成およびクリーンアップします。例えば、1日より古いファイルを/tmpから削除するためにsystemd-tmpfilesを使用します。"}
+{"id": "df5b92472da8", "tip": "systemd-sysusersとDynamicUser=yesは、オンデマンドでサービスユーザーを作成します。DynamicUserは、手動の設定なしでサービスに一時ユーザーとプライベート状態フォルダを提供します。"}
+{"id": "18759a924362", "tip": "hostnamectl、timedatectl、localectl、loginctlは、ホスト名、時計、キーボードレイアウト、セッション用の小さな制御ツールであり、これらの設定を変更するためのサポートされている方法です。"}
+{"id": "a8c141160092", "tip": "localectl set-keymap trはコンソールのトルコ語キーボードレイアウトを設定し、localectl set-x11-keymap trはグラフィカルセッション用に設定するため、クリーンインストール後に入力が機能するようになります。"}
+{"id": "ca9ce536807e", "tip": "systemd-resolvedはDNSをキャッシュし、resolvectlで制御します。resolvectl flush-cachesはキャッシュをクリアし、resolvectl statusは各リンクが使用しているサーバーを表示します。"}
+{"id": "3fe2df67f37f", "tip": "networkctl statusはsystemd-networkdによって管理されるリンクを表示し、NetworkManagerを使用するシステムではnmcliを使用します。特定のインターフェースにはどちらか一方のみを使用してください。そうしないと設定が競合します。"}
+{"id": "5d6cd86ced76", "tip": "クリーンな状態変更にはsystemctl reboot、poweroff、suspendを使用し、最小限のシステムにはsystemctl isolate rescue.targetを使用します。リモートデバイスはコンソールなしではレスキューモードから戻ってくることがめったにありません。"}
+{"id": "3bd9fdc9c3d6", "tip": "systemd-inhibit --what=shutdown --why=Backupコマンドは、ジョブの実行中にシステムがシャットダウンするのを防ぎます。偶発的なシャットダウンからバックアップを保護するための丁寧な方法です。"}
+{"id": "08fbce7102d2", "tip": "systemctl set-default multi-user.targetはデスクトップなしのテキストコンソールで起動し、graphical.targetはデスクトップで起動します。ヘッドレスPiサーバーは前者でメモリを節約できます。"}
+{"id": "17dea7efae0b", "tip": "systemctl status --no-pager --fullは長い行を完全に印刷し、ページャーを開きません。これはスクリプトや、出力をメッセージにコピーするのに適した形式です。"}
+{"id": "522b203544f1", "tip": "systemctl --failedは失敗したユニットをリストします。原因を修正してからsystemctl reset-failedを実行してください。そうしないと失敗状態が残り続け、一部のモニタリングツールが問題を報告し続けます。"}
+{"id": "9b4ae9ad12ee", "tip": "起動時にセットアップスクリプトを実行するType=oneshotかつRemainAfterExit=yesのユニットは、完了後にアクティブとして表示されます。これにより、他のユニットがセットアップの完了に依存できるようになります。"}
+{"id": "97f5de1696d8", "tip": "タイマーによって起動されたサービスはターミナルやユーザー環境を引き継がないため、unit内でPATHやその他の変数を設定し、スクリプト内では絶対パスを使用してください。"}
+{"id": "0dc9f4e8c521", "tip": "systemctl statusはサービスの全プロセスを含むCGroupを表示します。cgroup外の迷い込んだプロセスは、systemdが監視できない二重フォークによって何者かが起動したことを意味します。"}
+{"id": "9882b401c1b1", "tip": "KillMode=mixedは、タイムアウト後にメインプロセスにSIGTERMを、残りのプロセスにSIGKILLを送信します。これは、一緒に停止しなければならないヘルパープロセスを持つサービスにとって良い選択です。"}
+{"id": "1e97fa97cb4c", "tip": "systemd-cat -t name commandは、コマンドの出力をラベル付きでジャーナルに送信するため、cronスタイルのスクリプトにファイルを書かずにログを提供します。"}
+{"id": "0ac7fb1cb894", "tip": "logger -t name messageはシェルスクリプトからシステムログに書き込み、journalctl -t nameはこれらのメッセージを表示します。1行のログ関数でほとんどのスクリプトをカバーできます。"}
+{"id": "58eafdc913fb", "tip": "apt updateはリストを更新するだけで、apt list --upgradableは変更される内容を表示します。デバイスをリモートでアップグレードする前に両方を実行し、動作が必要になる直前のアップグレードは避けてください。"}
+{"id": "dec00c18021a", "tip": "sudo apt install --only-upgrade nameは、インストール済みの1つのパッケージをアップグレードし、存在しない場合はインストールしないため、単一のプログラムを正確に更新する方法です。"}
+{"id": "c258db46fed8", "tip": "apt-cache policy nameは、インストール済みのバージョン、候補、および優先度付きのソースを表示します。特定のリポジトリからのバージョンが選択されているかどうかの理由を確認するために使用してください。"}
+{"id": "da286d863243", "tip": "apt install name=versionは正確なバージョンをインストールし、apt-mark holdはその状態を維持します。後でunholdするのを忘れないでください。そうしないと、そのパッケージのセキュリティ更新が停止します。"}
+{"id": "4aaf672708c7", "tip": "apt-get download nameはインストールせずに.debを取得するため、インターネット接続のないデバイスにコピーし、そこでapt install ./file.debを使用してインストールできます。"}
+{"id": "5e9afd429ca3", "tip": "apt-get install --download-onlyは、パッケージとその依存関係を/var/cache/apt/archivesにダウンロードします。これを同じリリースのオフラインマシンにコピーできます。"}
+{"id": "7b1668584e9e", "tip": "dpkg -l | grep '^ii'はインストール済みのパッケージをリストし、dpkg --get-selections > list.txtはそれらを保存するため、別のマシンを同じセットアップで構築できます。"}
+{"id": "f26a8d0ce32c", "tip": "apt-mark showmanualは、意図的にインストールしたパッケージをリストします。これは全インストール済みパッケージよりもはるかに短いリストであり、再構築スクリプトの優れたベースとなります。"}
+{"id": "348b03196e6d", "tip": "パッケージが提供するファイルは変更可能です。dpkg -V nameはインストールされたファイルをパッケージのチェックサムと照合して検証し、変更されたファイルや欠落しているファイルを表示します。"}
+{"id": "0222be19277b", "tip": "debsums -cは全パッケージの変更されたファイルをリストし、apt-file search pathはヘッダーやライブラリなど見つからないファイルを提供しているパッケージを見つけます。"}
+{"id": "1965c817ff0a", "tip": "aptが未解決の依存関係を告げた場合は、まずapt --fix-broken installを実行し、次にapt updateを実行してください。リリースやリポジトリの混在が通常の原因であり、強制するのではなく元に戻すべきです。"}
+{"id": "e5ce3050c9d8", "tip": "1つのシステムでDebianリリースを絶対に混在させないでください。新しいリリースをソースとして追加するとコアライブラリが置き換わりシステムが破損する可能性があり、ピニングではリスクがわずかに軽減されるだけです。"}
+{"id": "3aafa5e29721", "tip": "apt autoremove --purgeは、未使用の依存関係をその設定ファイルと共に削除します。これにより、デスクトップやオフィススイートなどの大きなパッケージを削除した後の空き容量が増えます。"}
+{"id": "5ba4b72ab2be", "tip": "apt-get -s install nameを使用してインストールのシミュレーションを行います。これにより、追加または削除される内容がリストされるため、実際の実行前にリストに驚きがないか確認してください。"}
+{"id": "8a6e0debc793", "tip": "Debianベースのシステムはパッケージリストを/var/lib/apt/listsに、ダウンロードしたファイルを/var/cache/aptに保存します。リストを削除してapt updateを実行すると、多くのハッシュ不一致エラーが修正されます。"}
+{"id": "de2afb465f60", "tip": "sourcesファイルののエントリには、debおよびdeb-srcのタイプ、URL、スイート、main、contrib、non-freeなどのコンポーネントがあります。新しいシステムではdeb822形式の.sourcesファイルを使用します。"}
+{"id": "ab89f1d3a95d", "tip": "ソースエントリ内のSigned-Byは、そのリポジトリ専用のキーリングを指定します。これは、古いapt-keyコマンドを使用してグローバルな信頼ストアにキーを追加するよりも安全です。"}
+{"id": "ab36c9e6ca20", "tip": "gpg --dearmorはASCIIキーを/etc/apt/keyrings用のバイナリ形式に変換します。ダウンロードしたキーのフィンガープリントは、ベンダーが公開しているものと比較する必要があります。"}
+{"id": "f43e50ad40dc", "tip": "apt updateは、Releaseファイルがないリポジトリや期限切れのキーを持つリポジトリについて警告します。リポジトリが移動した可能性があるため、警告を無視する代わりにドキュメントを確認してください。"}
+{"id": "8d1d641f9bf1", "tip": "unattended-upgradesの設定は/etc/apt/apt.conf.d/50unattended-upgradesにあります。Originsパターンは自動的に更新するソースを選択し、Automatic-Rebootは再起動を制御します。"}
+{"id": "99904dc2ef4e", "tip": "Aptは/var/log/apt/history.logとterm.logに変更の履歴を保持します。更新後に何かが壊れた場合、これらのファイルはいつ何がインストールされ削除されたかを示します。"}
+{"id": "d0c14be96fff", "tip": "aptからのPythonパッケージはpython3-nameという名前でシステムサイトパッケージに配置されます。venv用のpipインストールは競合を回避しますが、同じ環境で両方を混在させるとインポートが混乱します。"}
+{"id": "aab13238f613", "tip": "./configure、make、make installを使用してリポジトリにないパッケージをソースからビルドできることが多いですが、checkinstallやvenvを使用するとアンインストール可能になります。可能な場合はビルド済みパッケージを優先してください。"}
+{"id": "065de492e0e3", "tip": "信頼されたルート証明書を最新の状態に維持するためにca-certificatesを使用します。古いイメージ上の古いリストは、プログラムの問題ではない証明書エラーでHTTPSリクエストを失敗させます。"}
+{"id": "7640b09c1c30", "tip": "tzdataはタイムゾーンのルールを保持しており、各国が夏時間のルールを変更した際に更新が必要です。古いtzdataを持つデバイスは、そのような変更後に間違った現地時間を表示します。"}
+{"id": "03d94eaf83c2", "tip": "音声またはエージェントサービスを何ヶ月も実行するPiには、読み取り専用またはオーバーレイのルート、UPSまたはクリーンシャットダウンボタン、リモートロギングが必要であり、停電やディスクフルでプロジェクトが終了しないようにします。"}
+{"id": "380a9a624bd8", "tip": "GPIO3のシャットダウンボタンは、config.txtのgpio-shutdownオーバーレイを使用してPiを起動および停止します。これにより、ユーザーはキーボードなしで安全に電源を切る方法を得られます。"}
+{"id": "c8eded7264d0", "tip": "抵抗器付きのステータスLEDをGPIOに追加し、正常な動作中にサービス点滅させます。一目で、ラップトップを開かずにデバイスが生きているかどうかを確認できます。"}
+{"id": "c899e191edc0", "tip": "/etc/systemd/system.confにRuntimeWatchdogSec=15を指定したハードウェアウォッチドッグを使用して、フリーズしたカーネルが再起動をトリガーするようにします。Piにはウォッチドッグタイマーが内蔵されています。"}
+{"id": "809e617bea3d", "tip": "vcgencmd measure_clock armは現在のCPU周波数を表示します。負荷時に最大値を大幅に下回る値は、熱または電力によるスロットリングを意味します。"}
+{"id": "c14ac73e8d4f", "tip": "vcgencmd get_mem gpuとconfig.txtのgpu_mem行は、グラフィックス側が予約するメモリ量を制御します。ヘッドレスサーバーは、プログラムのためにメモリを解放するためにそれを減らすことができます。"}
+{"id": "78461e910d41", "tip": "cat /proc/device-tree/modelはボード名を出力し、cat /proc/cpuinfo | grep Revisionはリビジョンコードを提供します。両方ともすべてのサポートリクエストに含まれるべきです。"}
+{"id": "6ae7abe1b7a9", "tip": "Raspberry Pi OS Bookwormでは、デフォルトのデスクトップはPi 4および5でlabwcを使用したWaylandです。xdotoolやxrandrなどのX11専用ツールには、raspi-configの「Advanced Options」で選択されたX11セッションが必要です。"}
+{"id": "e69245106040", "tip": "wlr-randr は labwc および wayfire.ini または labwc 設定ファイルで画面モードと回転を設定し、autostart コマンドを保持します。古い ~/.config/lxsession autostart は X11 セッションに適用されます。"}
+{"id": "6de22be74a39", "tip": "labwc のキオスクでは、ブラウザコマンドを ~/.config/labwc/autostart に 1 行に 1 つ記述し、ファイルの読み込みが継続するようにアンパサンドで終了させます。"}
+{"id": "0fdb643e53a8", "tip": "Wayland デスクトップでは、よりスムーズな描画のために --ozone-platform=wayland を指定して chromium-browser を使用し、Chromium のバージョンによってオプションが異なるため、タッチとスクロールをテストしてください。"}
+{"id": "b0511069a34b", "tip": "labwc の画面ブランクは swayidle またはセッションのアイドル設定によって制御されます。画面が 10 分後に消灯する場合は、X11 の設定ではなくそちらを確認してください。"}
+{"id": "7d881c939471", "tip": "Raspberry Pi OS Liteにはデスクトップがなくメモリ消費が少ないため、サービスに必要なパッケージのみをインストールし、デバイスにページを表示する必要がある場合のみ後からブラウザを追加してください。"}
+{"id": "eca2b5a4c919", "tip": "カメラプロジェクトの場合は libcamera スタックと共に picamera2 を使用し、config.txt で camera_auto_detect=1 が設定されていることを確認してください。古い picamera モジュールは現在のカメラやシステムでは動作しません。"}
+{"id": "074596054a37", "tip": "音声テストクリップの録音には arecord -f S16_LE -r 16000 -c 1 -d 5 test.wav を使用し、再生には aplay test.wav を使用します。無音の場合は alsamixer capture と選択されたカードを確認してください。"}
+{"id": "c65eb6fdd035", "tip": "~/.asoundrc またはデスクトップの音量メニューでデフォルトのオーディオデバイスを選択します。新しいイメージでは PipeWire がデフォルトのサウンドサーバーであり、wpctl status でデバイスとデフォルトがリストされます。"}
+{"id": "95440e3dce35", "tip": "wpctl set-default ID および wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.5 でコマンドラインから PipeWire を制御でき、PulseAudio 互換レイヤーを通じて pactl コマンドも同様に機能します。"}
+{"id": "a9f47349c582", "tip": "USB マイクはカード 1 として表示されることがあります。デフォルトデバイスを開くアプリが間違ったデバイスを使用する場合があるため、plughw:1,0 でカードを明示的に指定するか、サウンドサーバーでデフォルトを設定してください。"}
+{"id": "aaaed1c1d11c", "tip": "Piのマイクのノイズは、多くの場合、電源や安価なUSBアダプターが原因です。別の電源、シールドケーブル、またはボードから離れた場所にあるUSBサウンドカードを試してください。"}
+{"id": "19a11ab290bd", "tip": "Piでの音声認識は小さなモデルでオフライン実行できますが、Pi 3では遅延が予想されます。応答性の高い音声制御を行うには、音声をサーバーに送信するか、小さなモデルを搭載したPi 5を使用してください。"}
+{"id": "fd9847aa4ac3", "tip": "モデル推論などの CPU 負荷の高いジョブは nice で優先度を下げ、OMP_NUM_THREADS などの環境変数でスレッドを制限することで、他のサービスに対してデバイスの応答性を維持します。"}
+{"id": "26d47ec465cf", "tip": "バッテリーから電源供給される Pi には、パススルーをサポートする適切な UPS HAT またはモバイルバッテリーが必要です。通常のモバイルバッテリーは切り替え時に一時的に電源を遮断し、Pi を再起動させます。"}
+{"id": "52aa826f7b63", "tip": "時刻同期には ntp または systemd-timesyncd を使用し、オフラインデバイスには適切なオーバーレイを指定した DS3231 などの RTC モジュールを追加してください。これがないと、起動のたびにログや証明書の時刻が不正確になります。"}
+{"id": "e2f711039de4", "tip": "実行中の Pi のカードをコピーするには、rpi-clone を使用するか、別のシステムを起動して dd または rsync を使用します。ライブシステムを dd でコピーすると不整合なイメージになるため、最初にサービスを停止してください。"}
+{"id": "1977c2f2dc13", "tip": "sudo apt full-upgrade でファームウェアを、sudo rpi-eeprom-update -a でブートローダーを更新すると、USB ブートと電源管理が最新の状態に保たれます。その後再起動してください。"}
+{"id": "e679f90b4c1b", "tip": "アップグレード後に Wi-Fi が失敗する場合は、rfkill、国設定、journalctl -u NetworkManager を確認してください。Wi-Fi チップのファームウェアパッケージは Debian では firmware-brcm80211 という名前です。"}
+{"id": "1fcc665149e5", "tip": "ラベルの写真を撮り、インストールした日付とともに各ボードのシリアル番号を記録しておきます。10 台の類似したデバイスがさまざまな場所で稼働している場合、このメモにより何時間も節約できます。"}
+{"id": "239353a09bef", "tip": "type=number の入力欄は e やマイナス記号を受け入れ、無効なテキストに対しては空の文字列を返します。コードや電話番号には inputmode=numeric と pattern を指定した type=text を使用してください。"}
+{"id": "78f7356a97a9", "tip": "maxlength 属性はフィールド内の文字数が一定数に達すると入力を停止しますが、貼り付けられたテキストも切り捨てられるため、サーバー側でも長さをチェックする必要があります。"}
+{"id": "80cf697ee493", "tip": "pattern 属性は送信時にテキストフィールドを検証します。たとえば 6 桁のコードの場合は pattern=[0-9]{6} です。input.validity.valid はスクリプトでその結果を伝えます。"}
+{"id": "7c1bc4698406", "tip": "type=email はブラウザ独自のルールで形式をチェックします。@ マークのないテキストでは input.validity.typeMismatch が true になり、これはサーバー検証を置き換えない最初のチェックです。"}
+{"id": "c2548f2d84e6", "tip": "required 属性はフィールドが空のときにフォームの送信をブロックし、form.checkValidity() はメッセージを表示せずに false を返し、reportValidity() はメッセージを表示します。"}
+{"id": "396e46270227", "tip": "入力欄の autofocus はページ読み込み時にカーソルをそこに置きます。これはデスクトップのサインインページでは役立ちますが、携帯電話ではキーボードが開いてしまうことがあるため、注意して使用してください。"}
+{"id": "b158b9d71e13", "tip": "tabindex=0 は要素をタブ順序に入れ、tabindex=-1 はスクリプトからのみフォーカス可能にし、正の値は順序を変更しますが、これは避けるべきです。"}
+{"id": "f3a41c14d8ef", "tip": "disabled 属性はコントロールをタブ順序およびフォーム送信から除外します。値が送信され続け、フィールドがフォーカス可能である必要がある場合は readonly を使用してください。"}
+{"id": "7fb5b421f163", "tip": "チェックボックスはチェックされたときのみ送信されるため、フォームにはその前に同じ名前の隠しフィールドが必要であるか、サーバーが欠落した値を false として処理する必要があります。"}
+{"id": "2bf2b8127ae3", "tip": "label の for 属性は id によってラベルを入力欄に接続するため、テキストをクリックするとコントロールにフォーカスまたはトグルされ、スクリーンリーダーがそれを読み上げます。"}
+{"id": "189bc1b3256f", "tip": "datalist 要素はスクリプトなしでテキスト入力の候補を提供します。入力欄は任意のテキストを受け入れるため、select の代替ではありません。"}
+{"id": "5e4dcb0faba6", "tip": "select 要素は選択されたオプションの値を返します。オプションに value 属性がない場合はそのテキストを返します。value 属性には常に安定した id を設定してください。"}
+{"id": "7ebdf1ecf63f", "tip": "input type=range は min、max、step を持つスライダーを提供し、その値はテキストです。文字列比較のミスを避けるために valueAsNumber で読み取ってください。"}
+{"id": "a0563a5be9d8", "tip": "input type=color は #ff0000 のような 16 進数文字列を返し、input type=date はユーザーの地域設定に関係なく同じ形式の yyyy-mm-dd を返します。"}
+{"id": "22ebe6431392", "tip": "textarea の値は改行文字として改行を保持し、rows 属性は初期の高さのみを設定します。resize: vertical によりユーザーはドラッグして高さを広げることができます。"}
+{"id": "05885e26cef1", "tip": "contenteditable は任意の要素を編集可能にしますが、貼り付けられた HTML には外部のマークアップが含まれます。innerText でテキストを読み取り、保存する前にサニタイズしてください。"}
+{"id": "67366d8aa2ea", "tip": "document.querySelectorAll は静的なリストを返し、getElementsByClassName はライブなリストを返します。ループの前に Array.from で変換しておくと、ループ中にページが変更されたときの予期せぬ動作を回避できます。"}
+{"id": "e268915222dd", "tip": "element.closest(selector) は一致する最も近い祖先を見つけ、element.matches(selector) は要素をテストします。これら 2 つのメソッドによりイベント委任が簡潔になります。"}
+{"id": "a689c3b68a93", "tip": "dataset はキャメルケースで data- 属性へのアクセスを提供します。data-device-id=5 を持つ要素の場合、element.dataset.deviceId はテキスト 5 と等しくなります。"}
+{"id": "810878fd8ee3", "tip": "classList.toggle(name, force) はクラスを追加または削除して新しい状態を返し、classList.contains はそれをテストします。これは className 文字列を編集するよりもクリーンです。"}
+{"id": "24b4a4187647", "tip": "insertAdjacentHTMLはinnerHTML +=よりも既存の子要素を再構築しないため高速ですが、依然としてHTMLをパースするため、エスケープされたテキストまたは信頼できるテキストでのみ使用してください。"}
+{"id": "3e43bb5ed008", "tip": "DocumentFragmentは画面外で多くの新しい要素を収集し、1ステップで挿入するため、長いリストを構築する際の繰り返しのレイアウト計算を回避できます。"}
+{"id": "cb0f3aa8eaa8", "tip": "template要素は、template.content.cloneNode(true)でクローンを作成する不活性なマークアップを保持します。デバイス行などの繰り返し項目を作成するクリーンな方法です。"}
+{"id": "703eb4c71e5b", "tip": "getBoundingClientRectはビューポートに対する要素のサイズと位置を返し、scrollIntoViewは要素を画面内にスクロールさせます。どちらもテストやレイアウトコードで便利です。"}
+{"id": "e3824134c858", "tip": "window.matchMedia(query).matchesはスクリプト内でメディアクエリをテストし、回転やテーマの切り替えなど、判定結果が変化したときにchangeイベントが発生します。"}
+{"id": "a29a2761d45d", "tip": "min-widthを使用したメディアクエリはモバイルファーストのレイアウトを構築します。スマホ用のベーススタイルと、より大きな画面用の@media (min-width: 700px)により、逆の場合よりも上書きが少なくなります。"}
+{"id": "20bcc23da24c", "tip": "コンテナクエリは、container-type: inline-sizeと@container (min-width: 300px)を使用して、コンテナ自体のサイズによってコンポーネントをスタイリングするため、配置された場所に適応します。"}
+{"id": "f021575ca1e7", "tip": "CSSネスティングを使用すると、アンパサンド付きの子ルールを1つのルールに含めることができ、現在のChromiumでサポートされており、手書きのスタイルシートでの重複するセレクタを削減できます。"}
+{"id": "37ef47dfa690", "tip": ":focus-withinセレクタは子にフォーカスがある親をスタイリングし、:focus-visibleはキーボード使用時のみフォーカスを表示します。これらを組み合わせることで、アクセシブルなフォームスタイリングが簡単になります。"}
+{"id": "2305334727f8", "tip": ":checkedおよび:disabled疑似クラスと兄弟セレクタにより、純粋なCSSでトグルスイッチを作成できます。input:checked + .trackはスクリプトなしで見た目を変更します。"}
+{"id": "7fee3e841ad1", "tip": ":nth-child(2n)セレクタはストライプ状のリストの偶数番目の項目をスタイリングし、:first-childと:last-childは両端を処理します。:nth-of-typeは特定のタグの要素のみを数えます。"}
+{"id": "f04f3d26b708", "tip": "::beforeおよび::after疑似要素はcontentプロパティを通じて装飾を追加しますが、アクセシビリティツリーに確実には存在しないため、重要なテキストをそこに配置しないでください。"}
+{"id": "aa1c087b29d8", "tip": ":rootセレクタはhtml要素をターゲットにします。ここはグローバルなカスタムプロパティを配置する場所であり、html要素のフォントサイズがrem単位の基準を設定します。"}
+{"id": "6502c64f09ac", "tip": "cursorプロパティはフィードバックを提供します。クリック可能な項目にはpointer、無効なものにはnot-allowed、フィールドにはtextを指定します。クリック可能に見えるのに矢印が表示されるカスタムコントロールは違和感を与えます。"}
+{"id": "e44a80350282", "tip": "user-select: noneはボタンやドラッグハンドルでのテキスト選択を停止しますが、IDやエラーメッセージをコピーするため、コンテンツ内では選択可能なままにしてください。"}
+{"id": "66dfd391817d", "tip": "pointer-events: noneを使用すると、オーバーレイなどの要素をclicksが通り抜け、その下にある要素にクリックが届くようになります。"}
+{"id": "1ee944525173", "tip": "position fixedとinset 0を持つオーバーレイは、ダイアログやローディング画面のために画面全体を覆います。下のページをクリックできないように、高いz-indexと背景を与えてください。"}
+{"id": "8007a2bef5c0", "tip": "スピナーは、片側が透明で回転アニメーションを持つ枠線付きの円です。数行のCSSのみで画像は不要であり、animation-play-stateで一時停止できます。"}
+{"id": "21cfe88aec6f", "tip": "ステータスドットは小さな円です。幅と高さは10px、border-radiusは50%、背景はCSS変数から取得し、その横にある状態テキストによってアクセシビリティが維持されます。"}
+{"id": "755b07fa0ced", "tip": "デスクトップのChromiumではスクロールバーがスペースを取るためレイアウトがずれます。scrollbar-gutter: stableで予約し、overflow overlayは使用できないため、これで幅を計画してください。"}
+{"id": "67159c02706f", "tip": "object-fit: coverは歪みなしにボックスを満たすように画像をトリミングし、containは全体を表示します。ボックスに幅と両方を設定すると、写真の比率が正しく保たれます。"}
+{"id": "3838f6823c67", "tip": "srcsetとsizesを使用したレスポンシブ画像により、ブラウザはシャープに見える最小のファイルを選択でき、スクリプトなしでスマホのデータ通信量を節約できます。"}
+{"id": "03b11027c7ac", "tip": "width=device-widthを持つviewportメタタグは、スマホでinnerWidthをデバイスの幅に等しくします。これがないと、モバイルブラウザは980ピクセル幅のふりをします。"}
+{"id": "c52bd556c38e", "tip": "meta theme-colorタグはスマホのブラウザバーに色を付け、color-schemeメタはページがライトモードとダークモードをサポートしていることをブラウザに伝えます。"}
+{"id": "e5b8426e1eda", "tip": "document.titleはタブのタイトルを変更します。オンラインデバイスの数などの短いステータスで更新すると、タブを再度見つけやすくなります。"}
+{"id": "4a7a75644113", "tip": "Link rel=iconはタブアイコンを設定します。SVGファビコンはすべてのサイズにスケーリングし、ファイル内のメディアクエリを介してダークモードをサポートします。"}
+{"id": "c69f13b7496c", "tip": "history.replaceStateは履歴エントリを追加せずにアドレスを変更します。これはフィルターやタブに適しており、一方pushStateは実際のナビゲーションのためにエントリを追加します。"}
+{"id": "fce967824a69", "tip": "location.hashの変更はページを再読み込みせず、hashchangeイベントをトリガーします。読み込み時に#win=1スタイルフラグを読み取るアプリは、その後の変更にも反応する必要があります。"}
+{"id": "3b4ed14a9edc", "tip": "sessionStorageは1つのタブの間持続し、localStorageはクリアされるまで持続します。どちらも文字列のみを保存するため、JSON.stringifyでオブジェクトを保存し、どちらも約5メガバイトに制限されています。"}
+{"id": "ee2dae648e8e", "tip": "localStorageが変更されるとstorageイベントが他のタブで発生するため、アプリの2つの開いているタブが同期を維持できます（サインアウトなど）。"}
+{"id": "113c4fe916e1", "tip": "BroadcastChannelは、サーバーなしで同じサイトのタブ間でメッセージを送信します。ユーザーがサインアウトしたことを他のタブに伝える簡単な方法です。"}
+{"id": "f32ea26da38d", "tip": "document.cookieはHttpOnlyでないクッキーを読み取り、書き込むことで設定します。有効期限のないクッキーはブラウザセッションの終了時に終了し、Max-Ageで秒単位の寿命を設定します。"}
+{"id": "ea4d04d328f3", "tip": "Secureフラグ付きで設定されたクッキーは、ローカルホストを除く通常のHTTPページでは無視されるため、ローカルで機能するログインがHTTPSなしのテストサーバーでは失敗する可能性があります。"}
+{"id": "161d50c5b300", "tip": "Fetch APIは、デフォルトでは同じオリジンにクッキーを送信し、credentials: 'include'を指定した場合のみ他のオリジンに送信します。サーバーは特定のCORSヘッダーでこれを明示的に許可する必要があります。"}
+{"id": "dcbed30edbee", "tip": "response.headers.get('content-type')はボディの読み取り方法を伝えます。application/jsonにはjson()を、残りの部分にはtext()を使用し、エラーページはHTMLであるため、まずステータスを確認してください。"}
+{"id": "465ed720b1e8", "tip": "サーバーがスリープ状態の場合、最初のリクエストでステータス502または503のホストからのHTMLページが返されることがあります。response.json()を呼び出す前に、response.okとコンテンツタイプを確認してください。"}
+{"id": "b1105c03c9bb", "tip": "ウェイクアップページは、okが返されるまで2秒ごとにhealth URLをポーリングして遷移させることができ、ホストのコールドスタートページの代わりにフレンドリーなメッセージを表示できます。"}
+{"id": "db43f1544692", "tip": "音声テキスト変換の品質は、まず音声に依存します。16 kHz以上でモノラル、マイクを口から10〜20センチ離して録音し、ファンやエコーを避けてください。一度もクリアに録音されなかった単語を回復できるモデルはありません。"}
+{"id": "763c0f72283b", "tip": "録音中に1〜2秒のチャンク単位で音声を認識サービスに送信し、1秒程度の無音で発話の終わりをマークします。これにより、リアルタイムのテキストと素早い最終結果が得られます。"}
+{"id": "12d7a3694d35", "tip": "音声区間検出は誰が話しているかを判断します。静かな部屋では単純なエネルギーしきい値が機能し、webrtcvadなどのライブラリは雑音の中ではより良く機能しますが、どちらも単語の語尾が途切れないように短いハングオーバーが必要です。"}
+{"id": "6567eb4fe414", "tip": "認識の前に録音の音量を正規化してください。非常に小さな音声は単語の聞き逃しを引き起こし、クリッピングは歪みを引き起こすため、マイナス3デシベル付近のピークを目指し、無音を持ち上げるような自動ゲインは避けてください。"}
+{"id": "5779a255499d", "tip": "短い音声コマンドは、語彙が制限されている方が認識しやすくなります。コマンドフレーズのリストを維持し、正確な単語を要求するのではなく、あいまい比較を使って認識されたテキストとそれらを照合してください。"}
+{"id": "04f8e51b9345", "tip": "difflib.get_close_matchesまたは単純な編集距離は、認識器のスペルミスによるプログラムの呼び出しなど、わずかに間違った認識を既知のコマンドに一致させます。"}
+{"id": "9c8b6f4f341c", "tip": "音声内の数字を処理します。言葉を数字に正規化し、トルコ語と英語の形式を処理し、重要な数字を確認してください。birやyirmi birは、音の似た言葉と簡単に混同されるためです。"}
+{"id": "abf82387916c", "tip": "デバイスやプログラムの名前は認識器にとって最も難しい単語です。MutfakやLaptopなどの短いエイリアスを人に与えてもらい、完全な技術名の代わりにエイリアスを一致させてください。"}
+{"id": "77623d85b7b3", "tip": "ウェイクワードやプッシュツートークボタンは誤ったコマンドを防ぎます。常時リスニングには明確なインジケーターとローカル検出器が必要であり、多くの人は自分で制御できるボタンを好みます。"}
+{"id": "dcaa5bc088bf", "tip": "デバイスが同時に話したり聴いたりする場合、エコーキャンセレーションが重要です。そうしないとアシスタントが自分の声を聴いてしまうため、再生中はマイクをミュートするか、ヘッドフォンとヘッドセットマイクを使用してください。"}
+{"id": "2fdf7d80e841", "tip": "テキスト読み上げは短く有益であるべきです。ログ全体ではなく結果を1文で読み上げ、詳細を画面に表示することを提案してください。長い音声の回答はすぐに人々をいらだたせます。"}
+{"id": "548ad3b7d612", "tip": "ボタンや音声の停止により、いつでも人々が音声出力を停止できるようにしてください。中断できないアシスタントは制御されていないように感じられます。"}
+{"id": "2d6ae2dafb80", "tip": "音声の速度と声は調整可能であるべきで、デバイスのシステム音声はほとんどの用途で受け入れられます。クラウドの音声は音が良いですが、遅延、コスト、プライバシーの問題が追加されます。"}
+{"id": "e8509583d95d", "tip": "アクセシビリティのために、話されたすべてのことの字幕と音声入力を必須ではなくオプションとして提供してください。話せない、聴けない、または見えない人もおり、インターフェースは彼らのためにも機能するべきです。"}
+{"id": "64c9d356d1de", "tip": "音声を保存する前に同意を記録してください。何を、どのくらいの期間、なぜ保存するのかを伝え、テキストのみを必要とする音声機能についてはデフォルトで録音をオフにしてください。"}
+{"id": "1d422b1ea397", "tip": "ユーザーが保持することを選択しない限り、文字起こし後に音声を削除してください。テキストは音声自体よりも小さく、検索しやすく、プライベートな情報が少なくなります。"}
+{"id": "866094cf679a", "tip": "異なる声、アクセント、マイクで音声機能をテストしてください。静かなオフィスの開発者の声で機能するモデルは、車内の電話では失敗する可能性があります。"}
+{"id": "1d8e8592535b", "tip": "発話の終了から最初の応答までのレイテンシを測定してください。1秒未満は自然に感じられ、2〜3秒は遅く感じられ、目に見える「処理中」の状態により長い待ち時間が許容されます。"}
+{"id": "fca2b61cdcdd", "tip": "認識されたテキストと実行されたアクションのログを保持し、間違った認識を確認して後でエイリアスや修正として追加できるようにしてください。ログがないと、同じ間違いが繰り返されます。"}
+{"id": "993bc0f47f94", "tip": "データクリーニングは分析の前に来ます。欠損値、重複、単位、外れ値を最初に確認し、結果を繰り返して説明できるように各クリーニングステップを書き留めてください。"}
+{"id": "941b1676bd61", "tip": "計算する前にデータを見てください。簡単なプロットや最小値と最大値のソートされたリストにより、単位のミス、欠損を意味するゼロ、入力ミスを数秒で見つけることができます。"}
+{"id": "35d543dca69f", "tip": "応答時間などの外れ値を持つデータには、平均値の代わりに中央値とパーセンタイルを使用してください。1つの遅いリクエストは平均を大きく動かしますが、中央値はほとんど変わりません。"}
+{"id": "d89a3e5d0743", "tip": "すべてのパーセンテージと一緒にサンプルサイズを報告してください。10個中の90パーセントは10,000個中の90パーセントよりもはるかに意味が少なく、読者は数字なしでは判断できません。"}
+{"id": "49e131cecbba", "tip": "生データを変更せず、スクリプトでクリーンアップされたバージョンを作成してください。これにより、新しいアイデアや見つかったエラーによって、元のファイルからやり直す必要がなくなります。"}
+{"id": "154b7407f239", "tip": "時系列には通常の時間軸が必要です。固定ステップにリサンプルし、ギャップを明示的に埋めるかマークし、タイムゾーンを一致させてください。そうしないと、平均やチャートが欠落した期間を隠してしまいます。"}
+{"id": "b6c002bc8a3c", "tip": "チャートには、明確なタイトル、単位付きのラベル付き軸、棒グラフのゼロ基準線、装飾がないべきです。閲覧者は5秒でメッセージを理解できる必要があります。"}
+{"id": "a40e4193a834", "tip": "チャートでは色を慎重に使用してください。5つまたは6つ以下のカテゴリ、色相だけでなく明度が異なる色、可能であれば凡例の代わりに直接ラベルを使用してください。"}
+{"id": "48c4c8fb86ec", "tip": "スプレッドシートは小さなテーブルに適しています。データ、計算、メモを別々のシートに保持し、データテーブル内のセルを結合せず、他のツールへ簡単にインポートできるようにレコードごとに1行を使用してください。"}
+{"id": "976a4df3d2e9", "tip": "スプレッドシートの日付は、地域の設定に応じてテキストまたは数値になります。国間でファイルを交換するときは、月と日の入れ替えを避けるために、テキスト列にISO日付を保存してください。"}
+{"id": "b97f645b6c92", "tip": "トルコ語のExcelからのCSVは、多くの場合セミコロンと小数点のカンマを使用します。ファイルを共有するときに形式を指定するか、明示的な区切り文字と小数点のせっていでインポートしてください。"}
+{"id": "f485cbaaa618", "tip": "金額の浮動小数点合計は、セントの端数でずれます。表示のために最後に丸め、正確な合計が重要な場合は最小通貨単位の整数を合計してください。"}
+{"id": "2ceeffc559b5", "tip": "正規表現は単純なパターンに最適です。1行より長いパターンは、パーサーを使用するか、名前付きグループとコメントを使用してテキストをステップに分割するサインです。"}
+{"id": "41a672c4a95c", "tip": "一致するべきものと一致しないべきものの例のリストで正規表現をテストし、パターンの隣に保持してください。テストのない正規表現は、誰かがそれを編集したときに静かに壊れます。"}
+{"id": "901e7eb44357", "tip": "ログの解析：時刻、レベル、メッセージを1つのパターンでキャプチャし、タイムスタンプをUTCに変換し、メッセージタイプごとにカウントします。ほとんどの発見は上位5つの繰り返されるメッセージから得られます。"}
+{"id": "d2c7dec88b00", "tip": "コマンドラインからの迅速なデータ作業には、cut、sort、uniq、awkを組み合わせて使用します。複数のステップや結合がある作業には、csvまたはsqlite3を使用した短いPythonスクリプトの方が読みやすく修正しやすくなります。"}
+{"id": "09cbcd987e46", "tip": "Linuxからの印刷にはCUPSを使用します。lpstat -pはプリンターを一覧表示し、lp fileは印刷し、lpqはキューを表示します。スタックしたプリンターは、多くの場合cancel -aとcupsの再起動が必要です。"}
+{"id": "ed7cd044c7e1", "tip": "LinuxでのBluetooth：bluetoothctlはデバイスを表示します。電源を入れて(power on)、スキャンして(scan on)、ペアリングし、信頼して(trust)、この順序で接続します(connect)。trustにより、再起動後にデバイスが自動的に再接続されます。"}
+{"id": "e05875b2359c", "tip": "頻繁に切断されるBluetoothキーボードやマウスは、通常、省電力または干渉に悩まされています。レシーバーを近くに置き、ファームウェアを更新し、2.4 GHz信号を妨害する可能性のあるUSB 3ポートを確認してください。"}
+{"id": "59aef80c4dcf", "tip": "Linuxデスクトップでは、クリップボードはプライマリー選択とクリップボードで分かれています。xclip -selection clipboardとwl-copyは、Ctrl+CとCtrl+Vで使用されるものと連携します。"}
+{"id": "ba6a88df7acd", "tip": "Linuxでのスクリーンショット：X11ではscrotまたはimport、Waylandではgrimとslurp、およびデスクトップ自体のツールを使用します。X11ツールはWaylandで黒い画像を返すため、最初にセッションタイプを確認してください。"}
+{"id": "77486f10b898", "tip": "キーボードレイアウト：setxkbmap trまたはlocalectl set-x11-keymapはX11でトルコ語を設定し、Waylandコンポジターには独自のダーク設定があります。間違ったレイアウトはトルコ語文字の自動入力を壊します。"}
+{"id": "57ad0e3f3f01", "tip": "Fonts: fc-list shows installed fonts and fc-cache -f rebuilds the cache after adding some; a program that shows boxes instead of letters is missing a font for those characters."}
+{"id": "7730ef9f5d0b", "tip": "Display scaling: GDK_SCALE and QT_SCALE_FACTOR change toolkit scaling, but fractional scaling on X11 is limited, and screenshots and click coordinates change with the scale factor."}
+{"id": "d164a9f90fd3", "tip": "xrandr lists and sets screen modes on X11, and wlr-randr does it for wlroots compositors; scripts that rely on a screen size should read it at run time and not assume it."}
+{"id": "1db2ad8eaf4b", "tip": "Desktop notifications from scripts use notify-send, which needs the session bus address of the logged in user; from a system service set DBUS_SESSION_BUS_ADDRESS or use a user service."}
+{"id": "277eec90dd37", "tip": "Autostart on desktops uses .desktop files in ~/.config/autostart; the Exec line has no shell, so use sh -c 'command' when you need pipes or variables."}
+{"id": "7ea9b09e9cef", "tip": "Run a program on a virtual display with Xvfb for tests and headless browsers: xvfb-run command starts a temporary X server so tools that need a screen work on a server."}
+{"id": "e91075f5f332", "tip": "Remote desktop on Linux: x11vnc shares an X11 screen, and RDP through xrdp gives a new session; Wayland sessions need the compositor's own sharing support, which asks for permission each time."}
+{"id": "7739ccddf9a7", "tip": "Mounting network shares: mount -t cifs for Windows shares and sshfs for any SSH host; credentials belong in a file with mode 600 and not on the command line, where other users can see them."}
+{"id": "f82ff8e9230e", "tip": "Samba shares need a Samba user, firewall rules for SMB and correct permissions on the folder; testing with smbclient -L host from another machine shows what is visible."}
+{"id": "93f3824cd881", "tip": "Sync folders between machines with rsync over SSH or a tool such as Syncthing; Syncthing needs no server and encrypts traffic, but decide which side wins on conflicts before connecting devices."}
+{"id": "cb98b8860897", "tip": "Time lapse backups with rsync --link-dest make daily snapshots that look complete but share unchanged files by hard links, so ten days cost little more than one."}
+{"id": "6032f10883d0", "tip": "Compress archives with zstd for speed or xz for size; tar --zstd -cf and tar --xz -cf work in current versions, and decompression speed matters on a Pi."}
+{"id": "907e3d12c1ad", "tip": "Checksum verification for large backups: sha256sum -c on the destination after a copy proves integrity; compare file counts and sizes as a quick first check."}
+{"id": "b1ae5b19f4bd", "tip": "Long copies over SSH should run in tmux or with nohup and a log file, so a closed laptop or lost connection does not stop them, and rsync --partial resumes the interrupted file."}
+{"id": "89dbf167c888", "tip": "Secure deletion on SSDs and SD cards is not reliable with overwriting tools because of wear levelling; encrypt the disk from the start and destroy the key, or physically destroy old media."}
+{"id": "ed0c7f64f4d0", "tip": "Full disk encryption with LUKS protects data at rest; unattended servers then need a way to unlock at boot, which is a trade between convenience and protection, so decide based on the threat."}
+{"id": "0dbeb899d045", "tip": "Check S.M.A.R.T. status of disks with smartctl -a; SD cards have no such data, so watch for read only remounts, slowdowns and I/O errors in dmesg as warnings."}
+{"id": "0393621362c5", "tip": "An external USB disk on a Pi should be mounted by UUID with nofail and a mount option such as x-systemd.device-timeout=10s, so a missing disk never blocks boot."}
+{"id": "6f7221ab5ab1", "tip": "Use ext4 for Linux data disks, exFAT for sharing with Windows and Mac, and avoid NTFS and FAT for databases and anything that needs Unix permissions."}
+{"id": "f357db44b0f7", "tip": "Fix a read only file system after errors: check dmesg, unmount, run fsck on the partition and remount; if errors keep coming back, replace the card or disk."}
+{"id": "698cbe7130a4", "tip": "Keep large caches and logs on a separate partition or limit their size, so a runaway log cannot fill the root file system and stop the system from booting."}
+{"id": "1e2d52b65b6f", "tip": "On a full disk, find the culprit with du, remove old logs and caches, and clear the journal with journalctl --vacuum-size; restart the services that failed because they could not write."}
+{"id": "a04ebceecb86", "tip": "Memory pressure: free -m with the available column is the number to watch, and the OOM killer chooses the biggest process, which may not be the one that caused the problem."}
+{"id": "58a9f8a09ac1", "tip": "Swappiness and zram settings change how early Linux uses swap; on small devices a small zram swap helps, while heavy swapping to an SD card makes the system crawl and wears the card."}
+{"id": "a2ff19dba12f", "tip": "CPU frequency scaling governors such as ondemand and performance trade speed for power; on a Pi the default is fine, and a performance governor helps only for steady heavy loads with good cooling."}
+{"id": "20fb7d513605", "tip": "Check the number of open files of a process with ls /proc/PID/fd | wc -l; a number growing over time means a file or socket leak in the program."}
+{"id": "be6872867bbe", "tip": "A zombie process is a finished child that nobody collected; it uses no memory, and killing its parent or fixing the wait call removes it, while kill on the zombie itself does nothing."}
+{"id": "211d2eee980b", "tip": "strace -f -tt -p PID shows system calls with time stamps of a hanging program, and a process stuck in futex or poll tells whether it waits for a lock or for input."}
+{"id": "699909c58995", "tip": "gdb and py-spy are heavy tools for stuck programs; for Python services py-spy dump --pid shows the current stack of every thread without stopping the process."}
+{"id": "a85b74b9ff1e", "tip": "faulthandler in Python prints a traceback when a program crashes in C code or receives SIGUSR1 with faulthandler.register, a cheap way to see where a hung process is."}
+{"id": "48c67bda0154", "tip": "Core dumps are disabled by default on many systems; ulimit -c unlimited enables them for a shell and coredumpctl collects them under systemd, but they can hold secrets, so protect them."}
+{"id": "7016e145b3c4", "tip": "Locale and encoding issues show up as UnicodeEncodeError in services that run with the C locale; set PYTHONIOENCODING=utf-8 or LANG=C.UTF-8 in the unit instead of changing the code."}
+{"id": "fe2c040d4a55", "tip": "When scripts behave differently in cron or systemd, print env, id and pwd into a log; the difference between that output and an interactive shell explains most such problems."}
+{"id": "f6d082c1d08c", "tip": "Print the exact command and its arguments before running it in automation logs; reading a log that shows what was run is far easier than guessing from the effects."}
+{"id": "c098002d421a", "tip": "Dry run flags such as --dry-run, -n or --check exist in many tools; run them first on anything that changes many files, and read the list before running for real."}
+{"id": "d06108076ca5", "tip": "Idempotent configuration management with a short script that checks the state before changing it, such as grep before append, keeps repeated runs harmless and makes drift visible."}
+{"id": "fd87d14cd629", "tip": "Document the order of steps in a setup script with comments and echo lines; a script that explains itself during a run is much easier to fix when step seven fails."}
+{"id": "6e2d0bc1e9fc", "tip": "Keep a rollback command next to every change in your notes; when a change breaks something at night, finding the undo should take seconds."}
+{"id": "c34318ec90c0", "tip": "Send a test message to yourself through every alert path once; many monitoring setups fail silently because the e-mail or push channel was never verified."}
+{"id": "6b1f336b4b86", "tip": "Mail from scripts needs a working mail setup; for small devices use a service with an API or SMTP over TLS, and do not rely on local sendmail, which is usually not configured."}
+{"id": "70e9cb0aa9bd", "tip": "ntfyやPushoverなどのサービスを通じたプッシュ通知は、個人プロジェクトで最も簡単なアラートです。1回のHTTP POSTでスマホにメッセージを送信できます。"}
+{"id": "731705909592", "tip": "ジョブから外部モニターへの死活監視（ヘルスチェック）ピングを使用します。ジョブ成功時にURLを呼び出し、呼び出しが時間内に届かない場合にモニターが警告を発することで、サイレント障害を検知します。"}
+{"id": "b9d915a4d62d", "tip": "cronジョブのエラーアラートよりもデッドマンズスイッチ監視の方が優れています。ニュースがないことは悪いニュースです。なぜなら、一度も起動しなかったジョブは自身の失敗を報告できないためです。"}
+{"id": "56419c64f882", "tip": "作業しながらインシデントノートを書き留めましょう（時刻、見たこと、変更したこと）。後で読み返すと原因が明らかになり、ポストアーム（事後検証）が短縮されます。"}
+{"id": "2f5b1e9e25ca", "tip": "優れたコミットやチケットのタイトルは効果を伝えます。Update main.goではなくFix wake screen when server sleepsのように書きます。このようなタイトルのリストをざっと見るだけで、プロジェクトの全貌がわかります。"}
+{"id": "4f93ee40372c", "tip": "プルリクエストやレビューは、小さいほど効果的です。10分で読める変更はしっかりとレビューされますが、2000行の変更はさっと承認され、バグが隠れてしまいます。"}
+{"id": "ea0b153c90f9", "tip": "問題を持って訪れる読者のためにドキュメントを書きましょう。最も一般的なタスクから始め、正確なコマンドを提示し、その後に説明を加えます。リファレンステーブルは最後に配置します。"}
+{"id": "41d33fbf9e94", "tip": "ドキュメント内の例はテストされなければなりません。CIやスクリプトで実行してください。テストされていない例は数バージョン経つと間違ったものになり、ユーザーは他のすべてへの信頼を失うためです。"}
+{"id": "deb425146e31", "tip": "幅広い読者に向けて、ドキュメントでは平易な言葉と短い文を使用してください。母国語ではない読者や真夜中で疲れている読者にとって、洗練された文章よりもシンプルな言語の方が恩恵を受けられます。"}
+{"id": "4456facaf38c", "tip": "実際の質問から構築されたトラブルシューティングセクションを追加します。各エントリには、読者が目にする症状、原因、修正方法をその順序で記載します。"}
+{"id": "28b324b0fc65", "tip": "ドキュメント内のコマンドには、実行場所（Pi上、ラップトップ上、またはサーバー上）を明記してください。どこでコマンドを入力すべきかという混乱は、セットアップ失敗の主な原因です。"}
+{"id": "281cff2904c1", "tip": "ドキュメント内のコマンドの後には期待される出力を含めてください。これにより、読者は3ステップ後に問題を発見するのではなく、続行する前に手順が機能したことを確認できます。"}
+{"id": "2a4fac09404f", "tip": "READMEには、1文の説明、スクリーンショットまたは例、インストール手順、使い方、設定、ライセンス、ヘルプの入手先が必要です。これら7つの部分は、ほぼすべての最初の質問に答えます。"}
+{"id": "a69629b5a8ba", "tip": "リリースチェックリスト：テストが合格しているか、バージョンが上がっているか、変更履歴が更新されているか、クリーンなチェックアウトからビルドされているか、チェックサムが書き込まれているか、アップロードされているか、ダウンロードされたファイルの動作確認（スモークテスト）がされているか。チェックリストは記憶の抜け落ちをキャッチします。"}
+{"id": "23c1b7fd9293", "tip": "クリーンなマシンまたは仮想マシンでインストーラーやアップデートをテストしてください。自分のコンピュータにはユーザーが持っていない依存関係がインストールされているためです。"}
+{"id": "c6d4964cede5", "tip": "リリースされたすべてのビルドのアーカイブをチェックサムとソースコミットと共に保管しておき、バージョン1.4に対するバグ報告をまさにそのバージョンで再現できるようにします。"}
+{"id": "77a974c4beb7", "tip": "テレメトリーはオプトインにするか、明確に開示し、最小限かつ匿名にしてください。起動やクラッシュなどのイベントをバージョンと共にカウントし、同意なしにコマンド、ファイル、音声などのコンテンツを決して送信しないでください。"}
+{"id": "02f2e09e5ceb", "tip": "バージョン、システム、スタックトレースを含み、個人データを含まないクラッシュレポートがあれば、バグを修正可能になります。決定を下す前に、何が送信されるかを正確に表示するボタンをユーザーに提供してください。"}
+{"id": "d8b46b86c075", "tip": "設定を検出可能かつリセット可能にしましょう。デフォルトへのリセットボタンと設定のエクスポートは、サポートを助け、ユーザーが再インストールすることなく不正な設定から復旧できるようにします。"}
+{"id": "b0967c2d0b91", "tip": "バージョン間でのユーザーデータの移行を計画してください。保存データと共にバージョン番号を保存し、一度だけ実行されるアップグレード手順を記述し、古いフォーマットのバックアップを保持します。"}
+{"id": "6a99a969b1e2", "tip": "移行期間中は新旧のクライアントをサポートします。サーバーは数回のリリースにわたって両方のメッセージ形式を受け入れ、削除する前に何台のクライアントがまだ古い方を使用しているかをログに記録します。"}
+{"id": "a81f1f816593", "tip": "機能要望は、その背景にある問題を知ることで判断しやすくなります。その人が何をしようとしているのかを尋ねると、多くの場合、より小さな変更や既存の機能でそれが解決します。"}
+{"id": "a5ea7ac012f6", "tip": "フィットしない機能には、礼儀正しく早期に「No」と言いましょう。いくつかのことをうまくこなす焦点の絞られた製品は、何でも中途半端にこなす製品よりも、説明、テスト、保守が容易です。"}
+{"id": "00701baaf255", "tip": "ユーザーを知ることです。5つの典型的なタスクとそれを行う人々は、想像上の機能の長いリストよりも、デザインの決定をよりよく導いてくれます。"}
+{"id": "232cbf3c148f", "tip": "ダウンロード数のような見せかけの数字ではなく、初日以降に接続されたデバイスやエラーなしで完了したコマンドなど、目標に一致する単純な数字で成功を測定します。"}
+{"id": "ae8de3d6f448", "tip": "休息と睡眠は、どんなツールよりもデバッグを改善します。多くの難しいバグは、前夜に何時間も成果のない努力をした後、翌朝の数分で解決します。"}
+{"id": "c1691f63b1c8", "tip": "argparseのサブパーサーは、tool startやtool stopのようなgitスタイルのコマンドをそれぞれ独自のオプション付きで提供し、set_defaults(func=...)はサブコマンドを関数に接続します。"}
+{"id": "0589d8d2694f", "tip": "argparseのchoicesとtype関数は、不正な値を明確なメッセージと終了コード2で拒否するため、コマンドラインオプションの検証に追加のコードは必要ありません。"}
+{"id": "1c50f4b8fe1d", "tip": "argparse.BooleanOptionalActionは、Python 3.9以降で--colorや--no-colorのようなペアのフラグを作成します。これは、別個の否定オプションを持つstore_trueよりも明確です。"}
+{"id": "96f4f214fe96", "tip": "logging.config.dictConfigは、1つの辞書からハンドラー、フォーマッター、レベルを設定します。これはJSONファイルから読み込むことができるため、コードを編集せずにログ設定を変更できます。"}
+{"id": "9be545d1a377", "tip": "モジュールごとに1つのロガー（logging.getLogger(__name__)）を使用すると、ログ行に名前が入り、デバッグ中にネットワーキング部分など特定のモジュールのレベルだけを上げることができます。"}
+{"id": "2f1cfebb7bc1", "tip": "logging.handlers.SysLogHandlerやjournaldロギングはシステムログにメッセージを送り、systemd環境下ではstderrへのStreamHandlerだけで十分です。systemdがそれをジャーナルに取り込みます。"}
+{"id": "bb9ae24c54cd", "tip": "contextvarsは、非同期コードにおいてリクエストIDなどのタスクまたはリクエストごとの値を保持し、ロギングフィルターを使用すれば、各関数に渡すことなくすべての行にそれを追加できます。"}
+{"id": "2294b1a0b971", "tip": "queue.PriorityQueueは最小のアイテムを最初に返すため、優先度とカウンターのタプルを使用することで、優先度が等しい場合でも順序が安定し、比較不可能なペイロードの比較を回避できます。"}
+{"id": "58b45c9981ea", "tip": "fractions.Fractionは正確な有理数演算を行います。Fraction(1, 3) + Fraction(1, 6)はFraction(1, 2)になり、浮動小数点の丸め誤差が蓄積される場合に役立ちます。"}
+{"id": "fad92a2af5b0", "tip": "decimalコンテキストは精度を制御します。getcontext().prec = 10で桁数を設定し、Decimal.quantizeで固定の小数点数に丸めます。これは価格設定に最適なツールです。"}
+{"id": "6e0bb3f96112", "tip": "statistics.quantilesとstatistics.fmeanは、読み取り値のパーセンタイルと高速な平均値を提供します。stdevには少なくとも2つの値が必要で、そうでない場合はStatisticsErrorが発生します。"}
+{"id": "126d7e64ff97", "tip": "array.arrayは数値をコンパクトに格納します。大規模なセンサーバッファの場合、Pythonの浮動小数点数のリストよりも約8倍メモリが少なく、リストと同様にappendやスライシングをサポートします。"}
+{"id": "57f127f8417c", "tip": "collections.ChainMapは複数の辞書を順番に検索するため、マージせずにコマンドライン、環境、ファイルの各レイヤーの設定をモデル化できます。"}
+{"id": "e77b12624514", "tip": "collections.namedtupleは名前付きフィールドを持つ軽量で読み取り専用のレコードを作成し、_replaceで変更されたコピーを作成します。typing.NamedTupleは同じ概念に型ヒントを追加します。"}
+{"id": "7ea49bca76d4", "tip": "functools.cached_propertyはオブジェクトごとに初回アクセス時に値を1回だけ計算し、functools.singledispatchは第1引数の型によって関数を選択します。"}
+{"id": "161f5231fbb0", "tip": "dataclass(frozen=True)はハッシュ可能な不変レコードを作成し、Python 3.10以降のslots=Trueは多くの小さなオブジェクトのメモリを節約します。"}
+{"id": "133524b298f7", "tip": "dataclasses.asdictはデータクラスをJSON用の辞書に変換し、replaceは変更されたコピーを作成するため、手動のフィールドリストなしで設定オブジェクトを保存および更新できます。"}
+{"id": "cd0de9af9e67", "tip": "enum.IntEnumの値は整数と等しいと評価され、enum.Flagは|演算子でオプションを組み合わせるため、ステータスコードやパーミッションビットに適しています。"}
+{"id": "7333b4997ff9", "tip": "typing.Protocolはメソッドによって動作を記述するため、継承しなくても正しいメソッドを持つ任意のオブジェクトに適合し、フェイクを使ったテストが簡単になります。"}
+{"id": "23723d2527c4", "tip": "abstractmethodを持つabc.ABCはサブクラスにメソッドの実装を強制し、ベースクラスをインスタンス化するとTypeErrorが発生するため、不完全なプラグインを早期に検出できます。"}
+{"id": "46e3ba7e5b49", "tip": "fnmatch.fnmatchcaseはすべてのシステムで大文字と小文字を区別しますが、fnmatchはシステムのルールに従いWindowsでは大文字と小文字を区別しないため、マシン間で異なる結果が生じる原因になります。"}
+{"id": "7d7049e2fa69", "tip": "$nameプレースホルダーとsafe_substituteを使用するstring.Templateは、コードの実行や属性へのアクセスができないため、ユーザー提供のテンプレートから安全にメッセージを埋め込む穏やかな方法です。"}
+{"id": "c5fb1ff5e013", "tip": "os.get_terminal_sizeとshutil.get_terminal_sizeはフォールバック付きでターミナル幅を返すため、テーブルやプログレスバーをウィンドウに適応させることができます。"}
+{"id": "62c20536876e", "tip": "zlib.crc32はメッセージやファイルの偶発的な破損を検出するための高速なチェックサムを提供しますが、セキュリティ機能ではないため、それにはhashlibやhmacを使用してください。"}
+{"id": "e7e227972244", "tip": "zlib.compressとdecompressはメモリ内のデータを縮小し、サイズ制限付きのzlib.decompressobjは信頼できない入力からの展開爆弾から保護します。"}
+{"id": "1d2777bf18d8", "tip": "binascii.hexlifyとbytes.hexは読みやすいダンプを提供し、bytes.fromhexはスペースを無視するため、貼り付けられたhexdumpテキストを再びバイトに戻すことができます。"}
+{"id": "b2c041b3e22e", "tip": "sys.stdout.reconfigure(encoding='utf-8')は、WindowsコンソールやCロケールを使用するサービスなど、デフォルトが異なるシステムでの出力エンコーディングを修正します。"}
+{"id": "c9fda7ba1f8f", "tip": "文字列を指定したsys.exitは、それをstderrに出力してコード1で終了するため、小さなスクリプトでエラーメッセージとともに停止する簡単な方法です。"}
+{"id": "f128451f6e00", "tip": "sys.argvはスクリプト名を先頭にしてコマンドライン引数を保持します。2つを超える引数には、ヘルプとチェックを追加するargparseを使用してください。"}
+{"id": "1ca3e36afb23", "tip": "sys.pathはインポートの検索場所を決定し、フォルダー内にあるrandom.pyやjson.pyのような標準モジュールと同じ名前のファイルは、混乱を招くエラーとともに本物を隠蔽（シャドウ）します。"}
+{"id": "eb25cc45b673", "tip": "importlib.import_moduleは実行時に名前でモジュールをロードします。これは、設定ファイルからの名前でプラグインを検出する方法です。"}
+{"id": "5d41b1aba6bd", "tip": "明確なメッセージを表示するインポート時のtryはトレースバックよりも親切です: except ImportError as e: print('pipで名前をインストールしてください')。メッセージには正確なコマンドを記述する必要があります。"}
+{"id": "2cd689b56d30", "tip": "DeprecationWarningを指定したwarnings.warnは将来の変更についてユーザーに通知し、python -W errorはテストで警告をエラーに変換するため、アップグレード前に問題を検出できます。"}
+{"id": "237cd6d4340b", "tip": "with文は複数のコンテキストマネージャーを受け入れます: with open(a) as f, open(b, 'w') as g: はエラーが発生した場合でも両方を開いて閉じます。"}
+{"id": "2c4f28910472", "tip": "contextlib.ExitStackは、リスト内のすべてのファイルを開くなど、可変数のリソースを管理し、終了時に逆順でそれらを閉じます。"}
+{"id": "4c44eaab90dc", "tip": "contextlib.redirect_stdoutは、出力する関数のテストに便利なように、出力された出力をStringIOにキャプチャします。"}
+{"id": "3499bdc1673f", "tip": "io.StringIOとio.BytesIOはメモリ内でファイルのように動作するため、ファイルを必要とするコードをディスクに触れずにテストできます。"}
+{"id": "9b91cfe9b3b9", "tip": "ジェネレーターはclose()で早期に閉じることができ、その中のfinallyブロックがその時に実行されるため、コンシューマーが読み取りを停止した場合でもクリーンアップコードが機能します。"}
+{"id": "498e233d70e4", "tip": "Python 3.12のitertools.batchedまたはスライシングヘルパーを使用してデータをチャンク化します。itertools.pairwiseは、測定値間の差を計算するための連続するペアを提供します。"}
+{"id": "56910f39c5f4", "tip": "itertools.accumulateは実行中の合計または最大値を提供し、itertools.takewhileおよびdropwhileは条件でストリームをカットします。これらはソートされたログを処理するための短いツールです。"}
+{"id": "128bc7f08fe5", "tip": "ジェネレーター式を指定したanyおよびallは早期に停止するため、any(line.startswith('x') for line in f)は大きなファイルから必要な分だけ読み込みます。"}
+{"id": "e1750a043a1d", "tip": "keyとdefaultを指定したmaxを使用するとループを回避できます: max(items, key=lambda x: x['score'], default=None)は、最適なアイテムを返すか、空のリストの場合はNoneを返します。"}
+{"id": "3d10ceb487da", "tip": "sortedはreverse=Trueとkeyを受け入れ、ソートは安定しているため、最初にマイナーキーで、次にメジャーキーで2回ソートすると、マルチレベルの順序が得られます。"}
+{"id": "41f984df530e", "tip": "str.joinには文字列が必要です: ', '.join(map(str, numbers))が最初に変換し、ジェネレーター式が一時リストの構築を回避します。"}
+{"id": "48277ef21a8a", "tip": "フォーマットミニ言語は配置とパディングを処理します: f'{name:<10}{value:>8.2f}'はターミナル内のテキストテーブル用に固定幅の列を構築します。"}
+{"id": "ef4f75086c36", "tip": "f'{value!r}'はreprを表示し、デバッグ出力内の隠されたスペースや引用符を明らかにします。また、f'{n:,}'とf'{x:.1%}'は千単位の区切りとパーセンテージをフォーマットします。"}
+{"id": "70d97e9d78e8", "tip": "Pythonの整数からバイトへのサイズ: (n.bit_length() + 7) // 8は必要なバイト数を与え、3.10以降のint.bit_countはフラグやマスクに便利なセットビットをカウントします。"}
+{"id": "222ea3d37888", "tip": "生文字列はWindowsのパスや正規表現でのバックスラッシュのトラブルを回避します: r'C:\\new\\table'はバックスラッシュを保持しますが、通常の文字列は\\nや\\tを制御文字に変換します。"}
+{"id": "454bc0f503c5", "tip": "3重引用符で囲まれた文字列は改行を保持し、SQLやヘルプテキストに適しています。textwrap.dedentは共通のインデントを削除してコードを整理された状態に保ちます。"}
+{"id": "e0c949d188d3", "tip": "文字列メソッドのチェーニングは読みやすいです: text.strip().lower().replace(' ', '-')。文字列はインプレースで変更されることがないため、すべてのメソッドが新しい文字列を返します。"}
