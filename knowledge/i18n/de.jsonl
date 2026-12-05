@@ -1817,6 +1817,7 @@
 {"id": "ec21642a510c", "tip": "Verwenden Sie --disable-features=Translate, um die Übersetzungsblase auszublenden, und --password-store=basic, um die Schlüsselbund-Abfrage auf einem Kiosk zu vermeiden."}
 {"id": "54644618b93b", "tip": "Eine Absturzmeldung \"Chromium didn't shut down correctly\" nach einem Stromausfall kann entfernt werden, indem exit_type in der Preferences-Datei des Profils vor dem nächsten Start auf Normal gesetzt wird."}
 {"id": "85cc96a62d0f", "tip": "Playwright kann Chromium von Python oder Node.js aus steuern: page.goto, page.click, page.screenshot; führen Sie es headless auf einem Server aus."}
+{"id": "d21a341a1c6f", "tip": "Verwenden Sie bei Playwright page.wait_for_selector oder expect-style Wartezeiten anstelle von festen sleeps; Tests werden schneller und weniger fehleranfällig."}
 {"id": "0b478960e2a2", "tip": "Playwright kann ein Telefon emulieren: browser.new_context(**playwright.devices['Pixel 5']) legt Größe, User Agent und Touch fest."}
 {"id": "cd2d19328882", "tip": "Playwright gewährt Berechtigungen mit context.grant_permissions(['microphone']) und kann Geräte mit den Flags für virtuelle Medienströme vortäuschen."}
 {"id": "9b6fd955bd91", "tip": "Verwenden Sie context.storage_state(path='state.json') in Playwright, um eine Anmeldung zu speichern und später ohne erneutes Einloggen wiederzuverwenden."}
@@ -2260,6 +2261,7 @@
 {"id": "6d05c6558cd7", "tip": "pinout zeigt ein Bild der GPIO-Leiste im Terminal, wenn gpiozero installiert ist, sodass Sie kein gedrucktes Diagramm benötigen."}
 {"id": "900766cbced6", "tip": "Verwenden Sie einen Pegelwandler zwischen einem 5-V-Gerät und einem Pi-GPIO-Pin oder einen Spannungsteiler mit zwei Widerständen an einem Eingang; schließen Sie niemals 5 V direkt an."}
 {"id": "9b4825891143", "tip": "Pull-up- und Pull-down-Widerstände halten einen Eingangspin auf einem definierten Pegel; gpiozero Button verwendet standardmäßig einen internen Pull-up, sodass der Taster den Pin mit Masse verbindet."}
+{"id": "e495cc3b16a5", "tip": "Ein Relais-Board benötigt oft 5 V Strom und ein active-low Signal; testen Sie zuerst mit einem Multimeter oder einer LED und verwenden Sie ein Board mit Optokopplern, um den Pi zu schützen."}
 {"id": "748e8bb149eb", "tip": "Ein DHT22-Temperatursensor benötigt einen Pull-up-Widerstand an der Datenleitung und eine Verzögerung von zwei Sekunden zwischen den Messungen; die Bibliothek adafruit-circuitpython-dht ist die gewartete Wahl."}
 {"id": "974a1402b48c", "tip": "Ein DS18B20-Temperatursensor verwendet den 1-Wire-Bus: Fügen Sie dtoverlay=w1-gpio zu config.txt hinzu und lesen Sie die Dateien unter /sys/bus/w1/devices/."}
 {"id": "1fda2fc00eda", "tip": "I2C-Geräte teilen sich zwei Leitungen und jedes hat eine Adresse; i2cdetect -y 1 zeigt sie an, und zwei Geräte mit derselben Adresse benötigen einen Multiplexer oder eine andere Adresseneinstellung."}
@@ -3031,3 +3033,425 @@
 {"id": "429a42cb6c0d", "tip": "Ein verstecktes CSRF-Token oder ein benutzerdefinierter Header schützt cookie-basierte Formulare davor, von anderen Websites abgesendet zu werden; JSON-APIs, die einen benutzerdefinierten Header erfordern, erhalten diesen Schutz kostenlos."}
 {"id": "99bb438f5a1b", "tip": "Datei-Uploads: Überprüfen Sie Größe und Typ auf dem Server, speichern Sie Dateien außerhalb des Web-Ordners unter zufälligen Namen und vertrauen Sie niemals dem vom Browser gesendeten Dateinamen oder -typ."}
 {"id": "2e689d1d8805", "tip": "Passwörter: Erlauben Sie lange Passphrasen und Einfügen, zeigen Sie einen Schalter für die Sichtbarkeit und messen Sie die Stärke anhand der Länge, nicht anhand von Regeln, die Symbole und Großbuchstaben erzwingen."}
+{"id": "24cdf25ad29d", "tip": "Fügen Sie einen klaren Rückweg hinzu: einen Abbrechen- oder Zurück-Button bei jedem Schritt eines mehrstufigen Formulars und zeigen Sie die Anzahl der Schritte an, damit Benutzer wissen, wie viel noch übrig ist."}
+{"id": "b315d808e46b", "tip": "str.split() ohne Argument teilt bei jeder Folge von Leerzeichen und verwirft leere Teile, während split(' ') leere Strings zwischen doppelten Leerzeichen beibehält."}
+{"id": "ed83617c67bc", "tip": "Späte Bindung in Lambdas: Ein in einer Schleife erstelltes Lambda sieht den finalen Schleifenwert, es sei denn, Sie binden ihn mit einem Standardargument, lambda i=i: i."}
+{"id": "0d2f13bb360c", "tip": "round() verwendet die kaufmännische Rundung (Banker's Rounding), daher ist round(2.5) 2 und round(3.5) 4; verwenden Sie das decimal-Modul mit ROUND_HALF_UP, wenn Sie mathematische Rundung benötigen."}
+{"id": "e28ae5eacaa5", "tip": "Decimal('0.1') + Decimal('0.2') ergibt exakt Decimal('0.3'), verwenden Sie daher für Geld Beträge, die aus Strings erstellt wurden, anstatt float."}
+{"id": "3ad6ed1226ef", "tip": "Der Walross-Operator := weist innerhalb eines Ausdrucks zu, was einen wiederholten Aufruf entfernt: if (n := len(items)) > 3: print(n)."}
+{"id": "6a937a22adc8", "tip": "f-strings akzeptieren Format-Spezifikationen: f'{x:.2f}' für Dezimalzahlen, f'{x:,}' für Tausender, f'{x:>8}' für Ausrichtung und f'{x=}' für schnelles Debugging."}
+{"id": "9724182dac68", "tip": "collections.Counter zählt Elemente und most_common(n) listet die Top n auf, was eine manuelle Dictionary-Schleife ersetzt."}
+{"id": "26628e5a4fc0", "tip": "collections.defaultdict(list) erstellt die Liste beim ersten Zugriff, daher benötigt die Gruppierung keine if key in dict-Prüfung."}
+{"id": "6c9f0201b394", "tip": "collections.deque mit maxlen behält nur die letzten n Elemente, ein einfacher Log-Puffer: deque(maxlen=3) verwirft das älteste Element beim Anhängen."}
+{"id": "297f4d8228fa", "tip": "itertools.islice nimmt einen Ausschnitt aus jedem Iterator, wie die ersten Zeilen einer riesigen Datei: list(islice(f, 5))."}
+{"id": "afbcdb5db5f5", "tip": "zip stoppt bei der kürzesten Eingabe; itertools.zip_longest füllt die Lücken, und zip(strict=True) löst einen Fehler aus, wenn die Längen unterschiedlich sind."}
+{"id": "daab8a92898e", "tip": "enumerate(items, start=1) gibt Zahlen aus, die bei eins beginnen, praktisch für Listen, die Menschen angezeigt werden."}
+{"id": "3fb5e6f98f75", "tip": "sorted(items, key=lambda x: (x.a, -x.b)) sortiert nach mehreren Feldern mit gemischter Richtung, und sorted ist stabil, sodass gleiche Elemente ihre Reihenfolge behalten."}
+{"id": "87c7fad34fc7", "tip": "dict union mit | führt zwei Dictionaries zusammen und die rechte Seite gewinnt: {'a': 1} | {'a': 2} ist {'a': 2}."}
+{"id": "928077356b36", "tip": "List Comprehension mit einer Bedingung filtert und transformiert gleichzeitig; verwenden Sie einen Generator-Ausdruck innerhalb von sum() oder any(), damit keine Liste im Speicher erstellt wird."}
+{"id": "cbe1bd829fc1", "tip": "any() und all() stoppen beim ersten entscheidenden Element; all([]) ist True und any([]) ist False, eine Falle für leere Listen."}
+{"id": "301485e1344a", "tip": "Ein Slice-Kopie items[:] erstellt eine flache Kopie einer Liste, und items[::-1] kehrt sie um, ohne das Original zu ändern."}
+{"id": "1b03c7dd3dab", "tip": "Negative Indizes zählen vom Ende und Slices lösen niemals einen IndexError aus: 'abc'[5:] ist ein leerer String, aber 'abc'[5] löst einen Fehler aus."}
+{"id": "6d2ea481a2b5", "tip": "str.removeprefix und str.removesuffix entfernen einen exakten Anfang oder ein Ende, im Gegensatz zu strip, das eine Menge von Zeichen entfernt."}
+{"id": "29547a9a5c64", "tip": "str.partition teilt beim ersten Trennzeichen in drei Teile und schlägt nie fehl, was einfacher ist als split für key=value-Text."}
+{"id": "de86e9471207", "tip": "casefold() ist die stärkere Version von lower() für den Vergleich von Text in verschiedenen Sprachen, und unicodedata.normalize('NFC', s) macht zusammengesetzte Buchstaben gleich."}
+{"id": "d8443a511c44", "tip": "Python 3 liest Textdateien standardmäßig in der Locale-Kodierung, übergeben Sie daher encoding='utf-8' an open(), um auf jedem System das gleiche Ergebnis zu erhalten."}
+{"id": "cc72dde5aaf5", "tip": "pathlib macht Pfade lesbar: Path('a') / 'b.txt' verbindet, .suffix und .stem teilen Namen, .read_text() und .write_text() verarbeiten kleine Dateien."}
+{"id": "e5b95d1f3811", "tip": "Path.glob('**/*.py') sucht rekursiv und rglob('*.py') tut dasselbe; beide geben Generatoren zurück, also umschließen Sie sie mit sorted() für eine stabile Reihenfolge."}
+{"id": "506b93306953", "tip": "Schreiben Sie Dateien atomar: Schreiben Sie in eine temporäre Datei im selben Ordner und rufen Sie os.replace(tmp, final) auf, damit Leser niemals eine halbe Datei sehen."}
+{"id": "2809b73ffd71", "tip": "json.dump(data, f, ensure_ascii=False, indent=2) hält nicht-englische Buchstaben lesbar, und sort_keys=True sorgt für eine stabile Ausgabe für Diffs."}
+{"id": "3063f3946091", "tip": "json.loads löst json.JSONDecodeError mit Zeile und Spalte aus, fangen Sie diese Ausnahme für Benutzereingaben ab, anstatt ein leeres except zu verwenden."}
+{"id": "91d0d636fafb", "tip": "Eine JSON Lines-Datei speichert ein Objekt pro Zeile; hängen Sie mit einem einzigen Schreibvorgang pro Datensatz an und lesen Sie mit einer Schleife, was einen Absturz besser übersteht als ein großes Array."}
+{"id": "d2660a0dcbe3", "tip": "csv.DictReader liest Zeilen als Dictionaries und csv.writer maskiert Felder mit Kommas; öffnen Sie die Datei mit newline='' damit Zeilenenden korrekt bleiben."}
+{"id": "3a0c6dd3e38e", "tip": "sqlite3 ist eingebaut: Verwenden Sie ? Platzhalter für Werte, niemals String-Formatierung, und umschließen Sie Änderungen mit with conn: um automatisch zu committen oder zurückzurollen."}
+{"id": "531e4f70500e", "tip": "sqlite3 row_factory = sqlite3.Row erlaubt das Lesen von Spalten per Name: row['a'], was klarer ist als Indexnummern."}
+{"id": "703dcd0d371b", "tip": "PRAGMA journal_mode=WAL erlaubt gleichzeitige Lese- und Schreibzugriffe in SQLite, eine gute Standardeinstellung für kleine Server."}
+{"id": "8777c9f4ce06", "tip": "SQLite INSERT OR REPLACE und ON CONFLICT DO UPDATE führen ein Upsert durch; die zweite Form behält die anderen Spalten der Zeile bei."}
+{"id": "7807f80cc4cc", "tip": "datetime.now(timezone.utc) liefert eine zeitzonenbewusste Zeit; das Modul zoneinfo bietet Zeitzonen wie ZoneInfo('Europe/Istanbul') ohne zusätzliche Pakete."}
+{"id": "51ab7e3e5202", "tip": "datetime.fromisoformat parst ISO-Text und isoformat() schreibt ihn; strftime('%Y-%m-%d %H:%M') erzeugt menschenlesbaren Text."}
+{"id": "ac858397307d", "tip": "timedelta führt Datumsberechnungen durch: date + timedelta(days=30), und die Subtraktion zweier Daten ergibt ein timedelta mit .days und total_seconds()."}
+{"id": "09e90346bfcc", "tip": "time.monotonic() läuft nie rückwärts, daher für Timeouts und Messungen verwenden, time.time() nur für Wanduhr-Zeitstempel."}
+{"id": "bc3272dcee1e", "tip": "shlex.quote macht einen Wert sicher für Shell-Befehle und shlex.split zerlegt eine Befehlszeile wie eine Shell unter Beachtung von Anführungszeichen."}
+{"id": "653e76a3d59c", "tip": "argparse erstellt automatisch eine Befehlszeilenschnittstelle mit Hilfetext: add_argument('--port', type=int, default=8080) und parse_args()."}
+{"id": "5f59176ad975", "tip": "logging mit basicConfig(level=..., format=...) ist besser als print für Programme, die tagelang laufen; logger.exception in einem except-Block fügt den Traceback hinzu."}
+{"id": "f82c1b306d91", "tip": "RotatingFileHandler(path, maxBytes, backupCount) verhindert, dass Logdateien eine kleine SD-Karte füllen."}
+{"id": "d48a9dac7646", "tip": "threading.Event ist ein sauberes Stoppsignal: ein Worker läuft in einer while not stop.wait(2): Schleife und der Hauptthread ruft stop.set() auf, um ihn schnell zu beenden."}
+{"id": "225d5c0d9689", "tip": "threading.Lock schützt Daten, die von mehreren Threads geändert werden; verwende with lock:, damit das Lock auch bei Fehlern freigegeben wird."}
+{"id": "b9205480f9ab", "tip": "queue.Queue ist threadsicher und get(timeout=...) wirft queue.Empty, sodass ein Consumer-Thread ohne Busy-Loop warten kann."}
+{"id": "66eef33c2a6a", "tip": "concurrent.futures.ThreadPoolExecutor führt viele langsame E/A-Aufrufe parallel aus; map() gibt die Ergebnisse in der ursprünglichen Reihenfolge zurück."}
+{"id": "efc06f44c49a", "tip": "asyncio.wait_for wirft TimeoutError, wenn eine Coroutine zu langsam ist, und bricht die Coroutine automatisch ab."}
+{"id": "0b8770fab863", "tip": "Rufe niemals time.sleep in async-Code auf, da dies die gesamte Schleife blockiert; verwende await asyncio.sleep und führe blockierende Funktionen mit asyncio.to_thread aus."}
+{"id": "7cf0d506f8ae", "tip": "dataclasses reduzieren Boilerplate: @dataclass liefert __init__, __repr__ und ==, field(default_factory=list) ist der sichere Weg für eine Standard-Liste."}
+{"id": "fac81e65e12a", "tip": "enum.Enum bietet benannte Konstanten mit festen Werten, sodass Tippfehler einen Fehler auslösen, statt stillschweigend als Text akzeptiert zu werden."}
+{"id": "55e46a59fd73", "tip": "functools.lru_cache(maxsize=None) merkt sich Funktionsergebnisse, und cache_info() zeigt Treffer und Fehlversuche; Argumente müssen hashbar sein."}
+{"id": "a80cad39b72f", "tip": "functools.partial fixiert einige Argumente einer Funktion im Voraus, nützlich für Callbacks, die zusätzliche Daten benötigen."}
+{"id": "80860e16eed4", "tip": "Ein Context Manager von contextlib.contextmanager macht aus einem Generator einen with-Block; Code nach yield läuft auch, wenn im Block ein Fehler auftritt."}
+{"id": "087a83f643c0", "tip": "contextlib.suppress(FileNotFoundError) ignoriert einen benannten Fehler in einer Zeile, sauberer als try/except/pass zum Löschen einer Datei, die evtl. nicht existiert."}
+{"id": "6284838d19ce", "tip": "Fange spezifische Exceptions; ein nacktes except fängt auch KeyboardInterrupt und SystemExit ab, was Ctrl+C außer Kraft setzt."}
+{"id": "64b67b113512", "tip": "Der else-Block von try läuft nur, wenn kein Fehler auftrat, und finally läuft immer; halte den try-Block kurz, um Fehler aus anderen Zeilen nicht zu verdecken."}
+{"id": "822138f7361f", "tip": "assert-Anweisungen werden mit python -O entfernt, daher niemals zur Validierung von Benutzereingaben verwenden; wirf stattdessen ValueError."}
+{"id": "bf51542c2ebb", "tip": "__name__ == '__main__' erlaubt es einer Datei, Modul und Skript zugleich zu sein, sodass Tests sie importieren können, ohne das Programm zu starten."}
+{"id": "498a2ffb4075", "tip": "sys.exit(1) beendet ein Skript mit einem Fehlercode, den Shell-Skripte und systemd lesen können; Exit-Code 0 bedeutet Erfolg."}
+{"id": "f79fa85757a9", "tip": "python3 -m venv .venv erstellt eine isolierte Umgebung; verwende .venv/bin/pip, damit sich Pakete nicht mit dem System vermischen und kein sudo nötig ist."}
+{"id": "57cbdd16cc7d", "tip": "python3 -m py_compile file.py prüft die Syntax, ohne die Datei auszuführen, ein schneller Test nach dem Bearbeiten eines Skripts auf einem Remote-Gerät."}
+{"id": "763ac52596f1", "tip": "python3 -m json.tool file.json validiert und formatiert JSON, und python3 -m http.server stellt den aktuellen Ordner für einen schnellen Test bereit."}
+{"id": "925c6d7c8c14", "tip": "python3 -m timeit misst kleine Schnipsel: python3 -m timeit -n 1000 '\"a\".upper()' gibt die durchschnittliche Zeit pro Schleife aus."}
+{"id": "8b949ad9f5c5", "tip": "python3 -X dev oder PYTHONDEVMODE=1 aktiviert zusätzliche Warnungen und Prüfungen, die helfen, ungeschlossene Dateien und falsche Ressourcennutzung zu finden."}
+{"id": "c67f4257df1d", "tip": "python3 -u oder PYTHONUNBUFFERED=1 schreibt Ausgaben sofort, sodass Logs eines Dienstes ohne Verzögerung in journalctl erscheinen."}
+{"id": "7c594807c563", "tip": "os.environ.get('NAME', 'default') liest Einstellungen aus der Umgebung; Geheimnisse dort statt im Code zu speichern, hält sie aus dem Repository fern."}
+{"id": "26350c3405a0", "tip": "secrets.token_urlsafe(32) erzeugt ein starkes Zufallstoken und secrets.compare_digest vergleicht Geheimnisse in konstanter Zeit; random und == sind nicht geeignet."}
+{"id": "0ad7bcb025ec", "tip": "hashlib.sha256(data).hexdigest() erstellt einen Fingerabdruck zur Dateiprüfung; für Passwörter eine langsame Funktion wie hashlib.scrypt oder pbkdf2_hmac mit einem zufälligen Salt verwenden."}
+{"id": "6cac9649006a", "tip": "struct.pack und struct.unpack konvertieren Zahlen in Bytes für Binärprotokolle: '<H' ist eine Little-Endian vorzeichenlose 16-Bit-Zahl."}
+{"id": "e0da185631ee", "tip": "int(text, 16) liest Hexadezimalzahlen und format(n, '08b') schreibt eine Zahl als acht Binärziffern; Bit-Operationen & | ^ << >> funktionieren auf Integern."}
+{"id": "46d61b4a61a0", "tip": "re.compile einmalig ausführen und das Pattern wiederverwenden; raw strings r'\\d+' verwenden, um doppelte Backslashes zu vermeiden, und re.fullmatch, wenn der gesamte Text übereinstimmen muss."}
+{"id": "97f581ab65d8", "tip": "Ein gieriges Pattern .* passt so viel wie möglich und .*? so wenig wie möglich, was beim Extrahieren von Text zwischen zwei Markern wichtig ist."}
+{"id": "e63f3a9ca245", "tip": "re.sub akzeptiert eine Funktion als Ersatz, sodass jeder Treffer mit Code geändert werden kann: re.sub(r'\\d+', lambda m: str(int(m.group())*2), text)."}
+{"id": "4e53fbb9c0fc", "tip": "HTML nicht mit regulären Ausdrücken parsen; html.parser aus der Standardbibliothek oder BeautifulSoup kommt mit fehlerhaftem Markup zurecht."}
+{"id": "f378c7db55d4", "tip": "urllib.parse.urlparse zerlegt eine Adresse in Teile, quote und urlencode erstellen sicheren Abfragetext und parse_qs liest ihn wieder ein."}
+{"id": "6e2662712f92", "tip": "socket.create_connection((host, port), timeout=3) ist eine schnelle Prüfung, ob ein Port offen ist; immer ein Timeout setzen, damit die Prüfung nicht hängen bleibt."}
+{"id": "8e6f05cfc66e", "tip": "Das Binden eines Servers an Port 0 lässt das System einen freien Port wählen, und getsockname()[1] verrät, welcher es ist, nützlich für Tests."}
+{"id": "146d10a4afd0", "tip": "SO_REUSEADDR lässt einen Server sofort auf demselben Port neu starten, anstatt während der TIME_WAIT-Periode mit Address already in use zu scheitern."}
+{"id": "6e623d7c2265", "tip": "http.server.ThreadingHTTPServer verarbeitet Anfragen in Threads, sodass ein langsamer Client in kleinen Tools die anderen nicht blockiert."}
+{"id": "0a4326a642c7", "tip": "tempfile.TemporaryDirectory räumt nach dem with-Block auf und NamedTemporaryFile(delete=False) behält die Datei; diese statt fester Namen in /tmp verwenden."}
+{"id": "627bb08db149", "tip": "shutil.copy2 behält Zeitstempel bei, shutil.move funktioniert über Festplatten hinweg, shutil.rmtree löscht einen Ordnerbaum und shutil.disk_usage meldet freien Speicherplatz."}
+{"id": "fc2d4640bf0c", "tip": "shutil.which('name') findet ein Programm im PATH oder gibt None zurück, sodass ein Skript vor dem Ausführen auf ein Tool prüfen kann."}
+{"id": "a337d54365d8", "tip": "os.walk besucht einen Ordnerbaum und man kann dirs direkt bearbeiten, um Ordner wie .git oder node_modules zu überspringen."}
+{"id": "76cacfa75189", "tip": "os.stat(path).st_mtime liefert die Änderungszeit und os.utime setzt sie; mit time.time() vergleichen, um Dateien zu finden, die älter als eine Anzahl von Tagen sind."}
+{"id": "632c23132543", "tip": "os.chmod(path, 0o600) beschränkt eine Datei auf ihren Besitzer, wichtig für Dateien, die Token oder Passwörter enthalten; das Präfix 0o markiert eine Oktalzahl."}
+{"id": "29c2689e7ef4", "tip": "os.open mit Flags und Modus 0o600 erstellt eine geheime Datei, die für andere nie lesbar war, und vermeidet das kurze Zeitfenster zwischen Schreiben und chmod."}
+{"id": "18640b1bf81e", "tip": "fcntl.flock ermöglicht eine Sperre zwischen Prozessen unter Linux, sodass immer nur eine Kopie eines Skripts läuft; die Sperre wird beim Beenden des Prozesses freigegeben."}
+{"id": "dbb1e37fcfc8", "tip": "signal.signal(signal.SIGTERM, handler) lässt ein Skript aufräumen, wenn systemd es stoppt; systemctl stop sendet zuerst SIGTERM und nach einem Timeout SIGKILL."}
+{"id": "47b804a2e95c", "tip": "atexit.register(func) führt eine Funktion aus, wenn das Programm normal endet, aber nicht nach SIGKILL, daher nicht für wichtiges Speichern darauf verlassen."}
+{"id": "90af94de0cb0", "tip": "platform und sys.platform verraten das System: sys.platform ist 'linux' auf einem Raspberry Pi, platform.machine() liefert aarch64 oder armv7l."}
+{"id": "bbff60e8f52c", "tip": "os.cpu_count() liefert die Anzahl der Kerne und os.getloadavg() die Auslastung; die Auslastung mit den Kernen vergleichen, bevor auf einem kleinen Gerät rechenintensive Arbeit gestartet wird."}
+{"id": "b2cedffe310a", "tip": "Das Lesen von /proc/meminfo oder /proc/uptime benötigt kein zusätzliches Paket: float(open('/proc/uptime').read().split()[0]) liefert Sekunden seit dem Booten."}
+{"id": "f3fa41a18d40", "tip": "gc und Speicher: Eine Liste, die nur wächst, wie ein Cache ohne Größenbegrenzung, ist das übliche Speicherleck in lang laufenden Skripten; deque(maxlen) oder lru_cache(maxsize) verwenden."}
+{"id": "88044b1bac71", "tip": "Type Hints dokumentieren Code und helfen Editoren: def f(x: int, y: str | None = None) -> bool; sie werden zur Laufzeit nicht erzwungen."}
+{"id": "79c2586b28a7", "tip": "typing.TypedDict und dataclass beschreiben die Form eines JSON-Objekts, wodurch Tippfehler in Schlüsselnamen für den Editor sichtbar werden."}
+{"id": "002b9d943465", "tip": "Eine Generator-Funktion mit yield erzeugt Werte einzeln, sodass ein Skript eine sehr große Datei verarbeiten kann, ohne sie in den Speicher zu laden."}
+{"id": "cf162bba0c91", "tip": "Das Iterieren über ein Dateiobjekt liest zeilenweise und hält den Speicherverbrauch gering; bei großen Logs for line in f statt f.readlines() verwenden."}
+{"id": "2fb78086d095", "tip": "str.splitlines verarbeitet alle Zeilenenden, einschließlich Windows-Zeilenenden, während split('\\n') Wagenrückläufe am Ende jedes Teils belässt."}
+{"id": "a18f143ef971", "tip": "bytes und str sind unterschiedliche Typen: bytes mit .decode('utf-8', errors='replace') dekodieren, um fehlerhafte Eingaben zu überstehen, und Text vor dem Senden über einen Socket kodieren."}
+{"id": "d7a84653b93f", "tip": "int() bei einem Float-String schlägt fehl: int('1.5') löst einen ValueError aus, daher int(float('1.5')) verwenden und daran denken, dass es in Richtung Null abschneidet."}
+{"id": "66e12b788c01", "tip": "Ganzzahl-Division // rundet ab in Richtung negative Unendlichkeit und % folgt dem Vorzeichen des Divisors: -7 // 2 ist -4 und -7 % 2 ist 1."}
+{"id": "57f657443c42", "tip": "Python-Ganzzahlen haben keine Größenbegrenzung, daher funktioniert 2**100 ohne Überlauf, aber sehr große Zahlen machen Schleifen langsam."}
+{"id": "6263b364eab3", "tip": "statistics.mean, median und stdev liefern schnelle Zahlen für Sensorwerte, ohne numpy installieren zu müssen."}
+{"id": "1b91025b5fff", "tip": "random.seed(n) macht Zufallszahlen für Tests wiederholbar, und random.choice, sample und shuffle decken die meisten Bedürfnisse ab; random ist nicht für Sicherheit geeignet."}
+{"id": "eaf3e8f99772", "tip": "math.isclose(a, b, rel_tol=1e-9) vergleicht Fließkommazahlen sicher anstelle von ==."}
+{"id": "1d440805f54a", "tip": "textwrap.shorten und textwrap.wrap passen Text in eine Breite ein, praktisch für Nachrichten auf kleinen Displays und Log-Zeilen."}
+{"id": "5543ae31e368", "tip": "difflib.unified_diff zeigt den Unterschied zwischen zwei Texten und difflib.get_close_matches schlägt das nächste Wort bei einem Tippfehler vor."}
+{"id": "a2cb4df9d350", "tip": "configparser liest INI-Dateien mit Abschnitten und entfernt Kommentare; getint und getboolean zum Konvertieren von Werten verwenden, mit fallback= für fehlende Schlüssel."}
+{"id": "0af1c0c00973", "tip": "tomllib in Python 3.11 und neuer liest TOML-Dateien aus der Standardbibliothek: tomllib.loads(text) gibt ein Dictionary zurück."}
+{"id": "1f4406a91bd7", "tip": "zipfile kann Archive mit der Standardbibliothek erstellen und lesen: ZipFile(name, 'w', ZIP_DEFLATED).write(path), und namelist() listet den Inhalt auf."}
+{"id": "efbd89f48497", "tip": "Extrahiere niemals ein Archiv aus einer nicht vertrauenswürdigen Quelle mit extractall, ohne die Namen zu prüfen; Einträge wie ../../x können außerhalb des Zielordners schreiben."}
+{"id": "d5cd7ba2afa3", "tip": "gzip.open(path, 'rt') liest komprimierte Textdateien zeilenweise, und gzip.compress(bytes) verkleinert Daten im Speicher vor dem Senden."}
+{"id": "a4b48d60bd54", "tip": "pickle kann beim Laden Code ausführen, daher niemals Dateien von anderen Personen unpickeln; verwende JSON für den Datenaustausch."}
+{"id": "c10f71ee7dce", "tip": "Eingabevalidierung: Überprüfe Typ, Bereich und Länge jedes Wertes, der von einem Netzwerk oder einer Datei kommt, und lehne ihn ab, anstatt ihn stillschweigend zu korrigieren."}
+{"id": "e925b8148f4d", "tip": "Variablen in bash in Anführungszeichen setzen: \"$file\" behält Leerzeichen bei, während ein unquoted $file in mehrere Wörter aufgeteilt wird."}
+{"id": "455609ccd223", "tip": "set -euo pipefail stoppt ein Skript beim ersten Fehler, bei nicht gesetzten Variablen und bei Fehlern innerhalb von Pipes, was Skripte sicherer macht."}
+{"id": "c5c28ae0066e", "tip": "Ohne pipefail gibt eine Pipe nur den Status des letzten Befehls zurück, sodass ein fehlerhafter erster Befehl unbemerkt bleibt."}
+{"id": "1440b3a71cb5", "tip": "${var^^} macht Text in bash 4 und neuer groß und ${var,,} klein; ${#var} ist die Länge."}
+{"id": "21fb71adb959", "tip": "${var/old/new} ersetzt die erste Übereinstimmung und ${var//old/new} jede Übereinstimmung innerhalb einer bash-Variablen."}
+{"id": "05e9cfe64b46", "tip": "Arrays in bash: arr=(a \"b c\"); \"${arr[@]}\" expandiert zu separaten Elementen in Anführungszeichen und ${#arr[@]} ist die Anzahl."}
+{"id": "7737dd27643c", "tip": "Verwende [[ ]] in bash für Tests: es benötigt keine Anführungszeichen für Variablen, unterstützt Muster [[ $f == *.txt ]] und reguläre Ausdrücke mit =~."}
+{"id": "948aa87ae53e", "tip": "Der Test -n prüft auf nicht leeren Text und -z auf leeren Text; -f ist eine reguläre Datei, -d ein Ordner, -e alles, was existiert, und -x eine ausführbare Datei."}
+{"id": "038540a539cf", "tip": "$(command) führt einen Befehl aus und fügt dessen Ausgabe ein; es ist einfacher zu verschachteln als Backticks; nachgestellte Zeilenumbrüche werden entfernt."}
+{"id": "f41f0b99fb32", "tip": "$? enthält den Exit-Status des letzten Befehls; 0 ist Erfolg, also teste es sofort oder verwende if command; then."}
+{"id": "799972deae2e", "tip": "Exit-Codes über 128 bedeuten, dass das Programm durch ein Signal beendet wurde: 137 ist SIGKILL, 143 SIGTERM und 130 Ctrl+C."}
+{"id": "0778fdabf834", "tip": "Der &&-Operator führt den nächsten Befehl nur nach Erfolg aus und || nur nach Fehler; a && b || c führt c auch aus, wenn b fehlschlägt, verwende also if für echtes Branching."}
+{"id": "eaded62ae23e", "tip": "Umleitungen: > überschreibt, >> hängt an, 2>&1 verbindet Fehlerausgabe mit normaler Ausgabe, &> file sendet beides in eine Datei und 2>/dev/null verbirgt Fehler."}
+{"id": "c54cdaea0123", "tip": "Die Reihenfolge bei Umleitungen ist wichtig: cmd >file 2>&1 sendet beides in die Datei, aber cmd 2>&1 >file sendet Fehler an das Terminal."}
+{"id": "ba20bd8e9ffd", "tip": "Ein Here-Dokument speist mehrere Zeilen in einen Befehl ein: cat <<'EOF' mit Anführungszeichen um EOF verhindert die Variablenexpansion innerhalb."}
+{"id": "a2940d642e56", "tip": "Ein Here-String übergibt einen Wert als Eingabe: grep -c a <<< \"banana\" ist kürzer als echo und eine Pipe."}
+{"id": "973d0b62831e", "tip": "Prozesssubstitution <(cmd) gibt eine Befehlsausgabe als Dateinamen aus: diff <(sort a) <(sort b) vergleicht sortierte Dateien ohne temporäre Dateien."}
+{"id": "3b5a0165aa4a", "tip": "trap-Befehle werden bei Signalen und bei EXIT ausgeführt; trap '' INT ignoriert Ctrl+C und trap - INT stellt den Standard wieder her."}
+{"id": "844802a685ec", "tip": "Das Lesen in einer Schleife durch eine Pipe läuft in einer Subshell, daher gehen darin gesetzte Variablen verloren; verwende stattdessen Eingabeumleitung oder Prozesssubstitution."}
+{"id": "e6cb98d03725", "tip": "Arithmetik in bash verwendet $(( )): echo $(( 7 / 2 )) ist 3, da nur Ganzzahlen unterstützt werden; verwende bc oder awk für Dezimalzahlen."}
+{"id": "e9e9b319eaf3", "tip": "awk verarbeitet Dezimalzahlen: awk 'BEGIN { printf \"%.2f\\n\", 7/2 }' gibt 3.50 aus."}
+{"id": "5a2daf9ba777", "tip": "Funktionen in bash nehmen Argumente als $1, $2 und $@ entgegen, geben einen Status mit return zurück und drucken Ergebnisse mit echo, um sie mit $( ) zu erfassen."}
+{"id": "51650633dd70", "tip": "local macht eine Funktionsvariable privat; ohne dies ist jede Variable in einer bash-Funktion global."}
+{"id": "657b7790d888", "tip": "shift entfernt das erste Argument und \"$#\" zählt sie; eine while-Schleife mit shift parst einfache Optionen ohne getopts."}
+{"id": "fd0603f92297", "tip": "getopts parst kurze Optionen: while getopts \"vf:\" o; do case $o in v) ...;; f) file=$OPTARG;; esac; done."}
+{"id": "e3690d5e893f", "tip": "printf ist vorhersehbarer als echo: printf '%s\\n' \"$text\" gibt Text mit Backslashes und führenden Bindestrichen unverändert aus."}
+{"id": "8fb2deec3fc7", "tip": "Klammerexpansion erstellt Listen und Bereiche: echo {a,b}.txt ergibt a.txt b.txt, {1..3} ergibt 1 2 3 und mkdir -p proj/{src,docs} erstellt beide Ordner."}
+{"id": "13b9a1bde1d2", "tip": "Globs wie * finden standardmäßig keine versteckten Dateien; verwende shopt -s dotglob, um sie einzuschließen, und nullglob, um eine leere Liste zu erhalten, wenn nichts passt."}
+{"id": "002e0e92feae", "tip": "Ohne nullglob bleibt ein nicht passender Glob als literaler Text bestehen, sodass eine Schleife über *.log einmal mit dem Text '*.log' ausgeführt wird, wenn keine Datei existiert."}
+{"id": "445cf8549875", "tip": "find mit -print0 und xargs -0 verarbeiten Namen mit Leerzeichen und Zeilenumbrüchen: find . -name '*.tmp' -print0 | xargs -0 ls -l."}
+{"id": "ea82209c6868", "tip": "find -mtime +7 findet Dateien, die älter als sieben Tage sind, -mmin -10 Dateien, die in den letzten zehn Minuten geändert wurden, -size +10M größer als zehn Megabyte und -type f nur Dateien."}
+{"id": "5c005268e506", "tip": "find -maxdepth 1 bleibt im aktuellen Ordner und -name verwendet Globs in Anführungszeichen, damit die Shell sie nicht zuerst expandiert."}
+{"id": "0f449d85f4a8", "tip": "grep -r durchsucht Ordner, -n zeigt Zeilennummern, -i ignoriert Groß-/Kleinschreibung, -l listet nur Namen, -v kehrt um und --include='*.py' begrenzt Dateitypen."}
+{"id": "f60e0c3122eb", "tip": "grep -E verwendet erweiterte reguläre Ausdrücke und -F behandelt das Muster als reinen Text, was für Zeichenfolgen mit Punkten oder Klammern sicherer und schneller ist."}
+{"id": "06ea787302c6", "tip": "grep -w findet nur ganze Wörter und -x ganze Zeilen; grep -c zählt übereinstimmende Zeilen, nicht Übereinstimmungen."}
+{"id": "538c0457f0b9", "tip": "grep -q ist stumm und setzt nur den Exit-Status, perfekt innerhalb von if-Statements: if grep -q word file; then ..."}
+{"id": "e4cfccd4a8d1", "tip": "grep -A 2 -B 1 zeigt Zeilen nach und vor einem Treffer, -C 2 beide, praktisch zum Lesen von Logs um einen Fehler herum."}
+{"id": "55c5ab7e411c", "tip": "sed -i bearbeitet eine Datei direkt; sed -i.bak behält eine Sicherungskopie, und sed -n '5,10p' druckt nur einen Zeilenbereich."}
+{"id": "861c61bb2ad2", "tip": "sed 's/old/new/g' ersetzt jeden Treffer in einer Zeile; verwende ein anderes Trennzeichen wie | wenn der Text Slashes enthält: sed 's|/a|/b|'."}
+{"id": "80683ba7fdff", "tip": "sed '/pattern/d' löscht passende Zeilen und sed '/^$/d' entfernt leere Zeilen; sed '1d' entfernt die erste Zeile."}
+{"id": "a2dbe2ce238a", "tip": "awk '{print $1}' druckt die erste Spalte, -F, setzt das Komma als Trennzeichen und NR gibt die Zeilennummer aus."}
+{"id": "f29a6fcf8e7e", "tip": "awk kann eine Spalte ohne Skript summieren: awk '{s+=$1} END {print s}' file, und NF ist die Anzahl der Felder in einer Zeile."}
+{"id": "cb66c3658499", "tip": "sort -u entfernt Duplikate, sort -n vergleicht Zahlen, sort -h versteht Größen wie 2K und 1M und sort -k2 sortiert nach der zweiten Spalte."}
+{"id": "041421fa78a1", "tip": "uniq entfernt nur benachbarte Duplikate, also erst sort ausführen; sort | uniq -c | sort -rn zählt und sortiert Zeilen."}
+{"id": "a2e4046b12b6", "tip": "cut -d: -f1 nimmt das erste Feld und cut -c1-3 die ersten drei Zeichen; bei festen Trennzeichen ist es schneller als awk."}
+{"id": "0d6df1a63879", "tip": "tr übersetzt oder löscht Zeichen: tr a-z A-Z macht Großbuchstaben, tr -d '\\r' entfernt Windows-Zeilenenden und tr -s ' ' fasst wiederholte Leerzeichen zusammen."}
+{"id": "6e4548093539", "tip": "wc -l zählt Zeilen, wc -w Wörter und wc -c Bytes; eine Datei ohne abschließenden Zeilenumbruch hat eine Zeile weniger als erwartet."}
+{"id": "a91b94652938", "tip": "tee schreibt gleichzeitig in eine Datei und auf den Bildschirm, und tee -a hängt an: command | tee log.txt zeigt und speichert die Ausgabe."}
+{"id": "5e0db145e8bd", "tip": "xargs -n1 führt einen Befehl pro Element aus und -P4 führt vier parallel aus, praktisch zum Prüfen vieler Hosts oder Konvertieren vieler Dateien."}
+{"id": "f33175fcf2a4", "tip": "sudo mit einer Umleitung erhöht die Rechte der Umleitung nicht: sudo echo x > /etc/f schlägt fehl; verwende stattdessen echo x | sudo tee /etc/f."}
+{"id": "6edd2d5c28a5", "tip": "timeout 5 cmd stoppt einen Befehl nach fünf Sekunden mit Exit-Code 124, ein Schutz gegen hängende Skripte."}
+{"id": "2b6c4858240c", "tip": "sleep akzeptiert Dezimalzahlen in GNU coreutils, sleep 0.5 wartet eine halbe Sekunde; verwende eine Schleife mit Prüfung und Limit statt eines langen sleep beim Warten auf einen Dienst."}
+{"id": "5c196569be94", "tip": "date +%s gibt die Unix-Zeit aus, date -d @1700000000 konvertiert sie zurück, date -u nutzt UTC und date +%F_%H%M%S erstellt sortierbare Dateinamen."}
+{"id": "ac5fb6975d3b", "tip": "date -d 'yesterday' und date -d '+1 month' führen Datumsberechnungen in GNU date durch; verwende TZ=Europe/Istanbul date um eine andere Zeitzone zu sehen."}
+{"id": "a7c97292b0ad", "tip": "ls -lt sortiert nach Zeit und -S nach Größe, -h macht Größen lesbar und -d listet einen Ordner selbst statt seines Inhalts."}
+{"id": "b54a920aa6db", "tip": "du -sh folder gibt die Gesamtgröße eines Ordners aus und du -h --max-depth=1 | sort -h zeigt, welche Unterordner groß sind."}
+{"id": "0840a115abd3", "tip": "chmod +x macht ein Skript ausführbar, chmod 600 hält eine Datei privat und chmod -R ändert einen ganzen Baum; Zahlen sind Lesen, Schreiben, Ausführen als 4, 2 und 1."}
+{"id": "ae517dc8cd77", "tip": "umask setzt die Standardberechtigungen neuer Dateien: mit umask 077 sind neue Dateien nur für den Besitzer lesbar."}
+{"id": "8e98e3e2a876", "tip": "ln -s target link erstellt einen symbolischen Link und readlink -f link druckt den echten Pfad; das Löschen des Links löscht nicht das Ziel."}
+{"id": "7ad8f97a7211", "tip": "cp -a behält Berechtigungen, Zeiten und Links bei, und rsync -a tut dasselbe mit Fortschritt und Fortsetzen; füge einen Slash am Ende des Quellordners hinzu, um dessen Inhalt zu kopieren."}
+{"id": "54f3111964b0", "tip": "mv innerhalb einer Festplatte ist sofortig und atomar; über Festplatten hinweg kopiert und löscht es, daher kann ein fehlgeschlagenes Verschieben beide Kopien hinterlassen."}
+{"id": "ae95154cecb9", "tip": "mkdir -p erstellt alle übergeordneten Ordner und schlägt nicht fehl, wenn der Ordner existiert, was es sicher für Skripte macht."}
+{"id": "8a1c38eda442", "tip": "cat -A zeigt versteckte Zeichen: $ markiert Zeilenenden, ^M einen Windows-Wagenrücklauf und ^I einen Tab, der schnelle Weg, unsichtbare Probleme in Skripten zu finden."}
+{"id": "04d9cc54a47d", "tip": "file name zeigt den Typ einer Datei, und head -c 4 zeigt die ersten Bytes; ein Skript beginnt mit #! gefolgt vom Interpreter-Pfad."}
+{"id": "504f77f61f48", "tip": "PATH wird von links nach rechts durchsucht, also setze deinen eigenen Ordner an den Anfang, um einen Befehl zu überschreiben; command -v name zeigt, was ausgeführt wird."}
+{"id": "c01162073ed6", "tip": "set -x zeigt Befehle während der Ausführung und PS4='+ ${LINENO}: ' fügt Zeilennummern zum Trace hinzu."}
+{"id": "8e3d75eb360e", "tip": "Setze das Muster in case-Statements in Anführungszeichen und beende jeden Zweig mit ;; ; verwende * als Standardzweig."}
+{"id": "8e158180b39b", "tip": "Eine Subshell in Klammern hält Änderungen von Ordnern und Variablen lokal: (cd /tmp && command) lässt deinen aktuellen Ordner unverändert."}
+{"id": "d9b20bf906f0", "tip": "Verwende exec um die Shell durch ein Programm zu ersetzen und exec >file um die gesamte folgende Ausgabe eines Skripts in eine Datei umzuleiten."}
+{"id": "67f8e1a5f3fc", "tip": "Ein Job im Hintergrund beginnt mit & und $! enthält seine Prozessnummer; wait $! wartet darauf und gibt seinen Exit-Status zurück."}
+{"id": "b7ec7800efb7", "tip": "wait ohne Argument wartet auf alle Hintergrundjobs, sodass ein Skript mehrere Aufgaben gleichzeitig starten und fortfahren kann, wenn alle fertig sind."}
+{"id": "56916f5a9a52", "tip": "kill -0 PID sendet kein Signal, meldet aber, ob ein Prozess existiert und signalisiert werden kann, eine einfache Lebensprüfung."}
+{"id": "003351692a6b", "tip": "pgrep -f passt auf die vollständige Befehlszeile und kann sich in Skripten selbst finden; pgrep -x passt nur auf den exakten Prozessnamen."}
+{"id": "559c0304962f", "tip": "nohup command & hält ein Programm nach dem Schließen des Terminals am Laufen und schreibt die Ausgabe in nohup.out; für Dienste bevorzuge systemd."}
+{"id": "267736d6a685", "tip": "nproc gibt die Anzahl der Prozessorkerne aus und free -m den Arbeitsspeicher in Megabyte; prüfen Sie auf einem Raspberry Pi beides, bevor Sie rechenintensive Aufgaben starten."}
+{"id": "c4b8f5c2e588", "tip": "uptime -p gibt die Systemlaufzeit in Worten aus und who -b zeigt den Zeitpunkt des letzten Systemstarts."}
+{"id": "7d1c8fa406cd", "tip": "Die Befehlsausgabe mit sort -h ist nützlich bei du: du -sh * | sort -h sortiert den größten Ordner ans Ende."}
+{"id": "8683d895b2e3", "tip": "jq liest JSON auf der Befehlszeile: jq -r '.name' file gibt ein Feld ohne Anführungszeichen aus und jq '.[] | select(.a > 1)' filtert eine Liste."}
+{"id": "2dfbc658cbb1", "tip": "jq -e setzt den Exit-Status basierend auf dem Ergebnis, sodass jq -e '.ok' file in Skripten funktioniert; jq --arg übergibt einen Shell-Wert sicher."}
+{"id": "e64054d9261f", "tip": "curl -fsS schlägt bei HTTP-Fehlern fehl und zeigt dennoch den Fehlertext, -L folgt Weiterleitungen, -m 10 setzt ein Zeitlimit und -o file speichert die Ausgabe."}
+{"id": "f1060fe6bab2", "tip": "curl -w '%{http_code}' -o /dev/null -s url gibt nur den Statuscode aus, ein einzeiliger Gesundheitscheck für einen Dienst."}
+{"id": "c958e004f037", "tip": "curl --retry 3 --retry-delay 2 wiederholt eine Anfrage nach temporären Fehlern, und --connect-timeout stoppt das Warten auf einen Host, der nicht antwortet."}
+{"id": "5d276de99f41", "tip": "Prüfen Sie in Shell-Skripten vor der Verwendung, ob ein Befehl existiert: command -v jq >/dev/null || { echo \"jq missing\" >&2; exit 1; }."}
+{"id": "442743a3b593", "tip": "Senden Sie Fehlermeldungen für Benutzer an stderr mit >&2, damit die Ausgabe eines Skripts weiterhin umgeleitet oder gespeichert werden kann, ohne dass Fehlertext beigemischt wird."}
+{"id": "0ebc735ec936", "tip": "Ein Lock-Verzeichnis ist ein atomarer Lock in der Shell: mkdir /tmp/x.lock ist nur für einen Prozess gleichzeitig erfolgreich, der zweite erhält einen Fehler."}
+{"id": "e8d7454cac41", "tip": "flock -n file command führt den Befehl nur aus, wenn keine andere Kopie den Lock hält, was Cron-Jobs schützt, die sich nicht überschneiden dürfen."}
+{"id": "963be5aa929c", "tip": "Prüfen Sie den Speicherplatz vor einem großen Kopiervorgang: df --output=avail -k . | tail -1 gibt die freien Kilobyte als eine Zahl aus."}
+{"id": "673a57238e40", "tip": "cmp -s a b vergleicht Dateien im Stillen und setzt den Exit-Status; cmp meldet den ersten Unterschied und diff zeigt alle an."}
+{"id": "97242bfd1fa7", "tip": "sha256sum file gibt eine Prüfsumme aus und sha256sum -c list.txt verifiziert viele Dateien gleichzeitig, um sicherzustellen, dass ein Download oder Kopiervorgang vollständig ist."}
+{"id": "b12f1d46b014", "tip": "seq 1 5 erzeugt Zahlen, seq -w füllt sie mit Nullen auf und seq 0 5 20 zählt in Fünferschritten; nützlich für Schleifen in Skripten."}
+{"id": "39aa7b2ddf8b", "tip": "yes gibt eine Zeile unendlich oft aus und head stoppt es: yes ok | head -3; eine Pipe schließt sich, wenn der Leser endet."}
+{"id": "19c821b179f8", "tip": "paste -sd, verbindet Zeilen mit einem Komma und column -t richtet Text in Spalten aus, einfache Wege, um Ausgaben zu formatieren."}
+{"id": "ccbffe88c65d", "tip": "comm vergleicht zwei sortierte Dateien in drei Spalten; comm -12 zeigt Zeilen in beiden und comm -23 Zeilen nur in der ersten."}
+{"id": "a7e985b8e8bd", "tip": "basename und dirname teilen einen Pfad; basename file .txt entfernt zusätzlich die Endung, und realpath erstellt einen absoluten, sauberen Pfad."}
+{"id": "b8c708d84d3b", "tip": "printf '%s\\n' \"${arr[@]}\" | sort gibt ein Array mit einem Element pro Zeile aus, ein sauberer Weg, um Elemente in einem Bash-Array zu sortieren."}
+{"id": "cb8d6b7b9395", "tip": "IFS=, read -ra parts <<< \"a,b,c\" teilt einen Text an Kommas in ein Array ohne externe Werkzeuge."}
+{"id": "33812ee38a9d", "tip": "mapfile -t lines < file liest eine Datei in ein Array mit einer Zeile pro Element, ohne nachgestellte Zeilenumbrüche."}
+{"id": "a39f7477bade", "tip": "Verwenden Sie [ \"$a\" -eq \"$b\" ] für Zahlen und [ \"$a\" = \"$b\" ] für Text; der Vergleich von Zahlen als Text führt zu falschen Ergebnissen wie 10 vor 9."}
+{"id": "05a4b71e04dc", "tip": "Das Sortieren von Zahlen als Text setzt 10 vor 9; sort -n oder sort -V behebt dies, und sort -V verarbeitet auch Versionsnummern wie 1.10 und 1.9."}
+{"id": "9581faf52287", "tip": "tar --exclude='*.log' lässt passende Dateien aus einem Archiv aus, und tar -C /path . wechselt zuerst in den Ordner, damit das Archiv keine absoluten Pfade enthält."}
+{"id": "d943ba60d215", "tip": "gzip -k behält die Originaldatei, gunzip -c gibt dekomprimierte Daten aus, ohne sie zu schreiben, und zcat liest komprimierte Dateien wie cat."}
+{"id": "157b87d05816", "tip": "xz komprimiert besser, aber langsamer als gzip, und auf einem Raspberry Pi kann die langsame Komprimierung großer Dateien Minuten dauern; gzip ist ein guter Standard für Logs."}
+{"id": "0bef67e77e25", "tip": "od -c und xxd zeigen die Bytes einer Datei; hexdump -C ist ähnlich, nützlich zum Finden unsichtbarer Zeichen und zum Prüfen von Kodierungen."}
+{"id": "2779e82adbdf", "tip": "Umgebungsvariablen, die in /etc/environment oder einer Dienstdatei gesetzt sind, werden von einer normalen Benutzershell nicht auf die gleiche Weise gelesen; prüfen Sie dies mit systemctl show -p Environment service."}
+{"id": "1dd6fb77c126", "tip": "git status -s gibt eine kurze Liste der Änderungen aus, git diff --stat eine Zusammenfassung der geänderten Zeilen und git diff --staged zeigt, was der nächste Commit enthält."}
+{"id": "a62d86e75387", "tip": "git restore file verwirft nicht committete Änderungen einer Datei; prüfen Sie daher zuerst git diff, da es kein Rückgängigmachen gibt."}
+{"id": "cd1cc4211e28", "tip": "git commit --amend ändert die letzte Commit-Nachricht oder fügt vergessene Dateien hinzu, aber tun Sie dies nur, bevor der Commit gepusht wurde."}
+{"id": "f62dd80ecfe3", "tip": "git log --oneline --graph --decorate zeigt die Historie als Baum mit Branch-Namen, und git log -n 5 begrenzt die Anzahl der Commits."}
+{"id": "2d9c54d34842", "tip": "git log --format=%s gibt nur Commit-Nachrichten aus und git log --author=name filtert nach Autor, nützlich für Release-Notes."}
+{"id": "11a752331d6d", "tip": "git branch name erstellt einen Branch und git switch name wechselt dorthin; git switch -c name erledigt beides in einem Schritt."}
+{"id": "2277a383c591", "tip": "git branch -d name löscht einen gemergten Branch und verweigert das Löschen nicht gemergter Arbeit; -D erzwingt es und die verlorenen Commits können nur mit git reflog gefunden werden."}
+{"id": "bbef39fd432b", "tip": "git merge --no-ff behält einen Merge-Commit bei, selbst wenn ein Fast-Forward möglich wäre, sodass die Historie zeigt, wo ein Feature begann und endete."}
+{"id": "136d3d8511db", "tip": "git stash speichert nicht committete Arbeit weg, git stash pop holt sie zurück und git stash list zeigt, was gespeichert ist."}
+{"id": "d418b7e1f88e", "tip": "git reset --soft HEAD~1 macht den letzten Commit rückgängig und behält die Änderungen im Staging-Bereich, während git reset --hard HEAD~1 sie vollständig verwirft."}
+{"id": "bd0cbf2a4534", "tip": "git reflog listet auf, wo HEAD zuvor war, sodass ein durch reset --hard verlorener Commit gefunden und mit git reset --hard HEAD@{1} wiederhergestellt werden kann."}
+{"id": "23b962312cc8", "tip": "git tag -a v1.0 -m text erstellt einen annotierten Tag mit einer Nachricht und git tag -l listet Tags auf; Tags werden mit git push --tags hochgeladen."}
+{"id": "a2e8366ba5ee", "tip": "git diff branch1..branch2 vergleicht zwei Branches, git diff HEAD~1 vergleicht mit dem Commit davor und git diff -- path beschränkt dies auf einen Pfad."}
+{"id": "ac8fc3d4065b", "tip": "git show commit:path gibt eine Datei so aus, wie sie in einem älteren Commit war, und git checkout commit -- path stellt eine einzelne Datei von dort wieder her."}
+{"id": "55f3dea9f688", "tip": "git blame file zeigt, wer zuletzt jede Zeile geändert hat, und git log -L start,end:file zeigt die Historie eines Zeilenbereichs."}
+{"id": "42d90d6f808a", "tip": "git bisect findet den Commit, der etwas beschädigt hat, durch binäre Suche; markiere Commits als good und bad, und git checkt jedes Mal die Mitte aus."}
+{"id": "b8b66a1e57c3", "tip": "git grep pattern durchsucht nur verfolgte Dateien und ist schneller als grep -r in einem Repository, da es Build-Ordner und .git überspringt."}
+{"id": "7f4c2b6d6696", "tip": "git check-ignore -v file sagt dir, welche Regel eine Datei ignoriert; der schnelle Weg, um herauszufinden, warum eine neue Datei nicht angezeigt wird."}
+{"id": "93c4cf62171f", "tip": "git rm --cached file beendet die Verfolgung einer Datei, behält sie aber auf der Festplatte; die richtige Korrektur, nachdem du eine Datei committet hast, die ignoriert werden sollte."}
+{"id": "50e8849ab9ad", "tip": "git config --global user.name und user.email setzen deine Identität; git config --list --show-origin zeigt, woher jeder Wert stammt."}
+{"id": "db6af3893667", "tip": "git config pull.rebase true sorgt dafür, dass git pull deine Commits auf die der Remote-Seite rebased, was eine lineare Historie ohne Merge-Commits beibehält."}
+{"id": "0dbe1ecc51c7", "tip": "git pull --rebase vor git push vermeidet einen Merge-Commit, wenn jemand anderes zuerst gepusht hat; die übliche Lösung für einen abgelehnten Non-Fast-Forward-Push."}
+{"id": "296f4a085ffb", "tip": "git push --force-with-lease weigert sich, Commits zu überschreiben, die du nicht gesehen hast, was nach einem Rebase viel sicherer ist als --force."}
+{"id": "cbe5cbe35ab0", "tip": "git remote -v listet Remotes auf und git remote set-url origin address ändert die Adresse, nachdem ein Repository umbenannt oder verschoben wurde."}
+{"id": "38c6996dccc8", "tip": "git clone --depth 1 lädt nur den neuesten Commit herunter, was auf einem Raspberry Pi viel schneller und kleiner ist, und git fetch --unshallow lädt den Rest später nach."}
+{"id": "0421b22ce54b", "tip": "git clean -n zeigt, welche nicht verfolgten Dateien entfernt würden, und git clean -fd entfernt sie tatsächlich; führe immer zuerst den Testlauf aus."}
+{"id": "39d294aa0ecb", "tip": "git rebase -i ist interaktiv und nicht für Skripte gedacht; verwende in der Automatisierung git pull --rebase oder einen Merge, die keinen Editor benötigen."}
+{"id": "d865b9c0a1a9", "tip": "git commit -am fügt nur verfolgte Dateien hinzu, daher benötigt eine neue Datei zuerst git add; git add -A staged neue, geänderte und gelöschte Dateien."}
+{"id": "1a7e4b12bb4f", "tip": "git diff --check findet nachgestellte Leerzeichen und verbliebene Konfliktmarker, bevor du committest."}
+{"id": "4f355b98978a", "tip": "git merge --abort kehrt zum Zustand vor einem fehlgeschlagenen Merge zurück, und git rebase --abort bewirkt dasselbe für einen Rebase."}
+{"id": "a898da424ff3", "tip": "git submodule add und git clone --recurse-submodules verwalten Repositories in Repositories; ohne das Flag bleiben die Submodul-Ordner leer."}
+{"id": "c930dab2690f", "tip": "git worktree add ../folder branch erstellt einen zweiten Arbeitsordner desselben Repositorys, sodass du einen anderen Branch testen kannst, ohne zu stashen."}
+{"id": "976af408e703", "tip": "git rev-parse --short HEAD gibt die kurze Commit-ID aus und git describe --tags benennt einen Commit nach dem nächsten Tag, praktisch für Versions-Strings."}
+{"id": "9a9987cb2b89", "tip": "git rev-parse --show-toplevel gibt den Stammordner des Repositorys von jedem Unterordner aus, damit Skripte ihr Projekt finden können."}
+{"id": "1c9bc844cc70", "tip": "git shortlog -sn zählt Commits pro Autor und git rev-list --count HEAD zählt alle Commits, für schnelle Projektstatistiken."}
+{"id": "b13bbe7d5e06", "tip": "core.autocrlf true konvertiert Zeilenenden unter Windows und input unter Linux; eine .gitattributes-Zeile wie * text=auto macht dies für jeden zum Teil des Repositorys."}
+{"id": "e52d68d5fd11", "tip": "Datei-Modus-Änderungen erscheinen als Diffs, wenn ein Dateisystem keine ausführbaren Bits speichert; git config core.fileMode false verbirgt sie, git update-index --chmod=+x file speichert das Bit."}
+{"id": "7a3e7ba42e39", "tip": "git secrets: Committe niemals Tokens oder Passwörter; falls eines committet wurde, behandle es als geleakt, ändere es beim Anbieter und bereinige erst dann die Historie, da Clones die alte Kopie behalten."}
+{"id": "82f8cf48951b", "tip": "git commit -m mit mehreren -m Optionen erstellt eine Betreffzeile plus Textabsätze; halte den Betreff unter 50 Zeichen und schreibe, was geändert wurde und warum."}
+{"id": "6c0ebac0e794", "tip": "GIT_TERMINAL_PROMPT=0 lässt git fehlschlagen, anstatt nach einem Passwort zu fragen, was verhindert, dass Skripte und Dienste auf eine Eingabe warten, die niemand gibt."}
+{"id": "43d7dc397f25", "tip": "git -C path command führt git in einem anderen Ordner aus, ohne cd zu verwenden, was Skripte einfach hält und den Arbeitsordner unverändert lässt."}
+{"id": "c0fb63876a7d", "tip": "git log --since='2 weeks ago' und --until begrenzen Commits nach Datum, und --after mit einem Datum funktioniert ebenfalls, für wöchentliche Zusammenfassungen."}
+{"id": "a6120919dff4", "tip": "git diff --name-only HEAD~1 listet nur die geänderten Dateinamen auf, was ein Deploy-Skript verwenden kann, um zu entscheiden, was neu gestartet werden muss."}
+{"id": "900c2c705e96", "tip": "git update-index --assume-unchanged file verbirgt lokale Änderungen einer verfolgten Datei vor git status; dies ist ein lokaler Trick, keine Team-Lösung."}
+{"id": "9b09fdcd09c5", "tip": "git hooks befinden sich in .git/hooks und werden nicht durch clone kopiert; core.hooksPath erlaubt es einem Repository, sie in einem verfolgten Ordner zu halten."}
+{"id": "9e791a093575", "tip": "Ein pre-commit hook, der mit einem Code ungleich Null beendet wird, stoppt den Commit; ein Ort, um eine Syntaxprüfung oder Tests auszuführen, bevor Code gespeichert wird."}
+{"id": "c35636a23802", "tip": "git config --get-regexp alias listet Aliase auf; git config --global alias.st status lässt git st wie git status funktionieren."}
+{"id": "d586908ee468", "tip": "git for-each-ref --sort=-committerdate refs/heads zeigt Branches mit den neuesten zuerst, ein schneller Weg, um veraltete Branches zu finden."}
+{"id": "064bd28f64f2", "tip": "git merge-base A B findet den gemeinsamen Vorfahren zweier Branches und git log A..B listet die Commits in B auf, die A nicht hat."}
+{"id": "537b02cf976f", "tip": "DNS-Namen werden vom System aufgelöst; getent hosts name zeigt die Antwort, die Programme tatsächlich erhalten, während dig und nslookup einen Server direkt abfragen."}
+{"id": "a4ec93ed18b7", "tip": "Die Portbereiche: unter 1024 benötigen root unter Linux, 1024 bis 49151 sind registriert und darüber sind temporär; wählen Sie 8000 bis 9000 für eigene Web-Tools."}
+{"id": "1db99a2bb350", "tip": "HTTP-Statusgruppen: 2xx Erfolg, 3xx Weiterleitung, 4xx die Anfrage war fehlerhaft (401 Login erforderlich, 403 verboten, 404 fehlt, 429 zu viele) und 5xx der Server ist fehlgeschlagen."}
+{"id": "b56561023412", "tip": "http.HTTPStatus(503).phrase ist Service Unavailable, der Status, den Render anzeigt, während ein schlafender kostenloser Dienst aufwacht; versuchen Sie es einige Sekunden später erneut."}
+{"id": "b24479d22848", "tip": "Ein WebSocket startet als HTTP-Anfrage mit Upgrade: websocket; ein Proxy, der diesen Header nicht weiterleitet, unterbricht die Verbindung."}
+{"id": "f8f8f8ae23df", "tip": "WebSocket-Heartbeats: Senden Sie alle paar Sekunden einen Ping und trennen Sie die Verbindung, wenn kein Pong kommt, da eine tote Verbindung minutenlang offen erscheinen kann."}
+{"id": "fb1ab5e8b3df", "tip": "Wiederverbindung mit wachsenden Wartezeiten: 1, 2, 4, 8 Sekunden bis zu einem Limit und etwas zufälligem Jitter, damit viele Clients nicht gleichzeitig einen neu startenden Server treffen."}
+{"id": "efcdc4bd519c", "tip": "TCP-Keepalive-Probes erkennen tote Peers: socket.setsockopt(SOL_SOCKET, SO_KEEPALIVE, 1) schaltet es ein, aber die Standardverzögerung beträgt zwei Stunden."}
+{"id": "6baef7365024", "tip": "TLS benötigt die richtige Uhrzeit: ein Gerät mit falschem Datum sieht gültige Zertifikate als abgelaufen an; prüfen Sie also zuerst das Datum, wenn HTTPS auf einem Raspberry Pi ohne Uhr fehlschlägt."}
+{"id": "fa698e4461bd", "tip": "Gzip-Kompression von Textantworten reduziert die Übertragung um 70 Prozent oder mehr; JSON und HTML lassen sich gut komprimieren, bereits komprimierte Bilder nicht."}
+{"id": "b111519f0eb9", "tip": "Cachen Sie statische Dateien mit einem langen max age und einem Dateinamen, der sich mit dem Inhalt ändert, und cachen Sie niemals API-Antworten, die Benutzerdaten enthalten."}
+{"id": "c43d5f9a5c94", "tip": "CORS wird vom Browser erzwungen, nicht vom Server: eine Anfrage von einem anderen Ursprung benötigt Access-Control-Allow-Origin in der Antwort, und curl wird davon nie blockiert."}
+{"id": "f51ad6381b91", "tip": "Cookies für ein Login sollten HttpOnly, Secure und SameSite=Lax oder Strict sein, damit Skripte sie nicht lesen können und andere Seiten sie nicht frei senden können."}
+{"id": "41d00be6c7e2", "tip": "Ratenbegrenzung nach Konto und Client-Adresse verlangsamt das Raten von Passwörtern; geben Sie 429 mit einem Retry-After-Header zurück und zählen Sie Fehler in einem Zeitfenster."}
+{"id": "901990ef7c16", "tip": "Webhooks und Agenten sollten bei jeder Anfrage ein Geheimnis oder eine Signatur prüfen, da jeder, der die Adresse kennt, Anfragen daran senden kann."}
+{"id": "c53e848fceac", "tip": "Die Eigenschaft box-sizing bestimmt, was Breite bedeutet: bei content-box wird padding zur Breite addiert, bei border-box ist es enthalten; eine 100-Pixel-Box mit 10 Pixeln Padding ist also 120 oder 100 Pixel breit."}
+{"id": "753f2d6ddc6b", "tip": "Flexbox zentriert ein Kind in beide Richtungen mit display flex, align-items center und justify-content center auf dem Eltern-Element."}
+{"id": "1fd52119e106", "tip": "Die Eigenschaft aspect-ratio hält eine Box im Verhältnis: Breite 160 Pixel und aspect-ratio 16 / 9 ergibt eine Höhe von 90 Pixeln."}
+{"id": "e7e3e35e58a9", "tip": "Eine absolut positionierte Box wird relativ zum nächsten Vorfahren mit einem position-Wert platziert; geben Sie dem Eltern-Element position relative, sonst springt die Box in die Seitenecke."}
+{"id": "b4623d57fc79", "tip": "position sticky hält einen Header beim Scrollen innerhalb seines Containers sichtbar; er benötigt einen top-Wert und funktioniert nicht, wenn ein Eltern-Element overflow hidden hat."}
+{"id": "c22463388cab", "tip": "Ein Flex-Item mit min-width 0 kann unter seinen Inhalt schrumpfen; ohne dies drückt ein langes Wort oder eine breite Tabelle das Layout breiter als den Bildschirm."}
+{"id": "a6d81384eb9c", "tip": "Die Eigenschaft gap beabstandet Flex- und Grid-Elemente ohne Margins: display flex mit gap 10px setzt genau zehn Pixel zwischen zwei Boxen."}
+{"id": "a232bdaebb96", "tip": "Die Funktion clamp setzt eine Größe zwischen einem Minimum und einem Maximum, zum Beispiel font-size clamp(1rem, 2vw, 2rem), sodass Text ohne Media Queries skaliert."}
+{"id": "bd9acf21a41b", "tip": "Viewport-Einheiten folgen dem Fenster: 100vw beinhaltet die Breite der Scrollbar, während 100% des Eltern-Elements dies nicht tut, eine häufige Ursache für ein kleines horizontales Scrollen."}
+{"id": "9b0fac3169be", "tip": "Die Einheit dvh ist die sichtbare Höhe auf Handys, wenn sich die Adressleiste bewegt, während vh die größere Höhe verwendet; verwenden Sie 100dvh für Vollbild-Layouts."}
+{"id": "1266c215c040", "tip": "Spezifität entscheidet, welche Regel gewinnt: eine id schlägt eine Klasse und eine Klasse schlägt ein Tag, und !important schlägt alle; vermeiden Sie es daher und verwenden Sie einen einfacheren Selektor."}
+{"id": "17816ee44544", "tip": "Margins vertikaler Nachbarn kollabieren zum größeren Wert, daher sind zwei Boxen mit 20 und 30 Pixel Margin 30 Pixel voneinander entfernt, nicht 50."}
+{"id": "035d3892fabf", "tip": "z-index funktioniert nur bei positionierten Elementen und innerhalb von Stacking-Kontexten, daher ändert eine hohe Zahl bei einem statischen Element nichts."}
+{"id": "df0f11539857", "tip": "overflow auto zeigt Scrollbars nur an, wenn der Inhalt größer ist, während overflow scroll immer Platz für sie reserviert; setzen Sie eine Höhe oder max-height, sonst scrollt nichts."}
+{"id": "1e5ae893079e", "tip": "text-overflow ellipsis benötigt drei Regeln zusammen: white-space nowrap, overflow hidden und eine feste Breite oder ein Flex-Item mit min-width 0."}
+{"id": "53fbe743d14a", "tip": "Eine transition animiert eine Änderung einer Eigenschaft, wenn sich der Wert ändert, zum Beispiel transition opacity 0.2s; die Eigenschaft muss einen Startwert haben, der berechnet werden kann."}
+{"id": "16a8dbab2aab", "tip": "Die Media Query prefers-reduced-motion lässt Sie Animationen für Personen ausschalten, die ihr System um weniger Bewegung gebeten haben."}
+{"id": "66da08e14721", "tip": "Das Attribut hidden versteckt ein Element, aber eine CSS-display-Regel auf demselben Element gewinnt; fügen Sie [hidden]{display:none!important} hinzu, falls Ihre Klassen display setzen."}
+{"id": "acd648ef0f86", "tip": "Das Element dialog mit showModal() bietet ein modales Fenster mit Fokus-Handhabung und eingebauter Escape-Taste, sodass kein benutzerdefiniertes Overlay-Skript erforderlich ist."}
+{"id": "c6ce118c1348", "tip": "Die Elemente details und summary erstellen ein Akkordeon ohne Skript, und das Attribut open zeigt seinen Zustand an."}
+{"id": "7a355fc08262", "tip": "FormData(form) sammelt alle Felder eines Formulars inklusive Dateien, und Object.fromEntries(new FormData(form)) wandelt einfache Felder in ein Objekt für JSON um."}
+{"id": "2f482345ac90", "tip": "Das input-Ereignis feuert bei jeder Änderung während des Tippens und change nur, wenn das Feld den Fokus verliert; verwenden Sie input für Live-Validierung und Suchfelder."}
+{"id": "f92c9cbb246a", "tip": "Ein Debounce wartet, bis das Tippen aufhört, bevor eine Suche ausgeführt wird: löschen Sie den Timer bei jeder Taste und starten Sie ein neues setTimeout von 250 bis 400 Millisekunden."}
+{"id": "ade573956071", "tip": "Ein Throttle führt eine Funktion höchstens einmal pro Intervall aus, was zu Scroll- und Resize-Handlern passt; ein Debounce passt zu Suchfeldern."}
+{"id": "582c8fcd24d6", "tip": "fetch schlägt bei HTTP-Fehlern wie 404 oder 500 nicht fehl; prüfen Sie response.ok selbst und lesen Sie den Body mit response.json() oder response.text()."}
+{"id": "650b518e4aa4", "tip": "AbortController bricht einen fetch ab: Übergeben Sie dessen signal an fetch und rufen Sie abort() auf, was auch ein einfaches Timeout für Anfragen ermöglicht."}
+{"id": "4cdfa545450a", "tip": "WebSocket im Browser löst open-, message-, error- und close-Events aus; kapseln Sie das Reconnecting in einer Funktion, die nach jedem Fehler länger wartet."}
+{"id": "acdd35d9ae1b", "tip": "EventSource bietet einen einseitigen Stream vom Server über normales HTTP und verbindet sich selbst neu, einfacher als WebSocket, wenn die Seite nur zuhört."}
+{"id": "ec215d235e0f", "tip": "navigator.onLine zeigt nur an, ob das Gerät ein Netzwerk hat, nicht ob der Server antwortet; rufen Sie eine kleine Health-Adresse auf und messen Sie die Antwort."}
+{"id": "15bb3cd993eb", "tip": "Das visibilitychange-Event zeigt an, wann ein Tab versteckt ist, sodass eine Seite das Polling im Hintergrund stoppen und beim Sichtbarwerden einmal aktualisieren kann."}
+{"id": "9c6d2fba81e3", "tip": "IntersectionObserver meldet, wenn ein Element den Bildschirm betritt, das richtige Werkzeug für Lazy Loading und endlose Listen statt Scroll-Handler."}
+{"id": "7b1c0c9e7f16", "tip": "ResizeObserver reagiert auf die Größe eines Elements, nicht nur des Fensters, sodass Komponenten sich an den verfügbaren Platz anpassen können."}
+{"id": "055052dc4799", "tip": "MutationObserver überwacht Änderungen in der Seitenstruktur und ist nützlich, um auf Inhalte zu reagieren, die andere Skripte hinzufügen."}
+{"id": "61d15bffb96d", "tip": "requestAnimationFrame führt eine Funktion vor dem nächsten Paint aus, etwa 60 Mal pro Sekunde, und stoppt in versteckten Tabs; nutzen Sie es für Animationen, nicht für Timer."}
+{"id": "000a79a78aed", "tip": "Ein Web Worker führt Skripte in einem anderen Thread aus und kommuniziert über postMessage, damit schwere Arbeit die Seite nicht einfriert."}
+{"id": "33ecbf8c3272", "tip": "Ein Service Worker ermöglicht Offline-Funktionalität und Dateicaching; er benötigt HTTPS oder localhost und aktualisiert erst, wenn alle Tabs der alten Version geschlossen sind."}
+{"id": "fa47a83444fa", "tip": "Ein Web App Manifest mit name, icons, start_url und display standalone ermöglicht es Benutzern, eine Seite wie eine App auf dem Startbildschirm zu installieren."}
+{"id": "db74bf51bd3f", "tip": "getUserMedia benötigt HTTPS oder localhost; navigator.mediaDevices ist auf HTTP-Seiten undefined, weshalb Mikrofon-Buttons auf unsicheren Adressen nicht funktionieren."}
+{"id": "2317a1ee2581", "tip": "Die Clipboard API navigator.clipboard.writeText benötigt eine sichere Seite und einen Klick des Benutzers; älterer Code nutzt eine versteckte textarea und document.execCommand copy."}
+{"id": "17b5a4af1b00", "tip": "Die File API liest lokale Dateien ohne Upload: input type file liefert File-Objekte mit name, size und text(), sodass eine Seite vor dem Senden eine Vorschau anzeigen kann."}
+{"id": "660586a9ec6f", "tip": "URL.createObjectURL(blob) erstellt eine temporäre Adresse für einen Download-Link; rufen Sie danach URL.revokeObjectURL auf, um den Speicher freizugeben."}
+{"id": "2d3b9a885929", "tip": "Das download-Attribut an einem Link speichert eine Datei mit gewähltem Namen: a href blob-Adresse mit download name.txt, und Playwright fängt es mit expect_download ab."}
+{"id": "a1dc71f676b1", "tip": "Playwright kann Formulare ausfüllen und absenden: page.fill(selector, text), page.check, page.select_option und page.press('Enter'), immer besser als blindes Drücken von Tasten."}
+{"id": "4c779f8799c4", "tip": "Playwright get_by_role und get_by_label finden Elemente so, wie Benutzer und Screenreader sie sehen, was Layout- und Klassennamen-Änderungen übersteht."}
+{"id": "b34f97e690ab", "tip": "page.evaluate führt eine Funktion auf der Seite aus und gibt JSON-kompatible Daten zurück; page.wait_for_function wartet, bis eine Bedingung auf der Seite wahr wird."}
+{"id": "2ec07847da20", "tip": "Playwright kann mit context.tracing.start und stop einen Trace aufzeichnen, und der Trace Viewer zeigt Screenshots, Netzwerk und Konsole für jeden Schritt eines fehlgeschlagenen Laufs."}
+{"id": "bd0640610388", "tip": "Playwright kann in Chromium eine Seite als PDF drucken mit page.pdf(path='x.pdf'), nützlich für Berichte, die als HTML erstellt wurden."}
+{"id": "029cdc1e197f", "tip": "Playwright kann Zeitzone und Sprache einer Testseite einstellen: new_context(locale='tr-TR', timezone_id='Europe/Istanbul'), um Datums- und Zahlenformate zu testen."}
+{"id": "4e31661e03bc", "tip": "Playwright kann die Position mit new_context(geolocation=..., permissions=['geolocation']) und die Uhrzeit mit page.clock fälschen, sodass zeitbasierte Funktionen testbar sind."}
+{"id": "69da7ea71c38", "tip": "git config init.defaultBranch main setzt den Namen des ersten Branches in neuen Repositories und vermeidet einen master- und main-Konflikt mit GitHub."}
+{"id": "02cb7adeb1dd", "tip": "sqlite3 file.db '.backup copy.db' erstellt eine sichere Kopie, während die Datenbank in Gebrauch ist, im Gegensatz zum Kopieren der Datei, was einen halb geschriebenen Zustand erfassen könnte."}
+{"id": "bdf1998d4f8c", "tip": "CREATE INDEX auf Spalten, die in WHERE und JOIN verwendet werden, beschleunigt Abfragen; EXPLAIN QUERY PLAN zeigt, ob ein Index verwendet wird."}
+{"id": "0a1f63e342d7", "tip": "LIMIT und OFFSET paginieren Ergebnisse, aber ein hohes OFFSET ist langsam; verwenden Sie WHERE id > last_id ORDER BY id LIMIT n für lange Listen."}
+{"id": "bd86ddd8a157", "tip": "Playwright kann Anfragen wie Bilder blockieren, um Tests zu beschleunigen: page.route('**/*.png', lambda r: r.abort())."}
+{"id": "24820c50fd2a", "tip": "Node liest Befehlszeilenargumente aus process.argv.slice(2), und process.exit(code) setzt den Exit-Status für Shell-Skripte."}
+{"id": "180efad153d9", "tip": "Node 18 und neuer hat fetch eingebaut, daher benötigen kleine Skripte kein zusätzliches Paket für HTTP-Anfragen."}
+{"id": "7a2dc0df4838", "tip": "fs.promises mit await liest Dateien ohne Callbacks: const text = await fs.promises.readFile(path, \"utf8\")."}
+{"id": "86fd476452e7", "tip": "path.join und path.resolve erstellen Pfade sicher für jedes System, und path.extname sowie path.basename teilen Namen auf."}
+{"id": "9ab25c78c186", "tip": "process.env hält Umgebungsvariablen als Text; Number(process.env.PORT || 3000) liefert einen Port mit einem Standardwert."}
+{"id": "96aef529f967", "tip": "Ein winziger HTTP-Server benötigt nur das http-Modul: http.createServer((req, res) => res.end(\"ok\")).listen(port)."}
+{"id": "571f0319f8ce", "tip": "child_process.execFile führt ein Programm mit einer Liste von Argumenten ohne Shell aus, was Injection vermeidet; exec führt einen Shell-String aus und erfordert Vorsicht."}
+{"id": "edab23e95173", "tip": "Nicht behandelte Promise-Rejections beenden den Prozess in aktuellen Node-Versionen, fügen Sie also catch-Handler oder einen process.on(\"unhandledRejection\")-Logger hinzu."}
+{"id": "76395e74d562", "tip": "JSON.parse wirft bei fehlerhafter Eingabe einen Fehler, kapseln Sie es also in try und catch, wenn der Text von Benutzern oder aus Dateien stammt."}
+{"id": "3222359f8d1c", "tip": "setInterval hält das Programm am Leben, bis Sie clearInterval aufrufen, während timer.unref() den Prozess beenden lässt, selbst wenn der Timer noch aussteht."}
+{"id": "587186c288f6", "tip": "crypto.createHash(\"sha256\").update(text).digest(\"hex\") erstellt eine Prüfsumme und crypto.randomBytes(16).toString(\"hex\") ein zufälliges Token."}
+{"id": "14810de4c3ae", "tip": "crypto.timingSafeEqual vergleicht Geheimnisse ohne Timing-Lecks; beide Buffer müssen die gleiche Länge haben."}
+{"id": "84d51c5198df", "tip": "readline mit for await liest eine Datei zeilenweise mit geringem Speicherverbrauch: for await (const line of rl) { ... }."}
+{"id": "2f91204450db", "tip": "os.cpus().length, os.totalmem() und os.uptime() melden den Maschinenzustand ohne zusätzliche Pakete."}
+{"id": "ecd8d7c7015a", "tip": "node --check file.js testet die Syntax ohne Ausführung, und node --watch file.js startet ein Skript bei Änderungen in Node 18 und neuer neu."}
+{"id": "658d4936c503", "tip": "npm ci installiert exakt das, was in package-lock.json steht, und ist für Server schneller und sicherer als npm install; nutze --omit=dev zum Überspringen von Dev-Paketen."}
+{"id": "18c62162ecba", "tip": "npm audit listet bekannte Probleme in Paketen auf und npm outdated zeigt neuere Versionen; aktualisiere ein Paket nach dem anderen und teste nach jedem Schritt."}
+{"id": "a707b95970b2", "tip": "Setze \"type\": \"module\" in package.json, um import und export in .js-Dateien zu nutzen; andernfalls verwende require oder benenne Dateien als .mjs."}
+{"id": "66afa9b17b1e", "tip": "Top-Level-await funktioniert in ES-Modulen: await fetch(url) ohne Wrapper-Funktion in einer .mjs-Datei."}
+{"id": "9ec995ed115f", "tip": "Eine Stream-Pipeline kopiert große Dateien mit wenig Speicher: stream.pipeline(read, gzip, write, callback) behandelt Fehler und schließt alles korrekt."}
+{"id": "269356506709", "tip": "Speicherlimit: node --max-old-space-size=256 script.js begrenzt den Heap, nützlich auf einem Raspberry Pi, damit ein Skript nicht den gesamten Speicher belegt."}
+{"id": "c73697c97d38", "tip": "console.table gibt Arrays von Objekten als Tabelle aus und console.time sowie console.timeEnd messen einen Block, beides nützlich beim Debuggen."}
+{"id": "d76ffe2cf937", "tip": "structuredClone, Array.prototype.toSorted und Object.groupBy sind neuere Helfer; prüfe deine Node-Version mit node -v, bevor du sie auf einem alten Gerät nutzt."}
+{"id": "fda3f8a926fd", "tip": "In SQLite gibt PRAGMA integrity_check ok zurück, wenn die Datenbankdatei gesund ist – eine gute erste Prüfung nach einem Stromausfall auf einem Raspberry Pi."}
+{"id": "4ceeb61b40f9", "tip": "SQLite-Spalten sind lose typisiert, daher kann Text in einer Integer-Spalte gespeichert werden; STRICT-Tabellen ab Version 3.37 erzwingen die Typen."}
+{"id": "7c28732bc66b", "tip": "PRAGMA foreign_keys ist standardmäßig aus und muss für jede neue Verbindung aktiviert werden, sonst werden Fremdschlüssel nie geprüft."}
+{"id": "2de3c4cb1d6f", "tip": "Bei aktivierten Fremdschlüsseln schlägt das Löschen einer Elternzeile mit Kindern fehl, es sei denn, der Schlüssel enthält ON DELETE CASCADE."}
+{"id": "bea4a88e2ae0", "tip": "strftime formatiert Daten innerhalb von SQL: strftime('%Y', '2026-11-15') ergibt 2026 und date('now', '-7 days') berechnet eine Woche zuvor."}
+{"id": "50f5e4ec49aa", "tip": "VACUUM schreibt die Datenbank neu und gibt freien Speicherplatz an die Festplatte zurück, da DELETE allein die Datei in ihrer alten Größe belässt."}
+{"id": "789642fc47f0", "tip": "Ein Busy-Timeout lässt eine Verbindung auf eine Sperre warten, statt sofort fehlzuschlagen: sqlite3.connect(path, timeout=5) in Python."}
+{"id": "bb64db876f9f", "tip": "Keyset-Paging ist bei langen Listen schneller als OFFSET: select where id > last_id order by id limit n liest nur die nächste Seite."}
+{"id": "c3b2ebecec6f", "tip": "GROUP BY mit HAVING filtert ganze Gruppen, und COUNT(*) zählt die Zeilen in jeder Gruppe."}
+{"id": "b54eeb3a2b0e", "tip": "json_extract liest ein Feld aus JSON-Text innerhalb von SQL, sodass ein kleines Dokument in einer Spalte liegen und ohne zweite Tabelle durchsucht werden kann."}
+{"id": "4b6aad72ce1f", "tip": "Eine Transaktion um viele Inserts ist viel schneller, da die Festplatte am Ende einmal statt pro Zeile synchronisiert wird."}
+{"id": "dec7989e4328", "tip": "COALESCE gibt den ersten Wert zurück, der nicht NULL ist, daher liefert COALESCE(x, 0) einen Standardwert in einer Abfrage; NULL = NULL ist nie wahr, verwende IS NULL."}
+{"id": "3b1072f87679", "tip": "In SQLite ist eine Spalte mit INTEGER PRIMARY KEY die automatisch zugewiesene Row-ID; AUTOINCREMENT garantiert nur, dass IDs nie wiederverwendet werden."}
+{"id": "7e8089453f6b", "tip": "cursor.lastrowid gibt die ID der gerade eingefügten Zeile zurück und cursor.rowcount die Anzahl der durch die letzte Anweisung geänderten Zeilen."}
+{"id": "0b3b02db4428", "tip": "UNIQUE-Constraints lehnen Duplikate mit einem IntegrityError ab; fange also sqlite3.IntegrityError ab, statt vorher zu prüfen, was auch bei zwei Schreibern sicher ist."}
+{"id": "f4f956dcdb38", "tip": "INSERT OR IGNORE überspringt eine Zeile, die eine Unique-Regel verletzen würde, und INSERT OR REPLACE löscht die alte Zeile zuerst, was nicht aufgeführte Spalten zurücksetzt."}
+{"id": "633dbc6262ed", "tip": "LIKE in SQLite ist bei einfachen englischen Buchstaben nicht case-sensitiv und nutzt % und _ als Platzhalter; maskiere sie mit ESCAPE, wenn du nach echten Prozentzeichen suchst."}
+{"id": "bd17158ff5d0", "tip": "Türkische Buchstaben werden in LIKE nicht umgewandelt: 'İ' like 'i' ist falsch, daher ist es am besten, Suchtexte im Programm zu normalisieren oder in einer zweiten kleingeschriebenen Spalte zu speichern."}
+{"id": "04da1bb6de90", "tip": "Volltextsuche mit dem FTS5-Modul ermöglicht schnelle Wortsuche: create virtual table docs using fts5(title, body) und Abfrage mit MATCH."}
+{"id": "99a439bd565a", "tip": "sqlite3.connect(path, check_same_thread=False) erlaubt anderen Threads die Nutzung der Verbindung, aber du musst eine eigene Sperre um jede Verwendung legen."}
+{"id": "46354dae2238", "tip": "Ohne check_same_thread=False löst eine in einem anderen Thread verwendete Verbindung einen ProgrammingError aus, der häufige Fehler in Webservern mit Threads."}
+{"id": "9df4718cdbad", "tip": "Parameter mit ? stoppen SQL-Injection; ein mit f-string in den SQL-Text eingefügter Wert kann die Abfrage verändern, daher dürfen nur Tabellennamen aus einer festen Liste formatiert werden."}
+{"id": "037637583914", "tip": "executemany fügt viele Zeilen mit einem Aufruf ein, und iterdump() schreibt eine Datenbank als SQL-Text, ein einfaches portables Backup."}
+{"id": "eda38f14eb80", "tip": "sqlite3 Connection.backup(target) kopiert eine aktive Datenbank sicher Seite für Seite, besser als das Kopieren der Datei, während ein Programm darauf schreibt."}
+{"id": "a3d883b98cd8", "tip": "PRAGMA synchronous=NORMAL mit WAL-Modus ist schneller und dennoch sicher gegen Programmabstürze, eine gute Einstellung für kleine Server auf einer SD-Karte."}
+{"id": "b9684e22eec3", "tip": "Eine WAL-Datenbank hat zusätzliche Dateien mit den Endungen -wal und -shm; kopiere diese zusammen oder nutze die Backup-Methode, sonst könnten aktuelle Änderungen verloren gehen."}
+{"id": "49ac47cfc1f6", "tip": "SQLite speichert Zeiten am besten als Unix-Integer oder ISO 8601-Text; beide sortieren korrekt, während Formate wie 15.11.2026 falsch sortieren."}
+{"id": "1f08b5ce256c", "tip": "Eine View speichert eine Abfrage unter einem Namen: create view v as select ..., und die App kann dann wie bei einer Tabelle von v abfragen."}
+{"id": "971f08a44f6a", "tip": "Ein Trigger führt SQL nach einer Änderung aus, zum Beispiel um eine updated_at Spalte aktuell zu halten: create trigger ... after update on t."}
+{"id": "5072440bb48f", "tip": "Window-Funktionen wie row_number() over (partition by k order by t desc) wählen die neueste Zeile pro Gruppe aus, unterstützt seit SQLite 3.25."}
+{"id": "a57da5321578", "tip": "Common Table Expressions mit WITH machen lange Abfragen lesbar, und WITH RECURSIVE baut Serien auf und durchläuft Bäume."}
+{"id": "6af0f60136e4", "tip": "ATTACH DATABASE öffnet eine zweite Datei unter einem anderen Namen, sodass eine Abfrage Tabellen zwischen zwei Datenbanken kopieren oder vergleichen kann."}
+{"id": "3cff67066f0a", "tip": "sqlite_master listet die Tabellen, Indizes und Views einer Datenbank auf: select name from sqlite_master where type='table'."}
+{"id": "ba864eb9309a", "tip": "pragma table_info(table) listet die Spalten mit Name und Typ auf, praktisch für ein Skript, das eine Spalte nur hinzufügt, wenn sie fehlt."}
+{"id": "20286dad6e7b", "tip": "ALTER TABLE ADD COLUMN funktioniert in SQLite, aber das Löschen oder Ändern einer Spalte erfordert in alten Versionen eine neue Tabelle; planen Sie Migrationen daher als nummerierte Schritte, die in PRAGMA user_version gespeichert sind."}
+{"id": "acffacb4e4c5", "tip": "Ein kleiner Migrations-Runner liest user_version, wendet die fehlenden Schritte in einer Transaktion an und speichert die neue Nummer, sodass jeder Start die Datenbank auf den neuesten Stand bringt."}
+{"id": "fbc1862723b7", "tip": "sqlite3.Row Zeilen verhalten sich wie Tupel und Dictionaries; dict(row) wandelt eine in ein einfaches Dictionary für die JSON-Ausgabe um."}
+{"id": "009200905575", "tip": "Benutzerdefinierte SQL-Funktionen sind in Python einfach: conn.create_function('name', 1, func) erlaubt Abfragen, Ihren Code aufzurufen, zum Beispiel um türkische Buchstaben zu falten."}
+{"id": "cb50b6668f77", "tip": "Speichern Sie niemals große Dateien in SQLite-Zeilen auf einem kleinen Gerät; speichern Sie die Datei auf der Festplatte und behalten Sie den Pfad und eine Prüfsumme in der Tabelle."}
+{"id": "2aa0a37cae67", "tip": "Das sqlite3 Modul öffnet eine Transaktion vor INSERT, UPDATE und DELETE und führt kein automatisches Commit durch, also rufen Sie commit() auf oder verwenden Sie den with Block, sonst gehen die Änderungen verloren."}
+{"id": "cbe4c57ff693", "tip": "Zwei Prozesse, die in dieselbe SQLite-Datei schreiben, wechseln sich ab; halten Sie Schreibtransaktionen kurz und lesen Sie innerhalb einer Transaktion nur, wenn Sie eine konsistente Sicht benötigen."}
+{"id": "4e6fb6bf865e", "tip": "csv.DictWriter schreibt Dictionaries mit einer Kopfzeile in CSV, und das Schreiben mit newline='' vermeidet Leerzeilen unter Windows."}
+{"id": "4ae5888fed7a", "tip": "Eine von Excel in der Türkei gespeicherte CSV-Datei verwendet oft ein Semikolon und ein Komma für Dezimalzahlen; csv.reader(f, delimiter=';') liest sie und utf-8-sig entfernt das Byte Order Mark."}
+{"id": "83404d3a1069", "tip": "XML wird mit xml.etree.ElementTree geparst: find und findall verwenden Pfade, und attrib und text liefern den Inhalt; parsen Sie kein nicht vertrauenswürdiges XML mit großen Erweiterungen."}
+{"id": "5b918815eae1", "tip": "YAML ist nicht in der Python-Standardbibliothek; für Einstellungen, die eine Person bearbeitet, ist JSON mit indent oder TOML lesbar und benötigt kein zusätzliches Paket."}
+{"id": "8a4d8f09aa6b", "tip": "Schreiben Sie Einstellungen in eine temporäre Datei und benennen Sie diese über die alte um, damit ein Stromausfall entweder die alte oder die neue Datei hinterlässt, niemals eine halb geschriebene."}
+{"id": "532cfd12b055", "tip": "fsync erzwingt das Schreiben von Daten auf die Festplatte: leeren Sie die Datei, dann os.fsync(f.fileno()), vor dem Umbenennen, wenn die Daten einen Stromausfall überstehen müssen."}
+{"id": "c4a6310d66d3", "tip": "os.scandir ist schneller als os.listdir, wenn Sie auch Dateitypen oder -größen benötigen, da die Informationen beim Lesen des Verzeichnisses mitgeliefert werden."}
+{"id": "0d5b3dcaab15", "tip": "Path.stat().st_size gibt die Größe in Bytes an und Path.rename verschiebt eine Datei; Path.unlink(missing_ok=True) löscht ohne Fehler, wenn die Datei bereits weg ist."}
+{"id": "658b5baa499a", "tip": "Path.resolve() gibt den absoluten Pfad mit aufgelösten Links an, und der Vergleich aufgelöster Pfade prüft, ob ein vom Benutzer bereitgestellter Name innerhalb eines Ordners bleibt."}
+{"id": "fd38634c2ec4", "tip": "Path.is_relative_to(base) ist die saubere Prüfung gegen Path Traversal: lehnen Sie jeden vom Benutzer bereitgestellten Namen ab, dessen resolve() nicht innerhalb des erlaubten Ordners liegt."}
+{"id": "5087f8b9d8ed", "tip": "Logdateien wachsen unbegrenzt; halten Sie sie klein mit logrotate, mit RotatingFileHandler oder durch Schreiben in journald, sonst füllt sich die SD-Karte."}
+{"id": "b619fa668758", "tip": "Verwenden Sie beim Umbenennen denselben Ordner für die temporäre Datei und die endgültige Datei, da os.replace über verschiedene Festplatten hinweg fehlschlägt."}
+{"id": "cdf437780e7a", "tip": "Hardlinks teilen sich eine Datei mit zwei Namen und benötigen dieselbe Festplatte, symbolische Links zeigen auf einen Namen und können kaputtgehen; os.link und os.symlink erstellen sie."}
+{"id": "e57d0a112076", "tip": "os.access(path, os.W_OK) sagt, ob der aktuelle Benutzer schreiben darf, aber das Schreiben zu versuchen und PermissionError abzufangen ist zuverlässiger als vorher zu fragen."}
+{"id": "b9f76e21fc66", "tip": "shutil.copyfileobj kopiert zwischen zwei offenen Dateien in Blöcken, und shutil.make_archive erstellt Zip- oder Tar-Dateien aus einem Ordner in einem Aufruf."}
+{"id": "e27deadbb7de", "tip": "Verfolgen Sie eine Logdatei in Python, indem Sie an das Ende springen und neue Zeilen in einer Schleife mit kurzem Sleep lesen; öffnen Sie die Datei erneut, wenn ihre Größe kleiner wird, da sie rotiert wurde."}
+{"id": "9f3f26336b01", "tip": "Ein Watchdog für Dateiänderungen kann mit einer Schleife realisiert werden, die jede Sekunde os.stat mtime Werte vergleicht; das benötigt kein zusätzliches Paket und reicht für das Neuladen von Konfigurationen."}
+{"id": "3055215abf70", "tip": "vcgencmd measure_temp gibt die CPU-Temperatur aus; über 80 Grad drosselt sich der Pi selbst, fügen Sie also einen Kühlkörper oder einen Lüfter hinzu, wenn er in einem Gehäuse nahe an diesen Wert kommt."}
+{"id": "c6a7f9172ec5", "tip": "SD-Karten verschleißen bei vielen kleinen Schreibvorgängen; verschieben Sie Logs in den Arbeitsspeicher oder auf eine externe SSD und bewahren Sie ein aktuelles Backup-Image eines Pi auf, der wichtige Arbeit leistet."}
+{"id": "c9b932f73729", "tip": "Eine SSD über USB bootet viel zuverlässiger als eine SD-Karte bei Modellen, die USB-Boot unterstützen, und sie ist auch viel schneller für Datenbanken und Paket-Updates."}
+{"id": "95a3fa8e7dca", "tip": "Verwenden Sie eine Karte einer bekannten Marke mit A1 oder A2 Bewertung; billige Karten mit gefälschter Größe sind ein häufiger Grund für beschädigte Dateien und fehlschlagende Updates."}
+{"id": "003bda1ac92c", "tip": "Fahren Sie den Pi mit sudo shutdown -h now oder sudo poweroff herunter, bevor Sie den Strom trennen; das Ziehen des Steckers während des Schreibvorgangs ist der häufigste Grund für eine defekte SD-Karte."}
