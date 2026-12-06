@@ -3078,6 +3078,7 @@
 {"id": "d48a9dac7646", "tip": "threading.Event ist ein sauberes Stoppsignal: ein Worker läuft in einer while not stop.wait(2): Schleife und der Hauptthread ruft stop.set() auf, um ihn schnell zu beenden."}
 {"id": "225d5c0d9689", "tip": "threading.Lock schützt Daten, die von mehreren Threads geändert werden; verwende with lock:, damit das Lock auch bei Fehlern freigegeben wird."}
 {"id": "b9205480f9ab", "tip": "queue.Queue ist threadsicher und get(timeout=...) wirft queue.Empty, sodass ein Consumer-Thread ohne Busy-Loop warten kann."}
+{"id": "d5d4f71814d4", "tip": "Daemon-Threads stoppen, wenn das Hauptprogramm endet, ohne ihre Arbeit zu beenden; verwenden Sie sie für Keep-Alive-Hintergrundschleifen, nicht zum Speichern von Daten."}
 {"id": "66eef33c2a6a", "tip": "concurrent.futures.ThreadPoolExecutor führt viele langsame E/A-Aufrufe parallel aus; map() gibt die Ergebnisse in der ursprünglichen Reihenfolge zurück."}
 {"id": "efc06f44c49a", "tip": "asyncio.wait_for wirft TimeoutError, wenn eine Coroutine zu langsam ist, und bricht die Coroutine automatisch ab."}
 {"id": "0b8770fab863", "tip": "Rufe niemals time.sleep in async-Code auf, da dies die gesamte Schleife blockiert; verwende await asyncio.sleep und führe blockierende Funktionen mit asyncio.to_thread aus."}
@@ -3822,3 +3823,87 @@
 {"id": "fab9bdddd378", "tip": "Führen Sie ein CHANGELOG mit kurzen Einträgen pro Version, und die ersten Zeilen der README sollten sagen, was das Projekt ist, wie man es installiert und wie man es ausführt."}
 {"id": "77e1a1864df7", "tip": "Eine gute README hat einen Quick Start, der funktioniert, wenn man ihn Zeile für Zeile kopiert, eine Liste von Anforderungen und einen Abschnitt für häufige Probleme und deren Lösungen."}
 {"id": "d4b8879c027e", "tip": "Starten Sie Skripte mit einem Shebang und set -u, damit ein Tippfehler in einem Variablennamen das Skript stoppt, anstatt zu einer leeren Zeichenfolge zu expandieren."}
+{"id": "22fa40483bcf", "tip": "Geben Sie $@ immer als \"$@\" an, um Argumente unverändert weiterzugeben, einschließlich Argumenten mit Leerzeichen und leeren Argumenten."}
+{"id": "d3de6141ce62", "tip": "Verwenden Sie printf statt echo für Ausgaben, die Sie parsen werden, da echo sich über verschiedene Shells hinweg mit Backslashes und Optionen wie -n unterschiedlich verhält."}
+{"id": "5a0dcef62b0d", "tip": "Verwenden Sie [[ ]] anstelle von [ ] in Bash sowie = oder == für Strings und -eq für Zahlen; das Mischen dieser ist eine häufige Ursache für Syntaxfehler bei leeren Werten."}
+{"id": "57c958ca40f9", "tip": "Prüfen Sie, ob ein Befehl erfolgreich war: command || { echo failed >&2; exit 1; }, denn ein Skript, das Fehler ignoriert, fährt mit halb erledigter Arbeit fort."}
+{"id": "a012aa2b06bf", "tip": "Verwenden Sie trap, um temporäre Dateien aufzuräumen und die Zeilennummer eines Fehlers zu melden: trap 'echo failed at $LINENO' ERR mit set -E zeigt an, wo es gestoppt hat."}
+{"id": "2f9563483da7", "tip": "Verwenden Sie Here-Dokumente, um Konfigurationsdateien aus Skripten zu schreiben, mit einem in Anführungszeichen gesetzten Trennzeichen, wenn der Text Dollarzeichen enthält, die so bleiben müssen, wie sie sind."}
+{"id": "4d638d32a1fd", "tip": "Um eine Zeile nur dann an eine Datei anzufügen, wenn sie noch nicht darin enthalten ist, verwenden Sie grep -qxF 'line' file || echo 'line' >> file, wodurch ein Skript sicher zweimal ausgeführt werden kann."}
+{"id": "155b60472aaf", "tip": "sed -i ändert Dateien direkt und funktioniert unterschiedlich auf Mac und Linux; unter Linux reicht sed -i, und ein Backup-Suffix wie -i.bak behält die alte Version."}
+{"id": "3e35812a22e7", "tip": "Verwende awk für Spalten und sed für Zeilenbearbeitungen; nutze für alles mit Struktur wie JSON jq statt grep, da Textwerkzeuge bei Formatierungsänderungen versagen."}
+{"id": "2f31e20dbe36", "tip": "Verwende find ... -print0 | xargs -0 für Dateinamen mit Leerzeichen und while IFS= read -r für Zeilen, anstatt ungequotete for-Schleifen über Befehlsausgaben."}
+{"id": "54aa01a0e48f", "tip": "Verwende Befehlssubstitution mit Anführungszeichen: result=\"$(command)\", und prüfe den Exit-Status in einer separaten Zeile, da lokale x=$(cmd)-Zuweisungen den Status verbergen."}
+{"id": "8a3b6d9e0c4c", "tip": "Verwende ss, ip und journalctl in Skripten, die auf modernen Systemen laufen; alte Tools wie netstat und ifconfig fehlen auf minimalen Images möglicherweise."}
+{"id": "cd67ec5938ed", "tip": "Teste einen Cron-Befehl, indem du ihn mit env -i HOME=$HOME /bin/sh -c 'command' ausführst, was die karge Cron-Umgebung imitiert und fehlende Pfade anzeigt."}
+{"id": "60c99cd5a75e", "tip": "Cron hat kein stdout zur Anzeige; Mail ist oft nicht installiert, hänge daher an jede Cron-Zeile >> /var/log/job.log 2>&1 an, um die Ausgabe zu behalten."}
+{"id": "b989838f18be", "tip": "Verwende flock bei Cron-Jobs, damit ein langsamer Durchlauf sich nicht mit dem nächsten überschneidet: flock -n /tmp/job.lock command."}
+{"id": "c630e045d76e", "tip": "Verwende sleep mit zufälligem Jitter in Jobs, die viele Geräte gleichzeitig ausführen, damit sie nicht alle zur selben Sekunde den Server treffen."}
+{"id": "9f158807c57f", "tip": "Verwende den Befehl timeout für Schritte, die hängen bleiben können, wie Netzwerkaufrufe in Skripten, damit ein stecken gebliebener Schritt nicht den gesamten Job für immer blockiert."}
+{"id": "6619a869f868", "tip": "Zeige den Fortschritt für lange Skripte mit echo-Zeilen an, die Zeitstempel haben, und schreibe sie mit tee auch in eine Datei, damit ein Fehler in der Mitte leicht zu finden ist."}
+{"id": "7dee520c7e62", "tip": "Behalte ein Skript pro Job und übergebe Einstellungen als Argumente oder Umgebungsvariablen, sodass dasselbe Skript ohne Anpassungen auf jedem Gerät funktioniert."}
+{"id": "076141529a83", "tip": "Wenn du Befehle von einer Webseite kopierst, füge sie zuerst in einen Texteditor ein; versteckte Zeichen und unterschiedliche Anführungszeichen können das Verhalten eines Befehls verändern."}
+{"id": "65f4adfb4d0d", "tip": "Verwende history | grep word oder Strg+R, um einen alten Befehl zu finden, und stelle einem Befehl ein Leerzeichen voran, um ihn aus der History herauszuhalten, wenn er ein Geheimnis enthält und HISTCONTROL=ignorespace gesetzt ist."}
+{"id": "7bc364585a11", "tip": "Verwende screen oder tmux für lange Jobs über SSH, damit eine unterbrochene Verbindung sie nicht stoppt; tmux attach kehrt später zur selben Sitzung zurück."}
+{"id": "0e8577282ad1", "tip": "watch -n 2 command wiederholt einen Befehl alle zwei Sekunden und zeigt Änderungen an, praktisch für Temperaturen, Protokollgrößen und Dienststatus."}
+{"id": "4d8d4a078359", "tip": "less +F file folgt einer wachsenden Datei wie tail -f, lässt dich aber mit Strg+C zurückblättern und mit F zurückkehren; der bessere Weg, um ein Live-Log zu lesen."}
+{"id": "43260de7a365", "tip": "Verwende column -t zum Ausrichten von Ausgaben und sort | uniq -c | sort -rn zum Zählen und Sortieren, zwei schnelle Werkzeuge, um lange Logs zu verstehen."}
+{"id": "810fb136e56f", "tip": "Verwende xargs -I{} mit Vorsicht: es führt einen Befehl pro Zeile aus, und Namen mit Anführungszeichen lassen es fehlschlagen, es sei denn, du verwendest -0 mit Null-getrennter Eingabe."}
+{"id": "bafd6548ef90", "tip": "Lerne drei Tasten in bash: Strg+A und Strg+E springen an den Zeilenanfang und -ende, Strg+W löscht ein Wort und Strg+L leert den Bildschirm; sie sparen täglich Zeit."}
+{"id": "df394b44f91a", "tip": "Ein Dienst, der lokal funktioniert, aber nicht aus der Ferne, ist oft an localhost gebunden oder durch eine Firewall blockiert; prüfe ss -ltn auf die Lauschadresse und danach die Firewall-Regeln."}
+{"id": "44abf71f8759", "tip": "Namensauflösungsprobleme sehen aus wie Zeitüberschreitungen; teste die Adresse und den Namen separat mit curl, um DNS-Fehler von Verbindungsfehlern zu unterscheiden."}
+{"id": "1070cab6c084", "tip": "Ein WebSocket hinter einem Proxy benötigt die Upgrade-Header und ein Lese-Timeout, das länger ist als dein Heartbeat-Intervall, da der Proxy sonst ruhige Verbindungen schließt."}
+{"id": "7fcef128393a", "tip": "Für ein Gerät, das sich zu einem Server verbindet, sind keine Router-Einstellungen erforderlich; der Server benötigt lediglich eine öffentliche Adresse und TLS, was dies zum sichersten Design für Heimgeräte macht."}
+{"id": "986a42785b45", "tip": "Behandle jeden Port, den du öffnest, wie eine Tür: schließe, was du nicht nutzt, verlange Authentifizierung für den Rest und halte die dahinter liegende Software aktuell."}
+{"id": "5e9854801098", "tip": "Ein VPN wie WireGuard bietet sicheren Zugriff auf dein Heimnetzwerk mit einem offenen UDP-Port und kleiner Konfiguration, viel sicherer als das Freigeben einer Weboberfläche."}
+{"id": "32b296fb4352", "tip": "Tailscale oder ein ähnliches Mesh-VPN erreicht Geräte hinter jedem Router ohne Portweiterleitung und gibt jedem Gerät einen stabilen Namen innerhalb des privaten Netzwerks."}
+{"id": "39d993816415", "tip": "Verwende HTTPS überall, einschließlich innerhalb eines Heimnetzwerks, wenn es Passwörter überträgt; Browser blockieren zudem Mikrofon und Kamera auf unverschlüsselten HTTP-Seiten von anderen Hosts."}
+{"id": "4d4910df680f", "tip": "Überprüfe Datum und Uhrzeit auf einem Gerät, wenn HTTPS fehlschlägt; eine Uhr, die um Jahre falsch geht, ist der häufigste Grund für Zertifikatsfehler auf einem Pi ohne Batterie."}
+{"id": "5dcb6c308988", "tip": "HTTP-Caching-Header sind wichtig für die Geschwindigkeit; statische Dateien mit langem max-age und Hash-Namen laden sofort, und API-Antworten sollten no-store angeben, wenn sie Benutzerdaten enthalten."}
+{"id": "5820bf91787b", "tip": "Große Antworten sollten komprimiert und seitenweise geladen werden; das Senden einer ganzen Datenbank als eine einzige JSON-Datei verschwendet mobile Daten und Speicher auf kleinen Geräten."}
+{"id": "af30fe359225", "tip": "Wiederholungen müssen sicher sein: mache Anfragen idempotent oder gib ihnen eine ID, damit eine wiederholte Anfrage nach einem Timeout keinen zweiten Datensatz erzeugt."}
+{"id": "965f94c7a846", "tip": "Breche bei langsamen Netzwerken nach einem Timeout ab und gib kontrolliert auf, zeige dem Benutzer, was passiert, und versuche es im Hintergrund mit steigenden Wartezeiten erneut."}
+{"id": "1742ff6838a7", "tip": "Messe die Latenz aus Sicht des Benutzers mit dem Netzwerk-Panel der Browser-Entwicklertools, da Server-Logs DNS-, TLS- und Download-Zeiten nicht anzeigen."}
+{"id": "31c70b81368e", "tip": "Ein Load Balancer oder Proxy verbirgt die echte Client-Adresse; lies X-Forwarded-For nur von deinem eigenen Proxy, sonst können Benutzer ihre Adresse in Logs und Rate-Limits fälschen."}
+{"id": "1e499d58a05d", "tip": "Halte WebSocket-Nachrichten klein und typisiert, mit einem ID- und einem Typfeld, und sende eine Version in der ersten Nachricht, damit Protokolländerungen auf beiden Seiten gehandhabt werden können."}
+{"id": "9dc53cf2e002", "tip": "Gegenandruck (Backpressure) ist wichtig bei langsamen Clients: sende nicht schneller, als der Empfänger liest, sonst wächst der Speicher auf dem Server mit jeder langsamen Verbindung."}
+{"id": "461fa1753a5c", "tip": "Authentifiziere einen WebSocket in der ersten Nachricht oder mit einem kurzlebigen Token, nicht mit einem langlebigen Geheimnis in der Adresse, das in Logs und Browserverlauf auftaucht."}
+{"id": "cf7f3f3f2fd6", "tip": "Kostenlose Cloud-Tarife teilen Ressourcen; rechne jederzeit mit Kaltstarts, begrenztem Speicher und Neustarts, und entwerfe die App so, dass sie ihren Zustand nach einem Neustart aus der Datenbank wiederherstellt."}
+{"id": "ee80f65badfa", "tip": "Halte den Zustand in einer Datenbank oder Datei auf einem persistenten Datenträger, nicht nur im Arbeitsspeicher; ein Neustart oder Deployment auf einem Hosting-Dienst wischt alles im Prozess-Speicher weg."}
+{"id": "c37681586024", "tip": "Verwende semantische HTML-Elemente wie button, nav, main, header und label; sie bieten Tastaturunterstützung und Screenreader-Bedeutung, die ein div mit einem Klick-Handler nicht hat."}
+{"id": "1aa33bcec770", "tip": "Ein button-Element ist fokussierbar und funktioniert standardmäßig mit Enter und Space; ein klickbares div benötigt tabindex, eine role und Key-Handler, um dasselbe Niveau zu erreichen."}
+{"id": "634bcc8d6214", "tip": "Setze das lang-Attribut auf dem html-Element, wie lang=\"tr\", damit Screenreader Text korrekt aussprechen und Browser die richtige Übersetzung und Silbentrennung anbieten."}
+{"id": "f6ab1a31ffc4", "tip": "Füge das Viewport-Meta-Tag width=device-width, initial-scale=1 zu jeder Seite hinzu, sonst zeigen Handys ein herausgezoomtes Desktop-Layout."}
+{"id": "de1262ba60de", "tip": "Verwende rem für Schriftgrößen und Padding, damit die Seite der Browserschrifteinstellung des Benutzers folgt, und px nur für dünne Ränder und Schatten."}
+{"id": "e7d812e61e83", "tip": "Verwende CSS Custom Properties für Farben und Abstände; ein :root-Block macht ein dunkles Design ein paar Zeilen lang und hält jede Komponente konsistent."}
+{"id": "68f5e31b79b4", "tip": "Unterstütze den Dark Mode mit @media (prefers-color-scheme: dark) und einem manuellen Schalter, der ein data-theme-Attribut setzt, und wende das gespeicherte Design im head an, um einen weißen Blitz zu vermeiden."}
+{"id": "b1a44a02b6fb", "tip": "Verwende color-scheme: light dark in CSS, damit Formularelemente und Bildlaufleisten dem Design ohne zusätzliches Styling folgen."}
+{"id": "5e2c7c15710c", "tip": "Verlasse dich nicht nur auf Farbe; füge Statuspunkten ein Symbol oder Text hinzu, wie Online und Offline, für farbenblinde Benutzer und für Bildschirme mit schlechter Farbe."}
+{"id": "43da52fe15be", "tip": "Halte Fokus-Outlines sichtbar; verwende :focus-visible, um sie nur für Tastaturbenutzer anzuzeigen, und schreibe niemals outline: none ohne Ersatz."}
+{"id": "e55155df414b", "tip": "Stelle Alt-Text für Bilder bereit, die Bedeutung tragen, und einen leeren Alt für Dekoration, damit Screenreader reine Dekoration überspringen."}
+{"id": "8338e086b34f", "tip": "Verwende aria-live=\"polite\" in einem Statusbereich, damit Änderungen wie Connected oder Saved angekündigt werden, ohne den Fokus zu bewegen."}
+{"id": "18a91063b440", "tip": "Setze loading=\"lazy\" auf Bilder unterhalb des Falzes und width- sowie height-Attribut auf alle Bilder, damit die Seite nicht springt, während Bilder laden."}
+{"id": "4fc756f7d4a8", "tip": "Verwende das picture-Element oder srcset mit sizes, um kleineren Bildern Handys zu servieren; ein riesiges Bild für jedes Gerät verschwendet mobile Daten."}
+{"id": "ec3625ad91fe", "tip": "Bevorzuge SVG für Icons und einfache Grafiken: Sie bleiben bei jeder Größe scharf, sind klein und können currentColor verwenden, um der Textfarbe zu folgen."}
+{"id": "619f87989f6e", "tip": "Eingebettetes SVG mit fill=\"currentColor\" lässt einen Button sein Icon im Hover-, deaktivierten und dunklen Zustand ohne zusätzliche Dateien färben."}
+{"id": "a2f5034dc5d5", "tip": "Lade nur die ein oder zwei Dateien vor, die für den ersten Bildschirm benötigt werden, mit link rel=\"preload\"; das Vorladen vieler Dateien verlangsamt die Seite."}
+{"id": "60bdb4f352c6", "tip": "Platziere Skripte am Ende von body oder verwende defer, damit die Seite angezeigt wird, bevor die Skripte ausgeführt werden; async-Skripte laufen in unbekannter Reihenfolge."}
+{"id": "00eccb87a99f", "tip": "Verwende type=\"module\" für moderne Skripte: Sie werden standardmäßig verzögert ausgeführt, haben ihren eigenen Gültigkeitsbereich und können andere Dateien importieren."}
+{"id": "ca69421a7afa", "tip": "Eine Content-Security-Policy wie default-src 'self' blockiert Skripte von anderen Ursprüngen und Inline-Code, ein starker Schutzschild gegen injizierte Skripte."}
+{"id": "835d61a8a836", "tip": "Maskiere Benutzertext, bevor du ihn in HTML einfügst: textContent ist sicher, innerHTML nicht; das Erstellen von Listen mit createElement und textContent vermeidet Injektion."}
+{"id": "5744576ee986", "tip": "Speichere Tokens nicht in localStorage, wenn ein httpOnly-Cookie möglich ist; jedes Skript auf der Seite kann localStorage lesen, aber kein httpOnly-Cookie."}
+{"id": "50e987ee2b07", "tip": "Verwende SameSite-Cookies und ein CSRF-Token für zustandsändernde Anfragen; ein Formular auf einer anderen Website kann sonst eine Anfrage mit deinen Cookies senden."}
+{"id": "468037a0ada4", "tip": "Verwende das rel=\"noopener noreferrer\"-Attribut auf Links mit target=\"_blank\", damit die geöffnete Seite deine Seite nicht kontrollieren kann und die Adresse nicht erhält."}
+{"id": "a83893a67cdd", "tip": "Prüfe, ob jedes Formulardeld ein label und einen name hat sowie den richtigen type und autocomplete-Werte, damit sich mobile Tastaturen und Passwortmanager richtig verhalten."}
+{"id": "cc0c3ecc88c4", "tip": "Verwende input type=\"search\" für Suchfelder und enterkeyhint=\"search\" oder \"go\", damit mobile Tastaturen die passende Schaltfläche anzeigen."}
+{"id": "d172d86689ab", "tip": "Behandle das submit-Ereignis des Formulars, nicht den Klick des Buttons, damit das Drücken von Enter in einem Feld ebenfalls funktioniert und event.preventDefault die Neuladung der Seite stoppt."}
+{"id": "3ebe3b0f684d", "tip": "Deaktiviere den Absende-Button und zeige während einer Anfrage einen Beschäftigt-Zustand an, und aktiviere ihn in einem finally-Block wieder, damit Fehler ihn nicht stecken lassen."}
+{"id": "c22212d63341", "tip": "Merke dir Formulary-Werte mit dem autocomplete-Attribut und vermeide autocomplete off für Logins; Browser und Passwortmanager ignorieren es sowieso."}
+{"id": "d19ada4c7f6f", "tip": "Mache Tippziele mindestens 44 Pixel groß und füge Abstände hinzu; ein Handy-Benutzer trifft sonst aus Versehen einen kleinen Schließen-Button neben einem großen."}
+{"id": "5a383f525a99", "tip": "Verwende touch-action: manipulation, um die Doppeltipp-Zoomverzögerung auf Buttons zu entfernen, und vermeide Interaktionen, die nur auf Hover basieren, auf Touch-Geräten."}
+{"id": "93d183d69c4f", "tip": "Teste auf einem echten Handy: Die Bildschirmtastatur bedeckt die untere Hälfte des Bildschirms, und position: fixed-Fußzeilen springen, wenn sie sich öffnet."}
+{"id": "5803d76ca496", "tip": "Verwende 100dvh statt 100vh für Vollbild-Layouts auf Handys, da die Adressleiste beim Scrollen die sichtbare Höhe verändert."}
+{"id": "11ada5925ece", "tip": "Halte das Layout auf Handys in einer einzigen Spalte, wechsle mit einer min-width-Medienabfrage zu zwei Spalten und teste bei 320 Pixeln Breite."}
+{"id": "06ca89c5c1b0", "tip": "Vermeide horizontales Scrollen: Tabellen, die breit sein könnten, kommen in einen Container mit overflow-x: auto, und lange Wörter erhalten overflow-wrap: anywhere."}
+{"id": "78efc228086a", "tip": "Ein Sticky-Header benötigt top: 0 und eine Hintergrundfarbe, sonst scheint der Inhalt durch; füge außerdem oben an verankerten Abschnitten mit scroll-margin-top Padding hinzu."}
+{"id": "efe87209a0f2", "tip": "Verwende scroll-behavior: smooth nur für In-Page-Links und respektiere prefers-reduced-motion, da sanftes Scrollen bei einigen Benutzern Unwohlsein hervorrufen kann."}

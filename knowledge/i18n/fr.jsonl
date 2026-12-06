@@ -7175,6 +7175,7 @@
 {"id": "fbf0edb7b5a3", "tip": "Utilisez rsync -a --dry-run SRC DST d'abord pour voir ce qui serait copié avant une copie importante."}
 {"id": "dd509d6c7354", "tip": "sha256sum -c sums.txt vérifie les fichiers téléchargés par rapport à une liste de sommes de contrôle et affiche OK ou FAILED par fichier."}
 {"id": "7b7a0e90a3f9", "tip": "Les fichiers cachés commencent par un point ; ls -a les affiche et les motifs glob comme * les ignorent sauf si dotglob est activé dans bash."}
+{"id": "c21c085c1525", "tip": "Utilisez json.dump(data, f, ensure_ascii=False, indent=2) pour enregistrer un JSON lisible qui conserve le turc et les autres caractères non-ASCII."}
 {"id": "54d6e17950e0", "tip": "Ouvrez explicitement les fichiers texte avec encoding='utf-8' pour que le script se comporte de la même manière sur tous les systèmes."}
 {"id": "e63f6fe3ff24", "tip": "statistics.mean et statistics.median fournissent des moyennes rapides sans rien installer."}
 {"id": "fa2d80781adc", "tip": "Utilisez collections.Counter(words).most_common(5) pour obtenir les cinq éléments les plus fréquents dans une liste."}
@@ -7285,3 +7286,555 @@
 {"id": "c6e63d7b6696", "tip": "traceback.print_exc() à l'intérieur de except montre où une erreur s'est produite sans arrêter le programme."}
 {"id": "19d65769d8fe", "tip": "sys.exit(1) signale un échec au shell et à systemd ; renvoyez 0 en cas de succès."}
 {"id": "28dbd29208d9", "tip": "Utilisez if __name__ == '__main__': afin qu'un fichier puisse être à la fois importé et exécuté."}
+{"id": "ce5c55211cfe", "tip": "python3 -m venv .venv puis .venv/bin/pip install permet de garder les paquets du projet séparés du système."}
+{"id": "9b50c21e5b93", "tip": "pip freeze > requirements.txt enregistre les versions exactes ; pip install -r requirements.txt les restaure."}
+{"id": "b4646b0d8773", "tip": "piwheels fournit des roues ARM pré-constuites et est activé par défaut sur pip de Raspberry Pi OS."}
+{"id": "b997252de173", "tip": "python3 -c 'import sys; print(sys.version)' indique quelle version de Python exécute les scripts."}
+{"id": "66794287119b", "tip": "Utilisez python3 -X importtime script.py pour découvrir quels imports ralentissent le démarrage."}
+{"id": "5a4c85f5127a", "tip": "cProfile : python3 -m cProfile -s cumtime script.py montre où le temps est passé."}
+{"id": "7c15cf787b40", "tip": "time.perf_counter() donne un temps coulé précis pour mesurer de petites sections de code."}
+{"id": "4dfaf01e7cbc", "tip": "Évitez les boucles d'attente active ; utilisez time.sleep ou des attentes d'événement pour que le CPU ne soit pas bloqué à 100 pourcent."}
+{"id": "edaeb9f5e1b7", "tip": "threading.Event().wait(timeout) est un sommeil interrompable pour les threads d'arrière-plan."}
+{"id": "8ae3f56c8a1d", "tip": "requests.get(url, timeout=(5, 30)) définit des dlais de connexion et de lecture séparés."}
+{"id": "8868275c033d", "tip": "resp.raise_for_status() transforme les erreurs HTTP en exceptions afin qu'elles ne soient pas ignorées silencieusement."}
+{"id": "753d097a3def", "tip": "Diffusez les téléchargements volumineux avec requests.get(stream=True) et iter_content(chunk_size=65536)."}
+{"id": "f3455be78195", "tip": "urllib.parse.urlencode construit des chaênes de requête en toute sécurité au lieu de concaténer des chaênes à la main."}
+{"id": "3fc2b5ae0d3f", "tip": "urllib.parse.quote encode les espaces et les lettres turques dans les chemins URL."}
+{"id": "362c8f1773be", "tip": "json.loads échoue sur les guillemets simples ; le vrai JSON nécessite des guillemets doubles."}
+{"id": "a63f8bc3cc5c", "tip": "Utilisez json.dumps(obj, default=str) pour sérialiser rapidement les dates et les chemins."}
+{"id": "eef57e3c8f7d", "tip": "module csv : ouvrez les fichiers avec newline='' pour éviter les lignes vides sous Windows."}
+{"id": "2730531ab846", "tip": "Utilisez csv.writer avec quoting=csv.QUOTE_MINIMAL ; cela gère les virgules à l'intérieur des champs."}
+{"id": "37dbb3470123", "tip": "pandas : df.to_csv(index=False) évite une colonne d'index sans nom supplémentaire."}
+{"id": "674ce68c2b73", "tip": "pandas : df.dropna(subset=['col']) supprime les lignes où seule cette colonne est manquante."}
+{"id": "37dfe7ccc1f8", "tip": "pandas : df['col'].str.strip().str.lower() normalise les colonnes de texte avant le regroupement."}
+{"id": "1554e4b43913", "tip": "pandas : df.describe() donne un décompte rapide, la moyenne, le minimum et le maximum pour les colonnes numériques."}
+{"id": "9f96a3b7c597", "tip": "pandas est lourd à importer sur un Pi Zero ; utilisez csv et statistics pour les petits scripts."}
+{"id": "1de30796c354", "tip": "matplotlib : utilisez le backend Agg (matplotlib.use('Agg')) dans les scripts sans écran."}
+{"id": "73064e773902", "tip": "matplotlib : appelez plt.close() après l'enregistrement dans les boucles pour libérer de la mémoire."}
+{"id": "230fe5a8a678", "tip": "matplotlib: ax.xaxis.set_major_formatter(mdates.DateFormatter('%H:%M')) formate les axes temporels."}
+{"id": "53769c1d5e0b", "tip": "Pillow: Image.open(path).convert('RGB') avant d'enregistrer en JPEG évite les erreurs avec la transparence PNG."}
+{"id": "edcbf39f22c6", "tip": "Pillow: img.thumbnail((800, 800)) redimensionne sur place en conservant le ratio d'aspect."}
+{"id": "a0378f0d0df0", "tip": "Pillow: ImageFont.truetype nécessite un chemin de fichier de police réel ; fc-list affiche les polices installées."}
+{"id": "4114819cd9b7", "tip": "Pillow: ImageDraw.textbbox donne la taille du texte pour le centrage dans les versions récentes (textsize a été supprimé)."}
+{"id": "909017d101cf", "tip": "OpenCV lit les images en BGR ; convertissez avec cv2.cvtColor(img, cv2.COLOR_BGR2RGB) avant de les afficher avec d'autres bibliothèques."}
+{"id": "7ddfe79ee8a8", "tip": "OpenCV VideoCapture(0) lit les webcams USB ; pour le module de caméra du Pi, utilisez picamera2."}
+{"id": "200b86c871f8", "tip": "picamera2: Picamera2().start_and_capture_file('photo.jpg') prend une photo en une seule ligne."}
+{"id": "549a6b9193e7", "tip": "picamera2 s'installe avec apt (python3-picamera2), et non avec pip."}
+{"id": "6ae24b758b27", "tip": "gpiozero: LED(17).blink() et Button(2).wait_for_press() couvrent la plupart des besoins GPIO pour débutants."}
+{"id": "e171a076949c", "tip": "Les numéros de broches gpiozero sont des numéros de GPIO BCM, et non des numéros de broches physiques de l'en-tête."}
+{"id": "b3c87beb459d", "tip": "smbus2 est la bibliothèque habituelle pour les lectures et écritures I2C brutes en Python."}
+{"id": "48bdcb2a9ddb", "tip": "spidev ouvre les périphériques SPI ; activez d'abord SPI dans raspi-config."}
+{"id": "61a057438a86", "tip": "pyserial: serial.Serial('/dev/ttyUSB0', 9600, timeout=1).readline() lit une ligne."}
+{"id": "bb6da07e93e7", "tip": "Utilisez os.environ.get('NAME') pour lire les paramètres et garder les secrets hors du code."}
+{"id": "eb79f754b1a7", "tip": "python-dotenv charge un fichier d'environnement dans os.environ pour le développement."}
+{"id": "33b9f415ca8f", "tip": "Flask: utilisez request.get_json(silent=True) pour éviter les erreurs sur les corps JSON incorrects."}
+{"id": "523387a06061", "tip": "Flask: jsonify renvoie des réponses JSON correctes avec le type de contenu approprié."}
+{"id": "ce0e5e87b697", "tip": "Pour Flask en production, exécutez-le sous gunicorn ou waitress derrière nginx."}
+{"id": "cb0f79bef401", "tip": "sqlite3: utilisez des jokers ? dans les requêtes ; ne construisez jamais de SQL avec le formatage de chaînes."}
+{"id": "9ef4904fc288", "tip": "sqlite3: conn.execute('PRAGMA journal_mode=WAL') permet de lire tout en écrivant."}
+{"id": "227f0a32c786", "tip": "nmcli connection show liste les réseaux enregistrés ; nmcli connection up NAME en reconnecte un."}
+{"id": "2735f785d9ec", "tip": "nmcli connection modify NAME connection.autoconnect-priority 10 fait d'un réseau un réseau privilégié."}
+{"id": "ad8f8496911d", "tip": "Pour définir une adresse statique avec NetworkManager, utilisez nmcli con mod NAME ipv4.method manual ipv4.addresses ADDR/24 ipv4.gateway GW ipv4.dns DNS."}
+{"id": "7281b8287ae3", "tip": "Raspberry Pi OS Bookworm utilise NetworkManager ; les anciennes modifications de dhcpcd.conf ne s'appliquent plus."}
+{"id": "dc303f222e6d", "tip": "iw dev wlan0 link affiche la force du signal Wi-Fi et la vitesse de la connexion actuelle."}
+{"id": "916e8646eb51", "tip": "Un signal autour de -50 dBm est excellent, -70 est utilisable, en dessous de -80 il y a de fréquentes coupures."}
+{"id": "98ab0f5ef022", "tip": "L'économie d'énergie du Wi-Fi peut causer de la latence ; iw wlan0 set power_save off la désactive jusqu'au redémarrage."}
+{"id": "31cdf33a5006", "tip": "Le Wi-Fi 5 GHz est plus rapide mais a une portée plus courte ; le 2,4 GHz traverse mieux les murs."}
+{"id": "f6915bc5eac5", "tip": "ping -c 4 host teste l'accessibilité ; des temps élevés ou variables indiquent des problèmes de Wi-Fi."}
+{"id": "9afe5f2aef75", "tip": "hostname -I affiche rapidement les adresses du Pi."}
+{"id": "1966bd2dbd88", "tip": "Les pages d'administration des routeurs se trouvent généralement à l'adresse de la passerelle par défaut."}
+{"id": "bda5dfabea02", "tip": "Le transfert de port ne fonctionne que si le FAI fournit un IPv4 public ; beaucoup de lignes mobiles et certaines lignes fixes utilisent le CGNAT."}
+{"id": "30f53bac5db1", "tip": "Vérifiez le CGNAT en comparant l'adresse WAN du routeur avec celle affichée par une page externe de type what-is-my-IP."}
+{"id": "8ac5703f3fed", "tip": "Derrière le CGNAT, utilisez un tunnel (Cloudflare Tunnel, Tailscale) au lieu du transfert de port."}
+{"id": "ca5b37334182", "tip": "Tailscale attribue à chaque appareil une adresse privée stable accessible depuis n'importe quel endroit où vous vous connectez."}
+{"id": "9de88a684574", "tip": "Utilisez nc -zv host port pour tester si un port TCP est ouvert."}
+{"id": "b15393a0d956", "tip": "curl -I URL récupère uniquement les en-têtes pour vérifier les codes d'état et les redirections."}
+{"id": "0ed4b2203d8e", "tip": "curl --resolve name:443:ADDR teste un site sur un serveur spécifique avant les modifications DNS."}
+{"id": "c9089ebdf992", "tip": "dig name +short ou host name affiche les réponses DNS ; installez dnsutils pour dig."}
+{"id": "7793a23607d4", "tip": "Le fichier hosts local peut contourner le DNS pour tester un nom."}
+{"id": "2c322d07bdeb", "tip": "Les noms mDNS se terminant par .local nécessitent avahi-daemon sur le Pi et un support sur l'autre appareil."}
+{"id": "26205f33c3a6", "tip": "Une adresse IP en double provoque des déconnexions aléatoires ; réservez les adresses dans le DHCP du routeur."}
+{"id": "f1f021609b27", "tip": "La réservation DHCP dans le routeur est plus simple que des IP statiques sur chaque appareil."}
+{"id": "cc9857e882fe", "tip": "ethtool eth0 affiche la vitesse de liaison du câble ; 100Mb/s sur un port gigabit indique souvent un mauvais câble."}
+{"id": "64e7e21deb32", "tip": "Les adaptateurs Wi-Fi USB ont des supports Linux variables ; vérifiez le chipset avant l'achat."}
+{"id": "9b2b130c1b75", "tip": "ufw status numbered affiche les règles avec des numéros pour la suppression."}
+{"id": "59387c3156b0", "tip": "Ouvrir un port sur Internet expose le service ; privilégiez un VPN ou des tunnels pour les outils d'administration."}
+{"id": "8f9da2ca5f47", "tip": "ss -tunap affiche les connexions établies et le programme propriétaire associé."}
+{"id": "13d5a3c80606", "tip": "nload ou iftop affiche la bande passante en direct par interface ou connexion."}
+{"id": "ff8b958f2604", "tip": "Le Wi-Fi avec portail captif (hôtels, écoles) nécessite une connexion via navigateur avant que le reste du trafic ne fonctionne."}
+{"id": "df08cf84ff61", "tip": "Eduroam et les autres réseaux WPA2-Enterprise nécessitent nmcli avec des paramètres 802-1x et le CA de l'institution."}
+{"id": "403fcc1c88db", "tip": "Speedtest-cli (ou l'outil officiel speedtest) mesure la vitesse d'Internet depuis le terminal."}
+{"id": "997deab3517c", "tip": "Encombrement des canaux Wi-Fi : choisissez un canal moins saturé sur le routeur après avoir vérifié les réseaux voisins."}
+{"id": "ab4a344006d5", "tip": "Les systèmes Wi-Fi mesh fonctionnent mieux que les répéteurs de signal bon marché."}
+{"id": "1a826f51d7b0", "tip": "SSH sur une liaison lente : utilisez -C pour la compression et mosh pour les connexions instables."}
+{"id": "6ec5a903022f", "tip": "sshd écoute sur le port 22 par défaut ; changer le port réduit le bruit dans les journaux mais n'assure pas une vraie sécurité."}
+{"id": "c54077565bdd", "tip": "Connexion par clé SSH : ssh-keygen -t ed25519 puis ssh-copy-id user@host."}
+{"id": "24c014b0eec7", "tip": "ssh -o ConnectTimeout=5 évite de longs gels lorsqu'un hôte est inactif."}
+{"id": "43f8eae67655", "tip": "scp -r folder user@host:path copie des dossiers ; rsync -avP est préférable pour les copies volumineuses ou répétées."}
+{"id": "dda69e9fbc90", "tip": "sshfs user@host:path mountpoint monte un dossier distant via SSH."}
+{"id": "f9ea94ea765d", "tip": "ssh -L 8080:localhost:80 host redirige une page Web distante vers votre port local."}
+{"id": "776aec6da611", "tip": "ssh -D 1080 host crée un proxy SOCKS via la machine distante."}
+{"id": "cf8b88464744", "tip": "Avertissement d'hôtes connus après la réinstallation d'un Pi : supprimez l'ancienne clé avec ssh-keygen -R host."}
+{"id": "348e6c5c35d1", "tip": "L'erreur SSH 'Too many authentication failures' survient lorsque trop de clés sont chargées ; utilisez IdentitiesOnly yes."}
+{"id": "b280b0f735b5", "tip": "Les paquets Wake-on-LAN ne traversent généralement pas Internet ; envoyez-les depuis un appareil sur le même LAN."}
+{"id": "4189347f09c4", "tip": "Point d'accès Wi-Fi sur le Pi : nmcli device wifi hotspot ssid NAME password PASS en crée un rapidement."}
+{"id": "5fcd8fd4be8b", "tip": "Un Pi ne peut généralement pas être à la fois client Wi-Fi et point d'accès de manière fiable sur une seule puce."}
+{"id": "b60a00df006e", "tip": "IPv6 peut attribuer une adresse publique à un appareil ; protégez-la par pare-feu comme n'importe quelle machine publique."}
+{"id": "2d05a02041a2", "tip": "Utilisez HTTPS même sur le LAN pour les connexions ; les mots de passe en HTTP clair peuvent être interceptés sur un Wi-Fi partagé."}
+{"id": "750b1ace0de5", "tip": "DuckDNS et les services DNS dynamiques similaires permettent de pointer un nom vers une IP domestique changeante."}
+{"id": "3dd0a132f21b", "tip": "Les vérifications de disponibilité doivent s'exexuter depuis l'extérieur de votre réseau pour détecter les pannes Internet."}
+{"id": "520959a17ef8", "tip": "Un service minimal requiert [Unit] Description, [Service] ExecStart avec un chemin absolu, et [Install] WantedBy=multi-user.target."}
+{"id": "6fa47bb73150", "tip": "User=NAME dans un service l'exexute en tant que cet utilisateur plutôt que root."}
+{"id": "71ae787770ab", "tip": "WorkingDirectory= définit l'emplacement de résolution des chemins relatifs dans le programme."}
+{"id": "0acb11e127a0", "tip": "EnvironmentFile= charge des lignes KEY=value d'un fichier dans le service."}
+{"id": "084d699a217c", "tip": "After=network-online.target plus Wants=network-online.target attend le réseau avant le démarrage."}
+{"id": "363feeaac6bb", "tip": "Type=simple convient aux programmes qui restent au premier plan ; utilisez Type=oneshot pour les scripts qui se terminent."}
+{"id": "7c87c62b40d5", "tip": "RemainAfterExit=yes maintient un serviceoneshot marqué comme actif après sa fin."}
+{"id": "f25a9793973c", "tip": "StartLimitBurst et StartLimitIntervalSec arrêtent les boucles de redémarrage sans fin d'un service défectueux."}
+{"id": "9d2bd17b6b3b", "tip": "systemctl cat NAME affiche le fichier d'unité et toutes les surcharges en cours d'utilisation."}
+{"id": "89a57b2a6c85", "tip": "systemctl edit NAME crée un fichier de surcharge afin que les mises à jour de paquets n'effacent pas vos modifications."}
+{"id": "0aba6a2358d6", "tip": "systemctl is-active NAME affiche active ou inactive, pratique dans les scripts."}
+{"id": "8ca8fa120b6d", "tip": "journalctl -u NAME -f suit les journaux d'un service en direct."}
+{"id": "74ea57c3b3a6", "tip": "journalctl -u NAME --since '10 min ago' n'affiche que les lignes récentes."}
+{"id": "3ddcb437d3a7", "tip": "journalctl --vacuum-size=200M limite la taille des journaux stockés."}
+{"id": "f5d342db7f8c", "tip": "Définissez SystemMaxUse=100M dans journald.conf pour plafonner définitivement la taille des journaux."}
+{"id": "72f0848da57f", "tip": "Timers : un .timer avec OnCalendar=daily exécute le .service correspondant une fois par jour."}
+{"id": "c18aab770917", "tip": "Persistent=true dans un minuteur exécute les tâches manquées après l'arrêt de la machine."}
+{"id": "e1672f8fd398", "tip": "OnBootSec=2min plus OnUnitActiveSec=15min exécute quelque chose toutes les 15 minutes après le démarrage."}
+{"id": "c0614ae2f82a", "tip": "Les services utilisateur se trouvent dans le dossier de configuration systemd de l'utilisateur et s'exécutent avec systemctl --user."}
+{"id": "9c619768e07a", "tip": "loginctl enable-linger USER permet aux services utilisateur de s'exécuter sans que cet utilisateur ne soit connecté."}
+{"id": "6cf6618446a7", "tip": "Les services ne reçoivent pas le DISPLAY du bureau ; les applications graphiques ont besoin d'un service utilisateur ou d'une entrée de démarrage automatique."}
+{"id": "a113b898c0ec", "tip": "ExecStartPre= exécute des vérifications avant le programme principal, comme l'attente d'un point de montage."}
+{"id": "f9001ca0bfb7", "tip": "RequiresMountsFor=PATH fait attendre un service pour le disque contenant ce chemin."}
+{"id": "5304dc1b14f0", "tip": "TimeoutStopSec= donne à un service plus de temps pour enregistrer les données lors de l'arrêt."}
+{"id": "0bb74fa28412", "tip": "KillSignal=SIGINT fait en sorte que systemd arrête un programme comme si Ctrl+C avait été pressé."}
+{"id": "e7e417ba3614", "tip": "systemd-run --user --scope -p MemoryMax=500M cmd limite la mémoire d'une seule commande."}
+{"id": "2ddf5a3bbbf3", "tip": "MemoryMax= et CPUQuota= dans un service limitent sa consommation."}
+{"id": "1b9ec4469d57", "tip": "Nice=10 dans un service réduit sa priorité CPU."}
+{"id": "dcdcb65520bf", "tip": "systemctl mask NAME empêche un service de démarrer, même en tant que dépendance."}
+{"id": "379be7424cbc", "tip": "systemctl reboot et poweroff sont plus propres que de couper l'alimentation et protègent la carte SD."}
+{"id": "6aee5abf1b0c", "tip": "hostnamectl set-hostname NAME change le nom d'hôte ; mettez également à jour l'entrée du fichier hosts."}
+{"id": "da2c3defa10f", "tip": "timedatectl set-timezone Europe/Istanbul définit le fuseau horaire."}
+{"id": "909fd121e271", "tip": "localectl status affiche les paramètres de clavier et de langue."}
+{"id": "a293e30feed3", "tip": "systemd-analyze critical-chain montre ce qui a retardé l'atteinte de la cible de démarrage."}
+{"id": "212624aa6b2d", "tip": "Un service qui fonctionne dans le terminal mais pas sous systemd diffère généralement par le PATH, l'utilisateur ou le répertoire de travail."}
+{"id": "79203e7ff36c", "tip": "Utilisez des chemins absolus vers les interpréteurs dans ExecStart, comme le python du venv, et pas seulement python3."}
+{"id": "f3bbbb466dd9", "tip": "apt update rafraîchit les listes ; apt full-upgrade installe les mises à jour, y compris les nouvelles dépendances."}
+{"id": "b5a03eeb277c", "tip": "apt search WORD trouve des paquets ; apt show NAME affiche la description et la taille."}
+{"id": "55295476d444", "tip": "apt-file search FILE indique quel paquet fournit un fichier manquant (installez apt-file d'abord)."}
+{"id": "f3fecf62270c", "tip": "dpkg -l | grep NAME vérifie si un paquet est installé."}
+{"id": "3169c62223c7", "tip": "dpkg -L NAME liste les fichiers installés par un paquet."}
+{"id": "a5bc27dba50f", "tip": "apt remove conserve les fichiers de configuration ; apt purge les supprime également."}
+{"id": "f07c6d14d69a", "tip": "apt clean libère de l'espace en supprimant les fichiers de paquets téléchargés."}
+{"id": "c2bdd9037c62", "tip": "apt install --no-install-recommends installe uniquement les dépendances requises, ce qui économise de l'espace."}
+{"id": "8b07c61c47e3", "tip": "apt-mark hold NAME empêche un paquet d'être mis à niveau."}
+{"id": "aa15f9ca73f6", "tip": "dpkg --configure -a répare les installations interrompues après un plantage ou une coupure de courant."}
+{"id": "2c23439d893e", "tip": "Ne mélangez pas les dépôts Debian testing ou Ubuntu avec Raspberry Pi OS ; les dépendances cassent."}
+{"id": "a21d00c19f96", "tip": "L'outil rpi-update installe des firmwares expérimentaux ; les utilisateurs normaux devraient plutôt utiliser apt full-upgrade."}
+{"id": "cfde215c2437", "tip": "Les grosses mises à niveau sur des cartes SD lentes prennent du temps ; faites-les lorsque le Pi n'est pas utilisé."}
+{"id": "0053666a42cb", "tip": "L'historique apt se trouve dans les fichiers journaux dpkg et apt sous var log ; utile pour voir ce qui a changé avant un problème."}
+{"id": "23ec48f382b0", "tip": "needrestart ou la vérification d'un fichier reboot-required indique si un redémarrage est nécessaire après des mises à jour."}
+{"id": "0626637acdb7", "tip": "Flatpak fonctionne sur Raspberry Pi OS pour certaines applications, mais les builds ARM ne sont pas toujours disponibles."}
+{"id": "f76038e68080", "tip": "Les paquets Snap fonctionnent mais ajoutent de la charge ; préférez les paquets apt sur un Pi."}
+{"id": "afe0d410e0f6", "tip": "Les installations globales de cargo, go et npm vont dans les dossiers de l'utilisateur ; ajoutez leur dossier bin au PATH."}
+{"id": "56e23bce3814", "tip": "git diff --staged montre ce qui ira dans le prochain commit."}
+{"id": "4a4ae325741f", "tip": "git add -p vous permet d'indexer des parties d'un fichier, en gardant les modifications non liées hors du commit."}
+{"id": "1d003650430e", "tip": "git show COMMIT:path affiche un fichier tel qu'il était dans ce commit."}
+{"id": "1ee8aa2885ff", "tip": "git clean -n liste les fichiers non suivis que git clean -f supprimerait ; vérifiez avant de supprimer."}
+{"id": "bbd999374cac", "tip": "git remote -v montre où vont le push et le pull."}
+{"id": "07ee99e94a42", "tip": "git remote set-url origin NEW modifie le dépôt distant après le déplacement d'un dépôt."}
+{"id": "abdeb34737ec", "tip": "git fetch puis git log HEAD..origin/main montre les commits entrants avant la fusion."}
+{"id": "e023fb90b808", "tip": "git pull --rebase garde l'historique linéaire au lieu de créer des commits de fusion pour les petites mises à jour."}
+{"id": "bfcac5990752", "tip": "Pendant un conflit de rebase, corrigez les fichiers, ajoutez-les avec git add, puis faites git rebase --continue."}
+{"id": "a30f21ed7231", "tip": "git merge --abort annule une fusion présentant des conflits."}
+{"id": "e7d9cf200a0d", "tip": "git config --global init.defaultBranch main définit le nom de branche par défaut pour les nouveaux dépôts."}
+{"id": "2bcf234c28f3", "tip": "gh auth login configure GitHub CLI et les identifiants git en une seule étape."}
+{"id": "6587952f2496", "tip": "git clone --depth 1 télécharge uniquement la dernière version, ce qui économise du temps et de l'espace."}
+{"id": "01e95ea7af48", "tip": "Un fichier .gitattributes avec text=auto normalise les fins de ligne entre Windows et Linux."}
+{"id": "224114dabe43", "tip": "git rm --cached FILE arrête de suivre un fichier sans le supprimer ; ajoutez-le aussi à .gitignore."}
+{"id": "b0ab9d7f0a04", "tip": "Si un secret a été commité, renouvelez le secret d'abord ; le supprimer de l'historique ne suffit pas."}
+{"id": "507856d7b29f", "tip": "git stash list montre les remisages enregistrés ; git stash show -p montre leur contenu."}
+{"id": "9441cfb3ac04", "tip": "git grep 'text' recherche rapidement dans les fichiers suivis."}
+{"id": "5d7f82f0e587", "tip": "Messages de commit : courte ligne de résumé, ligne vide, puis la raison de la modification."}
+{"id": "1899151f5150", "tip": "Les petits commits ciblés sont plus faciles à réviser et à annuler qu'un seul énorme commit."}
+{"id": "a7314f51f20e", "tip": "ls -lh montre les tailles dans des unités lisibles ; ls -lt trie par date de modification."}
+{"id": "a4870cae01ed", "tip": "ls -la montre les fichiers cachés commençant par un point et les permissions."}
+{"id": "e9309af0b217", "tip": "tree -L 2 montre une structure de dossiers sur deux niveaux de profondeur (installez tree)."}
+{"id": "4d6986b107c4", "tip": "cp -a copie en préservant les permissions, les propriétaires et les horodatages."}
+{"id": "ee1922d63a95", "tip": "mv -n ne réécrit pas sur les fichiers existants ; mv -i demande d'abord."}
+{"id": "f69aeb185720", "tip": "cp -r src/. dest/ copie le contenu de src, y compris les fichiers cachés, dans dest."}
+{"id": "37b32d291728", "tip": "find . -name '*.log' -mtime +30 liste les fichiers journaux datant de plus de 30 jours."}
+{"id": "31dbc375db8c", "tip": "find . -type f -empty liste les fichiers vides ; -type d -empty liste les dossiers vides."}
+{"id": "55841896cdde", "tip": "find . -size +100M -type f trouve les gros fichiers."}
+{"id": "ff2e6425a2f1", "tip": "find avec -exec cmd {} + exécute la commande sur de nombreux fichiers en même temps de manière efficace."}
+{"id": "0136d8c707d5", "tip": "locate NAME recherche instantanément dans un index préétabli ; exécute updatedb après l'ajout de fichiers."}
+{"id": "f182dd8d0d3e", "tip": "grep -rn 'text' folder recherche à l'intérieur des fichiers de manière récursive avec les numéros de ligne."}
+{"id": "cfbcba3f6783", "tip": "grep -ril 'text' folder liste uniquement les noms de fichiers qui contiennent le texte."}
+{"id": "f0e92f27d904", "tip": "ripgrep (rg) est beaucoup plus rapide que grep pour rechercher dans les dossiers de code et respecte .gitignore."}
+{"id": "963ec6f43b96", "tip": "head -n 20 et tail -n 20 affichent le début et la fin des fichiers ; tail -f suit les journaux en cours de croissance."}
+{"id": "3ffe3f3b79cb", "tip": "less FILE permet de faire défiler et de rechercher (/) dans les grands fichiers sans les charger dans un éditeur."}
+{"id": "6bb6d99dc87c", "tip": "wc -l compte les lignes ; utile pour vérifier le nombre de lignes CSV avant et après le traitement."}
+{"id": "db82049d1b90", "tip": "cut -d, -f2 file.csv extrait la deuxième colonne des fichiers CSV simples."}
+{"id": "07bc3972c18d", "tip": "paste -d, a.txt b.txt joint deux fichiers côte à côte."}
+{"id": "aa36cb5bd7f1", "tip": "column -t -s, rend le CSV lisible sous forme de tableau aligné dans le terminal."}
+{"id": "92c0dba1a4d5", "tip": "diff -u old new affiche les modifications dans un format unifié ; colordiff ajoute des couleurs."}
+{"id": "ed3f3e8f5f45", "tip": "cmp a b vérifie rapidement si deux fichiers binaires sont identiques."}
+{"id": "7124f39e95f9", "tip": "touch FILE crée un fichier vide ou met à jour son horodatage."}
+{"id": "c1e6311f2c8b", "tip": "stat FILE affiche les horodatages détaillés, la taille et les permissions."}
+{"id": "1f21c73252fd", "tip": "chattr +i FILE rend un fichier immuable jusqu'à chattr -i, même pour root."}
+{"id": "94efc5e69254", "tip": "lsof FILE montre quel processus a un fichier ouvert, utile lorsqu'un disque ne veut pas se démonter."}
+{"id": "80c169e613be", "tip": "fuser -m mountpoint liste les processus utilisant un disque monté."}
+{"id": "e8d93bf95374", "tip": "zip -r out.zip folder crée un fichier zip ; unzip -l liste le contenu sans l'extraire."}
+{"id": "95ff967de984", "tip": "tar -czf out.tar.gz folder crée une archive compressée ; tar -xzf l'extrait."}
+{"id": "f6c37afe53a8", "tip": "7z x archive.7z extrait les fichiers 7-Zip (installez 7zip ou p7zip-full)."}
+{"id": "b2c883a5d86d", "tip": "unrar-free ou 7z peuvent ouvrir de nombreux fichiers RAR sur le Pi."}
+{"id": "c72ba634f4a5", "tip": "rpicam-still -o photo.jpg --width 1920 --height 1080 prend une photo Full HD."}
+{"id": "b02163e0f176", "tip": "rpicam-still --timelapse 10000 -t 3600000 -o img%04d.jpg prend une photo toutes les 10 secondes pendant une heure."}
+{"id": "170e55b132bd", "tip": "rpicam-vid -t 10000 -o clip.h264 enregistre 10 secondes ; -t 0 enregistre jusqu'à l'arrêt."}
+{"id": "d203c0bf728b", "tip": "rpicam-vid --codec mjpeg ou --codec yuv420 donne d'autres types de sortie lorsque H.264 n'est pas souhaité."}
+{"id": "6ad1a2d74b1b", "tip": "rpicam-hello -t 0 affiche un aperçu en direct sur l'écran connecté."}
+{"id": "5e56165af76d", "tip": "Image de la caméra à l'envers : ajoutez --hflip --vflip ou --rotation 180."}
+{"id": "edd164aff500", "tip": "Le Pi 5 a deux connecteurs de caméra ; choisissez-en un avec --camera 0 ou 1."}
+{"id": "6477f99505a5", "tip": "Le Module Caméra 3 dispose de l'autofocus ; --autofocus-mode continuous maintient les sujets en mouvement nets."}
+{"id": "1158552953f3", "tip": "Photos en faible luminosité : utilisez --shutter en microsecondes avec --gain, et gardez la caméra immobile."}
+{"id": "0ac4ba0d9b85", "tip": "Les câbles de la caméra ont un côté de contact ; sur le Pi 4, les contacts font face aux ports HDMI."}
+{"id": "1846f8a59065", "tip": "Le ruban de la caméra est fragile ; ouvrez complètement le loquet du connecteur avant l'insertion."}
+{"id": "35d071c2ba4c", "tip": "Les webcams USB apparaissent comme des périphériques vidéo ; v4l2-ctl --list-devices indique lequel est lequel."}
+{"id": "3d60d97bb3f0", "tip": "Diffusion de la caméra du Pi vers le navigateur : picamera2 propose un exemple de serveur MJPEG facile à adapter."}
+{"id": "9e2d27ad77d2", "tip": "mediamtx peut diffuser la caméra du Pi en tant que RTSP ou WebRTC vers d'autres appareils du réseau local."}
+{"id": "98efa03cee3d", "tip": "raspi-config System Options peut définir le nom d'hôte, le mot de passe et le démarrage sur le bureau ou la console."}
+{"id": "b68828c121c7", "tip": "raspi-config Interface Options active SSH, VNC, SPI, I2C, la liaison série et 1-Wire."}
+{"id": "d6973fe664ca", "tip": "raspi-config Performance Options permet de définir le partage de mémoire du GPU et le GPIO du ventilateur."}
+{"id": "66b5a0cbc325", "tip": "raspi-config Advanced Options permet d'étendre le système de fichiers et de modifier l'ordre de démarrage."}
+{"id": "ab1e62242817", "tip": "L'alimentation officielle 27W est recommandée pour le Pi 5 lors de l'alimentation de disques USB."}
+{"id": "096188a198c9", "tip": "La LED d'alimentation rouge qui s'éteint ou clignote indique une sous-tension sur de nombreux modèles."}
+{"id": "c0819e921859", "tip": "Une icône d'éclair à l'écran indique une sous-tension ; remplacez l'alimentation ou le câble."}
+{"id": "4162b7abeb18", "tip": "Les ports USB du Pi 4 partagent environ 1,2 A au total ; les disques peuvent nécessiter un hub alimenté."}
+{"id": "5e1c4fa8d405", "tip": "Le démarrage sur SSD USB est beaucoup plus rapide et fiable que les cartes SD pour un Pi 4 ou 5."}
+{"id": "7c7d09910e3c", "tip": "rpi-eeprom-update affiche la version du chargeur de démarrage ; -a applique la dernière mise à jour stable."}
+{"id": "3e88eacbb91e", "tip": "sudo rpi-eeprom-config --edit modifie l'ordre de démarrage et d'autres paramètres du chargeur de démarrage."}
+{"id": "bcf23250a342", "tip": "BOOT_ORDER=0xf41 essaie d'abord la SD, puis l'USB ; 0xf14 essaie l'USB en premier."}
+{"id": "c8a02a1475fb", "tip": "Certains adaptateurs USB-SATA nécessitent usb-storage.quirks dans cmdline.txt pour fonctionner de manière fiable."}
+{"id": "bac0b891b0c3", "tip": "cmdline.txt doit rester sur une seule ligne ; un saut de ligne empêche le Pi de démarrer correctement."}
+{"id": "7124f4fb6eb4", "tip": "Les lignes dtoverlay dans config.txt activent des fonctionnalités matérielles ; dtparam définit leurs options."}
+{"id": "97ab3431f7e1", "tip": "dtoverlay=gpio-shutdown ajoute un bouton d'arrêt sur GPIO3 ; appuyer à nouveau dessus réveille le Pi."}
+{"id": "58e23cd3c99f", "tip": "dtoverlay=gpio-fan,gpiopin=14,temp=60000 allume un ventilateur à 60 C via un transistor."}
+{"id": "1501db309735", "tip": "Le refroidisseur actif du Pi 5 est contrôlé automatiquement par le micrologiciel."}
+{"id": "845a5edebace", "tip": "dtparam=act_led_trigger=none désactive la LED d'activité sur certains modèles."}
+{"id": "e079a08ebd98", "tip": "Les paramètres hdmi_group et hdmi_mode s'appliquent à l'ancien pilote graphique ; KMS utilise le paramètre video= dans cmdline.txt."}
+{"id": "0a3ae6736b55", "tip": "video=HDMI-A-1:1920x1080@60 dans cmdline.txt force une résolution avec le pilote KMS."}
+{"id": "34a623564c23", "tip": "disable_overscan=1 supprime les bordures noires sur certains téléviseurs."}
+{"id": "074f893ea882", "tip": "Le Pi 4 prend en charge deux écrans 4K mais fonctionne de manière plus fluide en 1080p pour un usage bureautique."}
+{"id": "7be371a6bbb2", "tip": "VNC sur Wayland utilise wayvnc ; le serveur RealVNC fonctionne lorsque le bureau exécute X11."}
+{"id": "8b871de14cc7", "tip": "Configuration sans écran (headless) : définissez l'utilisateur, le Wi-Fi et SSH dans la personnalisation du système d'exploitation de Raspberry Pi Imager avant l'écriture."}
+{"id": "f82c1aa558c0", "tip": "L'utilisateur par défaut pi n'existe plus sur les nouvelles images ; vous créez votre propre utilisateur."}
+{"id": "ce44926402dc", "tip": "cat /proc/device-tree/model affiche le modèle exact de la carte."}
+{"id": "2843b3c37798", "tip": "cat /proc/cpuinfo | grep Serial affiche le numéro de série de la carte ; ne le partagez pas publiquement."}
+{"id": "db42a05adb1b", "tip": "free -h affiche la RAM ; le Pi 4 existe en versions 1, 2, 4 et 8 Go."}
+{"id": "a81750323c4b", "tip": "Raspberry Pi OS Lite n'a pas de bureau, utilisant moins de RAM pour les serveurs."}
+{"id": "c86fdfe44e28", "tip": "Les capteurs 1-Wire comme le DS18B20 apparaissent dans le dossier des périphériques w1 après l'activation de l'interface."}
+{"id": "51aea6c2a78c", "tip": "L'UART sur les GPIO 14 et 15 nécessite la désactivation de la console série pour être utilisé par des programmes."}
+{"id": "1be9d056493a", "tip": "i2cdetect -y 1 scanne le bus 1 et affiche les adresses des appareils I2C connectés."}
+{"id": "f807ce922eb2", "tip": "L'audio PWM et le PWM matériel sur GPIO18 peuvent entrer en conflit ; choisissez d'autres broches si l'audio est nécessaire."}
+{"id": "467bbd1da802", "tip": "Les broches GPIO délivrent 3,3 V et seulement quelques milliampères ; utilisez des transistors pour les moteurs et les relais."}
+{"id": "6b95ac586735", "tip": "Ne connectez jamais de signaux 5 V directement aux entrées GPIO."}
+{"id": "4191ad649cbc", "tip": "pinctrl get affiche l'état actuel des broches GPIO sur le nouveau Raspberry Pi OS."}
+{"id": "90fa5fed73c8", "tip": "vcgencmd measure_clock arm affiche la fréquence actuelle du processeur."}
+{"id": "760ee7d7bc39", "tip": "vcgencmd measure_volts indique la tension du cœur ; le PMIC sur Pi 5 possède ses propres lectures."}
+{"id": "f8442673e6d1", "tip": "Les cartes SD étiquetées A1 ou A2 gèrent mieux les petites écritures aléatoires pour exécuter un OS."}
+{"id": "f7f953b0e15a", "tip": "Les fausses cartes SD ou usées provoquent des corruptions aléatoires ; testez avec f3 ou l'étape de vérification de l'Imager."}
+{"id": "f3086f22f2ec", "tip": "Après avoir cloné une carte sur une plus grande, étendez le système de fichiers avec raspi-config."}
+{"id": "eed22c83f594", "tip": "La partition de démarrage est en FAT et lisible depuis Windows ; config.txt et cmdline.txt s'y trouvent."}
+{"id": "11d943fc0901", "tip": "Bookworm a déplacé le point de montage de la partition de démarrage vers /boot/firmware ; les anciens guides indiquent /boot."}
+{"id": "c6c9a6d818a7", "tip": "Wayland est le bureau par défaut sur Pi 4 et 5 avec Bookworm ; X11 peut être choisi dans raspi-config."}
+{"id": "9c50380b7c11", "tip": "labwc a remplacé Wayfire comme compositeur par défaut dans les versions récentes de Raspberry Pi OS."}
+{"id": "dab32932af14", "tip": "Avant de cliquer, lisez le texte de la page pour trouver l'intitulé exact du bouton au lieu de deviner les positions."}
+{"id": "81237175a127", "tip": "Les pages se chargent souvent par étapes ; attendez que l'élément dont vous avez besoin soit visible avant d'agir."}
+{"id": "bf92008a281b", "tip": "Si un clic ne fait rien, l'élément est peut-être masqué par une bannière ; faites-le défiler à l'écran ou fermez la superposition."}
+{"id": "bde2b5576c75", "tip": "Utilisez le champ de recherche propre au site plutôt que de deviner des URL complexes qui ont pu changer."}
+{"id": "b780fc77d4ac", "tip": "Les téléchargements vont dans le dossier Downloads de l'utilisateur du navigateur ; vérifiez-y après avoir cliqué sur un lien de téléchargement."}
+{"id": "4a74107f5c7c", "tip": "Lorsqu'un site demande de se connecter, demandez à l'utilisateur de le faire lui-même plutôt que de gérer son mot de passe."}
+{"id": "4cc5a97874ee", "tip": "Pour les formulaires, remplissez les champs dans l'ordre et vérifiez chacun d'eux après la saisie ; l'autocomplétion peut modifier les valeurs."}
+{"id": "f943d2f5b62d", "tip": "Les menus déroulants nécessitent parfois de cliquer sur la boîte visible puis sur le texte de l'option, et non de taper."}
+{"id": "3f07301a379e", "tip": "Les sélecteurs de date acceptent souvent les dates saisies au format indiqué dans l'espace réservé."}
+{"id": "587fd239e587", "tip": "Après avoir soumis un formulaire, lisez le message de confirmation pour vérifier qu'il a bien été pris en compte."}
+{"id": "991fa19106d5", "tip": "Un CAPTCHA signifie que le site veut un humain ; prévenez l'utilisateur, n'essayez pas de le résoudre ou de le contourner."}
+{"id": "26f76fa05b58", "tip": "Si une page affiche une boîte de dialogue de consentement aux cookies, choisissez l'option minimale et continuez."}
+{"id": "c0a28afceca8", "tip": "Les fenêtres pop-up s'ouvrent sous forme de nouveaux onglets ; basculez vers eux pour continuer le parcours."}
+{"id": "cfd0b383712b", "tip": "Ctrl+F dans le navigateur met en surbrillance le texte de la page, ce qui est utile pour les documents longs."}
+{"id": "99ecfdf722f2", "tip": "Ctrl+L active la barre d'adresse ; y taper une URL est plus rapide que de naviguer dans les menus."}
+{"id": "cbad2b14e8ad", "tip": "Faire un zoom arrière (Ctrl+moins) permet d'afficher une plus grande partie d'une page dans une seule capture d'écran."}
+{"id": "98cf759ca753", "tip": "Le mode lecture ou l'impression en PDF supprime les éléments superflus des articles pour les enregistrer."}
+{"id": "5357e28baa7f", "tip": "Les sites de vidéo nécessitent que la page soit active ; les onglets en arrière-plan peuvent suspendre la lecture."}
+{"id": "c9b3def34a47", "tip": "Si une page semble cassée, rechargez-la avec Ctrl+Shift+R pour contourner le cache."}
+{"id": "5e44d9bbde51", "tip": "Les outils de développement du navigateur (F12) affichent les erreurs réseau et les messages de la console pour déboguer vos propres pages."}
+{"id": "43dda4e96a4b", "tip": "L'ouverture d'un fichier HTML local utilise une adresse de fichier ; certaines fonctionnalités comme fetch nécessitent plutôt un serveur local."}
+{"id": "1589e08ccb6c", "tip": "Une page qui fonctionne sur un ordinateur de bureau mais pas sur le Pi peut nécessiter plus de mémoire ; fermez les autres onglets."}
+{"id": "85c3fa9e2207", "tip": "Le paramètre Chromium --kiosk s'ouvre en plein écran sans interface ; --app=URL ouvre une fenêtre minimale."}
+{"id": "dcffcc3cd662", "tip": "Firefox sur le Pi utilise moins de mémoire que Chromium pour certains sites mais pas tous."}
+{"id": "de315c1ca02e", "tip": "Le décodage matériel de la vidéo dans Chromium sur le Pi fonctionne mieux avec le H.264 jusqu'en 1080p."}
+{"id": "1927af225764", "tip": "Effacer le cache du navigateur peut corriger les versions de page obsolètes après une mise à jour de votre propre site."}
+{"id": "ab7a0bec623d", "tip": "chromium --remote-debugging-port permet aux outils d'automatisation de contrôler le navigateur ; ne l'exposez jamais sur le réseau."}
+{"id": "61db80c7c948", "tip": "Playwright et Selenium peuvent automatiser Chromium sur le Pi ; utilisez le binaire Chromium du système."}
+{"id": "e028c9b76e23", "tip": "Chromium sans interface graphique peut imprimer des pages en PDF avec --headless --print-to-pdf=out.pdf URL."}
+{"id": "01b958ee4c48", "tip": "chromium --headless --screenshot --window-size=1280,800 URL enregistre une capture d'écran d'une page."}
+{"id": "6b6d88ea499a", "tip": "Les profils conservent des connexions séparées ; utilisez --user-data-dir pour choisir un dossier pour l'automatisation."}
+{"id": "39391c9e89f5", "tip": "Désactivez la bulle 'restaurer les pages' en mode kiosque avec --disable-session-crashed-bubble."}
+{"id": "3f49c0780c1a", "tip": "--noerrdialogs et --disable-infobars maintiennent les écrans de kiosque propres."}
+{"id": "201f87746966", "tip": "Chromium utilise beaucoup de RAM par onglet ; limitez les onglets sur les cartes de 1 à 2 Go."}
+{"id": "629aebe4f7be", "tip": "Si Chromium ne démarre pas après un plantage, supprimez les fichiers de verrouillage Singleton dans son dossier de profil."}
+{"id": "422bc05a1e0c", "tip": "Le Chromium de Raspberry Pi OS est empaqueté sous le nom chromium (les versions plus anciennes utilisaient chromium-browser)."}
+{"id": "69a99dcc39b2", "tip": "Sur Wayland, utilisez wtype pour saisir du texte et ydotool pour les actions de souris là où c'est autorisé."}
+{"id": "8946d1a496dc", "tip": "wlrctl ou l'IPC du compositeur peut lister et focaliser les fenêtres sur les compositeurs wlroots."}
+{"id": "ace1ea83343c", "tip": "xdotool search --name 'Title' windowactivate met une fenêtre au premier plan sur X11."}
+{"id": "6d03edd6f9b4", "tip": "xdotool key ctrl+s envoie un raccourci clavier à la fenêtre active sur X11."}
+{"id": "0811f2f765df", "tip": "wmctrl -r 'Title' -b add,maximized_vert,maximized_horz maximise une fenêtre sur X11."}
+{"id": "86c091261032", "tip": "Donnez à une application nouvellement ouverte quelques secondes avant de prendre une capture d'écran ; les fenêtres se dessinent progressivement."}
+{"id": "c66f000df914", "tip": "Vérifiez quelle fenêtre est active avant de taper ; le texte pourrait aller au mauvais endroit."}
+{"id": "67799ac8bfb3", "tip": "Préférez les raccourcis clavier aux clics lorsque c'est possible ; ils sont plus fiables que les coordonnées."}
+{"id": "a8e30e4e5478", "tip": "Les boîtes de dialogue peuvent apparaître derrière d'autres fenêtres ; prenez une capture d'écran pour confirmer qu'elles sont visibles."}
+{"id": "1151e0d8eceb", "tip": "La mise à l'échelle de l'écran modifie les coordonnées ; prenez des captures d'écran à la résolution réelle lors du calcul des clics."}
+{"id": "411d9e47ebb2", "tip": "Les boîtes de dialogue d'ouverture de fichier acceptent généralement la saisie d'un chemin complet après avoir appuyé sur Ctrl+L."}
+{"id": "bf8d0e2ae4df", "tip": "De nombreuses applications peuvent être lancées directement avec un argument de fichier, évitant ainsi la boîte de dialogue d'ouverture."}
+{"id": "5c348aba1b67", "tip": "Fermez les applications que vous avez ouvertes lorsque la tâche est terminée, sauf si l'utilisateur souhaite les laisser ouvertes."}
+{"id": "d3dc8e0b8eb0", "tip": "Une fenêtre gelée peut être fermée avec xkill sur X11 ou le raccourci de fermeture du compositeur."}
+{"id": "d0fda543a14d", "tip": "Les notifications peuvent masquer des parties de l'écran ; attendez qu'elles s'estompent avant de cliquer là."}
+{"id": "0c1d6de0539d", "tip": "L'émulateur de terminal sur Raspberry Pi OS est lxterminal ; démarrez les commandes dedans avec -e."}
+{"id": "d17cf71036e0", "tip": "Les fichiers Desktop décrivent les lanceurs d'applications et se trouvent dans les dossiers applications."}
+{"id": "6867dfc0a05a", "tip": "gtk-launch NAME démarre une application par son nom de fichier desktop."}
+{"id": "d8d592b8d06a", "tip": "xdg-open FILE ouvre un fichier avec son application par défaut à partir d'un script."}
+{"id": "0afa04751fd3", "tip": "Pour les jeux, les touches doivent souvent être maintenues et non tapotées ; utilisez keydown, wait, keyup."}
+{"id": "2f5b95215566", "tip": "Mettez les variables entre guillemets (\"$file\") partout ; les noms non entre guillemets avec des espaces font planter les commandes."}
+{"id": "6ca72e64bba6", "tip": "Utilisez [[ ]] dans bash pour les tests ; cela gère les chaînes vides et les motifs de manière plus sûre que [ ]."}
+{"id": "3e13107b627d", "tip": "$(( 3 * 4 )) fait des calculs entiers dans bash ; utilisez bc ou python pour les décimaux."}
+{"id": "d9900a1e3a53", "tip": "${var%.*} supprime l'extension d'un nom de fichier ; ${var##*/} ne garde que le nom de base."}
+{"id": "0c2c87c98bb8", "tip": "${var,,} met en minuscules et ${var^^} met en majuscules une variable bash."}
+{"id": "88727aac1fbe", "tip": "for f in *.jpg; do ...; done boucle sur les fichiers ; ajoutez shopt -s nullglob pour ignorer lorsqu'aucun ne correspond."}
+{"id": "b78730f344bc", "tip": "Utilisez \"$@\" pour passer tous les arguments du script sans modification."}
+{"id": "5f61f9dad5ba", "tip": "trap 'cleanup' EXIT exécute une fonction de nettoyage chaque fois que le script se termine."}
+{"id": "7860f2c8feaa", "tip": "codes de sortie : 0 signifie succès ; vérifiez $? juste après une commande."}
+{"id": "8565664938db", "tip": "cmd1 && cmd2 exécute cmd2 uniquement si cmd1 a réussi ; cmd1 || cmd2 l'exécute uniquement en cas d'échec."}
+{"id": "1d7426ded8ac", "tip": "Utilisez read -p 'Question: ' answer pour demander une saisie dans les scripts interactifs."}
+{"id": "e6e3d37cbaa7", "tip": "case \"$1\" in start) ... ;; stop) ... ;; esac gère les sous-commandes proprement."}
+{"id": "f3cab521b6b7", "tip": "declare -A crée des tableaux associatifs (dictionnaires) dans bash 4+."}
+{"id": "0cb05db9b65a", "tip": "Utilisez #!/usr/bin/env bash comme première ligne pour que le script trouve bash sur n'importe quel système."}
+{"id": "808c63e16094", "tip": "Les scripts nécessitent chmod +x pour être exécutés via ./script ; sinon, appelez bash script."}
+{"id": "93d470f2c1ee", "tip": "env liste les variables d'environnement ; env -i exécute une commande avec un environnement propre."}
+{"id": "5c34b873affe", "tip": "which -a NAME affiche tous les programmes correspondants dans PATH, révélant les versions masquées."}
+{"id": "d39d706b09f5", "tip": "type NAME indique si un nom est un alias, une fonction, un builtin ou un fichier."}
+{"id": "6be054f77eb5", "tip": "watch -n 2 cmd relance une commande toutes les 2 secondes, utile pour la surveillance."}
+{"id": "0a65f55a015f", "tip": "sleep 0.5 accepte les décimales sous Linux."}
+{"id": "0c828d2189a9", "tip": "seq 1 5 | xargs -I{} echo item {} construit des commandes à partir d'une liste."}
+{"id": "56b3c314e5b7", "tip": "parallel (GNU parallel) exécute des tâches simultanément avec une syntaxe plus agréable que xargs -P."}
+{"id": "c5f44f910838", "tip": "flock -n /tmp/job.lock cmd empêche deux copies d'une tâche planifiée de s'exécuter simultanément."}
+{"id": "9c60b3fb2c7b", "tip": "nohup cmd > out.log 2>&1 & maintient une commande en cours d'exécution après la déconnexion et capture la sortie."}
+{"id": "710946196c64", "tip": "jobs, fg et bg gèrent les commandes lancées dans le shell actuel."}
+{"id": "edd57054156b", "tip": "Ctrl+Z met en pause une commande en cours ; bg la poursuit en arrière-plan."}
+{"id": "b608c03b540a", "tip": "Ctrl+C arrête une commande ; Ctrl+D termine l'entrée ou ferme le shell."}
+{"id": "8c3a90d93f08", "tip": "tmux new -s name démarre une session ; Ctrl+B D détache ; tmux attach -t name revient."}
+{"id": "95f084bc6e77", "tip": "screen -S name et screen -r name font la même chose que tmux pour les configurations plus anciennes."}
+{"id": "2c2e3c3f3d43", "tip": "script -q log.txt enregistre toute une session de terminal dans un fichier."}
+{"id": "284dcfe6409b", "tip": "date -d '2 days ago' +%F calcule des dates relatives avec GNU date."}
+{"id": "3cc080537954", "tip": "date +%s donne les secondes Unix ; date -d @SECONDS convertit en retour."}
+{"id": "62f23572f3ae", "tip": "cal affiche un calendrier ; ncal -w ajoute les numéros de semaine."}
+{"id": "ae9fb2439ae9", "tip": "factor NUMBER affiche les facteurs premiers, un outil de vérification rapide."}
+{"id": "a898d7791d50", "tip": "shuf -n 1 choisit une ligne aléatoire à partir de l'entrée."}
+{"id": "bf3d6da32638", "tip": "tr 'a-z' 'A-Z' met le texte ASCII en majuscules ; tr -d '\\r' supprime les retours chariot Windows."}
+{"id": "96e41257a376", "tip": "nl numérote les lignes d'un fichier."}
+{"id": "27979890a018", "tip": "fold -w 80 coupe les lignes longues ; fmt reformate les paragraphes."}
+{"id": "3b300289dba3", "tip": "iconv -f cp1254 -t utf-8 old.txt > new.txt convertit le texte Windows turc en UTF-8."}
+{"id": "fd543d5443ea", "tip": "noms de base avec espaces : utilisez find -print0 | xargs -0 pour les gérer en toute sécurité."}
+{"id": "a3fca87af64c", "tip": "curl -L suit les redirections ; -o enregistre avec un nom choisi ; -O conserve le nom distant."}
+{"id": "c2ebbba91f9a", "tip": "wget -c reprend les téléchargements interrompus."}
+{"id": "7426a088741d", "tip": "yes | cmd répond oui à chaque invite ; à utiliser avec précaution."}
+{"id": "8367ff99c09b", "tip": "time cmd montre combien de temps une commande a pris."}
+{"id": "916e85ef61b3", "tip": "ulimit -n affiche la limite de fichiers ouverts ; augmentez-la pour les serveurs avec beaucoup de connexions."}
+{"id": "8ff654d8c6d6", "tip": "dmesg -w suit les messages du noyau en direct, utile lors du branchement de périphériques USB."}
+{"id": "7c280330e2d8", "tip": "lsblk -f affiche les disques avec les types de système de fichiers, les étiquettes et les points de montage."}
+{"id": "24d3a3e9ed60", "tip": "blkid affiche les UUID des partitions pour une utilisation dans fstab."}
+{"id": "f18a5c9263df", "tip": "mount | column -t affiche les montages actuels dans un tableau lisible."}
+{"id": "70eb8e799d18", "tip": "findmnt TARGET indique sur quel disque se trouve un dossier."}
+{"id": "552372be542c", "tip": "Utilisez Blueprints pour diviser une application Flask grandissante en modules."}
+{"id": "82f838948d00", "tip": "app.config.from_prefixed_env() charge les variables d'environnement préfixées par FLASK_ dans la configuration."}
+{"id": "0b0d22c11d42", "tip": "Définissez SECRET_KEY à partir d'une variable d'environnement ; les sessions et le CSRF dépendent de sa confidentialité."}
+{"id": "46f656f3c98f", "tip": "session['user_id'] stocke de petites données dans un cookie signé ; n'y stockez pas de secrets."}
+{"id": "0310db66523d", "tip": "flask --app app run --debug est réservé au développement."}
+{"id": "2aa18d6072c0", "tip": "send_file et send_from_directory servent des fichiers en toute sécurité ; ne construisez jamais de chemins à partir d'entrées utilisateur brutes."}
+{"id": "1e7c4a97c826", "tip": "werkzeug.utils.secure_filename nettoie les noms de fichiers téléchargés."}
+{"id": "fe894e97fda3", "tip": "Limitez la taille des téléchargements avec app.config['MAX_CONTENT_LENGTH']."}
+{"id": "8ff82f0d06d7", "tip": "Flask-WTF ajoute une protection CSRF aux formulaires."}
+{"id": "0ac5cba0a11f", "tip": "L'héritage de templates avec {% extends 'base.html' %} permet de garder la mise en page au même endroit."}
+{"id": "7b754e522087", "tip": "url_for('route_name') génère des liens qui restent corrects si les routes changent."}
+{"id": "88c59de59a6f", "tip": "Utilisez une redirection après POST pour éviter les soumissions de formulaires en double lors d'un rafraîchissement."}
+{"id": "2e0ef6152869", "tip": "request.args.get('q', '') lit les paramètres de requête avec une valeur par défaut."}
+{"id": "ac6ca188e776", "tip": "request.form.get lit les champs du formulaire ; request.files lit les téléchargements."}
+{"id": "7cc849f1f1c9", "tip": "Retournez (jsonify(data), 201) pour définir un code d'état avec du JSON."}
+{"id": "bc38b79d08b6", "tip": "Le CORS pour les API peut être ajouté avec flask-cors, en le limitant aux origines nécessaires."}
+{"id": "671406463a3a", "tip": "Flask-SQLAlchemy intègre les modèles de base de données et les sessions avec l'application."}
+{"id": "3c9bc4f6e729", "tip": "Utilisez Flask-Migrate (Alembic) pour modifier les tables de la base de données sans perdre de données."}
+{"id": "887ab617ac87", "tip": "Flask-Login gère les sessions de connexion ; hachez les mots de passe avec werkzeug.security.generate_password_hash."}
+{"id": "83bdaebfe70f", "tip": "Les hooks before_request peuvent vérifier la connexion pour des groupes de routes."}
+{"id": "b57dc8e99089", "tip": "Les fichiers statiques vont dans le dossier static ; référencez-les avec url_for('static', filename=...)."}
+{"id": "6ede7b303c62", "tip": "Exécutez gunicorn en tant que service systemd et placez nginx en amont pour le HTTPS."}
+{"id": "a0bc456169c9", "tip": "Le middleware ProxyFix corrige les IP et schémas clients derrière nginx."}
+{"id": "b7cc1ad95427", "tip": "Flask-SocketIO ajoute des WebSockets ; utilisez des workers eventlet ou gevent."}
+{"id": "3ff085bb7c19", "tip": "Utilisez app.logger pour les journaux qui apparaissent dans la sortie du serveur et le journal systemd."}
+{"id": "25e04321e332", "tip": "Évitez les traitements lourds dans les requêtes ; utilisez un thread d'arrière-plan ou une file d'attente de tâches et affichez la progression."}
+{"id": "454778e1f595", "tip": "Pour une petite API JSON, FastAPI fournit validation et documentation automatiquement ; Flask est plus simple pour les pages HTML."}
+{"id": "27ebb7e2ce0f", "tip": "Les comptes gratuits PythonAnywhere peuvent héberger de petites applications Flask ; consultez leur liste de sites sortants autorisés."}
+{"id": "a4b0425cad54", "tip": "Les services Web gratuits Render se mettent en veille après une inactivité ; la première requête après la veille est lente."}
+{"id": "de83e40b472b", "tip": "Étiquetez chaque champ pour que les utilisateurs et les lecteurs d'écran sachent quoi saisir."}
+{"id": "b577b85db39b", "tip": "Utilisez type=email, type=tel et type=number pour que les téléphones affichent le bon clavier."}
+{"id": "b859b2fd8b8a", "tip": "Les attributs required et pattern offrent des vérifications instantanées, mais validez toujours côté serveur également."}
+{"id": "9a97e75bb57f", "tip": "Les attributs autocomplete tels que name, email, street-address aident les navigateurs à remplir les formulaires correctement."}
+{"id": "34c7cbfd5ac3", "tip": "Affichez les erreurs à côté du champ qui pose problème, en langage clair."}
+{"id": "11b48e7ca8b6", "tip": "Faites des formulaires courts ; ne demandez que ce dont vous avez réellement besoin."}
+{"id": "c9be4584303d", "tip": "Désactivez le bouton de soumission après un clic pour éviter les doubles soumissions."}
+{"id": "837de3061d08", "tip": "Utilisez POST pour les formulaires qui modifient des données et GET pour les recherches."}
+{"id": "98d9679425f8", "tip": "Les entrées de fichiers peuvent utiliser accept='image/*' pour suggérer des fichiers d'images."}
+{"id": "3b91a434aff3", "tip": "Boutons radio pour un choix unique parmi quelques options, cases à cocher pour plusieurs, select pour les listes longues."}
+{"id": "74e037ac2d83", "tip": "Le texte du placeholder n'est pas un libellé ; il disparaît lors de la saisie."}
+{"id": "c08bc168dd65", "tip": "Les inputs de type date affichent différents sélecteurs selon le navigateur ; acceptez aussi un format saisi de secours."}
+{"id": "597c903296d4", "tip": "Stockez les soumissions de formulaires avec un horodatage et validez-les à nouveau avant de les utiliser."}
+{"id": "60f5e61e13bb", "tip": "Ne collectez pas de données personnelles sans indiquer pourquoi et combien de temps vous les conservez."}
+{"id": "cf0df566dbe7", "tip": "Découpez une tâche complexe en étapes vérifiables et validez chacune d'elles avant de continuer."}
+{"id": "88690593b968", "tip": "Lorsqu'une commande échoue, lisez le message d'erreur exact avant d'essayer autre chose."}
+{"id": "0eb0c92b4c80", "tip": "Recherchez le message d'erreur entre guillemets ; l'expression exacte permet de trouver les bonnes réponses."}
+{"id": "c83ee78bb57c", "tip": "Préférez la documentation officielle aux articles de blog aléatoires pour les versions actuelles."}
+{"id": "0ff2ad984c60", "tip": "Notez la version du logiciel lors du suivi de guides ; les commandes changent d'une version à l'autre."}
+{"id": "136e662e9541", "tip": "Faites une sauvegarde avant de modifier des fichiers système ou d'exécuter des modifications en masse."}
+{"id": "c89acdbcd126", "tip": "Testez les commandes destructrices sur une copie ou avec une option dry-run d'abord."}
+{"id": "d00c734b349d", "tip": "Prenez des notes de ce que vous avez modifié afin de pouvoir l'annuler."}
+{"id": "398d3fcd4441", "tip": "Un résumé clair et concis de ce qui a été fait et vérifié vaut mieux qu'un long journal."}
+{"id": "1d713655cb98", "tip": "Si quelque chose est impossible à faire, dites-le clairement et expliquez ce qui serait nécessaire."}
+{"id": "e23b5c79131c", "tip": "Ne demandez à l'utilisateur que ce qu'il doit décider ou faire lui-même."}
+{"id": "e843ba2d62ee", "tip": "Mesurez avant d'optimiser ; les suppositions sur la lenteur sont souvent fausses."}
+{"id": "adbacae461ef", "tip": "De petits résultats fonctionnels d'abord, puis améliorez ; évitez de tout construire en même temps."}
+{"id": "8e98ef13fcb8", "tip": "Nommez clairement les fichiers et dossiers pour que l'utilisateur puisse retrouver les résultats plus tard."}
+{"id": "6a92836383e9", "tip": "Nettoyez les fichiers temporaires que vous avez créés une fois terminé."}
+{"id": "0bd7517dfec1", "tip": "Respectez la vie privée : ne lisez ni ne partagez de fichiers personnels sans rapport avec la tâche."}
+{"id": "7cdae423bd37", "tip": "N'inventez jamais de données ou de faux résultats pour avoir l'air d'avoir réussi."}
+{"id": "ae89dcbba794", "tip": "En cas de doute sur l'intention de l'utilisateur, choisissez l'interprétation la plus raisonnable et indiquez-la."}
+{"id": "214dc89a3257", "tip": "Laissez le système dans un état opérationnel même si la tâche n'est pas terminée."}
+{"id": "c4826286bb8b", "tip": "Conversion de casse en turc : 'I'.lower() donne 'i' en Python, mais en turc cela devrait être 'ı' ; remplacez I par ı avant de mettre en minuscules du texte turc."}
+{"id": "bcff9d66e8db", "tip": "unicodedata.normalize('NFC', text) permet de comparer des lettres accentuées comme égales lorsqu'elles proviennent de sources différentes."}
+{"id": "25023881cf1d", "tip": "Pour supprimer les accents des clés de recherche, normalisez en NFKD et supprimez les marques diacritiques."}
+{"id": "1a742a013351", "tip": "locale.setlocale(locale.LC_COLLATE, 'tr_TR.UTF-8') avec sorted(key=locale.strxfrm) trie correctement les mots turcs."}
+{"id": "bfc2d53c6b30", "tip": "babel formate les dates, nombres et devises selon les paramètres régionaux, comme le formatage de la livre turque."}
+{"id": "f539f1051fc9", "tip": "Utilisez Decimal pour l'argent ; les floats provoquent des erreurs d'arrondi comme 0.1 + 0.2."}
+{"id": "f8b981cb809f", "tip": "math.isclose compare des floats avec une tolérance au lieu de ==."}
+{"id": "651cbc94b0d9", "tip": "int('0x1F', 16) analyse de l'hexadécimal ; format(n, 'b') affiche du binaire."}
+{"id": "71fb535ddc93", "tip": "random.seed(42) rend les résultats aléatoires reproductibles pour les tests."}
+{"id": "c0bbb98c7078", "tip": "secrets.token_urlsafe(16) génère des jetons aléatoires sécurisés pour les liens et les clés API."}
+{"id": "b641a1f8172e", "tip": "uuid.uuid4() fournit un ID unique pour les enregistrements et les noms de fichiers."}
+{"id": "b35d1c326ecb", "tip": "hashlib.md5 convient pour la détection de doublons mais pas pour la sécurité ; utilisez sha256 pour l'intégrité."}
+{"id": "473d24e3fb1b", "tip": "struct.unpack lit des données binaires de capteurs et de fichiers avec des structures d'octets exactes."}
+{"id": "24bebb2e782a", "tip": "textwrap.fill(text, 60) ajuste le texte à une largeur pour le terminal ou les imprimantes de tickets."}
+{"id": "8a9c4f98bff9", "tip": "re.sub avec une fonction comme remplacement permet des remplacements calculés."}
+{"id": "df46c2268637", "tip": "re.compile une seule fois en dehors des boucles lors de l'utilisation du même motif plusieurs fois."}
+{"id": "7ea45549699a", "tip": "glob.glob('**/*.py', recursive=True) trouve des fichiers dans les sous-dossiers."}
+{"id": "74bb68efde3a", "tip": "os.walk renvoie les dossiers et les fichiers ; modifiez dirnames sur place pour ignorer les dossiers."}
+{"id": "e75e4a5bb21c", "tip": "zipfile peut lire des fichiers à l'intérieur d'un zip sans tout extraire."}
+{"id": "aa4881faf201", "tip": "Les modules lzma et bz2 gèrent les fichiers compressés .xz et .bz2."}
+{"id": "77708501dee5", "tip": "tarfile.open(...).extractall(filter='data') bloque les chemins non sécurisés dans Python 3.12+."}
+{"id": "0370ba6622bf", "tip": "shelve stocke des objets Python dans un dictionnaire persistant simple pour les scripts rapides."}
+{"id": "ae6106354a32", "tip": "pickle n'est pas sûr pour les données non fiables ; utilisez JSON pour tout ce qui vient de l'extérieur."}
+{"id": "33bcdf06ffd6", "tip": "heapq garde les éléments les plus petits en premier pour les files d'attente prioritaires et les problèmes de top-N."}
+{"id": "82f3af4fa6b2", "tip": "bisect insère dans des listes triées et trouve rapidement des positions."}
+{"id": "e09356bd2f68", "tip": "contextlib.suppress(FileNotFoundError) ignore proprement une erreur attendue."}
+{"id": "04a68746e2d6", "tip": "Utilisez des indices de type avec dataclasses pour documenter les formes de données dans les scripts plus volumineux."}
+{"id": "d75ec35029b0", "tip": "enum.Enum fournit des constantes nommées pour des états comme IDLE, RUNNING, DONE."}
+{"id": "3e5fa0745113", "tip": "Les instructions match (Python 3.10+) gèrent clairement de nombreux cas de données structurées."}
+{"id": "c938c276e3d5", "tip": "L'opérateur morse := s'affecte à l'intérieur des expressions, comme while (line := f.readline())."}
+{"id": "dac7ea57cfd0", "tip": "Les générateurs avec yield traitent les gros fichiers ligne par ligne sans les charger complètement."}
+{"id": "4a6e330bd43e", "tip": "sys.stdin peut être lu ligne par ligne pour faire fonctionner les scripts dans les pipelines shell."}
+{"id": "6f08ca380dd5", "tip": "print(..., flush=True) fait apparaître la sortie immédiatement dans les journaux et les pipelines."}
+{"id": "581ce9d4e288", "tip": "PYTHONUNBUFFERED=1 dans un service affiche les impressions dans le journal immédiatement."}
+{"id": "6575664b0646", "tip": "Utilisez python3 -m pip plutôt que pip pour être sûr quel Python obtient le paquet."}
+{"id": "2a3ac4e17151", "tip": "pip install --user installe dans le dossier personnel mais est bloqué sur le nouveau Raspberry Pi OS ; utilisez un venv."}
+{"id": "aec7e501687c", "tip": "pip download peut récupérer des wheels sur une machine pour les installer hors ligne sur une autre du même type."}
+{"id": "f57ae2397604", "tip": "Épinglez les versions dans requirements pour des installations reproductibles, en particulier sur les serveurs."}
+{"id": "b3c0f65b9fb8", "tip": "Utilisez pytest pour les tests ; les instructions assert simples donnent des messages d'échec clairs."}
+{"id": "610e11651ddf", "tip": "pytest -x s'arrête au premier échec ; -k NAME exécute les tests correspondants."}
+{"id": "2ddc176e133a", "tip": "Doctest exécute des exemples écrits dans les docstrings en tant que tests."}
+{"id": "f9f53b112845", "tip": "Écrivez de petites fonctions pures ; elles sont plus faciles à tester que du code mélangé avec des E/S."}
+{"id": "e516805c5c10", "tip": "tqdm ajoute une barre de progression aux boucles avec un seul appel de wrapper."}
+{"id": "afc8108ae309", "tip": "La bibliothèque watchdog réagit aux modifications de fichiers dans les dossiers."}
+{"id": "3afbb1821887", "tip": "paho-mqtt publie et s'abonne aux rubriques MQTT pour les capteurs et la maison connectée."}
+{"id": "629ee764330c", "tip": "La bibliothèque websockets crée des serveurs et clients WebSocket simples avec asyncio."}
+{"id": "ee2a6863cedc", "tip": "aiohttp exécute des serveurs et clients Web asynchrones pour de nombreuses connexions simultanées."}
+{"id": "c869a9c4edde", "tip": "beautifulsoup4 avec lxml analyse des pages HTML ; select() accepte des sélecteurs CSS."}
+{"id": "098703f52456", "tip": "feedparser lit des flux RSS et Atom dans des objets Python simples."}
+{"id": "e1c6d9b1062f", "tip": "python-telegram-bot ou des appels HTTP simples vers l'API Bot permettent d'envoyer des messages Telegram."}
+{"id": "be6d0f8b4859", "tip": "smtplib avec SMTP_SSL et un mot de passe d'application envoie des e-mails depuis Gmail et des services similaires."}
+{"id": "06fdc20f50de", "tip": "email.message.EmailMessage construit correctement des e-mails avec des pièces jointes."}
+{"id": "3d427772dc04", "tip": "la bibliothèque qrcode crée des images de QR codes : qrcode.make('text').save('qr.png')."}
+{"id": "9d4c3aed395e", "tip": "reportlab ou fpdf2 crée des PDF à partir de Python avec du texte, des tableaux et des images."}
+{"id": "ca1cc24e1263", "tip": "python-docx crée et modifie des documents Word."}
+{"id": "315d3620568b", "tip": "python-pptx crée des présentations PowerPoint à partir de données."}
+{"id": "af193134ae58", "tip": "openpyxl écrit des formules sous forme de chaînes comme '=SUM(A1:A10)' ; Excel les calcule à l'ouverture."}
+{"id": "5f1f0d1dfccd", "tip": "PyYAML : utilisez yaml.safe_load, jamais yaml.load sur des fichiers non fiables."}
+{"id": "2dc7886c230a", "tip": "Les serveurs Minecraft Java ont besoin de Java 21 pour les versions récentes ; vérifiez avec java -version."}
+{"id": "44372dd5f34c", "tip": "Donnez à un serveur Minecraft des indicateurs de mémoire -Xms et -Xmx inférieurs à la RAM libre du Pi, en laissant de la place pour le système d'exploitation."}
+{"id": "efaeea67088b", "tip": "Les serveurs Paper ou Purpur fonctionnent plus rapidement que vanilla sur un Pi."}
+{"id": "680082a6560a", "tip": "Réduisez view-distance et simulation-distance dans server.properties pour améliorer les performances du serveur Pi."}
+{"id": "0a4b08cff7b9", "tip": "eula=true dans eula.txt est requis après avoir lu le CLUF de Minecraft."}
+{"id": "2591199dcfce", "tip": "online-mode=true maintient la vérification des comptes active ; les serveurs hors ligne permettent à n'importe qui d'utiliser n'importe quel nom."}
+{"id": "58fc56f12a35", "tip": "Utilisez une liste blanche sur les petits serveurs privés pour tenir les étrangers à l'écart."}
+{"id": "8e6dc57d0a58", "tip": "Sauvegardez le dossier du monde Minecraft pendant que le serveur est arrêté ou après save-off et save-all."}
+{"id": "6179df41529f", "tip": "Les joueurs Bedrock peuvent rejoindre des serveurs Java via le plugin Geyser."}
+{"id": "9020e40282c5", "tip": "Luanti (anciennement Minetest) est présent dans apt sous le nom minetest sur de nombreuses distributions ; les jeux sont installés séparément."}
+{"id": "fbaeb0a25a78", "tip": "Les mondes Luanti se trouvent dans le dossier worlds du dossier de données minetest de l'utilisateur."}
+{"id": "a654d9e1df2c", "tip": "Les mods Luanti sont activés par monde dans l'écran de configuration du monde ou world.mt."}
+{"id": "7d62e53a7e81", "tip": "Exécutez un serveur Luanti sans interface graphique avec minetestserver --world PATH --gameid minetest_game."}
+{"id": "a23c3e085650", "tip": "Dans Luanti, la touche F5 affiche les coordonnées ; F12 prend une capture d'écran."}
+{"id": "eff36a434190", "tip": "Les captures d'écran Luanti vont dans le dossier screenshots du dossier de données de l'utilisateur."}
+{"id": "7651081c95fb", "tip": "Pour jouer à un jeu automatiquement pour un enregistrement, maintenez les touches de mouvement enfoncées avec des temps d'attente au lieu de simples pressions."}
+{"id": "4b03068d4029", "tip": "Les enregistrements de jeux doivent provenir de la vraie fenêtre du jeu, et non de mires de test générées."}
+{"id": "4a6c22cbe652", "tip": "Fermez proprement le jeu une fois terminé pour que les mondes soient sauvegardés correctement."}
+{"id": "b3df1dc087d1", "tip": "SuperTuxKart, Mindustry et OpenTTD fonctionnent bien sur un Pi 4 pour des démonstrations de jeux."}
+{"id": "6a11216c0cdb", "tip": "RetroPie et Batocera transforment un Pi en console rétro ; n'utilisez que des fichiers de jeux dont vous êtes propriétaire légalement."}
+{"id": "fb5a6d95f185", "tip": "Les jeux Steam ne s'exécutent pas nativement sur ARM ; le streaming avec Moonlight ou Steam Link est la méthode habituelle."}
+{"id": "b50a179cc126", "tip": "Pour les benchmarks de jeux, enregistrez les FPS avec le compteur intégré du jeu ou MangoHud lorsque c'est pris en charge."}
+{"id": "7fc922a6afcc", "tip": "Réduisez la résolution de l'écran à 720p pour des jeux 3D plus fluides sur un Pi 4."}
+{"id": "326ecf2feac8", "tip": "Les manettes de jeu USB fonctionnent généralement comme des périphériques joystick ; jstest vérifie les boutons."}
+{"id": "605bb1f41fb2", "tip": "Les manettes 8BitDo ont un commutateur de mode ; le mode X-input fonctionne le mieux sous Linux."}
+{"id": "00f618deef2d", "tip": "Les jeux Unity ont besoin de versions Linux ARM64 pour s'exécuter sur un Pi."}
+{"id": "f4944acd56ee", "tip": "Godot exporte vers Linux ARM64 pour exécuter vos propres jeux sur un Pi."}
+{"id": "afb83706fbc9", "tip": "Scratch 3 s'exécute sur le bureau du Pi et est idéal pour les premiers jeux des enfants."}
+{"id": "d5773b9998f5", "tip": "Thonny est l'éditeur Python pour débutants inclus avec Raspberry Pi OS."}
+{"id": "c9ee86afbc4c", "tip": "Geany est un éditeur de code léger pour le Pi ; VS Code fonctionne mais utilise plus de RAM."}
+{"id": "313a44288810", "tip": "Pour rédiger des documents, LibreOffice Writer exporte vers DOCX et PDF."}
+{"id": "ab89587eb87c", "tip": "LibreOffice Calc ouvre les fichiers CSV avec une boîte de dialogue d'importation pour choisir le séparateur et l'encodage."}
+{"id": "843fcc55579d", "tip": "Pour convertir de nombreux documents, utilisez libreoffice --headless --convert-to pdf *.docx."}
+{"id": "ce6e44afad9f", "tip": "Pandoc convertit entre Markdown, Word, HTML et PDF (le PDF nécessite un moteur LaTeX)."}
+{"id": "72c7ed589b58", "tip": "Pour les affiches, Inkscape pour les designs vectoriels et GIMP pour l'retouche photo."}
+{"id": "e6d091e3354a", "tip": "Exportez les designs d'impression au format PDF à la bonne taille avec du fond perdu ; les écrans utilisent le PNG à 72 ou 150 DPI."}
+{"id": "27b96d45958b", "tip": "Le format A4 mesure 210x297 mm ; à 300 DPI, cela fait 2480x3508 pixels."}
+{"id": "3f4d1a8f4d69", "tip": "Pour les images de réseaux sociaux, les formats carré 1080x1080 et vertical 1080x1920 sont courants."}
+{"id": "16d4581e3531", "tip": "Les miniatures YouTube mesurent 1280x720 ; gardez le texte assez grand pour être lu sur les téléphones."}
+{"id": "42a0195a1b26", "tip": "Les vidéos courtes verticales font 1080x1920 à 30 fps, de moins de 60 secondes pour la plupart des plateformes."}
+{"id": "3eb172a36f29", "tip": "Citez les sources et les licences des images et des sons que vous utilisez."}
+{"id": "e222d1b2838d", "tip": "Lors de la rédaction d'un rapport, placez la conclusion principale en premier, puis les détails justificatifs."}
+{"id": "94745c3a988f", "tip": "Les graphiques ont besoin de titres, d'étiquettes d'axes et d'unités pour être compris sans explication."}
+{"id": "09b23e7dc271", "tip": "Évitez les diagrammes circulaires avec de nombreuses tranches ; les graphiques à barres comparent les valeurs plus clairement."}
+{"id": "36d0eb946f68", "tip": "Pour les documents en turc, vérifiez que les polices incluent ş, ğ, ı, İ, ç, ö, ü avant l'exportation."}
+{"id": "67e47a1deac4", "tip": "Conservez un README dans chaque dossier de projet expliquant ce qu'il est et comment l'exécuter."}
+{"id": "ef566dcbf962", "tip": "Versionnez vos fichiers importants avec des dates ou git plutôt que de les écraser."}
+{"id": "5793936d8162", "tip": "Stockez les mots de passe dans un gestionnaire de mots de passe, pas dans des fichiers texte."}
+{"id": "87a8fa3777c7", "tip": "Faites des sauvegardes avant les changements majeurs : mises à niveau du système, déplacements de disque, gros modifications."}
+{"id": "f1cad3825d14", "tip": "Un onduleur (UPS) protège un serveur Pi contre les coupures de courant qui corrompent les cartes SD."}
+{"id": "481f41a2193c", "tip": "Étiquetez les câbles et les disques ; cela fait gagner du temps en cas de panne."}
+{"id": "3a5aec5fea62", "tip": "Gardez des cartes SD de rechange avec une image fonctionnelle pour une récupération rapide."}
+{"id": "b376a62dd343", "tip": "Notez les étapes que vous avez suivies pour configurer quelque chose ; votre moi futur en aura besoin."}
+{"id": "a49cdcddfca2", "tip": "Vérifiez la licence avant d'utiliser du code provenant d'Internet dans un projet que vous partagez."}
+{"id": "a91a2a58f2c5", "tip": "Pour les projets scolaires, conservez les données brutes et des photos de votre installation comme preuves."}
+{"id": "e79e31b0d712", "tip": "Mesurez plusieurs fois et rapportez la moyenne et la dispersion, pas un seul résultat chanceux."}
+{"id": "be3eb312a000", "tip": "Les conteneurs Docker atteignent l'hôte via l'adresse de la passerelle docker0 ou host.docker.internal avec extra_hosts."}
+{"id": "bda3d7443802", "tip": "Un proxy inverse transfère les requêtes par nom vers différents ports locaux, permettant à de nombreux sites de partager le port 443."}
+{"id": "62f13b606732", "tip": "nginx -t teste la configuration avant le rechargement ; systemctl reload nginx l'applique sans interruption de service."}
+{"id": "c2df3230b3a3", "tip": "Les lignes nginx proxy_set_header Host et X-Forwarded-For transmettent les détails du client à l'application."}
+{"id": "657176bbbfb3", "tip": "Les WebSockets derrière nginx nécessitent proxy_http_version 1.1 ainsi que les en-têtes Upgrade et Connection."}
+{"id": "04cc734f394e", "tip": "Une erreur HTTP 502 de nginx signifie généralement que l'application derrière est arrêtée ou sur un autre port."}
+{"id": "f659edfa5eb6", "tip": "HTTP 504 signifie que l'application a pris trop de temps ; augmentez proxy_read_timeout ou accélérez l'application."}
+{"id": "482020e6b17d", "tip": "Cloudflare Tunnel ne nécessite aucun port ouvert ; cloudflared se connecte vers l'extérieur et dessert votre site local."}

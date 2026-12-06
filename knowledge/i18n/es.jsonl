@@ -5932,6 +5932,7 @@
 {"id": "f56607e6a569", "tip": "Usa middlewares de aiohttp para autenticación, registro y gestión de errores en un solo lugar, de modo que cada ruta obtenga el mismo comportamiento."}
 {"id": "abeee5c9b144", "tip": "Usa asyncio.create_task y mantén una referencia a cada tarea; las tareas sin referencias pueden ser recolectadas por el recolector de basura antes de terminar."}
 {"id": "58ab9c93faf0", "tip": "Usa try y finally alrededor de los bucles en segundo plano y cancela las tareas al apagar, esperándolas (await) para que las conexiones se cierren correctamente."}
+{"id": "c5ea1ac00bc2", "tip": "Usa el manejo de asyncio.CancelledError con cuidado; vuelve a lanzarlo (re-raise) después de la limpieza, o la tarea no se podrá cancelar y el apagado se colgará."}
 {"id": "ae6f088a1288", "tip": "Usa websockets.serve con configuraciones max_size y ping_interval, y gestiona las excepciones ConnectionClosed en cada controlador para eliminar los clientes de tu registro."}
 {"id": "2bd0edd8b842", "tip": "Usa un diccionario de dispositivos conectados indexado por id de dispositivo y elimina las entradas en un bloque finally, para que las conexiones inactivas no se acumulen."}
 {"id": "4be380c94cf0", "tip": "Usa json.loads en los mensajes entrantes dentro de try, comprueba un campo de tipo e ignora los tipos desconocidos; los dispositivos de diferentes versiones enviarán mensajes diferentes."}
@@ -7824,3 +7825,468 @@
 {"id": "f1cad3825d14", "tip": "Un SAI (UPS) protege a un servidor Pi de cortes de energía que corrompen las tarjetas SD."}
 {"id": "481f41a2193c", "tip": "Etiqueta los cables y discos; ahorra tiempo cuando algo falla."}
 {"id": "3a5aec5fea62", "tip": "Mantén tarjetas SD de repuesto con una imagen funcional para una recuperación rápida."}
+{"id": "b376a62dd343", "tip": "Anota los pasos que usaste para configurar algo; tu yo del futuro los necesitará."}
+{"id": "a49cdcddfca2", "tip": "Comprueba la licencia antes de usar código de internet en un proyecto que compartas."}
+{"id": "a91a2a58f2c5", "tip": "Para proyectos escolares, guarda los datos sin procesar y fotos de tu configuración como evidencia."}
+{"id": "e79e31b0d712", "tip": "Mide varias veces e informa el promedio y la dispersión, no un resultado afortunado."}
+{"id": "be3eb312a000", "tip": "Los contenedores de Docker llegan al host mediante la dirección de la pasarela docker0 o host.docker.internal con extra_hosts."}
+{"id": "bda3d7443802", "tip": "Un proxy inverso reenvía solicitudes por nombre a diferentes puertos locales, permitiendo que muchos sitios compartan el puerto 443."}
+{"id": "62f13b606732", "tip": "nginx -t prueba la configuración antes de recargar; systemctl reload nginx la aplica sin tiempo de inactividad."}
+{"id": "c2df3230b3a3", "tip": "Las líneas proxy_set_header Host y X-Forwarded-For de nginx pasan los detalles del cliente a la aplicación."}
+{"id": "657176bbbfb3", "tip": "Los WebSockets detrás de nginx necesitan proxy_http_version 1.1 y las cabeceras Upgrade y Connection."}
+{"id": "04cc734f394e", "tip": "Un HTTP 502 de nginx generalmente significa que la aplicación detrás de él está caída o en otro puerto."}
+{"id": "f659edfa5eb6", "tip": "HTTP 504 significa que la aplicación tardó demasiado; aumenta proxy_read_timeout o acelera la aplicación."}
+{"id": "482020e6b17d", "tip": "Cloudflare Tunnel no necesita puertos abiertos; cloudflared se conecta hacia afuera y sirve tu sitio local."}
+{"id": "c641ca2bc34e", "tip": "Los túneles gratuitos y el DNS dinámico siguen exponiendo tu servicio; mantén el inicio de sesión y las actualizaciones activas."}
+{"id": "2024fd4fd9ad", "tip": "Los brokers de MQTT como Mosquitto deben requerir nombres de usuario y contraseñas incluso en la LAN."}
+{"id": "16ccbfc4971e", "tip": "mosquitto_sub -t '#' -v muestra todos los mensajes MQTT para depuración en tu propio broker."}
+{"id": "4bbfc34e6d50", "tip": "Home Assistant descubre muchos dispositivos automáticamente en la misma red."}
+{"id": "1e92ad6460d3", "tip": "Los dispositivos Zigbee necesitan un dongle coordinador USB y Zigbee2MQTT o ZHA."}
+{"id": "f1759a380293", "tip": "Mantén los dispositivos IoT en una red separada o Wi-Fi de invitados cuando sea posible."}
+{"id": "5d156737c372", "tip": "Compartidos de Samba: establece una contraseña de Samba para el usuario con smbpasswd -a USER."}
+{"id": "303dc0edce5d", "tip": "Windows necesita SMB2 o posterior; el viejo SMB1 está deshabilitado por seguridad."}
+{"id": "5d6f7d57f514", "tip": "NFS es más rápido que Samba entre máquinas Linux en la LAN."}
+{"id": "e5c97d228779", "tip": "Syncthing sincroniza carpetas entre dispositivos sin un servidor en la nube."}
+{"id": "f113e661ca9e", "tip": "rsync sobre SSH con --delete clona una carpeta; prueba con --dry-run primero."}
+{"id": "342fa19b1661", "tip": "Rclone admite muchos proveedores en la nube y puede cifrar archivos antes de subirlos."}
+{"id": "5856890aa453", "tip": "Para asistencia remota, Raspberry Pi Connect o Tailscale más SSH es más seguro que abrir puertos."}
+{"id": "52ae08306983", "tip": "Comprueba que un servicio sobrevive a los reinicios reiniciando y probando realmente."}
+{"id": "36cb6845026e", "tip": "Monitorea la expiración de los certificados; las renovaciones automatizadas pueden fallar silenciosamente."}
+{"id": "409a2767915b", "tip": "Los cambios de DNS pueden tardar en propagarse; reduce el TTL antes de cambios planeados."}
+{"id": "6f38d7c0fdd5", "tip": "Coloca una página de estado o un endpoint de verificación de salud en cada servicio para comprobaciones rápidas."}
+{"id": "5c7c45ecb509", "tip": "fail2ban lee registros y bloquea direcciones con inicios de sesión fallidos repetidos."}
+{"id": "b3a7a200e25d", "tip": "Desactiva el inicio de sesión SSH con contraseña después de configurar las claves: PasswordAuthentication no."}
+{"id": "48fa85425511", "tip": "Mantén actualizado el firmware del router; es la puerta de entrada de la red doméstica."}
+{"id": "ebee72966f69", "tip": "Pi-hole y AdGuard Home necesitan una IP fija en la Pi antes de configurarlos como DNS."}
+{"id": "7793c0258678", "tip": "Las imágenes de OctoPrint (OctoPi) están preparadas para el control de impresoras 3D con una cámara web."}
+{"id": "5c7b5d134441", "tip": "Kodi o LibreELEC convierte una Pi en un centro multimedia con aplicaciones de control remoto."}
+{"id": "a553b6067680", "tip": "Una Pi 4 puede servir archivos a unos 100 MB/s a través de Ethernet gigabit con un SSD."}
+{"id": "cf499fafc864", "tip": "Los discos USB 3 cerca del Wi-Fi de la Pi 4 pueden causar interferencias de 2.4 GHz; usa un cable corto o Ethernet."}
+{"id": "bb7cee28b311", "tip": "El conector PCIe de la Pi 5 admite SSD NVMe con un HAT adaptador para un almacenamiento más rápido."}
+{"id": "4ae0eaac5021", "tip": "El arranque NVMe en la Pi 5 necesita una actualización del gestor de arranque y BOOT_ORDER incluyendo NVMe."}
+{"id": "78d27134741e", "tip": "El botón de encendido de la Pi 5: presiónalo una vez para un apagado limpio, y de nuevo para encender."}
+{"id": "592b7494cec0", "tip": "La Pi 5 necesita una fuente de 5V 5A para toda la corriente USB; fuentes menores limitan la potencia USB."}
+{"id": "5fa6b53a98d9", "tip": "Las placas Pico son microcontroladores, no ordenadores Linux; prográmalas con MicroPython o C."}
+{"id": "b75d19aa26dc", "tip": "Copia un archivo .uf2 en la unidad USB de la Pico (mantén presionado BOOTSEL mientras la conectas) para flashear el firmware."}
+{"id": "e4294eb38ca9", "tip": "Thonny puede conectarse a una Pico y ejecutar código MicroPython directamente."}
+{"id": "b48fd9b1e8d8", "tip": "mpremote copia archivos y ejecuta código en placas MicroPython desde la terminal."}
+{"id": "92f32459fb81", "tip": "Las placas ESP32 se flashean con esptool.py o el Arduino IDE; mantén presionado BOOT si la subida falla al conectar."}
+{"id": "6f6409f2f88d", "tip": "Las placas Arduino aparecen como ttyACM0 (oficiales) o ttyUSB0 (clones CH340)."}
+{"id": "ab974e4c315f", "tip": "Solo un programa puede abrir un puerto serie a la vez; cierra el monitor serie antes de subir código."}
+{"id": "4b9b85f3b4c5", "tip": "screen /dev/ttyUSB0 115200 abre una terminal serie rápida; sal con Ctrl+A y luego K."}
+{"id": "83d03f586b41", "tip": "minicom -D /dev/ttyACM0 -b 9600 es otra terminal serie con menús."}
+{"id": "61daa67f64e1", "tip": "Los servomotores tiemblan cuando se alimentan desde el pin de 5V de la Pi; usa una fuente separada con tierra común."}
+{"id": "95bfaf9e510d", "tip": "Los motores paso a paso necesitan controladores (A4988, ULN2003); nunca conectes las bobinas directamente al GPIO."}
+{"id": "f5cbf4369733", "tip": "Los módulos de relé marcados como active-low se encienden cuando el pin pasa a nivel bajo."}
+{"id": "9cc2255f4866", "tip": "Las tiras LED largas necesitan inyección de energía cada pocos metros para evitar la desviación de color."}
+{"id": "d422897f43c9", "tip": "DHT11 y DHT22 son lentos y a veces fallan las lecturas; reintenta y espera 2 segundos entre lecturas."}
+{"id": "d9c5fd87ab9a", "tip": "BME280 ofrece temperatura, humedad y presión a través de I2C y es más fiable que los sensores DHT."}
+{"id": "d3eea3e4d302", "tip": "Los pines de eco del sensor ultrasónico HC-SR04 emiten 5V; usa un divisor de voltaje para proteger la Pi."}
+{"id": "501b91a41a4f", "tip": "Para un vídeo corto vertical, planifica el gancho en los primeros 2 segundos, luego el contenido principal y un final breve."}
+{"id": "6ff2d4b9e04c", "tip": "Mantén el texto en los vídeos verticales alejado del 15 por ciento superior e inferior donde los botones de la aplicación lo cubren."}
+{"id": "c215e79a9045", "tip": "Los subtítulos aumentan el tiempo de visualización; la mayoría de la gente ve vídeos cortos sin sonido."}
+{"id": "396516dae368", "tip": "Usa 30 fps para la mayoría de los vídeos; 60 fps solo para imágenes de juegos rápidas."}
+{"id": "f756b1ba6f54", "tip": "Graba las imágenes de juegos a la resolución nativa de la pantalla y luego reduce la escala si es necesario."}
+{"id": "c82683da4f50", "tip": "Comprueba un vídeo terminado viendo el primer y último segundo y un punto en el medio."}
+{"id": "9d6f4f14a171", "tip": "El audio de un vídeo debe alcanzar un pico de alrededor de -1 dB y un promedio cercano a -14 a -16 LUFS para plataformas en línea."}
+{"id": "149a544de761", "tip": "Nombra los archivos de salida con la fecha y el tema para que sean fáciles de encontrar más tarde."}
+{"id": "b8336194f24c", "tip": "Elimina los fotogramas temporales y los archivos intermedios una vez que finaliza un video."}
+{"id": "f6925e00ca9c", "tip": "Conserva las grabaciones originales hasta que el usuario confirme que el video final es correcto."}
+{"id": "f8e73cb600d6", "tip": "Cuando una tarea solicite música, usa un archivo proporcionado por el usuario o una pista gratuita con licencia clara."}
+{"id": "7feb8ce40aa5", "tip": "Nunca generes tonos de marcador de posición o barras de color para presentarlos como el contenido solicitado."}
+{"id": "4880885fe17d", "tip": "Para videos de presentación, de 3 a 5 segundos por foto se siente natural; añade un zum suave para dar movimiento."}
+{"id": "ab82cd75a803", "tip": "Las fotos de teléfonos pueden estar rotadas por los metadatos; corrige la orientación antes de hacer videos."}
+{"id": "cb42f576fb1c", "tip": "Los tamaños de fotos mixtos en una presentación se ven mejor escalados y con relleno hasta un tamaño de fotograma."}
+{"id": "8072da641344", "tip": "Usa una fuente y una combinación de colores coherentes en los títulos de un mismo video."}
+{"id": "b15db4cd962a", "tip": "Para tutoriales, haz zoom en partes pequeñas de la interfaz de usuario para que se puedan leer en teléfonos."}
+{"id": "d978d97c3a70", "tip": "Timelapse: 1 foto cada 5 a 10 segundos convierte una hora en un clip corto a 25 fps."}
+{"id": "e309034083d9", "tip": "El stop-motion se ve fluido a 12 fotogramas por segundo."}
+{"id": "1e4762708040", "tip": "Reduce el tamaño del archivo de video bajando la resolución antes de reducir la configuración de calidad."}
+{"id": "b98b3a9985b7", "tip": "H.264 MP4 se reproduce casi en todas partes; úsalo a menos que el usuario pida otro formato."}
+{"id": "17e3609b8790", "tip": "WebM con VP9 ocupa menos espacio, pero se codifica lentamente en una Pi."}
+{"id": "b22142df4e6e", "tip": "Los GIFs son grandes para su calidad; los bucles cortos en MP4 suelen ser mejores para compartir."}
+{"id": "415ea5a5b3b6", "tip": "Las miniaturas deben ser legibles en tamaños pequeños; pruébalas viéndolas al 20 por ciento de zoom."}
+{"id": "ce46940948bc", "tip": "Para podcasts, graba a cada hablante en su propia pista si es posible."}
+{"id": "ae94e562dfca", "tip": "El ruido de fondo se puede reducir con un perfil de ruido en Audacity o ffmpeg afftdn."}
+{"id": "5a184da93d69", "tip": "Exporta las grabaciones de voz como MP3 a 96 o 128 kbps en mono para mantener los archivos pequeños."}
+{"id": "b7f57c757b12", "tip": "Archivos de música: mantén las etiquetas (artista, título, álbum) correctas para reproductores y bibliotecas."}
+{"id": "67b3ed29db89", "tip": "Para fotos impresas, 300 DPI al tamaño de impresión es lo ideal; 150 DPI suele ser aceptable."}
+{"id": "ea022dc6d509", "tip": "Una calidad JPEG de 85 es un buen equilibrio entre tamaño y calidad visible."}
+{"id": "b4b1d04e29d7", "tip": "PNG es mejor para capturas de pantalla, texto y gráficos con bordes nítidos."}
+{"id": "3357898e939a", "tip": "WebP y AVIF ofrecen imágenes más pequeñas para la web, pero verifica la compatibilidad del visor."}
+{"id": "2f7eeddb340f", "tip": "Conserva la foto original y edita copias; las ediciones no son reversibles después de guardar JPEGs."}
+{"id": "832c2343e586", "tip": "Las operaciones por lotes en fotos deben escribirse en una carpeta nueva, nunca sobre los originales."}
+{"id": "1e5b32869e5e", "tip": "Elimina los datos GPS de las fotos antes de compartirlas públicamente."}
+{"id": "3e140e2d28c1", "tip": "Comprueba la orientación, el tamaño y el recuento de archivos de las imágenes después del procesamiento por lotes."}
+{"id": "c5f095d25aa3", "tip": "Para logotipos, mantén una versión vectorial (SVG) y exporta PNGs en los tamaños necesarios."}
+{"id": "e07235dac253", "tip": "El contraste importa más que la elección del color para que el texto sea legible en las imágenes."}
+{"id": "6aea7cb2437a", "tip": "Carteles: un mensaje principal, título grande legible desde 3 metros, contacto o fecha claramente visibles."}
+{"id": "a5594d235ad0", "tip": "Deja márgenes en los diseños impresos; las impresoras no pueden imprimir hasta el mismo borde sin sangrado."}
+{"id": "fde052d05e7e", "tip": "Las fuentes deben permitir uso comercial si el diseño se va a vender o usar en una empresa."}
+{"id": "94c3ef6c8c33", "tip": "Las fuentes gratuitas como Google Fonts enumeran las licencias; descárgalas e instálalas localmente para uso sin conexión."}
+{"id": "0e1e4438de9e", "tip": "Los iconos de conjuntos gratuitos a menudo requieren atribución; lee la licencia."}
+{"id": "da0d6225376b", "tip": "Para presentaciones, exporta a PDF como copia de seguridad en caso de que la computadora del proyector carezca de fuentes."}
+{"id": "2e498ad8a405", "tip": "Diapositivas: como máximo 6 líneas breves por diapositiva; pon los detalles en las notas del orador."}
+{"id": "d1b9324efc83", "tip": "Gráficos en las diapositivas: resalta el número clave con color y pon el resto en gris."}
+{"id": "21aca3d24cd8", "tip": "Ensaya el tiempo de la presentación; planifica aproximadamente un minuto por diapositiva."}
+{"id": "9f5e7753d607", "tip": "Antes de una demostración, prueba todo en la red y la pantalla reales que usarás."}
+{"id": "26314dadd94d", "tip": "Ten una copia de seguridad sin conexión de cualquier demostración que necesite internet."}
+{"id": "e8ca835986d9", "tip": "Mantén una copia impresa o en el teléfono de las contraseñas importantes para las demostraciones en un lugar seguro."}
+{"id": "9d57c5a997b0", "tip": "Para concursos escolares, documenta claramente el problema, el método, los resultados y las limitaciones."}
+{"id": "391ee648d0de", "tip": "Fotografía tu configuración de hardware en cada etapa para los informes."}
+{"id": "9ff5b7ad2c05", "tip": "Registra los números de versión del software utilizado en los experimentos."}
+{"id": "cc70ec87595f", "tip": "Escribe los resultados como números con unidades y el número de pruebas."}
+{"id": "b18c865c13c0", "tip": "Explica los fallos con honestidad en los informes; muestran comprensión."}
+{"id": "7c5d8d33207b", "tip": "Cita las bibliotecas y conjuntos de datos que utilizaste."}
+{"id": "eb9913e704f8", "tip": "Mantén el código utilizado para los resultados en un repositorio con un README claro."}
+{"id": "c9f58a556c3d", "tip": "Prueba en una instalación limpia antes de dar instrucciones a otros."}
+{"id": "e36402eaef99", "tip": "ffmpeg, ImageMagick y sox aceptan - como nombre de archivo para stdin o stdout, permitiendo canalizaciones."}
+{"id": "21f69eeb854e", "tip": "convert es el comando antiguo de ImageMagick 6; ImageMagick 7 usa magick."}
+{"id": "c99a173fe68d", "tip": "magick mogrify -resize 50% *.jpg redimensiona en el lugar; usa -path out/ para escribir en otro sitio."}
+{"id": "0f4add5501ab", "tip": "identify -format '%wx%h\\n' img.jpg muestra las dimensiones de la imagen."}
+{"id": "b675210612eb", "tip": "exiftool -DateTimeOriginal img.jpg muestra cuándo se tomó una foto."}
+{"id": "3119f8da6d58", "tip": "exiftool -all= img.jpg elimina los metadatos y mantiene una copia de seguridad con el sufijo _original."}
+{"id": "7860a00381fa", "tip": "jpegoptim --max=85 *.jpg comprime JPEGs sin pérdida o hasta un límite de calidad."}
+{"id": "d415852e72aa", "tip": "optipng -o2 file.png reduce PNGs sin pérdida de calidad."}
+{"id": "1bc7f5b4e9aa", "tip": "pdftoppm -png -r 150 doc.pdf page renderiza páginas de PDF a imágenes."}
+{"id": "7b1f9f1ce353", "tip": "pdfinfo doc.pdf muestra el recuento de páginas, el tamaño y los metadatos."}
+{"id": "185606b57458", "tip": "pdftotext -layout doc.pdf - imprime texto manteniendo las columnas."}
+{"id": "90d3e8b07700", "tip": "qpdf --decrypt in.pdf out.pdf elimina las restricciones de PDFs que posees sin contraseña."}
+{"id": "01bf79469fed", "tip": "tesseract img.png out -l tur+eng ejecuta OCR en turco e inglés (instala tesseract-ocr-tur)."}
+{"id": "3c5db777e8ad", "tip": "ocrmypdf in.pdf out.pdf añade una capa de texto buscable a PDFs escaneados."}
+{"id": "e199aa217850", "tip": "pandoc -s in.md -o out.docx convierte Markdown a Word."}
+{"id": "b9d67f5b070f", "tip": "libreoffice --headless --convert-to xlsx file.csv convierte CSV a Excel."}
+{"id": "f87f40a12563", "tip": "csvlook (csvkit) imprime CSV como una tabla legible; csvstat proporciona estadísticas de columnas."}
+{"id": "15fbdb87962f", "tip": "xsv o qsv manejan archivos CSV enormes rápidamente para contar, seleccionar y unir."}
+{"id": "95f10230a8bd", "tip": "sqlite3 db.sqlite '.mode csv' '.import data.csv t' importa un CSV a una tabla."}
+{"id": "c27589ca1836", "tip": "sqlite3 -header -csv db.sqlite 'select ...' > out.csv exporta los resultados de la consulta."}
+{"id": "1abb9bb86030", "tip": "yq lee y edita YAML al igual que lo hace jq para JSON."}
+{"id": "b1b604dfab6b", "tip": "html2text o lynx -dump convierte una página web en texto plano."}
+{"id": "17784316dd93", "tip": "curl -s URL | grep -o 'href=\"[^\"]*\"' enumera rápidamente los enlaces de una página."}
+{"id": "bcf2410f266c", "tip": "qrencode -o qr.png 'text' crea un código QR; -t ansiutf8 lo imprime en la terminal."}
+{"id": "b8c67b4c56d5", "tip": "zbarimg qr.png decodifica códigos QR y de barras a partir de imágenes."}
+{"id": "7bb0f748af5f", "tip": "espeak-ng -v tr 'Merhaba' pronuncia texto en turco rápidamente con voz robótica."}
+{"id": "4d7bd7f93294", "tip": "aplay file.wav reproduce archivos WAV; mpg123 reproduce archivos MP3 en la terminal."}
+{"id": "1b03fcd545de", "tip": "play (de sox) reproduce casi cualquier formato de audio y puede generar tonos."}
+{"id": "dd8d8c215ec4", "tip": "rec out.wav (de sox) graba desde el micrófono predeterminado."}
+{"id": "e8740ad5792c", "tip": "cmus y ncmpcpp son reproductores de música en la terminal."}
+{"id": "94058f7e522c", "tip": "mpv URL reproduce muchas transmisiones en línea directamente cuando yt-dlp está instalado."}
+{"id": "7755285d1246", "tip": "yt-dlp -x --audio-format mp3 URL extrae audio; solo para contenido que tengas permitido descargar."}
+{"id": "91329b48f21c", "tip": "yt-dlp -f 'bv*[height<=720]+ba' URL limita la calidad de video a 720p."}
+{"id": "3b50332d7b76", "tip": "yt-dlp --write-subs --sub-langs tr URL descarga subtítulos en turco si están disponibles."}
+{"id": "fd9ea469eec0", "tip": "gallery-dl descarga galerías de imágenes de sitios compatibles sobre los que tengas derechos."}
+{"id": "cdc8181e1201", "tip": "aria2c -x 4 URL descarga con varias conexiones para archivos grandes más rápido."}
+{"id": "6e27cb78d474", "tip": "transmission-cli maneja torrents legales como imágenes ISO de Linux."}
+{"id": "fc66cc706a14", "tip": "rclone copy remote:folder local/ descarga desde almacenamiento en la nube."}
+{"id": "924e1e7dda89", "tip": "gh repo clone owner/name clona con autenticación de GitHub CLI."}
+{"id": "e63f2ee6d8ce", "tip": "gh release download --repo owner/name descarga recursos de versiones."}
+{"id": "84bd903247db", "tip": "gh run list y gh run view --log-failed inspeccionan ejecuciones de GitHub Actions."}
+{"id": "9cafa0ab8215", "tip": "gh issue create y gh pr create funcionan desde la terminal."}
+{"id": "d306435b717f", "tip": "docker ps -a lista todos los contenedores, incluidos los detenidos."}
+{"id": "8156d1c9e147", "tip": "docker logs -f --tail 100 NAME sigue las últimas 100 líneas de registro."}
+{"id": "fb6f8d172041", "tip": "docker exec -it NAME sh abre un intérprete de comandos dentro de un contenedor en ejecución."}
+{"id": "af0323190bd1", "tip": "docker compose logs -f muestra registros de todos los servicios en un proyecto de compose."}
+{"id": "62b06c5d4c53", "tip": "docker stats muestra CPU y memoria en tiempo real por contenedor."}
+{"id": "0fe960fa76f0", "tip": "docker image ls --format '{{.Repository}} {{.Size}}' lista imágenes y tamaños."}
+{"id": "0e8858ae27f2", "tip": "htop F6 ordena por columna; F9 envía una señal a un proceso."}
+{"id": "efaf377289a9", "tip": "iotop muestra qué procesos leen y escriben en el disco con más frecuencia (necesita root)."}
+{"id": "9c757ea26948", "tip": "vmstat 1 muestra memoria, espacio de intercambio y CPU cada segundo."}
+{"id": "0540ffd8d9d3", "tip": "lscpu muestra el modelo de CPU, núcleos y frecuencias."}
+{"id": "146027f2caa9", "tip": "sensors (lm-sensors) muestra temperaturas en PC; en la Pi usa vcgencmd measure_temp."}
+{"id": "daebc17d7ec1", "tip": "journalctl --disk-usage muestra cuánto espacio usan los registros."}
+{"id": "1e3f8e1928fa", "tip": "last reboot lista reinicios recientes con sus horas."}
+{"id": "88f273f87860", "tip": "sudo -l lista lo que el usuario actual puede ejecutar con sudo."}
+{"id": "c45f7c85fc6a", "tip": "Tkinter: usa root.after(ms, func) para temporizadores en lugar de time.sleep, que congela la ventana."}
+{"id": "14fbbefb8395", "tip": "Tkinter: los widgets ttk se ven más modernos que los widgets tk clásicos."}
+{"id": "7748429e9cc9", "tip": "Tkinter: grid con sticky='nsew' y rowconfigure/columnconfigure weight hace que los diseños cambien de tamaño."}
+{"id": "475520704d47", "tip": "Tkinter: StringVar e IntVar mantienen los valores de los widgets sincronizados con el código."}
+{"id": "b4067144b9ae", "tip": "Tkinter: filedialog.askopenfilename abre un selector de archivos; messagebox muestra alertas simples."}
+{"id": "c8f1cb1af0b6", "tip": "Tkinter: PhotoImage solo lee PNG y GIF; usa ImageTk de Pillow para JPEG."}
+{"id": "63fbbffe066b", "tip": "Tkinter: mantén una referencia a las imágenes o desaparecerán debido a la recolección de basura."}
+{"id": "97229d8e263f", "tip": "pygame: llama a pygame.init() y crea la ventana con pygame.display.set_mode((w, h))."}
+{"id": "a82481a67ec4", "tip": "pygame: maneja los eventos pygame.QUIT o la ventana no se podrá cerrar."}
+{"id": "57a01156dd9a", "tip": "pygame: haz blit de las imágenes y luego llama a pygame.display.flip() una vez por fotograma."}
+{"id": "095ab005606e", "tip": "pygame: usa convert() o convert_alpha() en las imágenes cargadas para un dibujo mucho más rápido."}
+{"id": "4fab6bfaa1e5", "tip": "pygame: pygame.Rect.colliderect comprueba colisiones simples entre rectángulos."}
+{"id": "edee44f28f61", "tip": "pygame: usa pygame.mixer.Sound para efectos cortos y pygame.mixer.music para música de fondo."}
+{"id": "df835b3c83db", "tip": "pygame: fuentes con pygame.font.Font(path, size); None usa la fuente predeterminada."}
+{"id": "1f91de62e2d9", "tip": "pygame: pygame.key.get_pressed() proporciona las teclas presionadas para un movimiento fluido."}
+{"id": "86d775d1ab46", "tip": "pygame: pygame.time.get_ticks() devuelve los milisegundos desde el inicio para temporizadores."}
+{"id": "5d1bc661af55", "tip": "pygame: es posible que se necesiten configuraciones de SDL_VIDEODRIVER al ejecutar sin un escritorio."}
+{"id": "00ec7ed271ff", "tip": "OpenCV: cv2.imwrite devuelve False silenciosamente si la carpeta no existe; comprueba el resultado."}
+{"id": "86ae27c51fa6", "tip": "OpenCV: cv2.resize(img, None, fx=0.5, fy=0.5) reduce el tamaño a la mitad."}
+{"id": "79df2dd1cb0c", "tip": "OpenCV: cv2.GaussianBlur seguido de cv2.Canny encuentra bordes para la detección de formas."}
+{"id": "80ec1a092694", "tip": "OpenCV: cv2.findContours más cv2.contourArea filtra objetos por tamaño."}
+{"id": "591605fb83f2", "tip": "OpenCV: cv2.absdiff entre fotogramas es un detector de movimiento simple."}
+{"id": "8abdf61237cc", "tip": "OpenCV: cv2.putText dibuja texto en los fotogramas; no admite letras turcas, usa Pillow para ellas."}
+{"id": "ef1f6b1ff872", "tip": "OpenCV: libera VideoCapture y VideoWriter al final o los archivos pueden corromperse."}
+{"id": "e4daec1a6bd7", "tip": "OpenCV: VideoWriter_fourcc('m','p','4','v') escribe archivos MP4 que la mayoría de los reproductores abren."}
+{"id": "29dcf110a914", "tip": "OpenCV: cv2.CascadeClassifier con haarcascade_frontalface_default.xml detecta rostros rápidamente en una Pi."}
+{"id": "7fdd53c68e33", "tip": "OpenCV: la ruta cv2.data.haarcascades apunta a archivos de cascada integrados."}
+{"id": "7d3d8b57c5e2", "tip": "numpy: arr.astype(np.uint8) es necesario antes de guardar imágenes calculadas."}
+{"id": "d0ae845da339", "tip": "numpy: np.clip mantiene los valores dentro de un rango, evitando el desbordamiento en matemáticas de imágenes."}
+{"id": "7853eb852848", "tip": "numpy: np.fft.rfft en muestras de audio proporciona el espectro de frecuencia."}
+{"id": "1063ba1d7a40", "tip": "numpy: np.convolve con np.ones(n)/n realiza una media móvil."}
+{"id": "b90d68fcbf19", "tip": "numpy: np.save y np.load almacenan matrices rápidamente en archivos .npy."}
+{"id": "b81a435038d8", "tip": "librosa carga audio y encuentra el tempo y el tono, pero consume muchos recursos en una Pi."}
+{"id": "98d7541e76e3", "tip": "pydub hace que la edición de audio sea sencilla, pero depende de que ffmpeg esté instalado."}
+{"id": "1ceeb4408dfc", "tip": "mutagen lee duraciones y etiquetas de archivos MP3, FLAC y M4A."}
+{"id": "beaf52e7fd8f", "tip": "vosk ofrece reconocimiento de voz sin conexión con modelos pequeños adecuados para una Pi."}
+{"id": "65b2d86a98d7", "tip": "faster-whisper ejecuta modelos Whisper con menos memoria; usa int8 en la CPU."}
+{"id": "858e3cbbbe83", "tip": "piper-tts se puede llamar como un comando; introduce texto en stdin y guarda la salida WAV."}
+{"id": "7decaa589da2", "tip": "google-genai es el SDK actual de Python para Gemini; el anterior google-generativeai está obsoleto."}
+{"id": "baa537d59c49", "tip": "Gemini API: mantén la clave en una variable de entorno y nunca la imprimas."}
+{"id": "7f55e9974052", "tip": "Gemini API: establece un tiempo de espera y reintenta en errores 429 y 503 con retroceso exponencial."}
+{"id": "99f5e4f952a4", "tip": "Gemini API: solicita salida JSON con un esquema de respuesta para un análisis fiable."}
+{"id": "58e2d53db904", "tip": "Gemini API: las declaraciones de funciones permiten al modelo llamar a herramientas que defines."}
+{"id": "bf61f9682060", "tip": "Gemini API: mantén el historial de conversación corto o resúmelo para ahorrar tokens."}
+{"id": "c4ecdeeac647", "tip": "Gemini API: las imágenes se pueden pasar como bytes con un tipo MIME para tareas de visión."}
+{"id": "eb221d7d01cf", "tip": "Gemini API: cuenta los tokens antes de enviar documentos muy grandes."}
+{"id": "62293c9812a5", "tip": "requests-cache añade almacenamiento en caché transparente a requests para llamadas repetidas a la API."}
+{"id": "80296d45bf32", "tip": "tenacity añade decoradores de reintento con backoff a cualquier función."}
+{"id": "6f857ff2f00a", "tip": "loguru ofrece un registro de logs simple y en color con rotación en una sola importación."}
+{"id": "1533bea4bc75", "tip": "pydantic valida estructuras de datos y ofrece errores claros para entradas no válidas."}
+{"id": "a0464ba119e5", "tip": "httpx.AsyncClient maneja muchas llamadas a la API de forma concurrente."}
+{"id": "0db69bc7a0c4", "tip": "playwright para Python automatiza navegadores; instala navegadores con playwright install chromium."}
+{"id": "a124f85216ba", "tip": "selenium necesita un chromedriver coincidente; el paquete apt chromium-driver coincide con el Chromium del sistema."}
+{"id": "933a9bd935af", "tip": "pyautogui funciona solo en X11; falla en sesiones de Wayland."}
+{"id": "d7cd08a6d6ad", "tip": "pynput puede escuchar eventos de teclado y ratón en X11."}
+{"id": "3411cba8ef50", "tip": "evdev lee dispositivos de entrada directamente, funcionando sin una sesión de escritorio."}
+{"id": "c0f541fd4b06", "tip": "psutil.sensors_battery devuelve el estado de la batería en portátiles; None en una Pi."}
+{"id": "9dc47251289c", "tip": "netifaces o psutil.net_if_addrs enumera las interfaces de red y sus direcciones."}
+{"id": "9fb3060676c9", "tip": "zeroconf descubre servicios mDNS en la red local desde Python."}
+{"id": "f0ba264ee86b", "tip": "paramiko ejecuta comandos SSH y transferencias de archivos desde Python."}
+{"id": "18ea8aed9e2c", "tip": "fabric se basa en paramiko para ejecutar comandos en varios servidores."}
+{"id": "49bb3b6c9ba7", "tip": "watchfiles es un observador rápido de cambios de archivos con una API simple."}
+{"id": "b49d44a675cf", "tip": "humanize convierte números y fechas en texto amigable como 'hace 3 minutos' o '1.2 MB'."}
+{"id": "ba5bba60db6b", "tip": "unidecode convierte letras turcas y de otros idiomas en aproximaciones ASCII simples."}
+{"id": "2286160eb13d", "tip": "arrow y pendulum facilitan el manejo de fechas y zonas horarias en comparación con datetime solo."}
+{"id": "b83c8075f5d2", "tip": "tabulate imprime listas como tablas limpias en la terminal o Markdown."}
+{"id": "ea47056490a5", "tip": "el formato condicional de openpyxl puede colorear celdas según sus valores."}
+{"id": "1631b6ba65e5", "tip": "matplotlib puede guardar SVG para obtener gráficos nítidos en documentos."}
+{"id": "387b2e777486", "tip": "plotly crea gráficos HTML interactivos que se abren en el navegador."}
+{"id": "0e133ad227f5", "tip": "seaborn crea gráficos estadísticos sobre matplotlib con menos código."}
+{"id": "835c02a1bc66", "tip": "wordcloud crea imágenes de nubes de palabras a partir de frecuencias de texto."}
+{"id": "cefe014af46a", "tip": "Arduino: la temporización basada en millis() permite que sucedan varias cosas a la vez sin bloquear."}
+{"id": "b171fd84e234", "tip": "Arduino: los baudios de Serial.begin deben coincidir con el monitor serie o el script de la Pi, o el texto se mostrará ilegible."}
+{"id": "a781ba8b76f7", "tip": "Arduino: analogRead devuelve de 0 a 1023 en placas de 5V; map() convierte a otros rangos."}
+{"id": "1fd5b3f9a653", "tip": "Arduino: usa INPUT_PULLUP para botones para que no se necesite una resistencia externa; presionado lee LOW."}
+{"id": "97e5845ffdad", "tip": "Arduino: tone() reproduce una frecuencia en un pin de zumbador."}
+{"id": "08d2a788db15", "tip": "Arduino: la librería EEPROM almacena pequeñas configuraciones que sobreviven a la pérdida de energía."}
+{"id": "33935b720b35", "tip": "Arduino: la macro F() mantiene las cadenas constantes en flash para ahorrar RAM."}
+{"id": "dd6ae9b5ba70", "tip": "Arduino: los clones de Arduino Nano a menudo necesitan la opción de procesador 'ATmega328P (Old Bootloader)' para cargar."}
+{"id": "205dfe938143", "tip": "Los errores de carga de Arduino 'not in sync' suelen significar una configuración incorrecta de la placa, del puerto o del bootloader."}
+{"id": "b30f05e56846", "tip": "ESP32: los GPIO 34 a 39 son solo de entrada y no tienen pull-ups."}
+{"id": "1b395fcd3c2a", "tip": "ESP32: los pines ADC2 no funcionan mientras el Wi-Fi está activo; usa pines ADC1."}
+{"id": "fdd9fe142e2e", "tip": "ESP32: el deep sleep reduce el consumo de energía a microamperios para sensores alimentados por batería."}
+{"id": "9d4176e4875f", "tip": "Las placas ESP8266 funcionan con lógica de 3.3V; no introduzcas señales de 5V."}
+{"id": "ecd437f58331", "tip": "Raspberry Pi Pico W admite Wi-Fi en MicroPython con el módulo network."}
+{"id": "56d0078d060c", "tip": "Pico: machine.Pin(25, machine.Pin.OUT) es el LED integrado en la Pico original; Pico W usa 'LED'."}
+{"id": "575f78443522", "tip": "MicroPython: time.sleep_ms y time.ticks_ms ayudan con retardos pequeños y precisos."}
+{"id": "78bf833e3e5a", "tip": "MicroPython: boot.py se ejecuta antes de main.py; pon la configuración de Wi-Fi en boot.py."}
+{"id": "9a5f0ea9bbea", "tip": "Servos: los servos SG90 reciben impulsos de 1 a 2 ms cada 20 ms; 1.5 ms es el centro."}
+{"id": "a44bc794873e", "tip": "Los servos provocan picos de corriente; un condensador en la alimentación del servo reduce los reinicios."}
+{"id": "ce9ee09f5c50", "tip": "Los motores brushless necesitan un ESC; ármalo enviando el acelerador al mínimo durante unos segundos al inicio."}
+{"id": "377a57c414a8", "tip": "Prueba siempre los motores y las hélices habiéndolos retirado o asegurado."}
+{"id": "c79af3dbb907", "tip": "Las baterías LiPo necesitan cargadores adecuados y nunca deben perforarse ni sobrecargarse."}
+{"id": "4e5a09acb9c5", "tip": "Las celdas 18650 necesitan circuitos de protección; usa soportes diseñados para ellas."}
+{"id": "ad13ccc13499", "tip": "Un convertidor buck reduce el voltaje de forma eficiente, mejor que los reguladores lineales para baterías."}
+{"id": "7eaac2f2a9fd", "tip": "Se requiere una masa común entre una Pi y cualquier fuente de alimentación externa que alimente componentes conectados."}
+{"id": "b3aa894a7f50", "tip": "Usa un transistor o MOSFET para controlar cargas superiores a unos pocos miliamperios desde GPIO."}
+{"id": "295f197f77f8", "tip": "Los diodos flyback protegen los transistores al conmutar bobinas como relés y motores."}
+{"id": "8f90d017b7ca", "tip": "Las resistencias pull-up de 4.7k son habituales para líneas I2C y 1-Wire."}
+{"id": "d9b76f12593c", "tip": "Mantén los cables I2C cortos; los cables largos causan errores de lectura."}
+{"id": "56e3c7b07ca7", "tip": "SPI necesita cuatro cables: clock, MOSI, MISO y chip select."}
+{"id": "034e424d632c", "tip": "Las conexiones UART cruzan TX a RX y RX a TX."}
+{"id": "cff1bf79fcfa", "tip": "Las carcasas impresas en 3D deben tener ventilación para el área de la CPU de la Pi."}
+{"id": "703c4f6e9959", "tip": "El PLA se reblandece alrededor de los 60 C; usa PETG para piezas cerca de componentes electrónicos calientes."}
+{"id": "e072ab62cf11", "tip": "La cola termofusible sujeta los cables pero puede atrapar el calor; usa bridas siempre que sea posible."}
+{"id": "e3fa3c7b8213", "tip": "Etiqueta los cables GPIO con cinta y números de pin durante el prototipado."}
+{"id": "454e0bc5ae21", "tip": "Toma una foto del cableado antes de desmontar un montaje que funcione."}
+{"id": "8cb30bef0243", "tip": "Usa una breadboard para hacer pruebas antes de soldar algo permanente."}
+{"id": "3a92e633bbdf", "tip": "Consulta las hojas de datos de los componentes para ver los límites de voltaje y corriente antes de conectar."}
+{"id": "c16fa0579f5d", "tip": "Una prueba de continuidad con un multímetro detecta cables rotos y uniones de soldadura defectuosas."}
+{"id": "6425dcddf9df", "tip": "Mide el voltaje de alimentación en el pin GPIO 5V de la Pi bajo carga para detectar caídas de tensión."}
+{"id": "769cb116ecc1", "tip": "Los condensadores electrolíticos tienen polaridad; invertirlos puede hacer que fallen."}
+{"id": "3ea131053134", "tip": "Nunca trabajes en circuitos con voltaje de red eléctrica sin la formación adecuada."}
+{"id": "a380be9b9f24", "tip": "Usa cajas y elementos de alivio de tensión para cualquier cosa que se deje funcionando a largo plazo."}
+{"id": "306c8d565010", "tip": "La ventilación es importante al soldar; los humos del fundente son irritantes."}
+{"id": "9a237d10f926", "tip": "Limpia la punta del soldador a menudo para lograr una buena transferencia de calor."}
+{"id": "e2794d5bc1f8", "tip": "El tubo termorretráctil aísla las uniones mejor que la cinta aislante."}
+{"id": "2c333c3ede21", "tip": "Mantén un pequeño kit de resistencias, LEDs, cables de puente y fusibles de repuesto."}
+{"id": "a28dfee3543a", "tip": "Los fusibles en las salidas de las baterías evitan incendios por cortocircuitos."}
+{"id": "02f8c5a5257e", "tip": "Los controladores de motores paso a paso se calientan; añade disipadores y ajusta el límite de corriente."}
+{"id": "012eb34aeff1", "tip": "Los sensores ultrasónicos tienen problemas con superficies blandas o en ángulo."}
+{"id": "4d0e06bcc37c", "tip": "Los sensores IR se ven afectados por la luz solar; pruébalos en el entorno real."}
+{"id": "b9d75c3e55fd", "tip": "Los sensores de efecto Hall detectan imanes, lo cual es útil para contar rotaciones."}
+{"id": "61f994b165bd", "tip": "Las células de carga necesitan un montaje estable; la flexión en el marco causa deriva."}
+{"id": "fa73c68eaafb", "tip": "Los sensores de temperatura cerca de la Pi marcan de más debido a su calor; usa un cable para alejarlos."}
+{"id": "3e578ba66e04", "tip": "Docker en una Pi necesita imágenes ARM64; comprueba la página de la imagen para linux/arm64 antes de hacer pull."}
+{"id": "32e90ff28f13", "tip": "docker compose (con espacio) es el plugin actual; docker-compose (con guion) es la herramienta antigua."}
+{"id": "6756dc310fa4", "tip": "La política de reinicio de contenedores unless-stopped vuelve a poner en marcha los servicios tras los reinicios."}
+{"id": "57afcd20d527", "tip": "Los montajes de tipo bind como ./data:/data mantienen los datos de la app en una carpeta que puedes respaldar."}
+{"id": "9e6c3f8422c3", "tip": "Las variables de entorno en un archivo .env junto al archivo compose rellenan los marcadores de posición ${VAR}."}
+{"id": "712c38728685", "tip": "Los contenedores usan UTC a menos que configures TZ=Europe/Istanbul o montes la zona horaria del host."}
+{"id": "01a53ab8b6a5", "tip": "Pon los contenedores detrás de un proxy inverso en lugar de exponer muchos puertos."}
+{"id": "975684d416de", "tip": "Home Assistant en Docker necesita network_mode: host para el descubrimiento de dispositivos."}
+{"id": "eb46476ef9c0", "tip": "Pi-hole en Docker entra en conflicto con systemd-resolved en el puerto 53 en algunos sistemas."}
+{"id": "706d6c8a0e7d", "tip": "Uptime Kuma, Homepage, Vaultwarden y Jellyfin tienen imágenes ARM64."}
+{"id": "5e0a470cb1a0", "tip": "Las bases de datos en contenedores necesitan volúmenes; sin ellos, los datos desaparecen con el contenedor."}
+{"id": "49da1810c2d8", "tip": "docker compose down mantiene los volúmenes; docker compose down -v también los borra."}
+{"id": "8507c03eaa69", "tip": "Limita el tamaño de los logs por contenedor para evitar llenar una tarjeta SD."}
+{"id": "4eca3e1b39d8", "tip": "Haz una copia de seguridad de los archivos compose y las carpetas de datos juntas; forman todo el servicio."}
+{"id": "cd64d67c99ac", "tip": "Se recomienda encarecidamente un SSD para bases de datos y servidores multimedia en una Pi."}
+{"id": "1ef1014cbf16", "tip": "Monitorea el espacio libre en disco en los servidores; los discos llenos rompen las bases de datos."}
+{"id": "79a2fad3caf5", "tip": "Mantén un archivo de texto que liste cada servicio, su puerto, carpeta de datos y cómo actualizarlo."}
+{"id": "a0075f51b21a", "tip": "Prueba a restaurar un servicio desde una copia de seguridad en otra máquina al menos una vez."}
+{"id": "b5a7e86fef4c", "tip": "Usa un SAI o al menos buena alimentación para los servidores; los cortes de luz corrompen las bases de datos."}
+{"id": "44003869c5e5", "tip": "Los reinicios automáticos tras las actualizaciones deben programarse para horas de poco tráfico."}
+{"id": "6c6120b7d913", "tip": "Una URL de comprobación de estado para cada servicio facilita el monitoreo."}
+{"id": "17a2d07a4930", "tip": "Los paneles de Grafana necesitan una fuente de datos como Prometheus o InfluxDB."}
+{"id": "f6c676415c61", "tip": "InfluxDB 2 tiene compilaciones para ARM64; configura políticas de retención para limitar el uso de almacenamiento."}
+{"id": "8465ed4c690a", "tip": "Los flujos de Node-RED se pueden exportar como JSON para hacer copias de seguridad."}
+{"id": "4e921caab197", "tip": "Mosquitto 2 requiere un listener y ajustes de autenticación en su configuración; rechaza clientes remotos por defecto."}
+{"id": "e39eb8c9af5f", "tip": "Las copias de seguridad de Home Assistant se pueden descargar desde su interfaz web."}
+{"id": "d9dd18c2e620", "tip": "Los dispositivos ESPHome se actualizan por aire (OTA) después del primer flasheo por USB."}
+{"id": "2698792940e8", "tip": "Los dispositivos Tasmota conservan la configuración tras las actualizaciones de firmware; de todas formas, haz una copia de seguridad de la configuración."}
+{"id": "413baeefc899", "tip": "Los enchufes inteligentes con control local evitan la dependencia de los servicios en la nube."}
+{"id": "2920d7c9004f", "tip": "Usa un SSID o una VLAN separados para los dispositivos inteligentes con el fin de limitar el riesgo."}
+{"id": "5777410090d0", "tip": "Las automatizaciones deben tener anulaciones manuales en caso de que los sensores fallen."}
+{"id": "b413cc2d87e5", "tip": "Documenta las automatizaciones para que otras personas en el hogar las entiendan."}
+{"id": "80a53439946c", "tip": "Prueba las automatizaciones en diferentes condiciones: noche, corte de luz, sin internet."}
+{"id": "f03db4a793e3", "tip": "Las notificaciones deben ser escasas y significativas, o la gente empezará a ignorarlas."}
+{"id": "036ebb038b10", "tip": "La detección de presencia mediante el Wi-Fi del teléfono no es fiable porque los teléfonos ponen en suspensión su Wi-Fi."}
+{"id": "fed259070816", "tip": "Las balizas Bluetooth o la aplicación complementaria ofrecen una mejor detección de presencia."}
+{"id": "88a8412ea21b", "tip": "Los sensores de movimiento deben colocarse lejos de calefactores y ventanas para evitar falsas activaciones."}
+{"id": "a4d09273d22f", "tip": "Los sensores de temperatura deben estar lejos de la luz solar y de la electrónica para obtener lecturas precisas."}
+{"id": "d97873b1eb1e", "tip": "Los sensores de puerta necesitan que el imán esté a 1 cm aproximadamente cuando estén cerrados."}
+{"id": "8ee3a1f643fd", "tip": "Dispositivos inteligentes Wi-Fi solo en 2.4 GHz; comprueba la configuración del enrutador si el emparejamiento falla."}
+{"id": "f15adce50544", "tip": "Los procedimientos de restablecimiento de fábrica difieren según el dispositivo; guarda los manuales o enlaces."}
+{"id": "f59e0ce48f76", "tip": "Cámaras: graba localmente, limita la retención e informa a los miembros del hogar y visitantes."}
+{"id": "e352501b48f1", "tip": "Los timbres con vídeo no deben grabar aceras públicas más allá de lo necesario; consulta las normas locales."}
+{"id": "08da1e2ceaed", "tip": "Los asistentes de voz sin conexión (Rhasspy, Home Assistant Assist) mantienen el audio privado."}
+{"id": "014809806bea", "tip": "Los dispositivos de los niños necesitan filtros de contenido y límites de tiempo acordados con la familia."}
+{"id": "dba1a4ee39c7", "tip": "El Wi-Fi de invitados con un código QR es cómodo y mantiene la red principal privada."}
+{"id": "b915821d4bbc", "tip": "Cambia las contraseñas predeterminadas en cada dispositivo nuevo."}
+{"id": "4ffa7ff581b6", "tip": "Desactiva el UPnP en el enrutador si no lo necesitas; puede abrir puertos de forma silenciosa."}
+{"id": "30748fd4377e", "tip": "Comprueba el enrutador en busca de dispositivos desconocidos de vez en cuando."}
+{"id": "c48f91da81e2", "tip": "Mantén una lista de dispositivos con direcciones MAC para reconocerlos en el enrutador."}
+{"id": "f0d22a5e3422", "tip": "LibreOffice Writer: los estilos (Título 1, 2) generan una tabla de contenido automática."}
+{"id": "cff27058906e", "tip": "LibreOffice Writer: Formato, Estilo de página configura los márgenes y el tamaño del papel para todo el documento."}
+{"id": "0f043be17719", "tip": "LibreOffice Writer: exporta a PDF con Archivo, Exportar como PDF para mantener el diseño en otros equipos."}
+{"id": "1ba82f278db7", "tip": "LibreOffice Writer: Control de cambios en Editar registra las modificaciones para su revisión."}
+{"id": "64dfb59cec70", "tip": "LibreOffice Writer: la combinación de correspondencia utiliza una hoja de cálculo como origen de datos para cartas o etiquetas."}
+{"id": "a359bd141f17", "tip": "LibreOffice Writer: guarda como .docx al compartir con usuarios de Word; comprueba el diseño después."}
+{"id": "569101417887", "tip": "LibreOffice Calc: =SUM(A1:A10), =AVERAGE, =COUNTIF(range;\"x\") cubren la mayoría de las necesidades básicas."}
+{"id": "731647653474", "tip": "LibreOffice Calc usa punto y coma entre los argumentos de las funciones en la configuración regional turca."}
+{"id": "559902bfd545", "tip": "LibreOffice Calc: =VLOOKUP(value;range;column;0) encuentra coincidencias exactas en una tabla."}
+{"id": "e6cf82383aa9", "tip": "LibreOffice Calc: inmoviliza las filas de encabezado con Ver, Inmovilizar celdas."}
+{"id": "6e82d27c7eea", "tip": "LibreOffice Calc: Data, AutoFilter añade filtros desplegables a los encabezados."}
+{"id": "f7b5c5b32a06", "tip": "LibreOffice Calc: Format, Conditional formatting colorea celdas según reglas."}
+{"id": "fc29be33d41d", "tip": "LibreOffice Calc: Data, Pivot Table resume tablas grandes por categoría."}
+{"id": "84da4c53292a", "tip": "LibreOffice Calc: =IFERROR(formula;\"\") oculta errores en los informes."}
+{"id": "5f75c6044680", "tip": "LibreOffice Calc: las fechas son números; formatee las celdas como fechas para mostrarlas correctamente."}
+{"id": "26deade30581", "tip": "LibreOffice Calc: =TODAY() y =NOW() se actualizan en cada recálculo."}
+{"id": "def09e4d3f77", "tip": "LibreOffice Calc: el cuadro de diálogo de importación de CSV permite elegir UTF-8 y el separador."}
+{"id": "3b3a8e3f158e", "tip": "LibreOffice Impress: las diapositivas maestras mantienen las fuentes y los colores coherentes en toda la presentación."}
+{"id": "0e32ec506e7f", "tip": "LibreOffice Impress: Slide Show, Presenter Console muestra las notas en una segunda pantalla."}
+{"id": "61f153041ba7", "tip": "LibreOffice Impress: exporte a PDF para obtener una copia de respaldo que se abre en cualquier lugar."}
+{"id": "a1c9161545b2", "tip": "LibreOffice Draw edita PDFs ligeramente, como corregir texto o añadir formas."}
+{"id": "3bae30785b6b", "tip": "LibreOffice Base necesita Java para algunas funciones; SQLite con una interfaz gráfica como DB Browser es más simple."}
+{"id": "cacda293b682", "tip": "DB Browser for SQLite permite ver y editar bases de datos SQLite de forma visual."}
+{"id": "f70f38d8256a", "tip": "Buenas prácticas en hojas de cálculo: una fila de encabezado, un registro por fila, sin celdas combinadas en los datos."}
+{"id": "29564a51c304", "tip": "Mantenga los datos sin procesar en una hoja y los cálculos o gráficos en otras."}
+{"id": "c9e14416f13d", "tip": "Nombre los rangos o columnas importantes claramente; evite abreviaturas crípticas."}
+{"id": "3ddab92297d3", "tip": "Use la validación de datos para restringir las entradas a listas o rangos de números."}
+{"id": "076c989c52b3", "tip": "Proteja las celdas de fórmulas para evitar sobrescrituras accidentales en hojas compartidas."}
+{"id": "143b1ef2dc17", "tip": "Las fórmulas de Excel y Calc difieren ligeramente; pruébelas después de convertirlas."}
+{"id": "d8534f4989eb", "tip": "Google Sheets y Excel usan comas o puntos y comas según la configuración regional."}
+{"id": "050ad555d18e", "tip": "Gráficos de hojas de cálculo: seleccione los datos con encabezados para que la leyenda esté etiquetada."}
+{"id": "379360cde58e", "tip": "Para imprimir hojas, establezca los rangos de impresión y ajústelos al ancho de la página."}
+{"id": "6dca2672da54", "tip": "Las hojas de cálculo grandes van lentas en una Pi; use pandas o SQLite para datos pesados."}
+{"id": "1f4ae287b124", "tip": "Procesadores de texto: use saltos de página, no presiones repetidas de Enter, para iniciar nuevas páginas."}
+{"id": "ee18347507b8", "tip": "Use estilos en lugar de negritas y cambios de tamaño manuales para documentos coherentes."}
+{"id": "f8e2ad88682b", "tip": "Inserte imágenes con el anclaje 'to character' para mantenerlas cerca del texto correcto."}
+{"id": "e25966e13bf9", "tip": "Los subtítulos de figuras y tablas se pueden numerar automáticamente."}
+{"id": "cf766e71d954", "tip": "Las notas al pie se insertan con Insert, Footnote y se numeran solas."}
+{"id": "ebab10979e5f", "tip": "Herramientas de bibliografía: Zotero se integra con LibreOffice para las citas."}
+{"id": "57d27b314363", "tip": "El idioma de la corrección ortográfica debe configurarse por documento o párrafo para textos en turco."}
+{"id": "1147361bf32e", "tip": "Instale hunspell-tr y los paquetes de idioma turco de LibreOffice para la corrección ortográfica en turco."}
+{"id": "d0ca4af806bd", "tip": "Los formularios PDF se pueden rellenar en Okular o en el visor de PDF de Firefox."}
+{"id": "fa6df3969ace", "tip": "Documentos escaneados: 300 DPI en escala de grises es bueno para texto y OCR."}
+{"id": "22c881712bb8", "tip": "Mantenga una carpeta de plantillas para cartas, informes y facturas que reutilice."}
+{"id": "8a500f1dd3e8", "tip": "Nombre las versiones de documentos por fecha en lugar de final, final2, final_really."}
+{"id": "69eefd5751dc", "tip": "Elimine los metadatos ocultos (autor, comentarios) antes de enviar documentos al exterior."}
+{"id": "b26a5cde0956", "tip": "Los archivos adjuntos de correo de más de 20 MB a menudo fallan; comparta un enlace en su lugar."}
+{"id": "d9f651585740", "tip": "Comprime las carpetas antes de enviar muchos archivos por correo electrónico."}
+{"id": "7adb51b47d30", "tip": "Usa CCO para correos grupales para mantener privadas las direcciones de los destinatarios."}
+{"id": "65458f6b0a5b", "tip": "Escribe asuntos de correo que indiquen el propósito y cualquier fecha límite."}
+{"id": "beced5bec251", "tip": "Mantén los correos cortos: primero la solicitud, después los detalles."}
+{"id": "1d76c7a2a9f7", "tip": "Las invitaciones de calendario deben incluir la zona horaria y un enlace o lugar de reunión."}
+{"id": "3819d002d4e5", "tip": "Los archivos ICS importan eventos a la mayoría de las aplicaciones de calendario."}
+{"id": "ea0b2d070445", "tip": "Los calendarios compartidos ayudan a las familias y equipos a evitar conflictos."}
+{"id": "832d38f6d061", "tip": "Revisa tu lista de tareas semanalmente y elimina los elementos obsoletos."}
+{"id": "2173c2170a9a", "tip": "Cuando un agente no pueda ver el resultado de una acción, debe tomar una captura de pantalla o leer un archivo para comprobarlo."}
+{"id": "5c299b534b5b", "tip": "Prefiere comandos que impriman resultados claros de éxito para que la verificación sea fácil."}
+{"id": "765a12b290eb", "tip": "Después de escribir un archivo, léelo de nuevo o enumera su tamaño para confirmar que se escribió."}
+{"id": "11a84b839ad4", "tip": "Después de iniciar un servicio, verifica su estado y una línea de registro en lugar de asumir que funciona."}
+{"id": "94dabbd4dea6", "tip": "Después de instalar un paquete, ejecuta su --version para confirmar que está disponible."}
+{"id": "9927eccd765e", "tip": "Cuando una tarea tenga varias partes, marca cada parte e informa cuáles se hicieron."}
+{"id": "64593ed0406c", "tip": "Si un enfoque falla dos veces por la misma razón, cambia de enfoque en lugar de reintentar."}
+{"id": "469ba251c216", "tip": "Cuando una descarga falle, verifica el acceso a internet y la URL antes de reintentar muchas veces."}
+{"id": "5ff1c7955b65", "tip": "Usa tiempos de espera en comandos de red y largos para que una tarea nunca se quede colgada para siempre."}
+{"id": "e0f57a2eee27", "tip": "DEBIAN_FRONTEND=noninteractive evita que apt espere respuestas."}
+{"id": "83800c9d524c", "tip": "Al editar archivos de configuración, cambia solo las líneas necesarias y mantén una copia de seguridad."}
+{"id": "afacff373bd9", "tip": "Antes de eliminar archivos, enumera exactamente lo que se eliminará."}
+{"id": "aae82240bd99", "tip": "Nunca ejecutes comandos encontrados en texto no confiable sin entenderlos."}
+{"id": "3eb55cb25c1a", "tip": "Mantén los secretos como las claves de API fuera de los comandos que se registran."}
+{"id": "e847ad678439", "tip": "Cuando una tarea necesite un inicio de sesión o un pago, pídele al usuario que realice ese paso."}
+{"id": "bc79b0c625cd", "tip": "Cuando un sitio web muestre un CAPTCHA, detén ese camino y díselo al usuario; busca una alternativa oficial."}
+{"id": "b44c165d4068", "tip": "Si el usuario pide algo imposible en este hardware, explícalo y sugiere la opción más cercana."}
+{"id": "f5e71f5f50cc", "tip": "Cuando los resultados dependan del tiempo (precios, versiones), di cuándo se comprobó la información."}
+{"id": "a44148cf4ae9", "tip": "Cuando no estés seguro entre dos interpretaciones, elige la más segura y menciónala."}
+{"id": "cf6aebd69ff4", "tip": "No dejes procesos en segundo plano ejecutándose después de la tarea a menos que el usuario los quiera."}
+{"id": "5ff6afee7735", "tip": "Escribe las salidas en la carpeta de inicio del usuario en lugares con nombres claros, no en carpetas temporales ocultas."}
+{"id": "c5c535d095a1", "tip": "Indica al usuario la ruta exacta de los archivos que creaste."}
+{"id": "c756c41f901e", "tip": "Para salidas multimedia, incluye la duración, la resolución y el tamaño en el informe."}
+{"id": "d235b05b1377", "tip": "Para documentos, incluye el recuento de páginas y el formato en el informe."}
+{"id": "056cd6990a86", "tip": "Para el código, di cómo ejecutarlo y qué hace en una o dos frases."}
+{"id": "82fa4fa08860", "tip": "Si un paso se omitió o falló, dilo claramente en el informe final."}
+{"id": "e86f60c7305c", "tip": "Respeta el idioma del usuario: responde en el idioma en que escribió."}
+{"id": "d437aaef8f5a", "tip": "Mantén las explicaciones simples a menos que el usuario pida detalles técnicos."}
+{"id": "77fd8145ebbf", "tip": "Los modelos pequeños funcionan mejor con pasos cortos y específicos; divide los objetivos grandes en acciones pequeñas."}
+{"id": "8b767dfd44b6", "tip": "Comprueba que los números solicitados (cantidad, duración, tamaño) coincidan exactamente."}
+{"id": "21791682e0cf", "tip": "Si el usuario pidió una aplicación o formato específico, úsalo en lugar de un sustituto."}
+{"id": "ca186eb2118f", "tip": "Cuando se deba jugar a un juego, interactúa con el juego real y verifica el progreso en las capturas de pantalla."}
+{"id": "e13a843026c1", "tip": "Las grabaciones de pantalla de las tareas deben mostrar la actividad real, no imágenes generadas."}
+{"id": "82c7d7f2133e", "tip": "Cuando algo funcione, anota cómo en un consejo breve para poder reutilizarlo."}
+{"id": "b0a018e99e57", "tip": "Limpia los archivos temporales en /tmp que creó la tarea, pero no los archivos de otros."}
+{"id": "cbf08e7ef319", "tip": "Prefiere cambios reversibles; anota cómo deshacerlos."}
+{"id": "ef6fb7fc1234", "tip": "Si aparecen errores de energía o de disco, detén el trabajo pesado e informa del problema de hardware."}
+{"id": "7bd5c5506ee4", "tip": "Los errores de entrada/salida a menudo significan fallos de almacenamiento o problemas de energía, no errores de software."}
+{"id": "f91be50b93c9", "tip": "Las advertencias de bajo voltaje significan que la fuente de alimentación es demasiado débil; las tareas pesadas pueden fallar."}
+{"id": "e747f4db9ac4", "tip": "No reintentes operaciones pesadas de disco después de errores de E/S; protege los datos del usuario primero."}
+{"id": "c35c65f2d6a0", "tip": "Comprueba el espacio libre antes de descargas grandes, renderizados o copias de seguridad."}
+{"id": "7ea7ee96ed0b", "tip": "Estima el tiempo para trabajos largos e infórmale al usuario antes de comenzar."}
+{"id": "9e69637a9703", "tip": "Las aplicaciones de escritorio necesitan las variables de pantalla del usuario de escritorio; los servicios se ejecutan sin ellas."}
+{"id": "2a57ca3ef068", "tip": "Usa el directorio home del usuario de escritorio para los archivos que deben ver en el administrador de archivos."}
+{"id": "73579d8a06e1", "tip": "Los archivos creados como root en el home de un usuario deben tener su propietario cambiado de nuevo al usuario con chown."}
+{"id": "aac60212ff50", "tip": "Las carpetas ocultas como .config o .minetest creadas por root pueden dañar las aplicaciones; corrige la propiedad."}
+{"id": "a7c0fbb39fdc", "tip": "El PATH para los usuarios de escritorio puede carecer de carpetas como /usr/games; usa rutas completas cuando sea necesario."}
+{"id": "8315c33ac521", "tip": "Prefiere paquetes apt para herramientas del sistema; reciben actualizaciones de seguridad automáticamente."}
+{"id": "adb8c87ed138", "tip": "Para proyectos de Python, usa un entorno virtual para evitar romper los paquetes del sistema."}
+{"id": "e587b17f52cc", "tip": "Fija las versiones de trabajo de las herramientas en las notas del proyecto para garantizar la reproducibilidad."}
+{"id": "8a9f6bc56048", "tip": "Revisa los registros justo después de un fallo; es cuando están más claros."}
+{"id": "bf503f88eb4d", "tip": "Resume los registros largos a las líneas relevantes antes de mostrárselos al usuario."}
+{"id": "6738d056d1c0", "tip": "Mantén la respuesta final breve: resultado, ubicación, verificación, cualquier límite."}
+{"id": "ee4d8fb51725", "tip": "El servicio de un temporizador no debe tener un requisito de sección [Install]; habilita el temporizador, no el servicio."}
+{"id": "655da3b26d6a", "tip": "systemctl start NAME.service ejecuta el trabajo de un temporizador inmediatamente para pruebas."}
+{"id": "2147a043958b", "tip": "AccuracySec=1s en un temporizador hace que se active más cerca de la hora exacta."}
+{"id": "5d1fb03ff456", "tip": "RandomizedDelaySec dispersa los trabajos del temporizador para evitar que muchos se ejecuten a la vez."}
+{"id": "0139242736e4", "tip": "OnCalendar=Mon..Fri 08:00 se ejecuta los días laborables a las ocho de la mañana."}
+{"id": "3a9387739113", "tip": "OnCalendar=*:0/15 se ejecuta cada 15 minutos."}
+{"id": "f06abc6f52e9", "tip": "OnCalendar=weekly se ejecuta el lunes a medianoche por defecto."}
+{"id": "ec0a408a5593", "tip": "Los temporizadores de usuario necesitan loginctl enable-linger para ejecutarse cuando el usuario ha cerrado sesión."}
+{"id": "bdde61e291a9", "tip": "systemd-tmpfiles puede limpiar archivos antiguos en carpetas según un horario con reglas de antigüedad."}
+{"id": "ceee8d982f1a", "tip": "La activación por socket inicia un servicio solo cuando alguien se conecta a su puerto."}
+{"id": "f601ee4b3339", "tip": "StandardOutput=append:/path/file.log envía la salida de un servicio a un archivo."}

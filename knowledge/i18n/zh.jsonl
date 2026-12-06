@@ -5362,10 +5362,12 @@
 {"id": "3599fca453a4", "tip": "提供带有清晰标签的显示密码切换，默认保持关闭，并在表单显示错误时保持其状态，以便人们检查他们输入的内容。"}
 {"id": "57705517f995", "tip": "验证码应该输入在一个带有 autocomplete one-time-code 和 inputmode numeric 的字段中，以便手机能自动从消惯中填入验证码。"}
 {"id": "896181d49a6b", "tip": "在第一次提交后将表单标记为忙碌状态以禁用重复提交，并同时使服务器保持幂等性，因为较慢的网络会导致用户进行第二次点击。"}
+{"id": "42dc9c3ec41a", "tip": "Confirm sign up by e-mail before activating an account, and rate limit the sending, or your form becomes a tool for sending mail to other people's addresses."}
 {"id": "82a0943ea8d2", "tip": "退出登录必须生效：清除服务器上的 session、删除 cookie 并移除本地数据；仅隐藏界面的退出登录按钮会让账户处于暴露状态。"}
 {"id": "93ec62e9811b", "tip": "通过具有短有效期的单次使用链接或验证码提供密码重置；切勿发送旧密码，并在重置后通过邮件通知用户，以便察觉滥用行为。"}
 {"id": "8872f5e85f45", "tip": "保持表单的可访问性：每个控件都有标签，错误消息为纯文本，顺序符合阅读顺序，且整个表单仅凭键盘即可正常工作。"}
 {"id": "6729eb4c7695", "tip": "只索取你所需的信息；每个多余的字段都会降低完成率，当大多数字段为必填项时，可选字段应标记为可选，而必填字段无需标记。"}
+{"id": "46ee35004798", "tip": "Normalise on the server: trim spaces, lowercase e-mail addresses, strip control characters and enforce maximum lengths, and then store the cleaned value."}
 {"id": "cd34f9f76844", "tip": "切勿将机密或令牌放在使用 GET 的表单 URL 查询字符串中；它们最终会出现在历史记录、日志和 referrer 中，因此对于任何敏感内容请使用 POST 或 headers。"}
 {"id": "425c45672e1a", "tip": "成功后显示确认页面或消息，并通过在 POST 后进行重定向来避免刷新时的重复提交，这一模式被称为 Post Redirect Get。"}
 {"id": "515cfeec09e1", "tip": "基于 cookie 的会话的 CSRF 防护需要令牌或 SameSite cookie 加 fetch 调用时的自定义标头；仅使用 Authorization 标头的 API 不会以相同的方式受影响。"}
@@ -5737,10 +5739,13 @@
 {"id": "d318f1b2b83b", "tip": "在增大系统字体大小和小窗口模式下进行测试；仅在一种尺寸下工作的布局对许多真实用户来说是不可用的。"}
 {"id": "9c97f34ae590", "tip": "将按钮标签写为动词：Save、Connect、Restart agent；模糊的标签（如 OK 或 Submit）会让用户必须先阅读整个对话框。"}
 {"id": "f4b4f1d69f01", "tip": "在用户输入时显示新密码的强度或规则，并允许从密码管理器粘贴；阻止粘贴会损害安全性。"}
+{"id": "70608af702aa", "tip": "Let the person sign in with e-mail or a short code instead of a password if the product allows it; fewer passwords mean fewer resets and leaks."}
 {"id": "93f61844978a", "tip": "在每个账户和每个地址多次失败后锁定或减慢登录速度，并通知所有者；这可以在不永久阻止真实用户的情况下阻止猜测攻击。"}
+{"id": "c89e7c45e955", "tip": "Keep the sign up form short: e-mail, password and nothing else; ask for more details after the person has seen the value of the product."}
 {"id": "ce932ee4bb9f", "tip": "使用 inputmode 和 type 属性，以便手机显示正确的键盘：email、tel、numeric；在错误的键盘上输入是用户放弃的常见原因。"}
 {"id": "595ee13703b8", "tip": "保持提交按钮启用，并在点击后显示错误；禁用按钮且没有解释会让用户猜测缺少什么。"}
 {"id": "2631dd5cfce8", "tip": "使用可见文本显示邀请码或访问码，并接受大小写字母且去除空格；用户粘贴代码时常带有额外空格。"}
+{"id": "e3bdb38f7928", "tip": "Require re-entering the password, or a fresh code, before changing e-mail, password or deleting an account, even when the person is signed in."}
 {"id": "4b2e107ec1ef", "tip": "在表单发送后显示清晰的成功消息，说明接下来会发生什么以及何时发生，并提供纠正错误的方法。"}
 {"id": "bd01d4604e00", "tip": "仅将 Web Speech API 作为一种便利手段；识别质量、语言支持和隐私因浏览器而异，因此请保留键盘输入作为后备方案。"}
 {"id": "03010ce2c9e2", "tip": "将 recognition.lang 设置为语言标签（如 tr-TR 表示土耳其语）；默认值遵循浏览器语言，可能与用户所说的语言不符。"}
@@ -6858,3 +6863,331 @@
 {"id": "d3e899691ce2", "tip": "nproc 打印 CPU 核心数，对于 make -j 或并行作业非常有用。"}
 {"id": "41e548f63f61", "tip": "free -m 以兆字节显示内存；可用 (available) 列是程序仍可使用的量。"}
 {"id": "c11f90ac7483", "tip": "df -h --output=avail path 仅打印路径所在位置的可用空间。"}
+{"id": "d00d26f91596", "tip": "id -un 会打印当前用户名，id -u 会打印其数字 ID；root 的数字是 0。"}
+{"id": "881ba33b7d6f", "tip": "sudo 内部的 whoami 会打印 root；请使用 SUDO_USER 来了解是谁调用了 sudo。"}
+{"id": "de8bd5e375a7", "tip": "使用 getent passwd name 来查找用户（包括主目录），而不是去猜主目录的路径。"}
+{"id": "38fe70ace812", "tip": "groups 显示用户所属的组；是否能访问 GPIO、视频或音频设备取决于这些组。"}
+{"id": "78dec92d1122", "tip": "last 和 journalctl 显示登录和重启记录，这对于查明设备何时重启很有用。"}
+{"id": "2e6e3973768c", "tip": "lsblk 以树状结构显示磁盘和分区及其大小和挂载点。"}
+{"id": "565241306f9f", "tip": "mount | column -t 或 findmnt 显示了什么被挂载到了哪里。"}
+{"id": "98325b523878", "tip": "lscpu 总结了 CPU 架构、核心数和速度。"}
+{"id": "2fc280b5f097", "tip": "lsusb 列出 USB 设备；lsusb -t 显示每个端口的树状结构和速度。"}
+{"id": "69cfb5436773", "tip": "dmesg -w 实时跟踪内核消息，这能显示插入 USB 设备时发生了什么。"}
+{"id": "e0bf80c13e31", "tip": "vmstat 1 每秒显示一次 CPU、内存和 I/O，是查看是什么限制了缓慢系统的快捷方法。"}
+{"id": "02db292faa1e", "tip": "iostat 或 iotop 显示哪个磁盘或进程导致了繁重的磁盘活动。"}
+{"id": "c2eee6d10031", "tip": "htop 以交互方式显示进程；在脚本中请改用 ps 或 top -b -n 1。"}
+{"id": "80750dd37cf5", "tip": "ionice -c3 和 nice -n 19 以低优先级运行繁重的作业，从而保持桌面响应顺畅。"}
+{"id": "501d77134f10", "tip": "renice 用于更改运行中进程的优先级。"}
+{"id": "247ee0b924e6", "tip": "taskset 将进程绑定到特定的 CPU 核心。"}
+{"id": "9a9b631933ea", "tip": "time 命令报告命令花费的时间，并区分实际时间和 CPU 时间。"}
+{"id": "e1d63e37aa3d", "tip": "为了实现短时间等待，GNU coreutils 中的 sleep 接受诸如 0.5 这样的小数。"}
+{"id": "6a6d94805885", "tip": "yes text | head -n 5 生成重复的行，这对于测试输入非常方便。"}
+{"id": "fe255ab9bae4", "tip": "使用 head -c size /dev/urandom 或 truncate -s 生成指定大小的测试文件。"}
+{"id": "a8f67f024a40", "tip": "对于带空格的文件名，for f in *; do ... \"$f\"; done 可以工作，而 for f in $(ls) 则不行。"}
+{"id": "ab0ef7131c0d", "tip": "使用 -- 来结束选项，以防文件名以破折号开头。"}
+{"id": "181dd3084ad5", "tip": "cat -A 将制表符显示为 ^I，将行尾显示为 $，从而暴露出隐藏的空白字符问题。"}
+{"id": "d01385d5f535", "tip": "立即用 $? 检查上一个命令的退出码；任何其他命令都会覆盖它。"}
+{"id": "ca5d6e977d4c", "tip": "cp --backup=numbered 会为将被覆盖的文件保留带编号的副本。"}
+{"id": "9705e438089f", "tip": "install -m 755 src dest 一步即可复制文件并设置其权限模式，这在安装脚本中很常见。"}
+{"id": "da6f108535f0", "tip": "install -d 类似 mkdir -p，可以创建文件夹，并能同时设置所有者和权限。"}
+{"id": "7f1b6de6615a", "tip": "ln -sf 用于替换现有的符号链接，适合将当前链接切换到新版本。"}
+{"id": "be72cba13dd9", "tip": "find -empty 用于查找空文件和空文件夹。"}
+{"id": "9ea74b3e7c23", "tip": "find -type l -xtype l 用于查找损坏的符号链接。"}
+{"id": "46f8302b295f", "tip": "find -maxdepth 1 将搜索范围限制在当前文件夹。"}
+{"id": "891249ad2875", "tip": "find -iname 匹配名称时忽略大小写。"}
+{"id": "2947ca26cd43", "tip": "find -perm -u+x -type f 用于列出可执行文件，解压归档后非常有用。"}
+{"id": "585931e38619", "tip": "find -printf '%s %p\\n' 可以打印大小和路径，而无需对每个文件调用 stat。"}
+{"id": "e138349f9286", "tip": "find ... -exec cmd {} + 可以将许多文件传递给一个命令调用，比每个文件调用一次快得多。"}
+{"id": "d771b4b49d9f", "tip": "用循环和参数扩展重命名多个文件：for f in *.jpeg; do mv \"$f\" \"${f%.jpeg}.jpg\"; done。"}
+{"id": "52d905a1af93", "tip": "mktemp -p folder 在选定的文件夹中创建临时文件，例如在与目标相同的磁盘上。"}
+{"id": "4608b4ddfb06", "tip": "stat -c %U 显示文件的所有者，这有助于排查使用 sudo 创建文件后的权限错误。"}
+{"id": "ec32bef6a587", "tip": "du --apparent-size 显示文件存储的表面大小，而普通的 du 显示使用的磁盘块数；稀疏文件这两者不同。"}
+{"id": "aee2971279d8", "tip": "gzip -k 压缩时保留原始文件；普通的 gzip 会替换它。"}
+{"id": "7773441da5f7", "tip": "xz 比 gzip 压缩效果更好但速度更慢；适用于长期存储的归档，gzip 适用于快速归档。"}
+{"id": "ca287f834de8", "tip": "将下载文件的 sha256sum 与发布的校验和进行对比，证明下载完整且未被篡改。"}
+{"id": "be1248dd4c28", "tip": "xdotool selectwindow 允许人工点击窗口以获取其 id，在标题不明确时很有用；请在无人值守的脚本中避免使用。"}
+{"id": "769d77f9d1fb", "tip": "xdotool search 按创建顺序返回窗口 id；当有多个匹配时，取最后一个作为最新的窗口。"}
+{"id": "112e5cdca206", "tip": "xdotool windowminimize 和 windowraise 可以改变窗口的堆叠顺序而不关闭它。"}
+{"id": "40de181c5a9a", "tip": "使用 xdotool 发送 ctrl+l，输入地址并按回车键来导航已打开的浏览器窗口，而不是启动新浏览器。"}
+{"id": "1696b34ba46b", "tip": "xdotool key --delay 设置序列中按键之间的暂停，对丢弃快速按键的慢速程序很有用。"}
+{"id": "6f4c67e8dae8", "tip": "xdotool behave 可以在窗口获得焦点时运行命令，但简单的轮询循环更容易调试。"}
+{"id": "363a36ebff89", "tip": "xdotool set_desktop 和 get_desktop 在支持它的窗口管理器上切换和读取虚拟桌面。"}
+{"id": "fcbd976f1030", "tip": "在执行较长的 xdotool type 命令后，请再次检查活动窗口；打字期间弹出的窗口可能会抢夺剩余的文本。"}
+{"id": "52f055a95f78", "tip": "xdotool 应使用真实的屏幕像素坐标；通过实际尺寸与图像尺寸的比例从缩放的截图进行转换。"}
+{"id": "62cfa733ceb5", "tip": "使用 xdotool mousemove --sync 等待指针真正移动后再执行下一个动作。"}
+{"id": "64bb41a4f6c1", "tip": "xdotool click 需要指针已经停留在目标上方；可以在一个命令中组合 mousemove 和 click。"}
+{"id": "496ac34bb867", "tip": "xdotool key super+d 或 ctrl+alt+d 在某些窗口管理器上显示桌面；不同桌面的快捷键有所不同。"}
+{"id": "4a44fb68417b", "tip": "当 xdotool 报告 BadWindow 时，说明窗口已关闭或更改；请重新搜索它，而不是重复使用旧的 id。"}
+{"id": "50bdcff1ac12", "tip": "在填写表单前完整阅读一次，以便了解需要哪些信息并可以先收集好。"}
+{"id": "adc28858fe3a", "tip": "当某个值未知时，请将可选字段留空，而不是凭空捏造数据。"}
+{"id": "a985016271f7", "tip": "带有灰色示例值的字段通常是空占位符；灰色文本不是值，也不会被提交。"}
+{"id": "97ca131b4d68", "tip": "灰显的提交按钮通常意味着必填字段或复选框仍然缺失；请寻找标有错误的字段。"}
+{"id": "fc32c67566d5", "tip": "有些表单仅在您离开字段时才验证它；键入后按 Tab 键可触发检查并提早发现错误。"}
+{"id": "12bf2543f6ff", "tip": "会超时的表单会丢弃输入；对于长表单，请将值记在便签中，以便能够快速重新输入。"}
+{"id": "e3da2d15dad4", "tip": "对于地址表单，请先选择国家；它会更改邮政编码和电话的字段及格式。"}
+{"id": "3c114dad3805", "tip": "未经明确请求，切勿提交会发送资金、签署合同或发布内容的表单。"}
+{"id": "f000c01ed9fc", "tip": "提交后，请查找确认号或消息并将其包含在报告中。"}
+{"id": "e48482f055ce", "tip": "chrome://flags 中的 Chromium 标志随配置文件而异；使用干净配置文件的脚本运行将不包含这些标志。"}
+{"id": "5c5881278d95", "tip": "要在 Chromium 中打开本地 HTML 文件，请将绝对文件路径作为地址传递；相对路径无法工作。"}
+{"id": "2f5a4d281b56", "tip": "Chromium 默认会阻止弹出窗口；打开新窗口的页面可能需要在地址栏图标中允许弹出窗口。"}
+{"id": "356bdf5bf687", "tip": "启用该设置后，Chromium 中的下载可以询问保存位置；请在专用的自动化配置文件中将其关闭。"}
+{"id": "0991c91c751d", "tip": "如果存在多个配置文件，Chromium 可能会在启动时显示配置文件选择窗口；传递 --profile-directory 参数可跳过此窗口。"}
+{"id": "d597b8f24ac0", "tip": "使用 chrome://downloads 查看页面发起的下载的真实文件名和状态。"}
+{"id": "db2e806e779b", "tip": "请谨慎使用 chrome://settings/clearBrowserData；如果清除了 Cookie，将会导致用户登出网站。"}
+{"id": "439100413835", "tip": "--incognito 标志在启动时不带 Cookie 或保存的登录信息，这对于测试新访问者的视角很有用。"}
+{"id": "2d2c7723850a", "tip": "在树莓派上，Chromium 视频在较低分辨率下播放更流畅；对于长时间播放，请选择 480p 或 720p。"}
+{"id": "5dc5c0618075", "tip": "当你已经知道确切的页面地址时，比起点击菜单，更推荐直接在地址栏导航。"}
+{"id": "7cbc3c4e805c", "tip": "将你以后会用到的页面地址加书签或做记录；每次通过搜索查找它们会增加步骤成本。"}
+{"id": "f9974e7baf4a", "tip": "导航后请阅读页面标题和主标题；它们可以确认你是否在期望的页面上。"}
+{"id": "9c32ad04c453", "tip": "不要盲目相信点击已经完成了导航；比较操作前后的地址和标题。"}
+{"id": "880829db8f25", "tip": "当页面具有打印或阅读视图时，它通常会提供更干净的文本供阅读。"}
+{"id": "8a95626dfb0c", "tip": "网页上的表格可以作为来自 DOM 的行来读取，这比对截图进行 OCR 更可靠。"}
+{"id": "bcfc59fbd91a", "tip": "网页上的表单通常可以通过在最后一个字段中按 Enter 键来提交。"}
+{"id": "7a956cfce1d7", "tip": "页面在小窗口上可能会显示不同的布局；在阅读或点击之前，请最大化浏览器窗口。"}
+{"id": "adfb6094f59e", "tip": "网页上的视频通常默认静音或暂停；在假设视频在播放之前，请检查播放器控件。"}
+{"id": "dbbb0142b8d5", "tip": "Web 应用仅在点击“保存”按钮后才会保存某些设置；未点击保存就离开页面会丢弃更改。"}
+{"id": "7d342d267e8f", "tip": "在尝试从另一台机器访问设备之前，请使用 hostname -I 检查设备拥有的地址。"}
+{"id": "0521849d6b8c", "tip": "每次启动都从路由器获取新地址的设备，使用路由器上的 DHCP 保留会更容易访问。"}
+{"id": "cdfc621d3721", "tip": "在脚本中使用 ssh -o ConnectTimeout=5，以便无法到达的主机能够快速失败。"}
+{"id": "6d750b205dd9", "tip": "ssh-copy-id 将你的公钥安装到服务器上，之后可以关闭密码登录。"}
+{"id": "6bd8089002df", "tip": "scp 和 rsync over ssh 用于在机器之间复制文件；rsync 可以恢复传输且只发送更改部分。"}
+{"id": "9e4ef1a8f3f5", "tip": "ssh -L local:host:port 将远程端口转发到你的机器，这是访问仅侦听本地的 Web 界面的安全方法。"}
+{"id": "8e0300ed2de1", "tip": "使用诸如 WireGuard 或 Tailscale 的 VPN 从外部访问家里的树莓派，而无需打开端口。"}
+{"id": "229faa69ef3b", "tip": "酒店和咖啡馆的强制登录门户网站会阻止流量，直到你在浏览器中接受条款；当互联网似乎断开时，请检查是否存在此类门户。"}
+{"id": "f4db18e73a20", "tip": "移动热点可能会阻止传入连接并经常更改地址；不要依赖它们来运行服务器。"}
+{"id": "0e2f4dee84f0", "tip": "DNS 更改需要时间传播；当新域无法解析时，请使用权威服务器测试或等待。"}
+{"id": "cb5d85950d1f", "tip": "IPv4 和 IPv6 的表现可能不同；在调试时使用 ping -4 或 curl -4 强制使用其中一种。"}
+{"id": "6506c1e80914", "tip": "MTU 问题表现为页面开始加载然后挂起；它们在家用网络中很少见，但在某些 VPN 中很常见。"}
+{"id": "8e9b51fb35fa", "tip": "通过代理的 Websocket 连接需要允许 upgrade 标头；丢弃这些标头的代理会破坏实时更新。"}
+{"id": "5a05fea22d42", "tip": "长连接上的保持活动 ping 可以阻止路由器断开空闲连接。"}
+{"id": "e395bf16b731", "tip": "使用指数退避来限制重试速率，每次失败后等待更长时间，以免淹没损坏的服务器。"}
+{"id": "c91d53d8057c", "tip": "将服务使用的辅助程序放在绝对路径下；systemd 不使用你的 shell 的 PATH。"}
+{"id": "d3dca29c608e", "tip": "使用 ExecStartPre 在主程序启动之前运行检查或创建文件夹。"}
+{"id": "d34ef1899f96", "tip": "StartLimitIntervalSec 和 StartLimitBurst 控制 systemd 放弃之前允许多少次重启。"}
+{"id": "95c8a2be4b70", "tip": "使用 systemctl kill -s SIGUSR1 name 向服务发送信号，例如重新加载其配置。"}
+{"id": "9cfc6d7d9d63", "tip": "systemctl cat name 打印单元文件及其所有覆盖项，显示实际使用的配置。"}
+{"id": "2155bab5d959", "tip": "systemctl show name -p MainPID 显示服务的的主进程 ID。"}
+{"id": "00af57e89d6c", "tip": "systemd-run --user --unit name command 启动一个临时服务，这对于必须在终端关闭后存活的长任务很有用。"}
+{"id": "ac7ba657f90f", "tip": "对于不需要写入系统文件的服务，请在单元中使用 ProtectSystem 和 PrivateTmp。"}
+{"id": "7e6fe925e489", "tip": "当 Storage=volatile 时，系统重启后日志会消失；设置 Storage=persistent 可将其保留用于排查崩溃问题。"}
+{"id": "827acf8ea00d", "tip": "journalctl -o cat 仅打印不带日期的消息，非常适合复制错误信息。"}
+{"id": "4931f40c2b40", "tip": "Pi 4 可以在 config.txt 中超频，但前提是散热良好且电源强劲；不稳定表现为随机崩溃。"}
+{"id": "3492e53dffc6", "tip": "在使用 KMS 驱动的 Bookworm 上，GPU 内存划分的影响微乎其微；指南中的旧 gpu_mem 建议通常已经过时。"}
+{"id": "b9e2a0d421b7", "tip": "电池供电的 Pi 应记录电量和欠压事件，以便稍后解释突然关机的原因。"}
+{"id": "32b9523edf68", "tip": "16x2 I2C LCD 需要使用 i2c-tools 来查找其地址，并需要像 RPLCD 这样的库或小型驱动程序来写入文本。"}
+{"id": "39a3b7b7bd68", "tip": "GPIO 上的 RGB LED 每个颜色需要一个电阻；共阳极和共阴极类型需要相反的逻辑电平。"}
+{"id": "aefb7944fdfd", "tip": "使用 gpiozero 的 RGBLED 类，可以通过 0 到 1 之间的值将状态 LED 从绿色渐变到红色。"}
+{"id": "31a2163ef897", "tip": "连接按钮的长导线会引入噪声；在 gpiozero 中使用 bounce_time 启用去抖动以避免双击。"}
+{"id": "5bec4b772414", "tip": "舵机需要自己的 5 V 电源；从 Pi 的引脚供电会导致电压骤降和重置。"}
+{"id": "c8e14164ca08", "tip": "使用硬件 PWM 引脚以及 pigpio 或 lgpio 来驱动舵机，以避免来自软件 PWM 的抖动。"}
+{"id": "e2767b13d994", "tip": "检查 SD 卡的速度等级；速度慢的卡会使整个桌面感觉迟钝。"}
+{"id": "dc8d0d366dea", "tip": "在大改动之前制作可用 SD 卡的镜像备份，以便快速恢复系统。"}
+{"id": "4258dcd3847f", "tip": "使用 Raspberry Pi Imager 写入镜像；它会验证写入并可以预配置系统。"}
+{"id": "abfc2597d70f", "tip": "放在没有气流的外壳中的 Pi 在阳光直射下或暖气附近可能会过热；夏天要注意温度。"}
+{"id": "302fef3f5b7d", "tip": "零度以下的寒冷会阻止 Pi 或其电池工作；在诊断其他问题之前让其变暖。"}
+{"id": "8b9d7ce83558", "tip": "Pi 4 上的 USB 3 端口是蓝色的；SSD 和高速驱动器应该插在那里。"}
+{"id": "3b503e406ff3", "tip": "某些 USB 3 SSD 适配器在 Pi 上与 UAS 配合不佳；cmdline.txt 中的 quirk 设置可为该适配器禁用 UAS。"}
+{"id": "e525ed117b05", "tip": "蓝牙和 Wi-Fi 在 Pi 上共用同一个芯片；大量的蓝牙音频会减慢 Wi-Fi 速度。"}
+{"id": "2138183ae8ee", "tip": "Pi 的 3.3 V 引脚只能提供小电流；应从 5 V 引脚或单独的电源为消耗更多电量的显示器和传感器供电。"}
+{"id": "ec9084d5a20c", "tip": "apt 历史记录在 /var/log/apt/history.log 中；它显示了安装或删除了什么以及时间。"}
+{"id": "c4a22c2b1723", "tip": "apt download name 获取 .deb 文件而不安装它，这对于离线安装很有用。"}
+{"id": "5f781097c320", "tip": "apt-cache rdepends name 显示在删除包之前哪些包依赖于它。"}
+{"id": "897aed6c1440", "tip": "apt-get changelog name 显示包版本中的更改内容。"}
+{"id": "35d1b8151c3a", "tip": "unattended-upgrades 自动安装安全更新；当有什么东西在一夜之间发生变化时检查其日志。"}
+{"id": "861f3d98fa6a", "tip": "避免混合来自其他发行版或版本的包；这通常会在下次升级时破坏依赖关系。"}
+{"id": "844c82205ad6", "tip": "以较低的优先级固定第三方软件源，这样它就不会意外替换系统包。"}
+{"id": "61540bf5cca6", "tip": "Purge 删除包及其配置文件；remove 保留配置文件。"}
+{"id": "543d482dc9dd", "tip": "全局用 pip 安装的包可能与同一模块的 apt 版本冲突；每个模块首选一个来源。"}
+{"id": "289a2b1e705a", "tip": "当屏幕与日志不一致时，相信代码读取的事实（例如窗口标题和退出代码），而不是对图像的印象。"}
+{"id": "32b81c2a7f78", "tip": "使用元素列表或无障碍数据来查找目标，并使用截图来判断结果看起来是否正确。"}
+{"id": "47922d3f31da", "tip": "首选最便宜的可靠检查：命令退出代码胜过阅读截图，截图胜过猜测。"}
+{"id": "28466a0b140f", "tip": "牢记人的意图：让某事工作的请求意味着可用的结果，而不是技术上启动的过程。"}
+{"id": "a94e181ce3c8", "tip": "当任务涉及设备时，尽早检查其电源、温度和连接；硬件问题看起来像软件错误。"}
+{"id": "5fbf1b3d8a82", "tip": "写下你所做的假设，以便对方在错误时纠正它们。"}
+{"id": "d750e3f19876", "tip": "如果任务会因为缺少必需条件而明显失败，请尽早说明，而不是尝试许多无法工作的方法。"}
+{"id": "e1519a86a9dc", "tip": "以对方要求的处于打开且就绪状态的应用或网页结束，并关闭测试时留下的任何内容。"}
+{"id": "1ced6e3f7860", "tip": "要将 16:9 录像转换为垂直的 9:16 短片，请裁剪中间部分：ffmpeg -i in.mp4 -vf \"crop=ih*9/16:ih,scale=720:1280\" -c:a copy out.mp4。"}
+{"id": "93cb87892cf4", "tip": "要使音乐持续时间与视频一样长，请在其 -i 之前使用 -stream_loop -1 将其循环，并通过 -shortest 在视频处结束：ffmpeg -i v.mp4 -stream_loop -1 -i m.mp3 -map 0:v -map 1:a -shortest -c:v copy out.mp4。"}
+{"id": "5625c10f621d", "tip": "使用 ffprobe -v error -show_entries format=duration -of csv=p=0 file.mp4 检查视频长度，而不是盲目相信 ffmpeg 运行无误。"}
+{"id": "41ae1ace5e44", "tip": "使用 ffmpeg -i f.mp4 -af volumedetect -f null - 查询视频的音频是否为静音，并读取 mean_volume；带约 -90 dB 表示没有实际的声音。"}
+{"id": "45cf4724fbc2", "tip": "要录制 Pi 的屏幕，作为桌面用户并设置 DISPLAY=:0 运行 ffmpeg -f x11grab -framerate 15 -video_size 1024x768 -i :0 -t 30 rec.mp4；作为 root 运行会因“Authorization required”而失败。"}
+{"id": "efeb8aa225eb", "tip": "手机和 YouTube 需要带 yuv420p 的 H.264：当输出必须在所有地方播放时，添加 -c:v libx264 -pix_fmt yuv420p -movflags +faststart。"}
+{"id": "daed1e99a8f9", "tip": "使用 -af \"afade=t=in:d=2,afade=t=out:st=28:d=2\"（其中 st 是片段闵度减去淡出时间）来添加音乐的淡入淡出。"}
+{"id": "e5e9fd345b87", "tip": "使用 -filter_complex \"[1:a]volume=0.2[m];[0:a][m]amix=inputs=2:duration=first\" 将音乐压在语音之下，以保证人声保持易于听清。"}
+{"id": "36dedf049e11", "tip": "由单张图片和音频文件制作视频：ffmpeg -loop 1 -i pic.png -i audio.mp3 -c:v libx264 -tune stillimage -pix_fmt yuv420p -shortest out.mp4。"}
+{"id": "c5cd50e1a0bc", "tip": "从视频中抓取静态帧来查看：ffmpeg -ss 3 -i in.mp4 -frames:v 1 frame.png，然后查看该图片，而不是猜测视频显示的内容。"}
+{"id": "a3258f2dd8c3", "tip": "使用 -filter:v \"setpts=0.5*PTS\" -filter:a \"atempo=2.0\" 将片段加速两倍；setpts 改变视频，atempo 改变音频。"}
+{"id": "ae6a7a8589ea", "tip": "使用 drawtext 过滤器在视频上添加文字并提供显式的字体文件（fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf）；没有字体 drawtext 可能会失败。"}
+{"id": "9d7047274afa", "tip": "通过先生成调色板来制作看起来不错的 GIF：-vf \"fps=10,scale=480:-1:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse\"。"}
+{"id": "92afc8541e1b", "tip": "仅由测试源（testsrc、color）或绘制帧制作的视频不是实际活动的录像；请改为录制实际屏幕或摄像头。"}
+{"id": "17909292ef34", "tip": "使用 -af loudnorm=I=-16:TP=-1.5:LRA=11 来标准化语音轨的响度，使其与其他在线视频一样响亮。"}
+{"id": "20e00106d4bc", "tip": "使用 ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 f.mp4 统计视频的帧数。"}
+{"id": "7c3a76639d8d", "tip": "要移除屏幕未发生变化的帧，请使用 -vf mpdecimate,setpts=N/FRAME_RATE/TB；它会使屏幕录像大幅缩小。"}
+{"id": "ff0212bdda8b", "tip": "Pi 上的离线文字转语音：espeak-ng -v tr -w out.wav \"metin\" 可以生成可混入视频的 WAV 文件；使用 -v 选择语音，使用 -s 设置速度。"}
+{"id": "caada33a61c5", "tip": "如果 root 运行的程序曾在用户的家目录中创建了其设置文件夹，则用户将无法册写该目录；使用 chown 将该文件夹及其中所有内容的所有权归还用户。"}
+{"id": "9d15464363d9", "tip": "要在 3D 游戏中行走，必须按住移动键：使用按下键、等待、放开键；单次按键仅会移动一步或根本不动。"}
+{"id": "a2cad3342e86", "tip": "游戏会捕获鼠标；在点击菜单之前，请按 Escape 键拿回光标，然后再次点击游戏窗口内部以恢复。"}
+{"id": "78a2fadc4a08", "tip": "启动 GUI 程序后，等待几秒钟并拍屏捕图以检查其窗口是否真的出现了；后台启动返回的退出码 0 什么也证明不了。"}
+{"id": "2df6a84123df", "tip": "在启动重型程序之前，关闭早前任务留下的窗口；两个游戏或视频播放嚄的副本会浪费内存并使 Pi 发热。"}
+{"id": "84881f3f9659", "tip": "使用 wmctrl -l 或 xdotool search --name . getwindowname %@ 列出打开的程序窗口，以检查屏幕上有什么，而不用猜测。"}
+{"id": "792e176d02cf", "tip": "新安装的 Raspberry Pi OS 桌面在新版上是 Wayland（labwc），而旧版上是 X11；请检查 echo $XDG_SESSION_TYPE，因为 xdotool 和 x11grab 仅在 X11 上工作。"}
+{"id": "e085c4b27722", "tip": "Minetest 可以从命令行创建并启动世界：minetest --go --world PATH --gameid minetest_game；空的或缺失的世界文件夹会使它停在菜单界面。"}
+{"id": "8b7925eb8ce0", "tip": "Pi 4 上的电源 LED 闪烃或变暗红色表示供电电压正在下降；在查找软件原因之前，请使用带短线材的 5 V 3 A 电源。"}
+{"id": "c17474f7322b", "tip": "从 USB 存储运行的 Pi 上的输入/输出错误（errno 5）通常源于供电不足或捥糯的 USB-SATA 转接器，而不是程序的问题；停止写入并检查 dmesg。"}
+{"id": "3f519249a6fd", "tip": "笔记本 USB 端仅提供 0.5 至 0.9 A，这对带 USB SSD 的 Pi 4 来说是不够的；在进行重载任务时，请从合适的墙面插座为 Pi 供电。"}
+{"id": "3be1a06cc70c", "tip": "某些 USB-SATA 转接器在 Pi 上使用 UAS 会失败；在 cmdline.txt 开始处添加 usb-storage.quirks=VID:PID:u 可为该转接器关闭 UAS（用 lsusb 查找 VID:PID）。"}
+{"id": "8afe74fc1fd9", "tip": "使用 vcgencmd measure_temp 检查 CPU 温度；温度超过 80 C 时 Pi 会降频，因此请暂停重载任务并让其冷卵，特别是在没有风扇的情况下。"}
+{"id": "7a9cb40c6bad", "tip": "下载 x86 库的 Minecraft Java 启动器在 Pi 的 ARM CPU 上会因 LWJGL 或 GLFW 闩错误而崩溃；请使用内置 ARM64 本地库的启动器，或者使用 Minetest。"}
+{"id": "6fd9cc691365", "tip": "dmesg | grep -i -E 'voltage|i/o error|reset' 可以在崩溃后快速显示电压下降、磁盘閙误和 USB 重置。"}
+{"id": "b83b44fcbe21", "tip": "在进行长时间重载任务之前，请用 df -h / 检查磁盘剩余空间，用 free -h 检查内存，以防任务进行到半途失败。"}
+{"id": "83b0e2ae3d9c", "tip": "当下载页面显示验证码时，不要尝试去破解它；请在项目的 GitHub releases、apt 或通过官方直接链接中寻找相同的文件。"}
+{"id": "897864e47375", "tip": "GitHub 项目的最新发布文件可以通过其 releases API (repos/OWNER/REPO/releases/latest) 列出；请挑选名称与你的 CPU 匹配的资源，例如 arm64 或 aarch64。"}
+{"id": "90c1c3aef25c", "tip": "使用 curl -fL -o file URL 下载：-f 会让 curl 在遇到 HTTP 错误时直接失败而不是保存错误页面，-L 会跟随重定向。"}
+{"id": "ab62b2918325", "tip": "下载完成后，使用 file NAME 检查文件类型；保存为 .zip 或 .deb 的 HTML 文件意味着你拿到的是错误页面或登录页，而不是真正的文件。"}
+{"id": "3f7afdc3600d", "tip": "如果某个网站阻止了自动化访问或要求证明你是人类，请使用其官方 API 或其他官方来源，而不是试图绕过这种阻止。"}
+{"id": "eac9bd8dc516", "tip": "使用 curl -C - -fL -o file URL 断点续传中断的大文件下载，而不是重新开始。"}
+{"id": "7105d41e0644", "tip": "通过将 sha256sum 与项目公布的校验和进行对比，来检查下载的文件是否完整。"}
+{"id": "bdff0974787e", "tip": "如果 apt 提示无法获取锁，说明另一个 apt 进程或自动更新程序正在运行；请等待其结束（通过 pgrep -a apt 检查），而不是删除锁文件。"}
+{"id": "7f16cd24130c", "tip": "在执行 sudo apt-file update 后，使用 apt-file search NAME 通过包含的文件来查找软件包；当缺少某个命令且你不知道所属软件包时这非常有用。"}
+{"id": "7cd37e0e08c9", "tip": "在磁盘空间较小的树莓派上，使用 apt-get install -y --no-install-recommends 来保持安装体积尽可能小。"}
+{"id": "f3ff6bbbff05", "tip": "要查看哪个软件包提供了某个现有的命令，请运行 dpkg -S $(command -v NAME)。"}
+{"id": "8142d38a4f9f", "tip": "如果 apt 在中断安装后报告损坏的软件包，请运行 sudo dpkg --configure -a，然后运行 sudo apt-get -f install。"}
+{"id": "d0a660105e2a", "tip": "为网络调用设置超时，例如 requests.get(url, timeout=10) 或 urlopen(url, timeout=10)；否则脚本可能会永久挂起。"}
+{"id": "345066e753fb", "tip": "使用 pathlib.Path.home() / 'Desktop' 而不是硬编码的主目录路径，以便脚本适用于任何用户名。"}
+{"id": "7dcaad7d6d05", "tip": "只有当任务要求产生蜂鸣声时才使用 numpy 生成声音；对于视频中的音乐，真正的音乐文件听起来比正弦波好得多。"}
+{"id": "490a2509b674", "tip": "在 Pillow 中，Image.open(path).size 返回 (width, height)；在裁剪前检查它以确保坐标保持在图片内部。"}
+{"id": "1389f05aecbf", "tip": "使用 python3 -u 运行耗时的 Python 作业，以便打印输出立即出现在日志中，而不是被缓存在缓冲区中。"}
+{"id": "dfcbf32b8e65", "tip": "当格式是简单的表格时，使用按行和字段分割的方式解析命令输出，而不是对整段文本使用正则表达式。"}
+{"id": "ba33fbbc485d", "tip": "运行一个命令并在 shell 关闭后保持其运行，使用 setsid nohup CMD > log.txt 2>&1 &，然后通过 pgrep -af NAME 检查它。"}
+{"id": "065bcbbb200f", "tip": "在 pgrep -f 或 pkill -f 中，将第一个字母放在方括号中（pkill -f '[m]inetest'），这样命令就不会匹配并杀死它自己的 shell。"}
+{"id": "594c87de557a", "tip": "等待文件出现而不是固定时间休眠：for i in $(seq 30); do [ -s f ] && break; sleep 1; done。"}
+{"id": "643dbc2787f0", "tip": "timeout 60 CMD 用于停止可能会挂起的命令；检查 $? 的值是否为 124，这表示超时。"}
+{"id": "20a802746836", "tip": "使用 tail -n 50 file 仅显示长日志的最后几行；阅读完整的日志会用无用信息填满上下文。"}
+{"id": "0f93206c1a24", "tip": "在 bash 脚本顶部使用 set -euo pipefail，以便它在遇到第一个错误时立即停止，而不是带着损坏的状态继续运行。"}
+{"id": "82958ef76912", "tip": "在 shell 中给变量加引号 (\"$f\")，这样带有空格的文件名就不会破坏命令。"}
+{"id": "5221e54da28a", "tip": "使用 du -ah DIR 2>/dev/null | sort -rh | head -20 快速查找大文件。"}
+{"id": "7cf0c3f939cb", "tip": "使用 command -v NAME 检查程序是否存在；当程序缺失时它会返回非零退出码。"}
+{"id": "1edd273ab7ec", "tip": "使用 diff -u a b 比较两个文本文件；输出为空且退出码为 0 表示它们完全相同。"}
+{"id": "141caab58000", "tip": "编辑单元文件后运行 sudo systemctl daemon-reload，然后重启服务；否则仍然会使用旧的单元配置。"}
+{"id": "36883566ea04", "tip": "使用 journalctl -u NAME -n 50 --no-pager 读取服务的最近错误，而不是去猜它为什么失败。"}
+{"id": "7ff1f514abe5", "tip": "必须在没有登录的情况下运行的用户服务需要执行 loginctl enable-linger USER；否则当用户登出时它就会停止。"}
+{"id": "c39596ef6d20", "tip": "在推送之前，运行 git status 和 git diff --staged 以准确查看将要提交的内容。"}
+{"id": "4706f47289a0", "tip": "使用 git restore FILE 撤销对某个未提交文件的修改；它不会触及其他文件。"}
+{"id": "13b84dc77dba", "tip": "使用 git clone --depth 1 仅克隆大型仓库的最新状态，以在树莓派上节省时间和磁盘空间。"}
+{"id": "363ce3e53ddf", "tip": "root 进程在用户主目录中创建的文件归 root 所有；通过 chown USER:USER FILE 将它们归还给用户，以便用户可以打开和删除它们。"}
+{"id": "b98292226e2e", "tip": "将用户应该看到的结果保存到他们的桌面（桌面用户的 ~/Desktop），而不是保存在 root 的主目录或临时文件夹中。"}
+{"id": "804a31634fc4", "tip": "先用 file NAME 解包未知类型的文件，然后对于 .tar.* 使用 tar xf，对于 .zip 使用 unzip，对于 .7z 使用 7z x。"}
+{"id": "170648b151bb", "tip": "在覆盖用户创建的文件之前，将其复制为 NAME.bak，以便可以撤销更改。"}
+{"id": "2c23514b3f09", "tip": "仅检查文件是否存在可能会被错误的文件通过；在说完成之前，还要打开或测量结果（长度、内容、截图）。"}
+{"id": "a33e069868e7", "tip": "如果常规方法受阻，请从错误输出中找出原因并尝试另一种实际方法；切勿用占位符、虚拟文件或重命名的文件代替结果。"}
+{"id": "acc5eb986b3f", "tip": "当一个步骤以相同方式失败两次时，请停止重复；阅读完整的错误信息，检查前提条件（路径、用户、权限、网络）并更换方法。"}
+{"id": "b3651d10714f", "tip": "只能由人来完成的事情（验证码、密码、支付、许可）应交给用户处理，而智能体则继续处理不需要这些的所有部分。"}
+{"id": "cf9d84170397", "tip": "在用户会看到的消息和文件名中首选用户的语言，但命令、路径和代码应保持原样。"}
+{"id": "268d8d5a7082", "tip": "如果任务指定了特定的程序，请使用该程序；只有在确实无法运行ò时才切换到替代方案，并在总结中说明原因。"}
+{"id": "928be903c4a3", "tip": "对于用户将观看或听取的媒体，要检查质量，而不仅仅是存在性：视频中要有真正的动作、声音可闻、无闪烁、长度合理。"}
+{"id": "43758d5dd9e1", "tip": "以桌面用户身份启动 Chromium，而不是 root；作为 root 时它需要 --no-sandbox 并显示警告栏，且窗口可能不会显示在用户的屏幕上。"}
+{"id": "c005c26590bb", "tip": "Raspberry Pi OS 上的 Chromium 使用命令 chromium（较新）或 chromium-browser（较旧）启动；用 command -v 检查哪一个存在。"}
+{"id": "45dea1e24c09", "tip": "当页面需要智能体没有的登录信息时，请让用户在打开的浏览器窗口中自行登录，而不是猜测或创建账户。"}
+{"id": "ee7934494251", "tip": "使用 app.test_client().get('/path') 在没有浏览器的情况下测试 Flask 路由，并检查 status_code 和响应文本。"}
+{"id": "82f1c7e91b08", "tip": "'cannot execute binary file: Exec format error' 意味着程序是为其他 CPU（通常是 x86_64）构建的；请下载 arm64 或 armhf 构建版本。"}
+{"id": "ae61039062c0", "tip": "'cannot open display' 或 'Can't open display :0' 意味着 DISPLAY 未设置或程序以其他用户身份运行；请以桌面用户身份运行它，并带上 DISPLAY=:0 及其 XAUTHORITY。"}
+{"id": "bcd27ea228e8", "tip": "'Authorization required, but no authorization protocol specified' 意味着 X 服务器拒绝了该用户；请以桌面用户身份运行 GUI 命令，或将 XAUTHORITY 指向该用户的文件。"}
+{"id": "89f52f51803d", "tip": "游戏报错 'Failed to open log file ... debug.txt: Permission denied' 意味着它在用户主目录中的文件夹属于 root；使用 chown 将文件夹还给用户。"}
+{"id": "75ba9e0230b3", "tip": "游戏或 GUI 程序刚启动就出现 'Segmentation fault' 通常是缺少显示或 GPU 问题；请以桌面用户身份带 DISPLAY=:0 启动它并降低图形设置。"}
+{"id": "8c0e1574084d", "tip": "'bash: NAME: command not found' 意味着程序未安装或不在 PATH 中；请用 command -v NAME 检查，在 /usr/games 和 /usr/sbin 中查找，或者安装该软件包。"}
+{"id": "10e3c857df70", "tip": "对自己制作的脚本出现 'Permission denied' 意味着它不可执行；对其运行 chmod +x 或使用 bash 加其名称来启动它。"}
+{"id": "1b90cc9b3233", "tip": "存在的脚本出现 'No such file or directory' 可能意味着其第一行有 Windows 换行符；用 sed -i 's/\\r$//' 处理该文件以移除它们。"}
+{"id": "89f89ef6852a", "tip": "替换程序时出现 'Text file busy' 意味着它仍在运行；请先停止它，或者以其他名称写入新文件并将其 mv 到位。"}
+{"id": "fe717000d0ee", "tip": "卸载时出现 'Device or resource busy' 意味着某个程序或 shell 处于该文件夹内；用 fuser -vm MOUNTPOINT 找到它或先离开该文件夹。"}
+{"id": "7b2128b3996c", "tip": "显示有剩余空间但出现 'No space left on device' 可能意味着 inode 已用尽；用 df -i 检查并删除许多小的临时文件。"}
+{"id": "fe327555c5e0", "tip": "退出码 137 意味着进程被杀死，通常是因为内存耗尽而被内核杀死；检查 dmesg 中的 'Out of memory' 并使用更少的内存或添加 swap。"}
+{"id": "f34be2c3701b", "tip": "来自 timeout 的退出码 124 意味着达到了时间限制，而不是命令本身失败；请给它更多时间或在后台运行它。"}
+{"id": "762a9970545d", "tip": "退出码 126 意味着文件存在但无法执行（无执行权限或格式错误）；退出码 127 意味着未找到命令。"}
+{"id": "e9aa83a125d0", "tip": "'Could not resolve host' 意味着 DNS 或互联网断开；在重试下载之前，用 ping -c1 测试已知地址并检查 Wi-Fi 连接。"}
+{"id": "dbc46731f21c", "tip": "'Connection refused' 在本地端口上意味着没有人在那里监听；检查服务器是否正在运行（用 ss -ltnp）且端口号是否正确。"}
+{"id": "c488856dd07b", "tip": "Pi 上的 'SSL: CERTIFICATE_VERIFY_FAILED' 通常是系统时钟错误；在怪罪服务器之前，检查日期并用 timedatectl 修复时间同步。"}
+{"id": "4b58a1aaefaf", "tip": "带 -f 的 curl 错误 22 意味着服务器响应了 HTTP 错误（404、403、500）；是 URL 或访问权限错误，而不是网络问题。"}
+{"id": "799845f0b4d4", "tip": "'E: Package NAME has no installation candidate' 意味着该软件包仅存在于其他发行版或 CPU 中；寻找不同的软件包名称或官方 ARM 构建版本。"}
+{"id": "22f199e1d68c", "tip": "'dpkg was interrupted, you must manually run dpkg --configure -a' 意味着先前的安装停止了；运行 sudo dpkg --configure -a 然后重复安装。"}
+{"id": "c6fe0299818a", "tip": "apt-get update 期间的 'Hash Sum mismatch' 通常是下载损坏或代理问题；运行 sudo apt-get clean，然后再次更新。"}
+{"id": "e76f1acbc8c4", "tip": "pip 在 Bookworm 上报 'error: externally-managed-environment' 意味着系统 Python 受保护；请使用 sudo apt install python3-NAME 或 venv（python3 -m venv env）。"}
+{"id": "a71f39e3a3da", "tip": "'ModuleNotFoundError: No module named X' 意味着运行脚本的 Python 缺少该模块；为该解释器安装它（apt python3-X 或 venv 的 pip）。"}
+{"id": "f66ea357ad9b", "tip": "'IndentationError: unexpected indent' 意味着混合或错误的空格；始终如一地使用 4 个空格，切勿混用制表符和空格。"}
+{"id": "99177dd42c78", "tip": "'PermissionError: [Errno 13]' 意味着用户无法在那里写入；写入用户的主目录或用户拥有的文件夹，而不是对整个脚本使用 sudo。"}
+{"id": "3d2f651dc113", "tip": "Flask 或 http.server 中的 'OSError: [Errno 98] Address already in use' 意味着端口已被占用；停止旧服务器（ss -ltnp）或使用其他端口。"}
+{"id": "aa1dbdc6464c", "tip": "'json.decoder.JSONDecodeError: Expecting value' 通常意味着回复为空或为 HTML 错误页面，而不是 JSON；在解析之前打印前 200 个字符。"}
+{"id": "3a6fa459a352", "tip": "\"Failed to start NAME.service\" — 请使用 journalctl -u NAME -n 30 --no-pager 读取原因；最后几行显示了来自程序的真实错误。"}
+{"id": "6d13e79791c3", "tip": "以 \"status=203/EXEC\" 失败的服务无法运行其 ExecStart 文件：路径错误、不可执行或缺少 shebang 行。"}
+{"id": "b3a81dac5549", "tip": "以 \"status=217/USER\" 失败的服务指定了一个不存在的 User=；请修复 unit 文件中的用户名。"}
+{"id": "d73bfee935d9", "tip": "\"fatal: not a git repository\" 意味着命令在项目文件夹之外运行；请先 cd 进入包含 .git 目录的文件夹。"}
+{"id": "6c945431740b", "tip": "git commit 报 \"Please tell me who you are\" 意味着未设置 user.name 和 user.email；请在该仓库中分别使用 git config user.name 和 git config user.email 进行设置。"}
+{"id": "0d9248409c24", "tip": "Pi 上的 \"Read-only file system\" 错误意味着磁盘在出错后被重新挂载为只读；这通常是电源或 SD 卡问题，因此请停止写入并检查 dmesg。"}
+{"id": "37c4f64b786f", "tip": "\"tar: This does not look like a tar archive\" 意味着文件是其他格式（通常是 HTML 页面或 zip 文件）；请使用 file NAME 进行检查。"}
+{"id": "3b2b4d1c94d3", "tip": "unzip 报 \"End-of-central-directory signature not found\" 意味着 zip 文件不完整或根本不是 zip 文件；请重新下载并检查其大小和类型。"}
+{"id": "68bd499a8648", "tip": "Java 的 \"Error: LinkageError occurred while loading main class\" 或 \"UnsupportedClassVersionError\" 意味着 Java 版本太旧；请安装更新的 openjdk（当前 Minecraft 需要版本 21）。"}
+{"id": "b3edb933e917", "tip": "Java 报 \"Invalid maximum heap size\" 或程序被杀死意味着 -Xmx 大于 Pi 所能提供的内存；最多只能使用大约一半的 RAM。"}
+{"id": "f28106e6af8d", "tip": "Chromium 警告 \"You are using an unsupported command-line flag: --no-sandbox\" 意味着它是以 root 身份启动的；请以桌面用户身份启动且不要带该标志。"}
+{"id": "eb1ee0f8a75d", "tip": "\"The profile appears to be in use by another Chromium process\" 意味着 Chromium 仍在运行或已崩溃；请先将其关闭，然后仅在没有 Chromium 运行的情况下删除该配置文件的 Singleton 锁文件。"}
+{"id": "cef7add773d9", "tip": "如果 xdotool 打印 \"Can't open display\"，说明它在没有桌面会话的情况下运行；请为其指定 DISPLAY=:0 以及桌面用户的 XAUTHORITY。"}
+{"id": "b80fa58ef55c", "tip": "ffmpeg 的 libx264 报错 \"height not divisible by 2\" 需要偶数尺寸；请在过滤器中添加 scale=trunc(iw/2)*2:trunc(ih/2)*2。"}
+{"id": "71346d0721cd", "tip": "ffmpeg 报 \"Unknown encoder libx264\" 意味着此 ffmpeg 构建版本缺少该编码器；请安装发行版的 ffmpeg 软件包 (apt) 或使用 -c:v mpeg4 作为后备方案。"}
+{"id": "8eeb82751c07", "tip": "ffmpeg 报 \"Output file is empty, nothing was encoded\" 通常意味着输入或过滤器未产生任何帧；请使用 ffprobe 检查输入和过滤器语法。"}
+{"id": "272366da56c5", "tip": "在当前的 Raspberry Pi OS 上，相机命令为 rpicam-still、rpicam-vid 和 rpicam-hello；旧版本称它们为 libcamera-still 等，且 raspistill 已被移除。"}
+{"id": "d40306f042f4", "tip": "使用 rpicam-hello --list-cameras 列出相机；\"No cameras available\" 意味着线缆、接口方向或相机设置有误。"}
+{"id": "d99c8f34afee", "tip": "rpicam-vid 写入的是原始 H.264；请用 ffmpeg -framerate 30 -i clip.h264 -c copy clip.mp4 将其封装为 MP4，以便播放器显示正确时长。"}
+{"id": "48055a6cb7cf", "tip": "USB 网络摄像头会显示为 /dev/video0；使用 ffmpeg -f v4l2 -i /dev/video0 -frames:v 1 photo.jpg 拍摄一帧并查看图片。"}
+{"id": "efdbc0be1403", "tip": "相机的前几帧通常在曝光调整时发暗；在拍照前请等待一秒钟（在 rpicam-still 中使用 -t 1000）。"}
+{"id": "c1b74f5de454", "tip": "gpiozero 使用 BCM GPIO 编号：LED(17) 意味着 GPIO17，即物理引脚 11；接线前请检查引脚图。"}
+{"id": "2603e50c94f7", "tip": "Raspberry Pi GPIO 引脚工作电压为 3.3 V；GPIO 引脚上的 5 V 电压可能会损坏它，并且电机或继电器需要驱动板。"}
+{"id": "2c57610e84e7", "tip": "使用 sudo raspi-config nonint do_i2c 0 开启 I2C，并使用 i2cdetect -y 1（需安装 i2c-tools 软件包）查找连接的设备。"}
+{"id": "0dbc8789f29f", "tip": "gpiozero 脚本在退出时会结束并释放其引脚；对于按钮处理程序，请使用 signal.pause() 保持其持续运行。"}
+{"id": "3cf2b8642e07", "tip": "舵机会在使用软件 PWM 时产生抖动；请将 gpiozero 与 pigpio 引脚工厂或硬件 PWM 引脚（GPIO12、GPIO13、GPIO18、GPIO19）配合使用。"}
+{"id": "4c668f664d23", "tip": "新版 Raspberry Pi OS 使用 PipeWire：wpctl status 用于列出输出，wpctl set-default ID 用于选择其中一个；请以桌面用户身份而不是 root 身份运行这些命令。"}
+{"id": "2e8fbcc6658d", "tip": "使用 wpctl set-volume @DEFAULT_AUDIO_SINK@ 70%（PipeWire）或在旧系统上使用 amixer set Master 70% 设置音量。"}
+{"id": "c210ece0ca93", "tip": "使用 arecord -d 5 -f cd test.wav 从麦克风录制五秒钟，并通过 aplay test.wav 回放以检查输入是否正常工作。"}
+{"id": "110eb17f32fb", "tip": "如果没有声音，请检查声音去向：HDMI 和耳机插孔是独立的输出，默认输出可能是错误的那个。"}
+{"id": "9457d5f874a0", "tip": "nmcli device wifi list 用于显示附近的网络；nmcli device wifi connect \"NAME\" password \"PASS\" 用于连接网络并将其保存以供后续使用。"}
+{"id": "e72ea0e5f86f", "tip": "rfkill list 显示 Wi-Fi 是否被屏蔽；rfkill unblock wifi 将其重新启用，且必须在 Raspberry Pi OS 上设置 Wi-Fi 国家/地区。"}
+{"id": "42b3b82aca04", "tip": "要区分 DNS 问题与无网络连接，请先 ping 公共数字地址，然后再 ping 主机名；只有主机名失败才说明是 DNS 问题。"}
+{"id": "7e1c8714335e", "tip": "hostname -I 会打印 Pi 在本地网络上的地址；请将第一个地址提供给用户用于 SSH 或本地网页访问。"}
+{"id": "fcc359e7cb0c", "tip": "需要登录页面（强制登录门户）的酒店或学校 Wi-Fi 必须由用户在浏览器中打开；智能代理无法独自完成此操作。"}
+{"id": "47a13d80a70d", "tip": "使用 sudo systemctl enable --now ssh 启用 SSH；新的 Raspberry Pi OS 镜像默认将其关闭。"}
+{"id": "c79b81fb01b1", "tip": "使用 scp FILE USER@ADDRESS:~/ 将文件从另一台计算机复制到 Pi，反之则使用 scp USER@ADDRESS:~/FILE .。"}
+{"id": "369b42803596", "tip": "不要在路由器上转发 SSH 或 VNC 端口以供外部访问；请使用 VPN 或隧道，以免 Pi 暴露于互联网。"}
+{"id": "892f678ffd48", "tip": "rsync -a SRC/ DEST/ 复制 SRC 的内容；如果没有尾随斜杠，它将创建 DEST/SRC 目录。"}
+{"id": "087f0315fa86", "tip": "用日期给压缩包命名，例如 tar czf backup-$(date +%F).tar.gz FOLDER，这样就可以按时间查找和清理旧的备份。"}
+{"id": "6fb962fc0fbb", "tip": "创建归档文件后检查其是否可读：运行 tar tzf FILE > /dev/null 并测试退出码。"}
+{"id": "557388ae1219", "tip": "在没有屏幕的情况下，导入 pyplot 之前先选择 matplotlib 的 Agg 后端（matplotlib.use('Agg')），并使用 plt.savefig 保存图表。"}
+{"id": "ebff77ab2ab6", "tip": "使用 csv 模块和表头行写入 CSV；与手动拼接字符串不同，它能正确给值内部的逗号加引号。"}
+{"id": "b557fab13a0b", "tip": "使用 csv.DictReader 将 CSV 读取到字典中，这样可以通过名称而不是位置查找列。"}
+{"id": "389e0403bad7", "tip": "使用 date -Iseconds 向日志行添加时间戳，例如 echo \"$(date -Iseconds),$VALUE\" >> log.csv。"}
+{"id": "8b24058b2107", "tip": "pygame 循环每帧都需要 clock.tick(60)；如果没有它，游戏会按 CPU 允许的最大速度运行，并占用单核 100% 的资源。"}
+{"id": "62e969182d34", "tip": "pygame 可以通过 SDL_VIDEODRIVER=dummy 在无屏幕环境下运行测试；真实游戏仍必须在桌面启动供用户游玩。"}
+{"id": "73873c0950a1", "tip": "在游戏屏幕上显示操作说明和得分，并提供清晰的游戏结束界面以及用于重新开始的按键。"}
+{"id": "be969d978683", "tip": "使用 mv -n 移动文件而不覆盖现有文件；如果目标名称已存在，文件将保留在原处。"}
+{"id": "fed97820ab35", "tip": "使用 sha256sum * | sort | uniq -w64 -d 按内容而不是按名称查找重复文件。"}
+{"id": "09f26068eed8", "tip": "在批量重命名或移动之前，打印计划执行的命令（预演）并进行检查，然后再运行它们。"}
+{"id": "16e217b24380", "tip": "当不需要 JavaScript 时，使用 curl -fsSL --max-time 20 URL 获取页面文本并在 Python 中去除标签以供读取，而不是打开浏览器。"}
+{"id": "06e6af271fff", "tip": "对于当前事实（天气、价格、版本、新闻），读取实时数据源并给出数据所指的时间；切勿凭记忆回答。"}
+{"id": "01ffa435c63c", "tip": "raspi-config nonint 允许脚本在没有菜单的情况下更改设置，例如 do_i2c 0、do_ssh 0、do_vnc 0（0 表示开启）。"}
+{"id": "9646c5c66340", "tip": "使用 cat /proc/device-tree/model 检查树莓派型号；PCIe 或摄像头接口等功能因型号而异。"}
+{"id": "855ddfebc060", "tip": "在 Wayland (labwc) 上，使用 wlr-randr 进行屏幕设置，使用 grim 进行截图；xrandr 和 scrot 仅适用于 X11 会话。"}
+{"id": "87eed1b5d130", "tip": "需在登录时启动的桌面程序应作为 .desktop 文件存放在用户的 ~/.config/autostart 中，而不是存放在 root 服务中。"}
+{"id": "736d7b6c9f0e", "tip": "在使用 pkill 之前，使用 wmctrl -c NAME 或程序的退出命令礼貌地关闭窗口，以便其保存数据。"}
+{"id": "9427b047caee", "tip": "当用户指定引脚、文件、文件夹或网络名称时，请完全按照其命名使用；当缺少重要细节且无法找到时，请询问而不是盲猜。"}
+{"id": "c96db14cb129", "tip": "报告真正检查的内容：说明哪些命令或截图确认了结果，并明确说明无法确认的内容。"}
+{"id": "40feee8aebc1", "tip": "对于包含反斜杠或开头的连字符的输出，printf 比 echo 更安全：printf '%s\\n' \"$var\" 能精确打印该值。"}
+{"id": "e704fb83c81a", "tip": "在 bash 脚本顶部使用 'set -euo pipefail'，以便它们在遇到第一个错误、未设置的变量以及管道内部故障时停止运行。"}
+{"id": "911e66fccb14", "tip": "使用 'timeout 30 cmd' 运行有时间限制的命令；退出状态码 124 表示因超时而被终止。"}
+{"id": "2fb7d22ee43e", "tip": "使用 mktemp -d 创建私有临时文件夹，而不是在 /tmp 下猜测名称。"}
+{"id": "c92570943c7d", "tip": "date +%F 以 YYYY-MM-DD 形式提供日期，date +%F_%H%M 提供用于文件名可排序的时间戳。"}
+{"id": "82260839fd5e", "tip": "xargs -P 4 最多并行运行四个命令；与 -n 1 结合使用可为每个命令传递一个参数。"}
+{"id": "c5279f9443b1", "tip": "numfmt --to=iec 1048576 将字节数转换为易读的大小 (1.0M)。"}
+{"id": "31776d49e2cb", "tip": "find . -newer ref.txt 列出在 ref.txt 之后修改的文件；find -mmin -10 列出在过去 10 分钟内修改的文件。"}
+{"id": "f1ce590102a5", "tip": "使用 'du -sh * | sort -h' 查看哪些文件夹占用空间最多，按从小到大排序。"}
+{"id": "5ff9d9d6c3b8", "tip": "file NAME 可以根据内容判断文件的真实类型，即使扩展名错误或缺失。"}
+{"id": "4a38c5ff4d1b", "tip": "要比较两个文件夹，请使用 diff -rq dirA dirB；它仅列出存在差异或仅存在于一方的文件。"}
+{"id": "43e1e875ef0c", "tip": "tar -tf archive.tar.gz 不解压即可列出内容；在解压未知归档文件之前先进行检查。"}
+{"id": "fbf0edb7b5a3", "tip": "在进行大量复制之前，先使用 rsync -a --dry-run SRC DST 查看将要复制的内容。"}
+{"id": "dd509d6c7354", "tip": "sha256sum -c sums.txt 根据校验和列表检查下载的文件，并针对每个文件打印 OK 或 FAILED。"}
+{"id": "7b7a0e90a3f9", "tip": "隐藏文件以点开头；ls -a 可以显示它们，而像 * 这样的通配符会跳过它们，除非在 bash 中设置了 dotglob。"}
