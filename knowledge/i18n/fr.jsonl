@@ -8302,6 +8302,7 @@
 {"id": "eed4876f0c65", "tip": "PrivateTmp=yes donne à un service son propre /tmp, isolant les fichiers temporaires."}
 {"id": "2b86cf2bc42c", "tip": "ReadWritePaths= liste les seuls dossiers dans lesquels un service durci peut écrire."}
 {"id": "c3f25875474e", "tip": "DynamicUser=yes exécute un service en tant qu'utilisateur temporaire sans privilèges."}
+{"id": "d0f353069659", "tip": "AmbientCapabilities=CAP_NET_BIND_SERVICE permet à un service non-root d'utiliser le port 80."}
 {"id": "bf514a89e47f", "tip": "DeviceAllow= limite les périphériques auxquels un service peut accéder."}
 {"id": "ecbcf7d1b68e", "tip": "SupplementaryGroups=gpio video ajoute des groupes à un utilisateur de service pour l'accès au matériel."}
 {"id": "907a6bcd25f2", "tip": "Environment=PYTHONUNBUFFERED=1 fait apparaître les impressions Python dans le journal immédiatement."}
