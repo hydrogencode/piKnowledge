@@ -3993,6 +3993,7 @@
 {"id": "d503afc67ec8", "tip": "Evita el almacenamiento en caché con una versión en el nombre del archivo, como app.3f2a.js, para que los navegadores conserven los archivos antiguos durante mucho tiempo pero obtengan el nuevo archivo tan pronto como lo implementes."}
 {"id": "caa3059983e7", "tip": "En aplicaciones de una sola página, actualiza el título del documento y el encabezado cuando cambie la vista, y mueve el foco al encabezado principal para que los usuarios de teclado y lector de pantalla noten el cambio."}
 {"id": "03050e487813", "tip": "Mantén una única fuente de verdad para el estado en la página y renderiza a partir de ella; copiar el mismo valor en varios lugares es el origen de las pantallas que no coinciden entre sí."}
+{"id": "0998663d4640", "tip": "Re-renderice solo lo que cambió: actualice el texto de un elemento o la clase de un punto, en lugar de reconstruir toda la lista cada dos segundos, para que la posición de desplazamiento y el foco se mantengan."}
 {"id": "bfcbb39e07d6", "tip": "Al sondear una lista cada pocos segundos, compárala con los últimos datos y omite la actualización si nada cambió, lo que evita parpadeos y ahorra CPU en una tableta pequeña."}
 {"id": "dcc8d163f6f0", "tip": "Muestra los dispositivos desconectados en un gris tranquilo y los conectados en verde con la palabra, y ordena los conectados primero; los cambios de estado deben actualizarse en el lugar sin mover las otras filas."}
 {"id": "289a8175f3ee", "tip": "Limítate a etiquetas de botones cortas y específicas como Start recording y Delete device, y usa minúsculas en las oraciones; los verbos claros reducen la necesidad de texto de ayuda."}
@@ -7675,6 +7676,7 @@
 {"id": "b57dc8e99089", "tip": "Los archivos estáticos van en la carpeta static; referéncielos con url_for('static', filename=...)."}
 {"id": "6ede7b303c62", "tip": "Ejecute gunicorn como un servicio systemd y ponga nginx al frente para HTTPS."}
 {"id": "a0bc456169c9", "tip": "El middleware ProxyFix corrige las IPs de los clientes y los esquemas detrás de nginx."}
+{"id": "cecfac5dd1c9", "tip": "Los eventos enviados por el servidor (Server-sent events) ofrecen actualizaciones en vivo simples desde Flask al navegador."}
 {"id": "b7cc1ad95427", "tip": "Flask-SocketIO añade WebSockets; use trabajadores eventlet o gevent."}
 {"id": "3ff085bb7c19", "tip": "Use app.logger para registros que aparecen en la salida del servidor y en el journal."}
 {"id": "25e04321e332", "tip": "Mantén el trabajo pesado fuera de las peticiones; usa un hilo en segundo plano o una cola de tareas y muestra el progreso."}
@@ -8222,6 +8224,7 @@
 {"id": "7adb51b47d30", "tip": "Usa CCO para correos grupales para mantener privadas las direcciones de los destinatarios."}
 {"id": "65458f6b0a5b", "tip": "Escribe asuntos de correo que indiquen el propósito y cualquier fecha límite."}
 {"id": "beced5bec251", "tip": "Mantén los correos cortos: primero la solicitud, después los detalles."}
+{"id": "ebb7de918190", "tip": "Usa Reply-all solo cuando todos necesiten la respuesta."}
 {"id": "1d76c7a2a9f7", "tip": "Las invitaciones de calendario deben incluir la zona horaria y un enlace o lugar de reunión."}
 {"id": "3819d002d4e5", "tip": "Los archivos ICS importan eventos a la mayoría de las aplicaciones de calendario."}
 {"id": "ea0b2d070445", "tip": "Los calendarios compartidos ayudan a las familias y equipos a evitar conflictos."}
@@ -8290,3 +8293,48 @@
 {"id": "bdde61e291a9", "tip": "systemd-tmpfiles puede limpiar archivos antiguos en carpetas según un horario con reglas de antigüedad."}
 {"id": "ceee8d982f1a", "tip": "La activación por socket inicia un servicio solo cuando alguien se conecta a su puerto."}
 {"id": "f601ee4b3339", "tip": "StandardOutput=append:/path/file.log envía la salida de un servicio a un archivo."}
+{"id": "da62dfba2292", "tip": "SyslogIdentifier= establece el nombre que se muestra en las líneas del journal para un servicio."}
+{"id": "8727e92de43d", "tip": "ExecStop= puede ejecutar un comando de apagado limpio para programas sin manejo de señales."}
+{"id": "f85ea3ffafee", "tip": "Restart=always reinicia incluso después de salidas limpias; usa on-failure para la mayoría de los servicios."}
+{"id": "db0832ba4fea", "tip": "WatchdogSec= con sd_notify permite a systemd reiniciar un servicio bloqueado."}
+{"id": "eed4876f0c65", "tip": "PrivateTmp=yes le da a un servicio su propio /tmp, aislando archivos temporales."}
+{"id": "2b86cf2bc42c", "tip": "ReadWritePaths= enumera las únicas carpetas en las que un servicio endurecido puede escribir."}
+{"id": "c3f25875474e", "tip": "DynamicUser=yes ejecuta un servicio como un usuario temporal sin privilegios."}
+{"id": "bf514a89e47f", "tip": "DeviceAllow= limita a qué dispositivos puede acceder un servicio."}
+{"id": "ecbcf7d1b68e", "tip": "SupplementaryGroups=gpio video añade grupos a un usuario de servicio para acceso al hardware."}
+{"id": "907a6bcd25f2", "tip": "Environment=PYTHONUNBUFFERED=1 hace que las impresiones de Python aparezcan en el journal inmediatamente."}
+{"id": "c1498f5c41b8", "tip": "systemd-analyze verify NAME.service verifica errores en un archivo de unidad."}
+{"id": "48e41763c5b0", "tip": "systemctl list-dependencies NAME muestra lo que una unidad requiere."}
+{"id": "419ce2b637bc", "tip": "journalctl -o cat -u NAME imprime solo mensajes sin marcas de tiempo."}
+{"id": "bb9273826d25", "tip": "journalctl -p warning -b muestra advertencias y errores desde el arranque."}
+{"id": "8484871c0b87", "tip": "journalctl _PID=1234 muestra mensajes de un proceso específico."}
+{"id": "61bfe03a84e0", "tip": "journalctl --since today --until '1 hour ago' reduce una ventana de tiempo."}
+{"id": "26ba4c12e403", "tip": "curl -w '%{time_total}' -o /dev/null -s URL mide cuánto tarda una página."}
+{"id": "fa68c116ddf4", "tip": "curl -v muestra los encabezados completos de solicitud y respuesta para depuración."}
+{"id": "7aeef224d697", "tip": "curl --data-urlencode 'q=search text' codifica valores de formulario de forma segura."}
+{"id": "646398669fe8", "tip": "curl -u user:pass envía autenticación básica; evítalo en shells compartidos."}
+{"id": "716daba1a95e", "tip": "wget -q -O - URL imprime una página en la terminal."}
+{"id": "bf6d3d329b1e", "tip": "wget --spider URL verifica si un enlace existe sin descargar."}
+{"id": "eee46d70954b", "tip": "nc -l 9000 escucha en un puerto para pruebas rápidas de conexión."}
+{"id": "d63b0ecd35e3", "tip": "socat vincula puertos y dispositivos, útil para exponer un puerto serie sobre TCP en tu LAN."}
+{"id": "0b9ac7966fe9", "tip": "nmap -sn en tu propia subred encuentra dispositivos activos; solo escanea redes que administres."}
+{"id": "8cc15759f16d", "tip": "nmap -p 22,80,443 HOST comprueba puertos específicos en tu propio servidor."}
+{"id": "aeaa7e2f7512", "tip": "tcpdump -i any port 53 muestra consultas DNS en tiempo real."}
+{"id": "017ea81929b6", "tip": "ip -s link muestra recuentos de paquetes y errores por interfaz."}
+{"id": "1492dea8bb75", "tip": "ethtool -S eth0 muestra contadores de error detallados para Ethernet."}
+{"id": "2c9b8fe141af", "tip": "resolvectl flush-caches limpia la caché DNS local en sistemas con systemd-resolved."}
+{"id": "cd7a788be7ac", "tip": "Avahi browse con avahi-browse -a lista servicios mDNS en la LAN."}
+{"id": "34032cba402d", "tip": "iw dev wlan0 scan | grep SSID lista redes cercanas sin NetworkManager."}
+{"id": "57701a9beb35", "tip": "rfkill list muestra si el Wi-Fi o Bluetooth están bloqueados."}
+{"id": "22249ca70034", "tip": "nmcli radio wifi off/on apaga y enciende el Wi-Fi."}
+{"id": "6b96e1e07b79", "tip": "nmcli connection export crea un archivo para respaldar la configuración de VPN."}
+{"id": "4dfbf804f96a", "tip": "Los archivos de configuración de WireGuard contienen claves privadas; protégelos como contraseñas."}
+{"id": "1af7a0b1f9e6", "tip": "wg show muestra los pares de WireGuard y los tiempos del último handshake."}
+{"id": "39c2c34e18c6", "tip": "Tailscale serve comparte un servicio web local a tu tailnet sin abrir puertos."}
+{"id": "003c9b35fcdc", "tip": "tailscale status lista los dispositivos y sus direcciones."}
+{"id": "43151a7cbe81", "tip": "cloudflared tunnel list muestra los túneles configurados."}
+{"id": "10d136adfa8b", "tip": "Un proxy inverso debe pasar la IP real del cliente para que las aplicaciones registren las direcciones correctas."}
+{"id": "f5c7710c9281", "tip": "Los encabezados HSTS indican a los navegadores que siempre usen HTTPS para tu sitio."}
+{"id": "a75e38658598", "tip": "HTTP/2 requiere HTTPS en los navegadores; habilítalo en nginx con http2 en la línea listen."}
+{"id": "e6e72be32557", "tip": "La compresión Brotli o gzip acelera mucho las páginas de texto."}
+{"id": "73d953575b0e", "tip": "Los encabezados Cache-Control controlan cuánto tiempo guardan los archivos los navegadores."}

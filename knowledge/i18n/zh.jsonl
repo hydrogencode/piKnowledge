@@ -6687,6 +6687,7 @@
 {"id": "14be54c026c0", "tip": "chromium --app=address 在没有标签页和地址栏的独立窗口中打开页面，非常适合仪表板。"}
 {"id": "40a0ab8d1a1f", "tip": "使用 --start-maximized 启动 Chromium，以便页面占满整个屏幕，截图显示更多内容。"}
 {"id": "57ed5ac481ec", "tip": "Chromium 的 --window-size=width,height 和 --window-position=x,y 可以精确定位窗口以便进行可重复的自动化。"}
+{"id": "2efd09d4ce2d", "tip": "在树莓派上使用 --process-per-site 可以减少 Chromium 的内存占用，代价是同一站点的标签页将共享一个进程。"}
 {"id": "dcdd5bb62c7a", "tip": "chrome://gpu 显示硬件加速是否工作；在树莓派上，禁用它有时可以修复黑色或闪烁的页面。"}
 {"id": "6c729b290905", "tip": "扩展程序会降低树莓派上 Chromium 的运行速度；自动化时请使用干净的配置文件。"}
 {"id": "c08f9819ac65", "tip": "使用 chromium --headless=new --screenshot 在没有可见窗口的情况下捕获页面图像。"}
@@ -7183,6 +7184,7 @@
 {"id": "c92570943c7d", "tip": "date +%F 以 YYYY-MM-DD 形式提供日期，date +%F_%H%M 提供用于文件名可排序的时间戳。"}
 {"id": "82260839fd5e", "tip": "xargs -P 4 最多并行运行四个命令；与 -n 1 结合使用可为每个命令传递一个参数。"}
 {"id": "c5279f9443b1", "tip": "numfmt --to=iec 1048576 将字节数转换为易读的大小 (1.0M)。"}
+{"id": "d7784d2a85e6", "tip": "在脚本中使用 'stat -c %s file' 获取文件的字节大小。"}
 {"id": "31776d49e2cb", "tip": "find . -newer ref.txt 列出在 ref.txt 之后修改的文件；find -mmin -10 列出在过去 10 分钟内修改的文件。"}
 {"id": "f1ce590102a5", "tip": "使用 'du -sh * | sort -h' 查看哪些文件夹占用空间最多，按从小到大排序。"}
 {"id": "5ff9d9d6c3b8", "tip": "file NAME 可以根据内容判断文件的真实类型，即使扩展名错误或缺失。"}
@@ -7191,3 +7193,650 @@
 {"id": "fbf0edb7b5a3", "tip": "在进行大量复制之前，先使用 rsync -a --dry-run SRC DST 查看将要复制的内容。"}
 {"id": "dd509d6c7354", "tip": "sha256sum -c sums.txt 根据校验和列表检查下载的文件，并针对每个文件打印 OK 或 FAILED。"}
 {"id": "7b7a0e90a3f9", "tip": "隐藏文件以点开头；ls -a 可以显示它们，而像 * 这样的通配符会跳过它们，除非在 bash 中设置了 dotglob。"}
+{"id": "54d6e17950e0", "tip": "打开文本文件时显式指定 encoding='utf-8'，以确保脚本在所有系统上表现一致。"}
+{"id": "e63f6fe3ff24", "tip": "statistics.mean 和 statistics.median 无需安装任何额外包即可快速计算平均值和中位数。"}
+{"id": "fa2d80781adc", "tip": "使用 collections.Counter(words).most_common(5) 获取列表中出现频率最高的五个项目。"}
+{"id": "1f6193a3e707", "tip": "argparse 只需几行代码即可为脚本提供标准的 --help 和选项；建议优先使用它，而不是手动读取 sys.argv。"}
+{"id": "32b6dafe3083", "tip": "csv.DictReader 将每一行读取为以标题行为键的字典，从而避免索引错误。"}
+{"id": "810b6bfa10a1", "tip": "使用 'python3 -m http.server 8000' 在局域网内快速共享文件夹；由于没有密码，使用完毕后请及时关闭。"}
+{"id": "abe02a68fc45", "tip": "带有 USB SSD 的 Pi 4 需要良好的 5V 3A 电源；笔记本电脑的 USB 端口通常会导致欠压和磁盘 I/O 错误。"}
+{"id": "24fd3fe19f5d", "tip": "pinout (来自 python3-gpiozero) 可在终端中打印当前开发板的 GPIO 引脚映射图。"}
+{"id": "69a5c8958acc", "tip": "引导设置位于引导分区的 config.txt 中（Bookworm 及更高版本：位于 /boot/firmware 下）；编辑后请重启。"}
+{"id": "b14e1438989b", "tip": "ss -tlnp 列出监听的 TCP 端口及对应的程序；使用它来排查端口被占用的原因。"}
+{"id": "29da322f04b8", "tip": "getent hosts NAME 以程序相同的方式解析名称，包括 hosts 文件和 mDNS。"}
+{"id": "9ec06f64cce4", "tip": "当 DNS 失败但 ping IP 地址正常时，请检查 resolvectl status 或 resolv.conf 文件以确认 DNS 服务器设置。"}
+{"id": "fc835fa5b8b0", "tip": "systemctl --failed 列出启动失败的单元；在启动异常后从这里开始调试。"}
+{"id": "f0864f7a357c", "tip": "systemd-analyze blame 可以列出启动时最耗时的服务。"}
+{"id": "1b23d841ae00", "tip": "在服务中使用 Restart=on-failure 和 RestartSec=5，这样在崩溃后它会重启，且不会每秒反复重启。"}
+{"id": "d3b5ae6bd732", "tip": "git log --oneline --graph -15 可以紧凑地显示包含分支的近期历史记录。"}
+{"id": "4f4a2c8e31fc", "tip": "git stash 用于暂存未提交的更改；git stash pop 可在 pull 或切换分支后恢复它们。"}
+{"id": "384c69460828", "tip": "git restore FILE 用于撤销单个文件的本地更改；git restore --staged FILE 用于取消暂存。"}
+{"id": "61945c1f487d", "tip": "在首次提交前添加 .gitignore，确保密钥、env 文件和构建文件夹不会进入历史记录。"}
+{"id": "6c5b3f46e484", "tip": "apt list --upgradable 可在执行升级前查看哪些内容会被更改。"}
+{"id": "7c5e0f695194", "tip": "sudo apt autoremove 可删除仅被已卸载软件所需的包，从而释放空间。"}
+{"id": "4e70054d90e1", "tip": "在进行风险操作前，复制目标文件 (cp file file.bak)，以便能一步恢复。"}
+{"id": "24f4cf8920cf", "tip": "调试时一次只改动一处，并在每次改动后进行测试，这样你才知道是哪处改动修复了问题。"}
+{"id": "77926db555ec", "tip": "当任务要求生成文件时，最后请检查：文件是否存在、大小是否合理且能否正常打开。"}
+{"id": "1dc7a71aedef", "tip": "不要声称你未验证的结果；请说明哪些已验证，哪些未验证。"}
+{"id": "dc58654e61fa", "tip": "如果页面内容加载缓慢，请等待特定元素出现，而不是使用固定的 sleep。"}
+{"id": "ea83860849d5", "tip": "每次点击后截取新屏幕；窗口会移动且对话框会弹出，导致旧坐标失效。"}
+{"id": "63ae9d2d3c19", "tip": "wmctrl -l 列出打开的窗口，wmctrl -a NAME 将指定窗口置于前台。"}
+{"id": "c0fd8389b86c", "tip": "在其他机器可访问的环境中运行 Flask 时请关闭 debug；调试器允许执行代码。"}
+{"id": "ba617803ec6c", "tip": "在模板中使用 url_for('static', filename='x.css')，这样即使应用移动，资源链接也能正常工作。"}
+{"id": "adde7309afdd", "tip": "ffmpeg -hide_banner -loglevel error 可保持输出简洁，使真正的错误更突出。"}
+{"id": "5b7084809d29", "tip": "对于 Web 播放的 MP4 文件，使用 -movflags +faststart，这样在下载完成前即可开始播放。"}
+{"id": "1b24105300d7", "tip": "-shortest 会在最短的输入结束时停止输出，在添加比视频长的音乐时很有用。"}
+{"id": "967f1c253a36", "tip": "-an 移除音频，-vn 移除视频，-sn 移除字幕。"}
+{"id": "153157b576df", "tip": "要为没有音频的视频添加静音轨道，请使用 -f lavfi -i anullsrc=r=44100:cl=stereo 并配合 -shortest。"}
+{"id": "074cc9cf5f76", "tip": "ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 FILE 可打印 WIDTHxHEIGHT。"}
+{"id": "3d461845c7c6", "tip": "为了兼容手机，编码 H.264 时请务必添加 -pix_fmt yuv420p。"}
+{"id": "0e204214f321", "tip": "-i 之前的 -r 设置图像序列的输入帧率；-i 之后的 -r 设置输出帧率。"}
+{"id": "bcc4451af38f", "tip": "Pi 4 上的 h264_v4l2m2m 编码器使用硬件加速，但需要使用 -b:v 比特率而非 -crf。"}
+{"id": "bafeeab9fd79", "tip": "Pi 5 没有硬件 H.264 编码器；请使用 libx264 并配合 -preset ultrafast 或 veryfast。"}
+{"id": "eb22e465ab75", "tip": "要从一张图片和一个音频文件制作视频，请使用 -loop 1 -i img.png -i audio.mp3 -shortest -tune stillimage。"}
+{"id": "8b8fa05def2f", "tip": "setpts=0.5*PTS 可将视频速度加倍；配合 atempo=2.0 使用可同步音频。"}
+{"id": "af1cbf2ad7a1", "tip": "使用 -t DURATION 限制输出时长，使用 -to TIME 在指定时间戳停止。"}
+{"id": "39f756ec2b7a", "tip": "concat 分离器需要一个包含 file 'a.mp4' 格式行的列表文件；所有输入必须具有相同的编码和分辨率。"}
+{"id": "1d3782e06d18", "tip": "当 concat 因尺寸不同而失败时，请先将每个输入缩放并填充到相同的尺寸和帧率。"}
+{"id": "2e08195645fa", "tip": "pad=1080:1920:(ow-iw)/2:(oh-ih)/2 可将视频居中放置在 1080x1920 的竖屏框架内并添加黑边。"}
+{"id": "e6dce2d0ae02", "tip": "竖屏视频的模糊背景：拆分输入，将其中一个缩放填满并模糊，然后将原始视频居中覆盖在上面。"}
+{"id": "63add90d46d6", "tip": "ffmpeg -f v4l2 -list_formats all -i /dev/video0 可显示 USB 摄像头支持的格式和尺寸。"}
+{"id": "211410e4f40f", "tip": "使用 -f v4l2 -input_format mjpeg -video_size 1280x720 -i /dev/video0 录制 USB 摄像头以获得更高的帧率。"}
+{"id": "8e5caf60a0e9", "tip": "要将音频提取为 MP3，请使用 -vn -c:a libmp3lame -q:a 2。"}
+{"id": "ae8cab66a44e", "tip": "ebur128 滤镜会打印响度测量值；使用它来检查音频是否过小或过大。"}
+{"id": "8f4eef85470d", "tip": "thumbnail 滤镜会选取一个代表性帧：-vf thumbnail -frames:v 1 thumb.jpg。"}
+{"id": "99e1c7230320", "tip": "-vf \"select=gt(scene\\,0.4)\" 配合 -vsync vfr 可在场景切换处提取帧。"}
+{"id": "8a09f29409d3", "tip": "使用 -progress pipe:1 并解析 out_time_ms，为脚本添加进度读取功能。"}
+{"id": "0fd52ffe3bab", "tip": "在 X11 上进行屏幕录制时，请使用 -f x11grab -framerate 25 -i :0.0，并以桌面用户身份运行。"}
+{"id": "f9d325b74886", "tip": "Wayland 会话会阻止 x11grab；请改用 wf-recorder 或 PipeWire 捕获。"}
+{"id": "1c90d115f117", "tip": "在树莓派上最多使用 -threads 4；更多线程只会增加内存占用。"}
+{"id": "a03255058b7a", "tip": "在树莓派 4 上使用 libx264 编码 1080p 时，veryfast 预设大约能达到实时速度；请据此规划长任务。"}
+{"id": "fc2240b799d5", "tip": "要使用特定字体烧录字幕，请使用 subtitles=sub.srt:force_style='FontName=DejaVu Sans,FontSize=24'。"}
+{"id": "8025bd3d033a", "tip": "使用 ffmpeg -i sub.srt sub.vtt 将 SRT 转换为 WebVTT 以供网页播放器使用。"}
+{"id": "f2b320195cee", "tip": "要静音视频的一部分，请使用 volume=enable='between(t,10,15)':volume=0。"}
+{"id": "d3f22197c746", "tip": "使用 overlay=W-w-20:H-h-20 将徽标叠加在角落。"}
+{"id": "4b53413a6c89", "tip": "要使徽标淡入，请在徽标输入上使用 format=rgba 和 fade=in:alpha=1。"}
+{"id": "6ca7819603b3", "tip": "-vf fps=15,scale=480:-1:flags=lanczos 可保持 GIF 体积小且平滑。"}
+{"id": "ded0af1f2aee", "tip": "使用 -f lavfi -i sine=frequency=440:duration=5 生成测试音，仅用于音频检查，切勿作为任务输出。"}
+{"id": "df8387fff749", "tip": "像 testsrc 这样的 lavfi 测试源仅用于检查管道，而非展示给用户的最终结果。"}
+{"id": "8495a322c746", "tip": "当 ffmpeg 提示 Too many packets buffered 时，请添加 -max_muxing_queue_size 1024。"}
+{"id": "b3ee8b987825", "tip": "将 H.264 从 MP4 移动到 TS 流时，请使用 -c:v copy -bsf:v h264_mp4toannexb。"}
+{"id": "4cd4f7aebc8d", "tip": "在告知用户任务完成前，请先用 ffprobe 检查输出文件是否包含两个流。"}
+{"id": "664ed1b96868", "tip": "长录音中音频不同步：添加 -async 1 或使用同一时钟录制音频和视频。"}
+{"id": "3d7de2c84e92", "tip": "使用 -ac 1 制作单声道音频，这可以将语音录音的大小减半。"}
+{"id": "80934ff38b01", "tip": "PipeWire 是新版树莓派系统的默认声音服务器；wpctl status 可列出设备及默认项。"}
+{"id": "cb639af5da6b", "tip": "wpctl set-default ID 可将默认输出切换为 wpctl status 中列出的其他设备。"}
+{"id": "133765fbaab5", "tip": "pactl list short sinks 也可通过其 PulseAudio 层与 PipeWire 一起使用。"}
+{"id": "f0171fa21b0c", "tip": "aplay -l 列出 ALSA 播放卡；卡号可能会在重启后发生变化。"}
+{"id": "be60bc1bffad", "tip": "speaker-test -t wav -c 2 播放左右声道测试语音，以检查扬声器接线。"}
+{"id": "e5642eb12187", "tip": "HDMI 音频需要显示器带有扬声器；否则请使用耳机插孔或 USB 音频。"}
+{"id": "09a20f6b4242", "tip": "USB 声卡通常比树莓派的耳机插孔提供更纯净的音频。"}
+{"id": "31c05f9ee148", "tip": "蓝牙音频会有明显的延迟；在直播音乐或游戏时请避免使用。"}
+{"id": "4c1abf88277e", "tip": "alsamixer 显示音量级别和静音状态；按 M 取消通道静音。"}
+{"id": "961ead1ff288", "tip": "以 sudo 运行音频命令通常会失败，因为声音服务器是以桌面用户身份运行的。"}
+{"id": "7bacf79872a7", "tip": "要从服务播放音频，请以桌面用户身份运行，并设置 XDG_RUNTIME_DIR。"}
+{"id": "6d69d45ad2e8", "tip": "mpv --no-video file 仅播放音频，可在终端中使用。"}
+{"id": "3623d31a02cb", "tip": "sox in.wav out.wav trim 0 10 剪切前 10 秒；sox 非常适合快速音频编辑。"}
+{"id": "51f335c6f517", "tip": "sox in.wav -n stat 打印峰值和 RMS 电平以检查录音音量。"}
+{"id": "42ab1fc107cd", "tip": "使用 arecord -f S16_LE -r 16000 -c 1 进行录音，作为语音识别输入。"}
+{"id": "837580a54ceb", "tip": "parecord 或 pw-record 可通过声音服务器从默认输入进行录音。"}
+{"id": "1dc364bd8ca1", "tip": "在树莓派上使用 Audacity 进行短时间编辑没问题；长项目需要 SSD 和耐心。"}
+{"id": "1396f1fece66", "tip": "要在视频下循环播放背景音乐，请在音乐输入项上使用 -stream_loop -1 并配合 -shortest。"}
+{"id": "202993ab72be", "tip": "视频用的免费音乐应附带允许重用的许可证；请保留许可证文本。"}
+{"id": "63db52d97807", "tip": "在合并前将多个片段标准化为相同的响度，以免音量突变。"}
+{"id": "e3186a9f651e", "tip": "Path.read_text(encoding='utf-8') 和 write_text 是读写小文本文件最简便安全的方法。"}
+{"id": "8f288e45c5cc", "tip": "使用 Path.mkdir(parents=True, exist_ok=True) 创建嵌套文件夹，若文件夹已存在也不会报错。"}
+{"id": "18c31fa6ad5b", "tip": "shutil.copy2 复制文件时会保留时间戳；shutil.copytree 用于复制整个文件夹。"}
+{"id": "aa5b2125b53b", "tip": "shutil.disk_usage(path) 返回磁盘的总字节数、已用字节数和剩余字节数。"}
+{"id": "c9e2532e5e0d", "tip": "shutil.which('ffmpeg') 返回程序路径或 None，这是检查依赖项的一种简洁方法。"}
+{"id": "b9916c0f02a1", "tip": "tempfile.TemporaryDirectory() 作为上下文管理器可以自动清理文件夹。"}
+{"id": "449d3925859c", "tip": "将 JSON 写入临时文件，然后用 os.replace 覆盖真实文件，以避免断电导致损坏。"}
+{"id": "8210fa2b10dd", "tip": "当需要从 1 开始编号输出时，请使用 enumerate(items, 1)。"}
+{"id": "df11ab71f4ac", "tip": "Python 3.10+ 中的 zip(a, b, strict=True) 如果列表长度不同会报错，而不是静默停止。"}
+{"id": "50b6e622b827", "tip": "sorted(items, key=lambda x: x['date'], reverse=True) 可按字段对字典进行排序，最新日期在前。"}
+{"id": "bccff23bf536", "tip": "any() 和 all() 配合生成器表达式可以清晰地检查列表。"}
+{"id": "81f227c8b861", "tip": "f-strings 支持格式规范：f'{value:.2f}'，f'{n:,}' 用于千位分隔符，f'{pct:.1%}'。"}
+{"id": "2f17d24d50f2", "tip": "使用 dict.get(key, default) 可避免字段缺失时出现 KeyError。"}
+{"id": "2bab460ccc8b", "tip": "collections.defaultdict(list) 可在不检查键是否存在的情况下对项目进行分组。"}
+{"id": "a09342fde794", "tip": "itertools.groupby 需要先按相同的键对数据进行排序，否则分组会被拆分。"}
+{"id": "c6e63d7b6696", "tip": "except 块中的 traceback.print_exc() 可显示错误发生位置而不停止程序。"}
+{"id": "19d65769d8fe", "tip": "sys.exit(1) 向 shell 和 systemd 发出失败信号；成功时返回 0。"}
+{"id": "28dbd29208d9", "tip": "使用 if __name__ == '__main__':，这样文件既可以被导入也可以被运行。"}
+{"id": "ce5c55211cfe", "tip": "使用 python3 -m venv .venv 然后 .venv/bin/pip install 可将项目包与系统包分开。"}
+{"id": "9b50c21e5b93", "tip": "pip freeze > requirements.txt 记录确切版本；pip install -r requirements.txt 可恢复它们。"}
+{"id": "b4646b0d8773", "tip": "piwheels 提供预构建的 ARM wheel，在 Raspberry Pi OS 的 pip 中默认启用。"}
+{"id": "b997252de173", "tip": "python3 -c 'import sys; print(sys.version)' 可告知脚本运行的是哪个 Python 版本。"}
+{"id": "66794287119b", "tip": "使用 python3 -X importtime script.py 查找哪些导入导致启动缓慢。"}
+{"id": "5a4c85f5127a", "tip": "cProfile: python3 -m cProfile -s cumtime script.py 可显示时间消耗在哪里。"}
+{"id": "7c15cf787b40", "tip": "time.perf_counter() 提供精确的流逝时间，用于测量小段代码。"}
+{"id": "4dfaf01e7cbc", "tip": "避免忙等待循环；使用 time.sleep 或事件等待，以免 CPU 占用率达到 100%。"}
+{"id": "edaeb9f5e1b7", "tip": "threading.Event().wait(timeout) 是后台线程的一种可中断睡眠方式。"}
+{"id": "8ae3f56c8a1d", "tip": "requests.get(url, timeout=(5, 30)) 可分别设置连接和读取超时。"}
+{"id": "8868275c033d", "tip": "resp.raise_for_status() 将 HTTP 错误转换为异常，以免被静默忽略。"}
+{"id": "753d097a3def", "tip": "使用 requests.get(stream=True) 和 iter_content(chunk_size=65536) 流式传输大文件下载。"}
+{"id": "f3455be78195", "tip": "urllib.parse.urlencode 可安全地构建查询字符串，而不是手动拼接字符串。"}
+{"id": "3fc2b5ae0d3f", "tip": "urllib.parse.quote 可对 URL 路径中的空格和土耳其语字母进行编码。"}
+{"id": "362c8f1773be", "tip": "json.loads 在单引号下会失败；真正的 JSON 需要双引号。"}
+{"id": "a63f8bc3cc5c", "tip": "使用 json.dumps(obj, default=str) 可以快速序列化日期时间和路径。"}
+{"id": "eef57e3c8f7d", "tip": "csv 模块：打开文件时使用 newline='' 以避免在 Windows 上出现空行。"}
+{"id": "2730531ab846", "tip": "使用 csv.writer 并设置 quoting=csv.QUOTE_MINIMAL；它可以处理字段内的逗号。"}
+{"id": "37dbb3470123", "tip": "pandas：使用 df.to_csv(index=False) 可以避免多出一个未命名的索引列。"}
+{"id": "674ce68c2b73", "tip": "pandas：df.dropna(subset=['col']) 仅删除在该列中缺失数据的行。"}
+{"id": "37dfe7ccc1f8", "tip": "pandas：在分组前使用 df['col'].str.strip().str.lower() 对文本列进行标准化。"}
+{"id": "1554e4b43913", "tip": "pandas：df.describe() 可以快速获取数值列的计数、平均值、最小值和最大值。"}
+{"id": "9f96a3b7c597", "tip": "在 Pi Zero 上导入 pandas 比较耗资源；小型脚本建议使用 csv 和 statistics。"}
+{"id": "1de30796c354", "tip": "matplotlib：在没有屏幕的脚本中，使用 Agg 后端 (matplotlib.use('Agg'))。"}
+{"id": "73064e773902", "tip": "matplotlib：在循环中保存后调用 plt.close() 以释放内存。"}
+{"id": "230fe5a8a678", "tip": "matplotlib：使用 ax.xaxis.set_major_formatter(mdates.DateFormatter('%H:%M')) 格式化时间轴。"}
+{"id": "53769c1d5e0b", "tip": "Pillow：在保存 JPEG 前使用 Image.open(path).convert('RGB') 可以避免 PNG 透明度导致的错误。"}
+{"id": "edcbf39f22c6", "tip": "Pillow：img.thumbnail((800, 800)) 可在保持纵横比的情况下原地调整大小。"}
+{"id": "a0378f0d0df0", "tip": "Pillow：ImageFont.truetype 需要真实字体文件路径；fc-list 可查看已安装字体。"}
+{"id": "4114819cd9b7", "tip": "Pillow：新版本中使用 ImageDraw.textbbox 获取文本大小以进行居中（textsize 已被移除）。"}
+{"id": "909017d101cf", "tip": "OpenCV 以 BGR 格式读取图像；在与其他库显示前，请使用 cv2.cvtColor(img, cv2.COLOR_BGR2RGB) 进行转换。"}
+{"id": "7ddfe79ee8a8", "tip": "OpenCV VideoCapture(0) 用于读取 USB 网络摄像头；树莓派摄像头模块请使用 picamera2。"}
+{"id": "200b86c871f8", "tip": "picamera2：Picamera2().start_and_capture_file('photo.jpg') 可一行代码拍摄照片。"}
+{"id": "549a6b9193e7", "tip": "picamera2 通过 apt (python3-picamera2) 安装，而不是 pip。"}
+{"id": "6ae24b758b27", "tip": "gpiozero：LED(17).blink() 和 Button(2).wait_for_press() 可满足大多数初学者 GPIO 需求。"}
+{"id": "e171a076949c", "tip": "gpiozero 引脚编号为 BCM GPIO 编号，而非物理排针编号。"}
+{"id": "b3c87beb459d", "tip": "smbus2 是 Python 中进行原始 I2C 读写的常用库。"}
+{"id": "48bdcb2a9ddb", "tip": "spidev 用于打开 SPI 设备；请先在 raspi-config 中启用 SPI。"}
+{"id": "61a057438a86", "tip": "pyserial：serial.Serial('/dev/ttyUSB0', 9600, timeout=1).readline() 可读取一行数据。"}
+{"id": "bb6da07e93e7", "tip": "使用 os.environ.get('NAME') 读取设置，避免将密钥硬编码在代码中。"}
+{"id": "eb79f754b1a7", "tip": "python-dotenv 可将 env 文件加载到 os.environ 中，方便开发使用。"}
+{"id": "33b9f415ca8f", "tip": "Flask：使用 request.get_json(silent=True) 可避免因 JSON 主体错误而报错。"}
+{"id": "523387a06061", "tip": "Flask：jsonify 可返回带有正确内容类型的标准 JSON 响应。"}
+{"id": "ce0e5e87b697", "tip": "生产环境下的 Flask，应在 nginx 后使用 gunicorn 或 waitress 运行。"}
+{"id": "cb0f79bef401", "tip": "sqlite3：查询中使用 ? 占位符；切勿使用字符串格式化构建 SQL。"}
+{"id": "9ef4904fc288", "tip": "sqlite3：conn.execute('PRAGMA journal_mode=WAL') 允许在写入时进行读取。"}
+{"id": "227f0a32c786", "tip": "nmcli connection show 列出已保存的网络；nmcli connection up NAME 可重新连接。"}
+{"id": "2735f785d9ec", "tip": "nmcli connection modify NAME connection.autoconnect-priority 10 可将网络设为优先连接。"}
+{"id": "ad8f8496911d", "tip": "使用 NetworkManager 设置静态地址：nmcli con mod NAME ipv4.method manual ipv4.addresses ADDR/24 ipv4.gateway GW ipv4.dns DNS。"}
+{"id": "7281b8287ae3", "tip": "Raspberry Pi OS Bookworm 使用 NetworkManager；旧的 dhcpcd.conf 编辑方式不再适用。"}
+{"id": "dc303f222e6d", "tip": "iw dev wlan0 link 显示当前连接的 Wi-Fi 信号强度和速度。"}
+{"id": "916e8646eb51", "tip": "信号在 -50 dBm 左右为极佳，-70 为可用，低于 -80 则经常掉线。"}
+{"id": "98ab0f5ef022", "tip": "Wi-Fi 省电模式可能导致延迟；iw wlan0 set power_save off 可将其禁用，直到重启。"}
+{"id": "31cdf33a5006", "tip": "5 GHz Wi-Fi 速度更快但覆盖范围较短；2.4 GHz 穿墙能力更好。"}
+{"id": "f6915bc5eac5", "tip": "ping -c 4 host 测试连通性；高延迟或波动的时间点通常指向 Wi-Fi 问题。"}
+{"id": "9afe5f2aef75", "tip": "hostname -I 可快速打印 Pi 的地址。"}
+{"id": "1966bd2dbd88", "tip": "路由器管理页面通常位于默认网关地址。"}
+{"id": "bda5dfabea02", "tip": "端口转发仅在运营商提供公网 IPv4 时有效；许多移动网络和部分家庭宽带使用 CGNAT。"}
+{"id": "30f53bac5db1", "tip": "通过比较路由器的 WAN 地址与外部 what-is-my-IP 页面显示的内容来检查 CGNAT。"}
+{"id": "8ac5703f3fed", "tip": "在 CGNAT 后方请使用隧道（Cloudflare Tunnel, Tailscale）代替端口转发。"}
+{"id": "ca5b37334182", "tip": "Tailscale 为每台设备提供一个稳定的私有地址，无论你在哪里登录均可访问。"}
+{"id": "9de88a684574", "tip": "使用 nc -zv host port 测试 TCP 端口是否开放。"}
+{"id": "b15393a0d956", "tip": "curl -I URL 仅获取头部信息以检查状态码和重定向。"}
+{"id": "0ed4b2203d8e", "tip": "curl --resolve name:443:ADDR 在 DNS 更改前测试特定服务器上的站点。"}
+{"id": "c9089ebdf992", "tip": "dig name +short 或 host name 显示 DNS 解析结果；安装 dnsutils 以使用 dig。"}
+{"id": "7793a23607d4", "tip": "本地 hosts 文件可以覆盖 DNS 以进行名称测试。"}
+{"id": "2c322d07bdeb", "tip": "以 .local 结尾的 mDNS 名称需要 Pi 上运行 avahi-daemon 且其他设备支持。"}
+{"id": "26205f33c3a6", "tip": "重复的 IP 地址会导致随机断开连接；请在路由器的 DHCP 中预留地址。"}
+{"id": "f1f021609b27", "tip": "在路由器中进行 DHCP 预留比在每台设备上设置静态 IP 更简单。"}
+{"id": "cc9857e882fe", "tip": "ethtool eth0 显示网线链路速度；千兆端口显示 100Mb/s 通常意味着网线质量不佳。"}
+{"id": "64e7e21deb32", "tip": "USB Wi-Fi 适配器在 Linux 上的支持情况各异；购买前请检查芯片组。"}
+{"id": "9b2b130c1b75", "tip": "ufw status numbered 显示带有编号的规则，以便进行删除。"}
+{"id": "59387c3156b0", "tip": "向互联网开放端口会暴露服务；管理工具请优先使用 VPN 或隧道。"}
+{"id": "8f9da2ca5f47", "tip": "ss -tunap 显示已建立的连接以及所属的程序。"}
+{"id": "13d5a3c80606", "tip": "nload 或 iftop 显示每个接口或连接的实时带宽。"}
+{"id": "ff8b958f2604", "tip": "强制门户 Wi-Fi（酒店、学校）在其他流量工作前需要先通过浏览器登录。"}
+{"id": "df08cf84ff61", "tip": "Eduroam 和其他 WPA2-Enterprise 网络需要使用带有 802-1x 设置和机构 CA 的 nmcli。"}
+{"id": "403fcc1c88db", "tip": "Speedtest-cli（或官方 speedtest 工具）从终端测量互联网速度。"}
+{"id": "997deab3517c", "tip": "Wi-Fi 信道拥堵：检查附近网络后，在路由器中选择一个较少使用的信道。"}
+{"id": "ab4a344006d5", "tip": "Mesh Wi-Fi 系统比廉价的范围扩展器效果更好。"}
+{"id": "1a826f51d7b0", "tip": "在慢速连接上使用 SSH：使用 -C 进行压缩，使用 mosh 处理不稳定连接。"}
+{"id": "6ec5a903022f", "tip": "sshd 默认监听 22 端口；更改端口可减少日志噪音，但并非真正的安全措施。"}
+{"id": "c54077565bdd", "tip": "SSH 密钥登录：ssh-keygen -t ed25519 然后使用 ssh-copy-id user@host。"}
+{"id": "24c014b0eec7", "tip": "ssh -o ConnectTimeout=5 可避免主机宕机时长时间挂起。"}
+{"id": "43f8eae67655", "tip": "scp -r folder user@host:path 复制文件夹；对于大型或重复复制，rsync -avP 更好。"}
+{"id": "dda69e9fbc90", "tip": "sshfs user@host:path mountpoint 通过 SSH 挂载远程文件夹。"}
+{"id": "f9ea94ea765d", "tip": "ssh -L 8080:localhost:80 host 将远程网页转发到本地端口。"}
+{"id": "776aec6da611", "tip": "ssh -D 1080 host 通过远程机器创建 SOCKS 代理。"}
+{"id": "cf8b88464744", "tip": "重装 Pi 后出现 Known hosts 警告：使用 ssh-keygen -R host 删除旧密钥。"}
+{"id": "348e6c5c35d1", "tip": "SSH 'Too many authentication failures' 是由于加载了过多密钥导致的；请使用 IdentitiesOnly yes。"}
+{"id": "b280b0f735b5", "tip": "Wake-on-LAN 数据包通常无法跨越互联网；请从同一局域网内的设备发送。"}
+{"id": "4189347f09c4", "tip": "在 Pi 上创建 Wi-Fi 热点：nmcli device wifi hotspot ssid NAME password PASS 可快速创建一个。"}
+{"id": "5fcd8fd4be8b", "tip": "Pi 通常无法在单个芯片上同时可靠地作为 Wi-Fi 客户端和热点运行。"}
+{"id": "b60a00df006e", "tip": "IPv6 可能会为设备分配公网地址；请像对待任何公网机器一样为其配置防火墙。"}
+{"id": "2d05a02041a2", "tip": "即使在局域网内登录也应使用 HTTPS；普通的 HTTP 密码在共享 Wi-Fi 上可能会被嗅探。"}
+{"id": "750b1ace0de5", "tip": "DuckDNS 及类似的免费动态 DNS 服务可保持域名指向不断变化的家庭 IP。"}
+{"id": "3dd0a132f21b", "tip": "正常运行时间检查应从网络外部运行，以便捕获互联网中断情况。"}
+{"id": "520959a17ef8", "tip": "最小化服务需要 [Unit] Description，[Service] ExecStart（使用绝对路径），以及 [Install] WantedBy=multi-user.target。"}
+{"id": "6fa47bb73150", "tip": "服务中的 User=NAME 会以该用户身份运行，而不是以 root 身份。"}
+{"id": "0acb11e127a0", "tip": "EnvironmentFile= 将文件中的 KEY=value 行加载到服务中。"}
+{"id": "084d699a217c", "tip": "After=network-online.target 加上 Wants=network-online.target 可在启动前等待网络就绪。"}
+{"id": "363feeaac6bb", "tip": "Type=simple 适用于在前台运行的程序；对于运行后结束的脚本，请使用 Type=oneshot。"}
+{"id": "7c87c62b40d5", "tip": "RemainAfterExit=yes 可使 oneshot 服务在结束后仍保持激活状态。"}
+{"id": "f25a9793973c", "tip": "StartLimitBurst 和 StartLimitIntervalSec 可防止故障服务陷入无限重启循环。"}
+{"id": "9d2bd17b6b3b", "tip": "systemctl cat NAME 可显示单元文件及当前使用的任何覆盖配置。"}
+{"id": "89a57b2a6c85", "tip": "systemctl edit NAME 可创建覆盖文件，从而避免软件包更新覆盖您的更改。"}
+{"id": "0aba6a2358d6", "tip": "systemctl is-active NAME 会输出 active 或 inactive，在脚本中非常有用。"}
+{"id": "8ca8fa120b6d", "tip": "journalctl -u NAME -f 可实时跟踪服务日志。"}
+{"id": "74ea57c3b3a6", "tip": "journalctl -u NAME --since '10 min ago' 仅显示最近的日志行。"}
+{"id": "3ddcb437d3a7", "tip": "journalctl --vacuum-size=200M 可限制存储日志的大小。"}
+{"id": "f5d342db7f8c", "tip": "在 journald.conf 中设置 SystemMaxUse=100M 可永久限制日志大小。"}
+{"id": "72f0848da57f", "tip": "定时器：带有 OnCalendar=daily 的 .timer 文件每天运行一次匹配的 .service。"}
+{"id": "c18aab770917", "tip": "定时器中的 Persistent=true 可在机器关机后补运行错过的任务。"}
+{"id": "e1672f8fd398", "tip": "OnBootSec=2min 加上 OnUnitActiveSec=15min 可在开机后每 15 分钟运行一次任务。"}
+{"id": "c0614ae2f82a", "tip": "用户服务位于用户的 systemd 配置文件夹中，并使用 systemctl --user 运行。"}
+{"id": "9c619768e07a", "tip": "loginctl enable-linger USER 可让用户服务在用户未登录时继续运行。"}
+{"id": "6cf6618446a7", "tip": "服务无法获取桌面的 DISPLAY；GUI 应用需要用户服务或自启动条目。"}
+{"id": "a113b898c0ec", "tip": "ExecStartPre= 可在主程序运行前执行检查，例如等待挂载。"}
+{"id": "f9001ca0bfb7", "tip": "RequiresMountsFor=PATH 可使服务等待包含该路径的磁盘挂载完成。"}
+{"id": "5304dc1b14f0", "tip": "TimeoutStopSec= 可为服务在停止时保存数据提供更多时间。"}
+{"id": "0bb74fa28412", "tip": "KillSignal=SIGINT 可让 systemd 像按下 Ctrl+C 一样停止程序。"}
+{"id": "e7e417ba3614", "tip": "systemd-run --user --scope -p MemoryMax=500M cmd 可限制单个命令的内存使用。"}
+{"id": "2ddf5a3bbbf3", "tip": "服务中的 MemoryMax= 和 CPUQuota= 可限制其资源使用量。"}
+{"id": "1b9ec4469d57", "tip": "服务中的 Nice=10 可降低其 CPU 优先级。"}
+{"id": "dcdcb65520bf", "tip": "systemctl mask NAME 可防止服务启动，即使作为依赖项也不行。"}
+{"id": "379be7424cbc", "tip": "systemctl reboot 和 poweroff 比直接断电更安全，可以保护 SD 卡。"}
+{"id": "6aee5abf1b0c", "tip": "hostnamectl set-hostname NAME 可更改主机名；同时请更新 hosts 文件中的条目。"}
+{"id": "da2c3defa10f", "tip": "timedatectl set-timezone Europe/Istanbul 可设置时区。"}
+{"id": "909fd121e271", "tip": "localectl status 可显示键盘和语言设置。"}
+{"id": "a293e30feed3", "tip": "systemd-analyze critical-chain 可显示导致启动目标延迟的原因。"}
+{"id": "212624aa6b2d", "tip": "在终端中运行正常但在 systemd 下失败的服务，通常是由于 PATH、用户或工作目录不同导致的。"}
+{"id": "79203e7ff36c", "tip": "在 ExecStart 中使用解释器的绝对路径，例如使用 venv 的 python，而不是仅使用 python3。"}
+{"id": "f3bbbb466dd9", "tip": "apt update 可刷新列表；apt full-upgrade 可安装更新，包括新的依赖项。"}
+{"id": "b5a03eeb277c", "tip": "apt search WORD 可查找软件包；apt show NAME 可显示描述和大小。"}
+{"id": "55295476d444", "tip": "apt-file search FILE 可告知哪个软件包提供了缺失的文件（需先安装 apt-file）。"}
+{"id": "f3fecf62270c", "tip": "dpkg -l | grep NAME 可检查软件包是否已安装。"}
+{"id": "3169c62223c7", "tip": "dpkg -L NAME 可列出软件包安装的文件。"}
+{"id": "a5bc27dba50f", "tip": "apt remove 会保留配置文件；apt purge 则会一并删除。"}
+{"id": "f07c6d14d69a", "tip": "apt clean 可通过删除已下载的软件包文件来释放空间。"}
+{"id": "c2bdd9037c62", "tip": "apt install --no-install-recommends 仅安装必需的依赖项，以节省空间。"}
+{"id": "8b07c61c47e3", "tip": "apt-mark hold NAME 可阻止软件包被升级。"}
+{"id": "aa15f9ca73f6", "tip": "dpkg --configure -a 可修复因崩溃或断电导致的中断安装。"}
+{"id": "2c23439d893e", "tip": "不要将 Debian testing 或 Ubuntu 仓库混入 Raspberry Pi OS；这会导致依赖关系损坏。"}
+{"id": "a21d00c19f96", "tip": "rpi-update 工具用于安装实验性固件；普通用户应使用 apt full-upgrade。"}
+{"id": "cfde215c2437", "tip": "在慢速 SD 卡上进行大规模升级很耗时；请在不需要使用 Pi 时进行。"}
+{"id": "0053666a42cb", "tip": "apt 历史记录位于 var log 下的 dpkg 和 apt 日志文件中；这对于查看问题发生前的变更很有用。"}
+{"id": "23ec48f382b0", "tip": "needrestart 或检查 reboot-required 文件可告知更新后是否需要重启。"}
+{"id": "0626637acdb7", "tip": "Flatpak 可在 Raspberry Pi OS 上运行部分应用，但并非总有 ARM 构建版本。"}
+{"id": "f76038e68080", "tip": "Snap 软件包可用但会增加开销；在 Pi 上建议优先使用 apt 软件包。"}
+{"id": "afe0d410e0f6", "tip": "cargo、go 和 npm 的全局安装路径位于用户文件夹中；请将其 bin 文件夹添加到 PATH。"}
+{"id": "56e23bce3814", "tip": "git diff --staged 可显示下一次提交将包含的内容。"}
+{"id": "4a4ae325741f", "tip": "git add -p 允许暂存文件的部分内容，从而避免将无关更改包含在提交中。"}
+{"id": "1d003650430e", "tip": "git show COMMIT:path 可打印该提交中文件的状态。"}
+{"id": "1ee8aa2885ff", "tip": "git clean -n 可列出 git clean -f 将要删除的未追踪文件；删除前请先检查。"}
+{"id": "bbd999374cac", "tip": "git remote -v 可显示推送和拉取的地址。"}
+{"id": "07ee99e94a42", "tip": "git remote set-url origin NEW 可在仓库迁移后更改远程地址。"}
+{"id": "abdeb34737ec", "tip": "git fetch 后执行 git log HEAD..origin/main 可在合并前查看传入的提交。"}
+{"id": "e023fb90b808", "tip": "git pull --rebase 可保持历史记录整洁，避免为小更新创建合并提交。"}
+{"id": "bfcac5990752", "tip": "在变基冲突期间，修复文件后执行 git add，然后执行 git rebase --continue。"}
+{"id": "a30f21ed7231", "tip": "git merge --abort 可取消带有冲突的合并。"}
+{"id": "e7d9cf200a0d", "tip": "git config --global init.defaultBranch main 可设置新仓库的默认分支名称。"}
+{"id": "2bcf234c28f3", "tip": "gh auth login 可一步完成 GitHub CLI 和 git 凭据的设置。"}
+{"id": "6587952f2496", "tip": "git clone --depth 1 仅下载最新版本，可节省时间和空间。"}
+{"id": "01e95ea7af48", "tip": "包含 text=auto 的 .gitattributes 文件可统一 Windows 和 Linux 之间的行尾符。"}
+{"id": "224114dabe43", "tip": "git rm --cached FILE 停止跟踪文件但不删除它；同时将其添加到 .gitignore 中。"}
+{"id": "b0ab9d7f0a04", "tip": "如果提交了密钥，请先轮换密钥；仅从历史记录中删除是不够的。"}
+{"id": "507856d7b29f", "tip": "git stash list 显示已保存的储藏；git stash show -p 显示其内容。"}
+{"id": "9441cfb3ac04", "tip": "git grep 'text' 可快速搜索已跟踪的文件。"}
+{"id": "5d7f82f0e587", "tip": "提交信息：简短摘要行，空一行，然后说明为何进行此更改。"}
+{"id": "1899151f5150", "tip": "小而集中的提交比一个巨大的提交更容易审查和回滚。"}
+{"id": "a7314f51f20e", "tip": "ls -lh 以可读单位显示大小；ls -lt 按修改时间排序。"}
+{"id": "a4870cae01ed", "tip": "ls -la 显示隐藏的以点开头的文件和权限。"}
+{"id": "e9309af0b217", "tip": "tree -L 2 显示两层深的文件夹结构（需安装 tree）。"}
+{"id": "4d6986b107c4", "tip": "cp -a 复制时保留权限、所有者和时间戳。"}
+{"id": "ee1922d63a95", "tip": "mv -n 不会覆盖现有文件；mv -i 会先询问。"}
+{"id": "f69aeb185720", "tip": "cp -r src/. dest/ 将 src 的内容（包括隐藏文件）复制到 dest 中。"}
+{"id": "37b32d291728", "tip": "find . -name '*.log' -mtime +30 列出超过 30 天的日志文件。"}
+{"id": "31dbc375db8c", "tip": "find . -type f -empty 列出空文件；-type d -empty 列出空文件夹。"}
+{"id": "55841896cdde", "tip": "find . -size +100M -type f 查找大文件。"}
+{"id": "ff2e6425a2f1", "tip": "带有 -exec cmd {} + 的 find 命令可高效地一次性对多个文件运行命令。"}
+{"id": "0136d8c707d5", "tip": "locate NAME 立即搜索预建索引；添加文件后运行 updatedb。"}
+{"id": "f182dd8d0d3e", "tip": "grep -rn 'text' folder 递归搜索文件夹内文件并显示行号。"}
+{"id": "cfbcba3f6783", "tip": "grep -ril 'text' folder 仅列出包含该文本的文件名。"}
+{"id": "f0e92f27d904", "tip": "ripgrep (rg) 在搜索代码文件夹时比 grep 快得多，且遵循 .gitignore。"}
+{"id": "963ec6f43b96", "tip": "head -n 20 和 tail -n 20 显示文件的开头和结尾；tail -f 跟踪增长的日志。"}
+{"id": "3ffe3f3b79cb", "tip": "less FILE 允许您滚动和搜索 (/) 大文件，而无需将其加载到编辑器中。"}
+{"id": "6bb6d99dc87c", "tip": "wc -l 计算行数；在处理前后检查 CSV 行数非常有用。"}
+{"id": "db82049d1b90", "tip": "cut -d, -f2 file.csv 提取简单 CSV 文件的第二列。"}
+{"id": "07bc3972c18d", "tip": "paste -d, a.txt b.txt 将两个文件并排连接。"}
+{"id": "aa36cb5bd7f1", "tip": "column -t -s, 使 CSV 在终端中以对齐的表格形式显示。"}
+{"id": "92c0dba1a4d5", "tip": "diff -u old new 以统一格式显示更改；colordiff 添加颜色。"}
+{"id": "ed3f3e8f5f45", "tip": "cmp a b 快速检查两个二进制文件是否相同。"}
+{"id": "7124f39e95f9", "tip": "touch FILE 创建一个空文件或更新其时间戳。"}
+{"id": "c1e6311f2c8b", "tip": "stat FILE 显示详细的时间戳、大小和权限。"}
+{"id": "1f21c73252fd", "tip": "chattr +i FILE 使文件不可变，直到执行 chattr -i，即使对于 root 用户也是如此。"}
+{"id": "94efc5e69254", "tip": "lsof FILE 显示哪个进程打开了文件，在磁盘无法卸载时很有帮助。"}
+{"id": "80c169e613be", "tip": "fuser -m mountpoint 列出正在使用挂载磁盘的进程。"}
+{"id": "e8d93bf95374", "tip": "zip -r out.zip folder 创建 zip；unzip -l 列出内容而不解压。"}
+{"id": "95ff967de984", "tip": "tar -czf out.tar.gz folder 创建压缩归档；tar -xzf 解压它。"}
+{"id": "f6c37afe53a8", "tip": "7z x archive.7z 解压 7-Zip 文件（需安装 7zip 或 p7zip-full）。"}
+{"id": "b2c883a5d86d", "tip": "unrar-free 或 7z 可以在树莓派上打开许多 RAR 文件。"}
+{"id": "c72ba634f4a5", "tip": "rpicam-still -o photo.jpg --width 1920 --height 1080 拍摄全高清照片。"}
+{"id": "b02163e0f176", "tip": "rpicam-still --timelapse 10000 -t 3600000 -o img%04d.jpg 每 10 秒拍摄一张照片，持续一小时。"}
+{"id": "170e55b132bd", "tip": "rpicam-vid -t 10000 -o clip.h264 录制 10 秒；-t 0 则持续录制直到停止。"}
+{"id": "d203c0bf728b", "tip": "当不需要 H.264 时，使用 rpicam-vid --codec mjpeg 或 --codec yuv420 可获得其他输出格式。"}
+{"id": "6ad1a2d74b1b", "tip": "rpicam-hello -t 0 可在连接的屏幕上显示实时预览。"}
+{"id": "5e56165af76d", "tip": "摄像头图像倒置：添加 --hflip --vflip 或 --rotation 180。"}
+{"id": "edd164aff500", "tip": "Pi 5 有两个摄像头接口；使用 --camera 0 或 1 选择其中一个。"}
+{"id": "6477f99505a5", "tip": "Camera Module 3 支持自动对焦；--autofocus-mode continuous 可保持移动主体清晰。"}
+{"id": "1158552953f3", "tip": "弱光拍摄：使用 --shutter（微秒）配合 --gain，并保持摄像头稳定。"}
+{"id": "0ac4ba0d9b85", "tip": "摄像头排线有接触面；在 Pi 4 上，接触面应朝向 HDMI 接口。"}
+{"id": "1846f8a59065", "tip": "摄像头排线很脆弱；插入前请完全打开连接器锁扣。"}
+{"id": "35d071c2ba4c", "tip": "USB 网络摄像头显示为视频设备；v4l2-ctl --list-devices 可查看具体设备。"}
+{"id": "3d60d97bb3f0", "tip": "将 Pi 摄像头流式传输到浏览器：picamera2 提供了一个易于适配的 MJPEG 服务器示例。"}
+{"id": "9e2d27ad77d2", "tip": "mediamtx 可以将 Pi 摄像头作为 RTSP 或 WebRTC 流提供给局域网内的其他设备。"}
+{"id": "98efa03cee3d", "tip": "raspi-config 的 System Options 可设置主机名、密码以及启动至桌面或控制台。"}
+{"id": "b68828c121c7", "tip": "raspi-config 的 Interface Options 可启用 SSH、VNC、SPI、I2C、串口和 1-Wire。"}
+{"id": "d6973fe664ca", "tip": "raspi-config 的 Performance Options 可设置 GPU 内存分配和风扇 GPIO。"}
+{"id": "66b5a0cbc325", "tip": "raspi-config 的 Advanced Options 可扩展文件系统并更改启动顺序。"}
+{"id": "ab1e62242817", "tip": "当 Pi 5 为 USB 磁盘供电时，建议使用官方 27W 电源。"}
+{"id": "096188a198c9", "tip": "在许多型号上，红色电源指示灯熄灭或闪烁表示电压不足。"}
+{"id": "c0819e921859", "tip": "屏幕上的闪电图标表示电压不足；请更换电源或线缆。"}
+{"id": "4162b7abeb18", "tip": "Pi 4 的 USB 接口总共共享约 1.2 A 电流；磁盘可能需要带供电的集线器。"}
+{"id": "5e1c4fa8d405", "tip": "对于 Pi 4 或 5，使用 USB SSD 启动比 SD 卡更快且更可靠。"}
+{"id": "7c7d09910e3c", "tip": "rpi-eeprom-update 可显示引导加载程序版本；-a 可应用最新的稳定更新。"}
+{"id": "3e88eacbb91e", "tip": "sudo rpi-eeprom-config --edit 可更改启动顺序及其他引导加载程序设置。"}
+{"id": "bcf23250a342", "tip": "BOOT_ORDER=0xf41 先尝试 SD 卡，再尝试 USB；0xf14 则先尝试 USB。"}
+{"id": "c8a02a1475fb", "tip": "某些 USB-SATA 适配器需要在 cmdline.txt 中添加 usb-storage.quirks 才能稳定工作。"}
+{"id": "bac0b891b0c3", "tip": "cmdline.txt 必须保持为单行；换行会导致 Pi 无法正常启动。"}
+{"id": "7124f4fb6eb4", "tip": "config.txt 中的 dtoverlay 行用于启用硬件功能；dtparam 用于设置其选项。"}
+{"id": "97ab3431f7e1", "tip": "dtoverlay=gpio-shutdown 可在 GPIO3 上添加关机按钮；再次按下可唤醒 Pi。"}
+{"id": "58e23cd3c99f", "tip": "dtoverlay=gpio-fan,gpiopin=14,temp=60000 可通过晶体管在 60°C 时开启风扇。"}
+{"id": "1501db309735", "tip": "Pi 5 的主动散热器由固件自动控制。"}
+{"id": "845a5edebace", "tip": "dtparam=act_led_trigger=none 可在某些型号上关闭活动指示灯。"}
+{"id": "e079a08ebd98", "tip": "hdmi_group 和 hdmi_mode 设置仅适用于旧版图形驱动；KMS 使用 cmdline.txt 中的 video= 设置。"}
+{"id": "0a3ae6736b55", "tip": "cmdline.txt 中的 video=HDMI-A-1:1920x1080@60 可强制 KMS 驱动使用特定分辨率。"}
+{"id": "34a623564c23", "tip": "disable_overscan=1 可消除某些电视上的黑边。"}
+{"id": "074f893ea882", "tip": "Pi 4 支持两个 4K 屏幕，但在桌面使用时 1080p 运行更流畅。"}
+{"id": "7be371a6bbb2", "tip": "Wayland 上的 VNC 使用 wayvnc；当桌面运行 X11 时，RealVNC 服务器可用。"}
+{"id": "8b871de14cc7", "tip": "无头模式设置：在写入前，通过 Raspberry Pi Imager 的 OS customization 设置用户、Wi-Fi 和 SSH。"}
+{"id": "f82c1aa558c0", "tip": "新镜像中不再存在默认用户 pi；你需要创建自己的用户。"}
+{"id": "ce44926402dc", "tip": "cat /proc/device-tree/model 可打印确切的板卡型号。"}
+{"id": "2843b3c37798", "tip": "cat /proc/cpuinfo | grep Serial 可显示板卡序列号；请勿公开分享。"}
+{"id": "db42a05adb1b", "tip": "free -h 可显示内存；Pi 4 有 1、2、4 和 8 GB 版本。"}
+{"id": "a81750323c4b", "tip": "Raspberry Pi OS Lite 没有桌面环境，可为服务器节省内存。"}
+{"id": "c86fdfe44e28", "tip": "启用接口后，DS18B20 等 1-Wire 传感器会出现在 w1 设备文件夹中。"}
+{"id": "51aea6c2a78c", "tip": "GPIO14 和 15 上的 UART 需要禁用串口控制台才能被程序使用。"}
+{"id": "1be9d056493a", "tip": "i2cdetect -y 1 可扫描总线 1 并显示已连接 I2C 设备的地址。"}
+{"id": "f807ce922eb2", "tip": "PWM 音频与 GPIO18 上的硬件 PWM 可能冲突；如果需要音频，请选择其他引脚。"}
+{"id": "467bbd1da802", "tip": "GPIO 引脚输出 3.3 V 且电流仅几毫安；驱动电机和继电器请使用晶体管。"}
+{"id": "6b95ac586735", "tip": "切勿将 5 V 信号直接连接到 GPIO 输入引脚。"}
+{"id": "4191ad649cbc", "tip": "pinctrl get 可在较新的 Raspberry Pi OS 上显示 GPIO 引脚的当前状态。"}
+{"id": "90fa5fed73c8", "tip": "vcgencmd measure_clock arm 可显示当前 CPU 频率。"}
+{"id": "760ee7d7bc39", "tip": "vcgencmd measure_volts 可显示核心电压；Pi 5 的 PMIC 有其独立的读数。"}
+{"id": "f8442673e6d1", "tip": "标有 A1 或 A2 的 SD 卡在运行操作系统时处理小文件随机写入的能力更好。"}
+{"id": "f7f953b0e15a", "tip": "伪劣或老化的 SD 卡会导致随机损坏；请使用 f3 或 Imager 的验证步骤进行测试。"}
+{"id": "f3086f22f2ec", "tip": "将卡克隆到更大的卡后，请使用 raspi-config 扩展文件系统。"}
+{"id": "eed22c83f594", "tip": "引导分区为 FAT 格式，可在 Windows 下读取；config.txt 和 cmdline.txt 位于此处。"}
+{"id": "11d943fc0901", "tip": "Bookworm 将引导分区挂载点移至 /boot/firmware；旧教程中为 /boot。"}
+{"id": "c6c9a6d818a7", "tip": "Bookworm 在 Pi 4 和 5 上默认使用 Wayland 桌面；可在 raspi-config 中选择 X11。"}
+{"id": "9c50380b7c11", "tip": "在较新的 Raspberry Pi OS 版本中，labwc 取代了 Wayfire 成为默认合成器。"}
+{"id": "dab32932af14", "tip": "点击前请阅读页面文字以找到确切的按钮标签，而不是猜测位置。"}
+{"id": "81237175a127", "tip": "页面通常分步加载；在操作前请等待所需元素可见。"}
+{"id": "bf92008a281b", "tip": "如果点击无效，元素可能被横幅遮挡；请将其滚动到视图中或关闭覆盖层。"}
+{"id": "bde2b5576c75", "tip": "使用网站自带的搜索框，而不是猜测可能已更改的深层 URL。"}
+{"id": "b780fc77d4ac", "tip": "下载内容会进入浏览器用户的 Downloads 文件夹；点击下载链接后请检查该处。"}
+{"id": "4a74107f5c7c", "tip": "当网站要求登录时，请让用户自行操作，不要处理他们的密码。"}
+{"id": "4cc5a97874ee", "tip": "对于表单，请按顺序填写字段并在输入后检查每一项；自动填充可能会更改值。"}
+{"id": "f943d2f5b62d", "tip": "下拉菜单有时需要点击可见框，然后点击选项文字，而不是输入内容。"}
+{"id": "3f07301a379e", "tip": "日期选择器通常接受以占位符格式输入的日期。"}
+{"id": "587fd239e587", "tip": "提交表单后，请阅读确认信息以验证其是否已成功发送。"}
+{"id": "991fa19106d5", "tip": "出现 CAPTCHA 意味着网站需要人工验证；请告知用户，不要尝试解决或绕过它。"}
+{"id": "26f76fa05b58", "tip": "如果页面显示 Cookie 同意对话框，请选择最小化选项并继续。"}
+{"id": "cfd0b383712b", "tip": "浏览器中的 Ctrl+F 可高亮显示页面文字，适用于长文档。"}
+{"id": "99ecfdf722f2", "tip": "Ctrl+L 可聚焦地址栏；直接输入 URL 比浏览菜单更快。"}
+{"id": "cbad2b14e8ad", "tip": "缩小页面（Ctrl+减号）可在单张截图中显示更多内容。"}
+{"id": "98cf759ca753", "tip": "阅读模式或打印为 PDF 可以去除文章中的杂乱内容以便保存。"}
+{"id": "5357e28baa7f", "tip": "视频网站需要页面处于活动状态；后台标签页可能会暂停播放。"}
+{"id": "c9b3def34a47", "tip": "如果页面显示异常，请使用 Ctrl+Shift+R 重新加载以绕过缓存。"}
+{"id": "5e44d9bbde51", "tip": "浏览器开发者工具 (F12) 可显示网络错误和控制台消息，用于调试你自己的页面。"}
+{"id": "43dda4e96a4b", "tip": "打开本地 HTML 文件使用的是文件地址；某些功能（如 fetch）需要本地服务器。"}
+{"id": "1589e08ccb6c", "tip": "在桌面端正常但在 Pi 上无法运行的页面可能需要更多内存；请关闭其他标签页。"}
+{"id": "85c3fa9e2207", "tip": "Chromium 标志 --kiosk 可在无 UI 的情况下全屏打开；--app=URL 可打开一个极简窗口。"}
+{"id": "dcffcc3cd662", "tip": "在 Pi 上，Firefox 对某些网站的内存占用比 Chromium 少，但并非所有网站都如此。"}
+{"id": "de315c1ca02e", "tip": "Pi 上 Chromium 的硬件视频解码在 H.264 格式下最高支持 1080p，效果最佳。"}
+{"id": "1927af225764", "tip": "清除浏览器缓存可以修复更新网站后出现的陈旧页面版本问题。"}
+{"id": "ab7a0bec623d", "tip": "chromium --remote-debugging-port 允许自动化工具控制浏览器；切勿将其暴露在网络上。"}
+{"id": "61db80c7c948", "tip": "Playwright 和 Selenium 可以在 Pi 上自动化 Chromium；请使用系统自带的 Chromium 二进制文件。"}
+{"id": "e028c9b76e23", "tip": "Headless Chromium 可以使用 --headless --print-to-pdf=out.pdf URL 将页面打印为 PDF。"}
+{"id": "01b958ee4c48", "tip": "chromium --headless --screenshot --window-size=1280,800 URL 可保存页面截图。"}
+{"id": "6b6d88ea499a", "tip": "配置文件可保持登录状态分离；使用 --user-data-dir 指定自动化所需的文件夹。"}
+{"id": "39391c9e89f5", "tip": "在 kiosk 模式下使用 --disable-session-crashed-bubble 禁用“恢复页面”气泡提示。"}
+{"id": "3f49c0780c1a", "tip": "--noerrdialogs 和 --disable-infobars 可保持 kiosk 屏幕整洁。"}
+{"id": "201f87746966", "tip": "Chromium 每个标签页占用大量内存；在 1 到 2 GB 内存的板子上请限制标签页数量。"}
+{"id": "629aebe4f7be", "tip": "如果 Chromium 在崩溃后无法启动，请删除其配置文件文件夹中的 Singleton 锁文件。"}
+{"id": "422bc05a1e0c", "tip": "Raspberry Pi OS 上的 Chromium 打包名称为 chromium（旧版本使用 chromium-browser）。"}
+{"id": "69a99dcc39b2", "tip": "在 Wayland 上，使用 wtype 输入文本，并在允许的情况下使用 ydotool 进行鼠标操作。"}
+{"id": "8946d1a496dc", "tip": "wlrctl 或合成器的 IPC 可以在 wlroots 合成器上列出并聚焦窗口。"}
+{"id": "ace1ea83343c", "tip": "xdotool search --name 'Title' windowactivate 可在 X11 上将窗口置于前台。"}
+{"id": "6d03edd6f9b4", "tip": "xdotool key ctrl+s 可向 X11 上获得焦点的窗口发送组合键。"}
+{"id": "0811f2f765df", "tip": "wmctrl -r 'Title' -b add,maximized_vert,maximized_horz 可在 X11 上最大化窗口。"}
+{"id": "86c091261032", "tip": "新打开的应用在截图前请等待几秒；窗口绘制需要时间。"}
+{"id": "c66f000df914", "tip": "输入前请检查哪个窗口获得了焦点；否则文本可能会输入到错误的地方。"}
+{"id": "67799ac8bfb3", "tip": "尽可能使用键盘快捷键代替鼠标点击；它们比坐标点击更可靠。"}
+{"id": "a8e30e4e5478", "tip": "对话框可能会出现在其他窗口后面；请通过截图确认它们是否可见。"}
+{"id": "1151e0d8eceb", "tip": "屏幕缩放会改变坐标；计算点击位置时请使用真实分辨率进行截图。"}
+{"id": "411d9e47ebb2", "tip": "文件打开对话框通常在按下 Ctrl+L 后支持输入完整路径。"}
+{"id": "bf8d0e2ae4df", "tip": "许多应用可以直接通过文件参数启动，从而避免使用打开对话框。"}
+{"id": "5c348aba1b67", "tip": "除非用户希望保留，否则任务完成后请关闭已打开的应用。"}
+{"id": "d3dc8e0b8eb0", "tip": "卡死的窗口可以使用 X11 上的 xkill 或合成器的关闭快捷键来关闭。"}
+{"id": "d0fda543a14d", "tip": "通知可能会遮挡屏幕部分区域；点击前请等待其消失。"}
+{"id": "0c1d6de0539d", "tip": "Raspberry Pi OS 上的终端模拟器是 lxterminal；使用 -e 在其中启动命令。"}
+{"id": "d17cf71036e0", "tip": "桌面文件 (.desktop) 描述了应用启动器，位于 applications 文件夹中。"}
+{"id": "6867dfc0a05a", "tip": "gtk-launch NAME 可通过桌面文件名启动应用。"}
+{"id": "d8d592b8d06a", "tip": "xdg-open FILE 可在脚本中用默认应用程序打开文件。"}
+{"id": "0afa04751fd3", "tip": "对于游戏，按键通常需要保持按下而非点击；请使用 keydown、wait、keyup。"}
+{"id": "2f5b95215566", "tip": "务必给变量加上引号 (\"$file\")；未加引号且包含空格的名称会导致命令出错。"}
+{"id": "6ca72e64bba6", "tip": "在 bash 中使用 [[ ]] 进行测试；它比 [ ] 更安全地处理空字符串和模式。"}
+{"id": "3e13107b627d", "tip": "$(( 3 * 4 )) 在 bash 中执行整数运算；若需小数请使用 bc 或 python。"}
+{"id": "d9900a1e3a53", "tip": "${var%.*} 可删除文件名后缀；${var##*/} 仅保留基本文件名。"}
+{"id": "0c2c87c98bb8", "tip": "${var,,} 可将 bash 变量转为小写，${var^^} 可转为大写。"}
+{"id": "88727aac1fbe", "tip": "for f in *.jpg; do ...; done 可遍历文件；添加 shopt -s nullglob 可在无匹配时跳过。"}
+{"id": "b78730f344bc", "tip": "使用 \"$@\" 可原样传递所有脚本参数。"}
+{"id": "5f61f9dad5ba", "tip": "trap 'cleanup' EXIT 可在脚本结束时运行清理函数。"}
+{"id": "7860f2c8feaa", "tip": "退出代码：0 表示成功；请在命令后立即检查 $?。"}
+{"id": "8565664938db", "tip": "cmd1 && cmd2 仅在 cmd1 成功时运行 cmd2；cmd1 || cmd2 仅在失败时运行。"}
+{"id": "1d7426ded8ac", "tip": "在交互式脚本中使用 read -p 'Question: ' answer 来获取输入。"}
+{"id": "e6e3d37cbaa7", "tip": "case \"$1\" in start) ... ;; stop) ... ;; esac 可简洁地处理子命令。"}
+{"id": "f3cab521b6b7", "tip": "declare -A 可在 bash 4+ 中创建关联数组（字典）。"}
+{"id": "0cb05db9b65a", "tip": "将 #!/usr/bin/env bash 作为第一行，以便脚本在任何系统上都能找到 bash。"}
+{"id": "808c63e16094", "tip": "脚本需要 chmod +x 才能作为 ./script 运行；否则请使用 bash script 调用。"}
+{"id": "93d470f2c1ee", "tip": "env 列出环境变量；env -i 可在干净的环境中运行命令。"}
+{"id": "5c34b873affe", "tip": "which -a NAME 显示 PATH 中所有匹配的程序，从而发现被遮蔽的版本。"}
+{"id": "d39d706b09f5", "tip": "type NAME 可判断名称是别名、函数、内置命令还是文件。"}
+{"id": "6be054f77eb5", "tip": "watch -n 2 cmd 每 2 秒重新运行一次命令，适用于监控。"}
+{"id": "0a65f55a015f", "tip": "sleep 0.5 在 Linux 上支持小数。"}
+{"id": "0c828d2189a9", "tip": "seq 1 5 | xargs -I{} echo item {} 可根据列表构建命令。"}
+{"id": "56b3c314e5b7", "tip": "parallel (GNU parallel) 可并发运行任务，语法比 xargs -P 更友好。"}
+{"id": "c5f44f910838", "tip": "flock -n /tmp/job.lock cmd 可防止定时任务同时运行多个副本。"}
+{"id": "9c60b3fb2c7b", "tip": "nohup cmd > out.log 2>&1 & 可在注销后保持命令运行并捕获输出。"}
+{"id": "710946196c64", "tip": "jobs、fg 和 bg 可管理当前 shell 中启动的命令。"}
+{"id": "edd57054156b", "tip": "Ctrl+Z 可暂停运行中的命令；bg 可使其在后台继续运行。"}
+{"id": "b608c03b540a", "tip": "Ctrl+C 可停止命令；Ctrl+D 可结束输入或关闭 shell。"}
+{"id": "8c3a90d93f08", "tip": "tmux new -s name 启动会话；Ctrl+B D 分离；tmux attach -t name 恢复。"}
+{"id": "95f084bc6e77", "tip": "screen -S name 和 screen -r name 在旧系统中实现与 tmux 相同的功能。"}
+{"id": "2c2e3c3f3d43", "tip": "script -q log.txt 可将整个终端会话记录到文件。"}
+{"id": "284dcfe6409b", "tip": "date -d '2 days ago' +%F 可使用 GNU date 计算相对日期。"}
+{"id": "3cc080537954", "tip": "date +%s 获取 Unix 时间戳；date -d @SECONDS 可将其转换回日期。"}
+{"id": "62f23572f3ae", "tip": "cal 显示日历；ncal -w 可添加周数。"}
+{"id": "ae9fb2439ae9", "tip": "factor NUMBER 打印质因数，是一个快速检查工具。"}
+{"id": "a898d7791d50", "tip": "shuf -n 1 可从输入中随机抽取一行。"}
+{"id": "bf3d6da32638", "tip": "tr 'a-z' 'A-Z' 将 ASCII 文本转为大写；tr -d '\\r' 可删除 Windows 回车符。"}
+{"id": "27979890a018", "tip": "fold -w 80 可折叠长行；fmt 可重排段落。"}
+{"id": "3b300289dba3", "tip": "iconv -f cp1254 -t utf-8 old.txt > new.txt 将土耳其语 Windows 文本转换为 UTF-8。"}
+{"id": "fd543d5443ea", "tip": "带有空格的文件名：使用 find -print0 | xargs -0 安全地处理它们。"}
+{"id": "a3fca87af64c", "tip": "curl -L 跟随重定向；-o 使用指定名称保存；-O 保留远程文件名。"}
+{"id": "c2ebbba91f9a", "tip": "wget -c 恢复中断的下载。"}
+{"id": "7426a088741d", "tip": "yes | cmd 对每个提示自动回答 yes；请谨慎使用。"}
+{"id": "8367ff99c09b", "tip": "time cmd 显示命令执行所需的时间。"}
+{"id": "916e85ef61b3", "tip": "ulimit -n 显示打开文件限制；对于连接数较多的服务器，请调高此值。"}
+{"id": "8ff654d8c6d6", "tip": "dmesg -w 实时跟踪内核消息，在插入 USB 设备时非常有用。"}
+{"id": "7c280330e2d8", "tip": "lsblk -f 显示带有文件系统类型、标签和挂载点的磁盘。"}
+{"id": "24d3a3e9ed60", "tip": "blkid 显示用于 fstab 的分区 UUID。"}
+{"id": "f18a5c9263df", "tip": "mount | column -t 以可读表格形式显示当前挂载。"}
+{"id": "70eb8e799d18", "tip": "findmnt TARGET 显示文件夹所在的磁盘。"}
+{"id": "552372be542c", "tip": "使用 Blueprints 将不断增长的 Flask 应用拆分为模块。"}
+{"id": "82f838948d00", "tip": "app.config.from_prefixed_env() 将 FLASK_ 前缀的环境变量加载到配置中。"}
+{"id": "0b0d22c11d42", "tip": "从环境变量设置 SECRET_KEY；会话和 CSRF 依赖于它的保密性。"}
+{"id": "46f656f3c98f", "tip": "session['user_id'] 将少量数据存储在签名 cookie 中；不要在其中存储机密信息。"}
+{"id": "0310db66523d", "tip": "flask --app app run --debug 仅用于开发环境。"}
+{"id": "2aa18d6072c0", "tip": "send_file 和 send_from_directory 安全地提供文件；切勿使用原始用户输入构建路径。"}
+{"id": "1e7c4a97c826", "tip": "werkzeug.utils.secure_filename 清理上传的文件名。"}
+{"id": "fe894e97fda3", "tip": "使用 app.config['MAX_CONTENT_LENGTH'] 限制上传大小。"}
+{"id": "8ff82f0d06d7", "tip": "Flask-WTF 为表单添加 CSRF 保护。"}
+{"id": "0ac5cba0a11f", "tip": "使用 {% extends 'base.html' %} 进行模板继承，将布局保持在一处。"}
+{"id": "7b754e522087", "tip": "url_for('route_name') 构建链接，即使路由更改也能保持正确。"}
+{"id": "88c59de59a6f", "tip": "在 POST 后使用重定向，以避免刷新时重复提交表单。"}
+{"id": "2e0ef6152869", "tip": "request.args.get('q', '') 读取带有默认值的查询参数。"}
+{"id": "ac6ca188e776", "tip": "request.form.get 读取表单字段；request.files 读取上传文件。"}
+{"id": "7cc849f1f1c9", "tip": "返回 (jsonify(data), 201) 以设置带有 JSON 的状态码。"}
+{"id": "bc38b79d08b6", "tip": "API 的 CORS 可以通过 flask-cors 添加，并限制在所需的源。"}
+{"id": "671406463a3a", "tip": "Flask-SQLAlchemy 将数据库模型和会话集成到应用中。"}
+{"id": "3c9bc4f6e729", "tip": "使用 Flask-Migrate (Alembic) 修改数据库表而不丢失数据。"}
+{"id": "887ab617ac87", "tip": "Flask-Login 处理登录会话；使用 werkzeug.security.generate_password_hash 对密码进行哈希处理。"}
+{"id": "83bdaebfe70f", "tip": "before_request 钩子可以检查一组路由的登录状态。"}
+{"id": "b57dc8e99089", "tip": "静态文件放在 static 文件夹中；使用 url_for('static', filename=...) 引用它们。"}
+{"id": "6ede7b303c62", "tip": "将 gunicorn 作为 systemd 服务运行，并在前面放置 nginx 以实现 HTTPS。"}
+{"id": "a0bc456169c9", "tip": "ProxyFix 中间件可纠正 nginx 后端的客户端 IP 和方案。"}
+{"id": "cecfac5dd1c9", "tip": "服务器发送事件 (Server-sent events) 提供从 Flask 到浏览器的简单实时更新。"}
+{"id": "b7cc1ad95427", "tip": "Flask-SocketIO 添加 WebSockets；请使用 eventlet 或 gevent 工作进程。"}
+{"id": "3ff085bb7c19", "tip": "使用 app.logger 记录出现在服务器输出和 journal 中的日志。"}
+{"id": "25e04321e332", "tip": "不要在请求中执行繁重的工作；请使用后台线程或任务队列，并显示进度。"}
+{"id": "454778e1f595", "tip": "对于小型 JSON API，FastAPI 可自动提供验证和文档；Flask 则更适合简单的 HTML 页面。"}
+{"id": "27ebb7e2ce0f", "tip": "PythonAnywhere 的免费账户可以托管小型 Flask 应用；请检查其允许的出站站点列表。"}
+{"id": "a4b0425cad54", "tip": "Render 的免费 Web 服务在不活动时会进入休眠状态；休眠后的首次请求会比较慢。"}
+{"id": "de83e40b472b", "tip": "为每个输入框添加标签，以便用户和屏幕阅读器知道该输入什么内容。"}
+{"id": "b577b85db39b", "tip": "使用 type=email、type=tel 和 type=number，以便手机显示正确的键盘。"}
+{"id": "b859b2fd8b8a", "tip": "required 和 pattern 属性可提供即时检查，但务必同时在服务器端进行验证。"}
+{"id": "9a97e75bb57f", "tip": "使用 name、email、street-address 等 autocomplete 属性，帮助浏览器正确填充表单。"}
+{"id": "34c7cbfd5ac3", "tip": "在出现问题的字段旁边用通俗易懂的语言显示错误信息。"}
+{"id": "11b48e7ca8b6", "tip": "保持表单简洁；只询问真正需要的信息。"}
+{"id": "c9be4584303d", "tip": "点击提交后禁用提交按钮，以防止重复提交。"}
+{"id": "837de3061d08", "tip": "对于更改数据的表单使用 POST，对于搜索使用 GET。"}
+{"id": "98d9679425f8", "tip": "文件输入框可以使用 accept='image/*' 来建议上传图片文件。"}
+{"id": "3b91a434aff3", "tip": "单选按钮用于少量选项中的单选，复选框用于多选，select 用于长列表。"}
+{"id": "74e037ac2d83", "tip": "占位符文本不是标签；它在输入时会消失。"}
+{"id": "c08bc168dd65", "tip": "日期输入框在不同浏览器中显示的拾取器不同；请同时接受手动输入的备用格式。"}
+{"id": "597c903296d4", "tip": "存储表单提交内容时应附带时间戳，并在使用前再次验证。"}
+{"id": "60f5e61e13bb", "tip": "收集个人数据前，必须说明原因及保存期限。"}
+{"id": "cf0df566dbe7", "tip": "将大任务拆分为可检查的步骤，并在继续下一步之前进行验证。"}
+{"id": "88690593b968", "tip": "当命令失败时，请先阅读确切的错误信息，然后再尝试其他操作。"}
+{"id": "0eb0c92b4c80", "tip": "将错误信息放在引号中进行搜索；精确短语能找到正确的答案。"}
+{"id": "c83ee78bb57c", "tip": "对于当前版本，优先参考官方文档而非随机的博客文章。"}
+{"id": "0ff2ad984c60", "tip": "参考指南时请注意软件版本；命令在不同版本间可能会有变化。"}
+{"id": "136e662e9541", "tip": "在编辑系统文件或运行批量更改之前，请先进行备份。"}
+{"id": "c89acdbcd126", "tip": "先在副本上测试破坏性命令，或先使用 dry-run 选项进行测试。"}
+{"id": "d00c734b349d", "tip": "记录下你的更改，以便日后撤销。"}
+{"id": "398d3fcd4441", "tip": "清晰简短的操作和检查总结比冗长的日志更有用。"}
+{"id": "1d713655cb98", "tip": "如果某事无法完成，请直截了当地说明并解释需要什么条件。"}
+{"id": "e23b5c79131c", "tip": "只要求用户处理他们必须决定或亲自执行的事项。"}
+{"id": "e843ba2d62ee", "tip": "优化前先进行测量；对速度慢的猜测往往是错误的。"}
+{"id": "adbacae461ef", "tip": "先做出小的可行结果，然后再改进；避免一次性构建所有内容。"}
+{"id": "8e98ef13fcb8", "tip": "清晰地命名文件和文件夹，以便用户稍后能找到结果。"}
+{"id": "0bd7517dfec1", "tip": "尊重隐私：不要阅读或分享与任务无关的个人文件。"}
+{"id": "7cdae423bd37", "tip": "绝不要为了看起来成功而捏造数据或伪造输出。"}
+{"id": "ae89dcbba794", "tip": "当不确定用户意图时，选择最合理的解读并说明你的理解。"}
+{"id": "214dc89a3257", "tip": "即使任务未完成，也要确保系统处于可工作状态。"}
+{"id": "c4826286bb8b", "tip": "土耳其语大小写转换：在 Python 中 'I'.lower() 得到 'i'，但在土耳其语中应为 'ı'；在转换土耳其语文本为小写前，请将 I 替换为 ı。"}
+{"id": "bcff9d66e8db", "tip": "unicodedata.normalize('NFC', text) 可使来自不同来源的重音字母在比较时相等。"}
+{"id": "25023881cf1d", "tip": "若要去除搜索键的重音，请将其规范化为 NFKD 并删除组合标记。"}
+{"id": "1a742a013351", "tip": "使用 locale.setlocale(locale.LC_COLLATE, 'tr_TR.UTF-8') 和 sorted(key=locale.strxfrm) 可以正确排序土耳其语单词。"}
+{"id": "bfc2d53c6b30", "tip": "babel 可根据区域设置格式化日期、数字和货币，例如土耳其里拉的格式化。"}
+{"id": "f539f1051fc9", "tip": "处理金额请使用 Decimal；浮点数会导致如 0.1 + 0.2 这样的舍入误差。"}
+{"id": "f8b981cb809f", "tip": "math.isclose 使用容差来比较浮点数，而不是使用 ==。"}
+{"id": "651cbc94b0d9", "tip": "int('0x1F', 16) 用于解析十六进制；format(n, 'b') 用于打印二进制。"}
+{"id": "71fb535ddc93", "tip": "random.seed(42) 可使随机结果在测试中可重复。"}
+{"id": "c0bbb98c7078", "tip": "secrets.token_urlsafe(16) 可为链接和 API 密钥生成安全的随机令牌。"}
+{"id": "b641a1f8172e", "tip": "uuid.uuid4() 可为记录和文件名提供唯一 ID。"}
+{"id": "b35d1c326ecb", "tip": "hashlib.md5 适用于重复检测但不适用于安全性；完整性校验请使用 sha256。"}
+{"id": "473d24e3fb1b", "tip": "struct.unpack 可读取传感器和文件中的二进制数据，并精确匹配字节布局。"}
+{"id": "24bebb2e782a", "tip": "textwrap.fill(text, 60) 可将文本按指定宽度换行，适用于终端或票据打印机。"}
+{"id": "8a9c4f98bff9", "tip": "re.sub 中使用函数作为替换参数，可以实现计算后的替换。"}
+{"id": "df46c2268637", "tip": "当多次使用同一模式时，请在循环外使用 re.compile 进行预编译。"}
+{"id": "7ea45549699a", "tip": "glob.glob('**/*.py', recursive=True) 可查找子文件夹中的文件。"}
+{"id": "74bb68efde3a", "tip": "os.walk 可遍历文件夹和文件；原地修改 dirnames 可跳过特定文件夹。"}
+{"id": "e75e4a5bb21c", "tip": "zipfile 无需解压整个压缩包即可读取其中的文件。"}
+{"id": "aa4881faf201", "tip": "lzma 和 bz2 模块可处理 .xz 和 .bz2 压缩文件。"}
+{"id": "77708501dee5", "tip": "tarfile.open(...).extractall(filter='data') 可在 Python 3.12+ 中阻止不安全的路径。"}
+{"id": "0370ba6622bf", "tip": "shelve 可将 Python 对象存储在简单的持久化字典中，适用于快速脚本。"}
+{"id": "ae6106354a32", "tip": "pickle 对不可信数据不安全；处理外部数据请使用 JSON。"}
+{"id": "33bcdf06ffd6", "tip": "heapq 可保持最小项在前，适用于优先级队列和 Top-N 问题。"}
+{"id": "82f3af4fa6b2", "tip": "bisect 可向已排序列表中插入元素并快速查找位置。"}
+{"id": "e09356bd2f68", "tip": "contextlib.suppress(FileNotFoundError) 可简洁地忽略一个预期的错误。"}
+{"id": "04a68746e2d6", "tip": "在大型脚本中，请结合 dataclasses 使用类型提示来记录数据结构。"}
+{"id": "d75ec35029b0", "tip": "enum.Enum 可为 IDLE、RUNNING、DONE 等状态提供命名常量。"}
+{"id": "3e5fa0745113", "tip": "match 语句（Python 3.10+）可清晰地处理多种结构化数据情况。"}
+{"id": "c938c276e3d5", "tip": "海象运算符 := 可在表达式内部赋值，例如 while (line := f.readline())。"}
+{"id": "dac7ea57cfd0", "tip": "带有 yield 的生成器可逐行处理大文件，而无需将其完全加载到内存中。"}
+{"id": "4a6e330bd43e", "tip": "sys.stdin 可逐行读取，使脚本能够配合 shell 管道工作。"}
+{"id": "6f08ca380dd5", "tip": "print(..., flush=True) 可使输出立即显示在日志和管道中。"}
+{"id": "581ce9d4e288", "tip": "在服务中设置 PYTHONUNBUFFERED=1 可使 print 内容立即显示在 journal 中。"}
+{"id": "6575664b0646", "tip": "请使用 python3 -m pip 而不是 pip，以确保安装到正确的 Python 环境中。"}
+{"id": "2a3ac4e17151", "tip": "pip install --user 会安装到主目录，但在新的 Raspberry Pi OS 上被阻止；请使用 venv。"}
+{"id": "aec7e501687c", "tip": "pip download 可以在一台机器上获取 wheels，以便在另一台同类型的机器上离线安装。"}
+{"id": "f57ae2397604", "tip": "在 requirements 中锁定版本以实现可重复安装，特别是在服务器上。"}
+{"id": "b3c0f65b9fb8", "tip": "使用 pytest 进行测试；普通的 assert 语句会提供清晰的失败信息。"}
+{"id": "610e11651ddf", "tip": "pytest -x 在第一次失败时停止；-k NAME 运行匹配的测试。"}
+{"id": "2ddc176e133a", "tip": "Doctest 将 docstrings 中编写的示例作为测试运行。"}
+{"id": "f9f53b112845", "tip": "编写小型纯函数；它们比混合了 I/O 的代码更容易测试。"}
+{"id": "e516805c5c10", "tip": "tqdm 通过一个包装器调用为循环添加进度条。"}
+{"id": "afc8108ae309", "tip": "watchdog 库可以对文件夹中的文件更改做出反应。"}
+{"id": "3afbb1821887", "tip": "paho-mqtt 为传感器和智能家居发布和订阅 MQTT 主题。"}
+{"id": "629ee764330c", "tip": "websockets 库使用 asyncio 创建简单的 WebSocket 服务器和客户端。"}
+{"id": "ee2a6863cedc", "tip": "aiohttp 为许多并发连接运行异步 Web 服务器和客户端。"}
+{"id": "c869a9c4edde", "tip": "带有 lxml 的 beautifulsoup4 可以解析 HTML 页面；select() 接受 CSS 选择器。"}
+{"id": "098703f52456", "tip": "feedparser 将 RSS 和 Atom 订阅源读取为简单的 Python 对象。"}
+{"id": "e1c6d9b1062f", "tip": "python-telegram-bot 或对 Bot API 的普通 HTTP 调用可以发送 Telegram 消息。"}
+{"id": "be6d0f8b4859", "tip": "带有 SMTP_SSL 和应用密码的 smtplib 可以从 Gmail 等服务发送电子邮件。"}
+{"id": "06fdc20f50de", "tip": "email.message.EmailMessage 可以正确构建带有附件的电子邮件。"}
+{"id": "3d427772dc04", "tip": "qrcode 库可以制作二维码图像：qrcode.make('text').save('qr.png')。"}
+{"id": "9d4c3aed395e", "tip": "reportlab 或 fpdf2 可以使用 Python 创建包含文本、表格和图像的 PDF。"}
+{"id": "ca1cc24e1263", "tip": "python-docx 可以创建和编辑 Word 文档。"}
+{"id": "315d3620568b", "tip": "python-pptx 可以根据数据创建 PowerPoint 幻灯片。"}
+{"id": "af193134ae58", "tip": "openpyxl 将公式写为字符串，如 '=SUM(A1:A10)'；Excel 在打开时会计算它们。"}
+{"id": "5f1f0d1dfccd", "tip": "PyYAML：使用 yaml.safe_load，切勿在不受信任的文件上使用 yaml.load。"}
+{"id": "2dc7886c230a", "tip": "Minecraft Java 服务器的最新版本需要 Java 21；请使用 java -version 检查。"}
+{"id": "44372dd5f34c", "tip": "为 Minecraft 服务器设置的 -Xms 和 -Xmx 内存标志应低于树莓派的可用内存，以便为操作系统留出空间。"}
+{"id": "efaeea67088b", "tip": "Paper 或 Purpur 服务器在树莓派上比原版运行得更快。"}
+{"id": "680082a6560a", "tip": "降低 server.properties 中的 view-distance 和 simulation-distance 以提高树莓派服务器性能。"}
+{"id": "0a4b08cff7b9", "tip": "阅读 Minecraft EULA 后，需要在 eula.txt 中设置 eula=true。"}
+{"id": "2591199dcfce", "tip": "online-mode=true 可保持账户验证开启；离线服务器允许任何人使用任何名称。"}
+{"id": "58fc56f12a35", "tip": "在小型私人服务器上使用白名单以防止陌生人进入。"}
+{"id": "8e6dc57d0a58", "tip": "在服务器停止时或执行 save-off 和 save-all 后备份 Minecraft 世界文件夹。"}
+{"id": "6179df41529f", "tip": "基岩版 (Bedrock) 玩家可以通过 Geyser 插件加入 Java 服务器。"}
+{"id": "9020e40282c5", "tip": "Luanti (原 Minetest) 在许多发行版中作为 minetest 包含在 apt 中；游戏需单独安装。"}
+{"id": "fbaeb0a25a78", "tip": "Luanti 世界位于用户 minetest 数据文件夹的 worlds 文件夹中。"}
+{"id": "a654d9e1df2c", "tip": "Luanti 模组在世界配置屏幕或 world.mt 中按世界启用。"}
+{"id": "7d62e53a7e81", "tip": "使用 minetestserver --world PATH --gameid minetest_game 以无头模式运行 Luanti 服务器。"}
+{"id": "a23c3e085650", "tip": "在 Luanti 中，F5 键显示坐标；F12 键进行截图。"}
+{"id": "eff36a434190", "tip": "Luanti 的截图会保存到用户数据文件夹中的 screenshots 文件夹。"}
+{"id": "7651081c95fb", "tip": "为了在录制时自动玩游戏，请使用按住移动键并配合 waits，而不是单次点击。"}
+{"id": "4b03068d4029", "tip": "游戏录制必须来自真实的游戏窗口，而不是生成的测试图案。"}
+{"id": "4a6c22cbe652", "tip": "完成后请正常关闭游戏，以便正确保存世界。"}
+{"id": "b3df1dc087d1", "tip": "SuperTuxKart、Mindustry 和 OpenTTD 在 Pi 4 上运行良好，适合游戏演示。"}
+{"id": "6a11216c0cdb", "tip": "RetroPie 和 Batocera 可将 Pi 变成复古游戏机；请仅使用您合法拥有的游戏文件。"}
+{"id": "fb5a6d95f185", "tip": "Steam 游戏无法在 ARM 上原生运行；通常使用 Moonlight 或 Steam Link 进行串流。"}
+{"id": "b50a179cc126", "tip": "对于游戏基准测试，请使用游戏自带的计数器或在支持的情况下使用 MangoHud 记录 FPS。"}
+{"id": "7fc922a6afcc", "tip": "将屏幕分辨率降低至 720p，以便在 Pi 4 上获得更流畅的 3D 游戏体验。"}
+{"id": "326ecf2feac8", "tip": "USB 游戏手柄通常作为操纵杆设备工作；使用 jstest 检查按钮。"}
+{"id": "605bb1f41fb2", "tip": "8BitDo 手柄有模式切换开关；X-input 模式在 Linux 上效果最好。"}
+{"id": "00f618deef2d", "tip": "Unity 游戏需要 ARM64 Linux 构建版本才能在 Pi 上运行。"}
+{"id": "f4944acd56ee", "tip": "Godot 可导出为 Linux ARM64，以便在 Pi 上运行您自己的游戏。"}
+{"id": "afb83706fbc9", "tip": "Scratch 3 可在 Pi 桌面运行，非常适合儿童制作第一个游戏。"}
+{"id": "d5773b9998f5", "tip": "Thonny 是 Raspberry Pi OS 自带的初学者 Python 编辑器。"}
+{"id": "c9ee86afbc4c", "tip": "Geany 是 Pi 上的轻量级代码编辑器；VS Code 可以使用但占用更多内存。"}
+{"id": "313a44288810", "tip": "编写文档时，LibreOffice Writer 可导出为 DOCX 和 PDF。"}
+{"id": "ab89587eb87c", "tip": "LibreOffice Calc 打开 CSV 文件时会弹出导入对话框，用于选择分隔符和编码。"}
+{"id": "843fcc55579d", "tip": "要转换多个文档，请使用 libreoffice --headless --convert-to pdf *.docx。"}
+{"id": "ce6e44afad9f", "tip": "Pandoc 可在 Markdown、Word、HTML 和 PDF 之间进行转换（PDF 需要 LaTeX 引擎）。"}
+{"id": "72c7ed589b58", "tip": "制作海报时，使用 Inkscape 进行矢量设计，使用 GIMP 进行照片编辑。"}
+{"id": "e6d091e3354a", "tip": "以正确的尺寸和出血位将打印设计导出为 PDF；屏幕显示使用 72 到 150 DPI 的 PNG。"}
+{"id": "27b96d45958b", "tip": "A4 纸张尺寸为 210x297 mm；在 300 DPI 下为 2480x3508 像素。"}
+{"id": "3f4d1a8f4d69", "tip": "对于社交媒体图片，正方形 1080x1080 和垂直 1080x1920 是常见尺寸。"}
+{"id": "16d4581e3531", "tip": "YouTube 缩略图尺寸为 1280x720；保持文字足够大，以便在手机上阅读。"}
+{"id": "42a0195a1b26", "tip": "垂直短视频为 1080x1920，30 fps，大多数平台要求在 60 秒以内。"}
+{"id": "3eb172a36f29", "tip": "为您使用的图片和声音注明来源和许可。"}
+{"id": "e222d1b2838d", "tip": "撰写报告时，先写主要发现，再写支持细节。"}
+{"id": "94745c3a988f", "tip": "图表需要标题、坐标轴标签和单位，以便无需解释即可理解。"}
+{"id": "09b23e7dc271", "tip": "避免使用切片过多的饼图；柱状图能更清晰地比较数值。"}
+{"id": "9293550d7b8c", "tip": "在报告中使用一致的日期格式；YYYY-MM-DD 可正确排序。"}
+{"id": "36d0eb946f68", "tip": "对于土耳其语文档，导出前请检查字体是否包含 ş、ğ、ı、İ、ç、ö、ü。"}
+{"id": "67e47a1deac4", "tip": "在每个项目文件夹中保留一个 README，说明其用途及运行方法。"}
+{"id": "ef566dcbf962", "tip": "对重要文件使用日期或 git 进行版本控制，而不是直接覆盖。"}
+{"id": "5793936d8162", "tip": "将密码存储在密码管理器中，而不是文本文件中。"}
+{"id": "87a8fa3777c7", "tip": "在进行重大更改前进行备份：如 OS 升级、磁盘移动、大规模编辑。"}
+{"id": "f1cad3825d14", "tip": "UPS 可保护 Pi 服务器免受断电导致 SD 卡损坏的影响。"}
+{"id": "481f41a2193c", "tip": "标记线缆和磁盘；这在出现故障时可以节省时间。"}
+{"id": "3a5aec5fea62", "tip": "保留备用 SD 卡并存有可用的镜像，以便快速恢复。"}
