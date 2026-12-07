@@ -622,10 +622,12 @@
 {"id": "954821831a5d", "tip": "Verwenden Sie sha256sum, um eine heruntergeladene Datei vor dem Ausführen oder Installieren mit der veröffentlichten Prüfsumme zu vergleichen."}
 {"id": "a547d73f0bda", "tip": "Verwenden Sie rsync -a --delete zuerst mit einem Probelauf (-n), wenn Sie Ordner spiegeln, da delete Dateien im Ziel entfernt."}
 {"id": "431afde580e7", "tip": "Verwenden Sie dd mit großer Vorsicht; prüfen Sie den Namen des Zielgeräts zweimal mit lsblk, da das Schreiben auf die falsche Festplatte deren Daten zerstört."}
+{"id": "945dc5913d33", "tip": "Verwende Raspberry Pi Imager und seine erweiterten Einstellungen, um den Hostnamen, Benutzer, Wi-Fi und ssh vor dem ersten Booten festzulegen."}
 {"id": "f2254c38816f", "tip": "Sichern Sie das gesamte SD-Karten-Image vor großen Änderungen; eine Kopie wichtiger Ordner reicht nicht aus, um ein funktionierendes System schnell wiederherzustellen."}
 {"id": "dec28e4575d2", "tip": "Verwenden Sie vcgencmd measure_temp, um die Prozessortemperatur auszulesen; dauerhafte Werte über 80 Grad führen zu Drosselung."}
 {"id": "982abb6e20e1", "tip": "Lange, dünne USB-Kabel führen zu Spannungsabfall; verwenden Sie ein kurzes, dickes Kabel für die Stromversorgung."}
 {"id": "1e6517c0e81a", "tip": "Fügen Sie einen Kühlkörper oder einen Lüfter zu einem Raspberry Pi 4 hinzu, der kontinuierlich läuft; passive Kühlung allein erreicht unter Last oft Drosselungstemperaturen."}
+{"id": "8a223d41d7d9", "tip": "Verwende raspi-config für das Wi-Fi-Land, ssh, Schnittstellen wie I2C und SPI sowie Boot-Optionen."}
 {"id": "c4a896fc538a", "tip": "Aktivieren Sie ssh beim ersten Booten, indem Sie eine leere Datei namens ssh in der Boot-Partition ablegen, oder verwenden Sie die Imager-Einstellungen."}
 {"id": "dfdf2cc0567b", "tip": "Verwenden Sie eine hochwertige SD-Karte der Klasse A1 oder A2; billige Karten fallen früh aus und verlangsamen alles."}
 {"id": "7e4b20db3572", "tip": "Ständige Schreibvorgänge nutzen eine SD-Karte ab; protokollieren Sie in den Arbeitsspeicher oder reduzieren Sie Schreibvorgänge auf Geräten, die jahrelang laufen müssen."}
@@ -675,6 +677,7 @@
 {"id": "06629c8d2035", "tip": "Verwenden Sie ein Echtzeituhr-Modul, wie eines auf Basis des DS3231, wenn das Gerät ohne Netzwerk läuft und beim Booten die korrekte Zeit benötigt."}
 {"id": "e518e3103fcb", "tip": "Eine gefälschte Hardware-Uhr stellt beim Booten die zuletzt gespeicherte Zeit wieder her; die Zeit kann jedoch falsch sein, bis die Netzwerkzeit eintrifft."}
 {"id": "fc26ec07cec3", "tip": "Verwenden Sie für viele USB-Geräte einen USB-Hub mit eigener Stromversorgung; der Pi kann stromhungrige Laufwerke nicht alleine versorgen."}
+{"id": "826d69a57139", "tip": "USB 3-Geräte können 2,4-GHz-Wi-Fi und Bluetooth stören; verwende ein kurzes Verlängerungskabel, um sie vom Pi zu entfernen."}
 {"id": "d7af5397eb8a", "tip": "Verwenden Sie für tragbare Projekte ein USV-Board oder einen Batterie-HAT und lesen Sie den Batteriestand über I2C aus, falls das Board dies anbietet."}
 {"id": "536e427e48a4", "tip": "Laden Sie Lithium-Batterien nur mit einer geeigneten Ladeschaltung; schließen Sie niemals eine nackte Zelle an ein Ladegerät an, das für etwas anderes gedacht ist."}
 {"id": "e1785e72451b", "tip": "Ein durch niedrigen Batteriestand ausgelöstes Herunterfahren schützt die SD-Karte; skripten Sie ein sauberes Herunterfahren, wenn die Batterie einen niedrigen Stand erreicht."}
@@ -1761,6 +1764,7 @@
 {"id": "283c9148b2f7", "tip": "send_from_directory('folder', filename) liefert eine Datei sicher aus; fügen Sie Benutzereingaben niemals selbst in einen Pfad ein, da ../ aus dem Ordner ausbricht."}
 {"id": "72fd45378430", "tip": "werkzeug.utils.secure_filename bereinigt einen hochgeladenen Dateinamen; begrenzen Sie außerdem die Upload-Größe mit app.config['MAX_CONTENT_LENGTH']."}
 {"id": "47a7bbe36d29", "tip": "Prüfen Sie den Dateityp von Uploads anhand des Inhalts und nicht anhand des vom Browser gesendeten Namens; speichern Sie Uploads außerhalb des static-Ordners."}
+{"id": "440290a2bcc3", "tip": "render_template maskiert Variablen in Jinja2 automatisch; vermeide den safe-Filter und Markup bei Benutzertext, was Script-Injection ermöglicht."}
 {"id": "ecafcd0fc24f", "tip": "url_for('view_name') erstellt Links aus Funktionsnamen, damit sie korrekt bleiben, wenn Sie eine Route ändern; url_for('static', filename='a.css') verlinkt statische Dateien."}
 {"id": "0aef194cadf8", "tip": "jsonify und Response mit mimetype='text/event-stream' können Events an einen Browser streamen; verwenden Sie einen Generator und setzen Sie Cache-Control no-cache."}
 {"id": "7e7f34905477", "tip": "Der Entwicklungsserver von Flask verarbeitet bei langen Streams standardmäßig eine Anfrage nach der anderen; verwenden Sie threaded=True oder einen echten Server für das Streaming."}
@@ -2820,6 +2824,7 @@
 {"id": "44198cfd9ff6", "tip": "Verwenden Sie separate Konten: ein normales Konto für die tägliche Arbeit und Administratorrechte nur bei Bedarf; Malware hat dann weniger Macht."}
 {"id": "fd12ee04c958", "tip": "Führen Sie keine Programme aus nicht vertrauenswürdigen Quellen aus und leiten Sie niemals einen Download in eine Shell weiter, ohne ihn vorher zu lesen; herunterladen, prüfen, dann ausführen."}
 {"id": "4cdb54de5854", "tip": "Überprüfen Sie Downloads mit der Prüfsumme oder Signatur, die der Herausgeber auf seiner eigenen Seite auflistet, nicht auf der Seite, die die Datei hostet."}
+{"id": "1df0ebf04f10", "tip": "Kostenloses Wi-Fi an öffentlichen Orten ist anfällig für Spionage; nutze HTTPS-Websites, ein VPN und gib keine wichtigen Passwörter in einem unbekannten Netzwerk ein."}
 {"id": "c408eb65f4b9", "tip": "Decken Sie die Kamera ab oder deaktivieren Sie Mikrofonberechtigungen für Apps, die diese nicht benötigen; überprüfen Sie die Berechtigungsliste Ihres Telefons alle paar Monate."}
 {"id": "c0be1b475766", "tip": "Das Abmelden und Widerrufen von Sitzungen auf verlorenen Geräten stoppt den Zugriff; die meisten Dienste haben eine Seite, die aktive Sitzungen auflistet und es Ihnen ermöglicht, diese zu beenden."}
 {"id": "1e82504d2b21", "tip": "Teilen Sie niemals Screenshots, die API keys, Tokens, Adressen oder Codes zeigen; schneiden Sie diese zu oder verstecken Sie sie, da Bots öffentliche Bilder und Beiträge nach Geheimnissen durchsuchen."}
@@ -3458,12 +3463,18 @@
 {"id": "c9b932f73729", "tip": "Eine SSD über USB bootet viel zuverlässiger als eine SD-Karte bei Modellen, die USB-Boot unterstützen, und sie ist auch viel schneller für Datenbanken und Paket-Updates."}
 {"id": "95a3fa8e7dca", "tip": "Verwenden Sie eine Karte einer bekannten Marke mit A1 oder A2 Bewertung; billige Karten mit gefälschter Größe sind ein häufiger Grund für beschädigte Dateien und fehlschlagende Updates."}
 {"id": "003bda1ac92c", "tip": "Fahren Sie den Pi mit sudo shutdown -h now oder sudo poweroff herunter, bevor Sie den Strom trennen; das Ziehen des Steckers während des Schreibvorgangs ist der häufigste Grund für eine defekte SD-Karte."}
+{"id": "7117ca17db4e", "tip": "raspi-config ist das Menü-Tool für Einstellungen wie hostname, locale, time zone, Wi-Fi country, SSH und boot to desktop or console."}
+{"id": "9d9c234155f6", "tip": "Stellen Sie das Wi-Fi-Land ein, bevor Sie Wi-Fi verwenden, sonst bleibt der Funk auf neueren Images blockiert; rfkill list zeigt an, ob Wi-Fi oder Bluetooth blockiert ist."}
+{"id": "172491f096e4", "tip": "Der Raspberry Pi Imager kann hostname, Benutzer, Passwort, Wi-Fi und SSH-Schlüssel vor dem Schreiben der Karte festlegen, sodass ein headless Pi ganz ohne Bildschirm online geht."}
 {"id": "cfdd981fd39e", "tip": "Verwenden Sie SSH-Keys statt Passwörter: ssh-copy-id user@host installiert Ihren öffentlichen Key, und PasswordAuthentication no in sshd_config schließt Passwort-Logins, sobald der Key funktioniert."}
 {"id": "bdbdb092cb8b", "tip": "Bevor Sie den Passwort-Login deaktivieren, öffnen Sie eine zweite SSH-Sitzung und testen Sie den Key-Login, damit ein Fehler Sie nicht von einem Pi ohne Bildschirm aussperrt."}
 {"id": "d714e057dee5", "tip": "Eine feste Adresse für einen Pi wird am besten als Reservierung im Router eingestellt; die Einstellung auf dem Pi selbst funktioniert auch, aber zwei Geräte mit derselben Adresse stören sich gegenseitig."}
 {"id": "2d51df5f51d7", "tip": "Neuere Raspberry Pi OS-Versionen verwenden NetworkManager: nmcli device wifi connect NAME password PASS verbindet ein Netzwerk und nmcli connection show listet gespeicherte auf."}
 {"id": "b539dc34547e", "tip": "nmcli connection modify NAME ipv4.method manual ipv4.addresses und ipv4.gateway setzen eine feste Adresse auf einem NetworkManager-System; starten Sie die Verbindung danach neu."}
 {"id": "0c4c03bd91d4", "tip": "Ältere Images verwenden dhcpcd und wpa_supplicant.conf; prüfen Sie, welches Ihr Image verwendet, bevor Sie Netzwerkdateien bearbeiten, da die falsche Datei einfach ignoriert wird."}
+{"id": "75414855adf1", "tip": "Wi-Fi-Energiesparmodus kann dazu führen, dass ein Pi Verbindungen verliert oder langsam antwortet; iw dev wlan0 get power_save zeigt den Status an und iw dev wlan0 set power_save off ändert ihn bis zum Neustart."}
+{"id": "891aa7ccfa44", "tip": "Ein Pi, der per Kabel, aber nicht per Wi-Fi erreichbar ist, hat hinter einem Metallgehäuse oft ein schwaches Signal; versuchen Sie eine kurze USB-Verlängerung oder eine Kabelverbindung für Server."}
+{"id": "b9d9954ec07f", "tip": "Bevorzugen Sie für einen Server, der immer online sein muss, Ethernet gegenüber Wi-Fi: Es hat geringere Verzögerungen, keinen Energiesparmodus und keine Roaming-Probleme."}
 {"id": "e22247fae365", "tip": "Verwenden Sie sudo raspi-config nonint do_boot_behaviour B4, um mit Auto-Login in den Desktop zu booten, und B2 für die Konsole; Skripte können den nonint-Modus ohne Menüs nutzen."}
 {"id": "c1b9190268da", "tip": "Die Datei /boot/firmware/config.txt enthält Hardware-Einstellungen auf aktuellen Images und /boot/config.txt auf älteren; ein Fehler dort kann den Bootvorgang stoppen, behalten Sie also eine Kopie vor dem Bearbeiten."}
 {"id": "925e4a910a51", "tip": "Behalten Sie eine Kopie jeder Systemdatei vor dem Bearbeiten: sudo cp file file.bak macht es einfach, zurückzukehren, wenn der Pi nicht bootet oder ein Dienst nicht startet."}
@@ -3480,6 +3491,8 @@
 {"id": "7b23b6f5bd39", "tip": "free -m zeigt den Speicher an; ein Pi mit 1 GB stößt mit einem Browser schnell an Grenzen, verwenden Sie daher zram oder eine Swap-Datei sparsam und legen Sie niemals intensiven Swap auf eine SD-Karte."}
 {"id": "977b0fd27a06", "tip": "zram-tools oder der zram generator komprimieren den Speicher anstatt auf die Karte auszulagern, was kleinen Pis mit Browser hilft und den Kartenverschleiß vermeidet."}
 {"id": "af28e8878c01", "tip": "Chromium verbraucht viel Speicher auf einem Pi; nutzen Sie nur einen Tab, deaktivieren Sie unnötige Erweiterungen und bevorzugen Sie leichtgewichtige Seiten für Dashboards und Kiosk-Anzeigen."}
+{"id": "f1d3d6695cfc", "tip": "Ein 64-bit-Image ist für manche Software schneller und für einige Pakete erforderlich, verbraucht aber mehr Speicher; auf einem 1 GB-Modell ist das 32-bit-Image oft die bessere Wahl."}
+{"id": "0cdf6a9cf0e5", "tip": "uname -m gibt armv7l für 32-bit und aarch64 für 64-bit aus; prüfen Sie dies vor dem Herunterladen eines Programms, da eine falsche Architektur zu exec format error führt."}
 {"id": "d320be828b14", "tip": "dpkg --print-architecture zeigt armhf oder arm64 an, die Namen, die Paketdateien verwenden, damit Sie die richtige .deb Datei wählen."}
 {"id": "d4fbbd8d0fcd", "tip": "Der Pi hat standardmäßig keine Echtzeituhr; ohne Netzwerkzeit startet die Uhr bei der letzten gespeicherten Zeit, was HTTPS-Zertifikate stört, bis timesyncd die Zeit synchronisiert."}
 {"id": "2d5afd6e40f0", "tip": "timedatectl zeigt, ob die Systemuhr synchronisiert ist; timedatectl set-timezone Europe/Istanbul setzt die Zeitzone, und ein batteriegepuffertes RTC-Modul hält die Zeit offline."}
@@ -3609,6 +3622,7 @@
 {"id": "32f050fe3953", "tip": "Eine Firewall kann einen Port blockieren, selbst wenn der Dienst lauscht; testen Sie zuerst lokal mit curl, dann von einem anderen Gerät, um die Blockade zu finden."}
 {"id": "233585ccb89c", "tip": "Zwei Adressen im selben Netzwerk dürfen nicht identisch sein; wenn ein Gerät ständig die Verbindung verliert, suchen Sie mit arp-scan oder einer Router-Client-Liste nach einem Adresskonflikt."}
 {"id": "66736ff3412a", "tip": "MTU-Probleme zeigen sich dadurch, dass Seiten laden und dann hängen bleiben; ping -M do -s 1472 host testet das größte Paket, das ohne Fragmentierung durchgeht."}
+{"id": "2f8d9efa9e87", "tip": "Wi-Fi mit 2.4 GHz reicht weiter und ist überlastet, 5 GHz ist schneller und hat eine kürzere Reichweite; nutzen Sie für Geräte, die dauerhaft verbunden bleiben müssen, einen festen Kanal abseits der Nachbarn."}
 {"id": "af2797be9ffb", "tip": "iwconfig und iw dev wlan0 link zeigen Signalstärke und Bitrate; unter minus 70 dBm werden Verbindungen unzuverlässig."}
 {"id": "6b5771229a69", "tip": "Ein Captive Portal blockiert den Internetzugang bis zu einem Web-Login; Geräte ohne Browser können dies nicht passieren, verwenden Sie daher für Server und Agenten ein Netzwerk ohne Portal."}
 {"id": "9539ead93016", "tip": "Dynamic DNS und Port-Forwarding setzen Heimgeräte dem Internet aus; bevorzugen Sie eine ausgehende Verbindung zu einem Server, wie es Agenten mit WebSocket tun, was keine offenen Ports erfordert."}
@@ -3620,6 +3634,8 @@
 {"id": "e8c44d6739c0", "tip": "Let's Encrypt-Zertifikate halten 90 Tage und erneuern sich automatisch mit certbot oder caddy; eine Erneuerung, die stillschweigend fehlschlägt, erscheint drei Monate später als Browser-Warnung."}
 {"id": "b60b02d126cd", "tip": "HSTS weist Browser an, nur HTTPS zu verwenden; testen Sie dies vorsichtig, da ein langes max-age auf einer Seite, die später ihr Zertifikat verliert, Besucher aussperrt."}
 {"id": "2f9bb80dd1c2", "tip": "nginx proxy_pass für WebSockets benötigt proxy_http_version 1.1 sowie die Upgrade- und Connection-Header und ein langes proxy_read_timeout, damit inaktive Verbindungen nicht getrennt werden."}
+{"id": "ea02f262aa03", "tip": "Komprimierung, Caching und keep-alive im reverse proxy sind für die Geschwindigkeit wichtiger als die Sprache der App; messen Sie mit curl -w, bevor Sie Code ändern."}
+{"id": "5d292f45146a", "tip": "Kostenlose Hosting-Tiers gehen nach Inaktivität möglicherweise in den Ruhezustand und benötigen eine Minute zum Aufwachen; eine keep-alive-Anfrage alle paar Minuten oder ein kostenpflichtiger Tarif vermeidet den Kaltstart."}
 {"id": "7ab60a3d2d9f", "tip": "Ein Health-Endpunkt, der ein einfaches ok zurückgibt, ohne die Datenbank zu berühren, ist das beste Ziel für Uptime-Checks und Wake-up-Polling."}
 {"id": "d276e3495a81", "tip": "Ratenbegrenzung für Login- und Mail-Endpunkte separat vom Rest der Seite; zählen Sie nach Konto sowie nach Adresse, damit ein Angreifer hinter vielen Adressen weiterhin verlangsamt wird."}
 {"id": "c5f770777498", "tip": "UDP hat keine Verbindung und keine Zustellungsgarantie; verwenden Sie TCP oder ein Protokoll darauf, wie WebSocket oder HTTP, für alles, was in der richtigen Reihenfolge ankommen muss."}
@@ -3703,6 +3719,7 @@
 {"id": "f4a1844ca261", "tip": "Asyncio-Tasks, die nie erwartet (awaited) oder referenziert werden, können vom Garbage Collector gelöscht werden; halten Sie Referenzen in einem Set und verwenden Sie add_done_callback, um deren Fehler zu loggen."}
 {"id": "bf94aa5dbfe9", "tip": "Behandeln Sie Abbruch in async-Code: Fangen Sie asyncio.CancelledError nur ab, um aufzuräumen und es erneut zu werfen, sonst endet der Task nie."}
 {"id": "178f3896a65d", "tip": "Ein Thread, der bei Ein- und Ausgabe blockiert, ist für kleine Werkzeuge in Ordnung, aber teilen Sie Daten über eine Queue statt über globale Variablen, damit nicht zwei Threads gleichzeitig dieselbe Liste ändern."}
+{"id": "d1e0eb64d0e2", "tip": "Verwenden Sie daemon threads für Helfer wie keep-alive-Pings und stoppen Sie diese mit einem Event für ein sauberes Herunterfahren in Diensten."}
 {"id": "7536c69863e2", "tip": "Der Global Interpreter Lock macht Threads gut für das Warten auf Ein- und Ausgabe, aber nicht für schwere Berechnungen; verwenden Sie dafür multiprocessing oder eine native Bibliothek."}
 {"id": "c7109a00e8fa", "tip": "multiprocessing.Pool(processes=2) nutzt mehrere Kerne; begrenzen Sie auf einem kleinen Pi die Anzahl der Prozesse auf die Anzahl der Kerne, sonst gehen Speicher und CPU sofort aus."}
 {"id": "9cf2221f736b", "tip": "Der Speicherverbrauch großer Listen kann durch Generatoren, Arrays oder das zeilenweise Lesen einer Datei reduziert werden; prüfen Sie mit tracemalloc, bevor Sie raten, wohin der Speicher geht."}

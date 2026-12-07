@@ -2740,6 +2740,7 @@
 {"id": "b1db51b4f721", "tip": "request.headers.get('X-Name') lee una cabecera de solicitud sin distinguir entre mayúsculas y minúsculas, request.cookies contiene las cookies y request.remote_addr la dirección del cliente, que es la dirección del proxy a menos que se configure ProxyFix."}
 {"id": "5187ad76c978", "tip": "request.is_json es True cuando el Content-Type es JSON, y request.get_json(force=True) analiza el cuerpo incluso sin esa cabecera, lo cual es útil con clientes descuidados."}
 {"id": "fbaa6c0026cd", "tip": "Cookies: resp.set_cookie('n', 'v', max_age=3600, httponly=True, secure=True, samesite='Lax') y resp.delete_cookie('n') la eliminan; las cookies seguras no se envían a través de HTTP plano."}
+{"id": "18778d22cf18", "tip": "Usa itsdangerous.URLSafeTimedSerializer(secret).dumps(data) para crear tokens firmados y con expiración para enlaces de e-mail, y loads(token, max_age=3600) comprueba la firma y la antigüedad."}
 {"id": "7f7e9d2ed2ee", "tip": "secrets.compare_digest o hmac.compare_digest deben comparar tokens en las vistas; un == plano filtra información de tiempo y es un mal hábito para secretos."}
 {"id": "c1d3e23ab470", "tip": "werkzeug.security.generate_password_hash(password) añade una sal aleatoria y un prefijo de método; check_password_hash(hash, password) lo verifica, y el hash se puede almacenar como texto."}
 {"id": "c0fecf1b62d0", "tip": "Flask-Login mantiene al usuario en la sesión; protege las vistas con @login_required, y comprueba siempre la propiedad del objeto en la vista, no solo que alguien haya iniciado sesión."}
@@ -3053,6 +3054,7 @@
 {"id": "429a42cb6c0d", "tip": "Un token CSRF oculto o una cabecera personalizada protege los formularios basados en cookies para que no sean enviados por otros sitios; las API JSON que requieren una cabecera personalizada obtienen esta protección gratis."}
 {"id": "99bb438f5a1b", "tip": "Subidas de archivos: compruebe el tamaño y el tipo en el servidor, almacene los archivos fuera de la carpeta web bajo nombres aleatorios y nunca confíe en el nombre o tipo de archivo enviado por el navegador."}
 {"id": "2e689d1d8805", "tip": "Contraseñas: permita frases de contraseña largas y pegar, muestre un interruptor de visibilidad y mida la solidez por la longitud, no por reglas que fuercen símbolos y mayúsculas."}
+{"id": "5c4b1d338eee", "tip": "No indiques qué parte del inicio de sesión era incorrecta; un solo mensaje como e-mail o contraseña incorrectos no ayuda a un atacante a encontrar cuentas válidas."}
 {"id": "24cdf25ad29d", "tip": "Añada una forma clara de volver: un botón de cancelar o atrás en cada paso de un formulario de varios pasos, y muestre el número de pasos para que los usuarios sepan cuánto falta."}
 {"id": "b315d808e46b", "tip": "str.split() sin argumento divide en cualquier racha de espacios en blanco y descarta las partes vacías, mientras que split(' ') mantiene cadenas vacías entre espacios dobles."}
 {"id": "ed83617c67bc", "tip": "Ligadura tardía en lambdas: una lambda creada en un bucle ve el valor final del bucle a menos que la enlace con un argumento predeterminado, lambda i=i: i."}
@@ -3128,6 +3130,7 @@
 {"id": "97f581ab65d8", "tip": "Un patrón codicioso .* coincide tanto como sea posible y .*? tan poco como sea posible, lo cual importa al extraer texto entre dos marcadores."}
 {"id": "e63f3a9ca245", "tip": "re.sub acepta una función como reemplazo, por lo que cada coincidencia se puede cambiar con código: re.sub(r'\\d+', lambda m: str(int(m.group())*2), text)."}
 {"id": "4e53fbb9c0fc", "tip": "No analice HTML con expresiones regulares; html.parser de la biblioteca estándar o BeautifulSoup lidia con marcado roto."}
+{"id": "6d72337e46a4", "tip": "html.escape(text) hace que el texto del usuario sea seguro dentro de HTML y html.unescape lo revierte, lo que protege páginas y e-mails creados a partir de entradas del usuario."}
 {"id": "f378c7db55d4", "tip": "urllib.parse.urlparse divide una dirección en partes, quote y urlencode construyen texto de consulta seguro, y parse_qs lo vuelve a leer."}
 {"id": "6e2662712f92", "tip": "socket.create_connection((host, port), timeout=3) es una comprobación rápida de que un puerto está abierto; configure siempre un tiempo de espera para que la comprobación no se quede colgada."}
 {"id": "8e6f05cfc66e", "tip": "Asociar un servidor al puerto 0 permite que el sistema elija un puerto libre, y getsockname()[1] le indica cuál es, útil para pruebas."}
@@ -3688,6 +3691,8 @@
 {"id": "6291dee6725e", "tip": "Un campo de contraseña debe tener autocomplete=\"current-password\" para inicios de sesión y \"new-password\" para registros, para que los administradores de contraseñas rellenen y propongan correctamente."}
 {"id": "1757be226958", "tip": "Muestra un mensaje claro para cada problema de validación junto a su campo y mueve el foco al primer campo incorrecto."}
 {"id": "190313bbb973", "tip": "Nunca bloquees pegar en campos de contraseña; los administradores de contraseñas usan la función de pegar y bloquearla empuja a las personas hacia contraseñas más débiles."}
+{"id": "26ce3d9ca153", "tip": "Los códigos de verificación por e-mail deben tener seis dígitos, expirar en unos diez minutos y permitir un número limitado de intentos antes de que se necesite un nuevo código."}
+{"id": "c9c51a2dfc13", "tip": "No reveles si una dirección de e-mail tiene una cuenta en los formularios de restablecimiento de contraseña; responde con el mismo mensaje en ambos casos."}
 {"id": "ddc1c06c36bc", "tip": "El modo de depuración de Flask nunca debe estar activado en producción, porque el depurador interactivo permite que cualquiera que llegue a él ejecute código en el servidor."}
 {"id": "b5d1d0ae676e", "tip": "Una clave secreta para sesiones pertenece a una variable de entorno, y una nueva clave aleatoria en cada inicio cierra la sesión de todos, así que mantenla estable."}
 {"id": "e33284674d6c", "tip": "El servidor de desarrollo de Flask no es para producción; ejecuta la aplicación con gunicorn o waitress detrás de un proxy inverso, con unos cuantos procesos de trabajo."}
@@ -7859,6 +7864,7 @@
 {"id": "5c7c45ecb509", "tip": "fail2ban lee registros y bloquea direcciones con inicios de sesión fallidos repetidos."}
 {"id": "b3a7a200e25d", "tip": "Desactiva el inicio de sesión SSH con contraseña después de configurar las claves: PasswordAuthentication no."}
 {"id": "48fa85425511", "tip": "Mantén actualizado el firmware del router; es la puerta de entrada de la red doméstica."}
+{"id": "8714c50bba84", "tip": "Home Assistant OS es más fácil en una Pi dedicada; las instalaciones de Docker carecen de add-ons."}
 {"id": "ebee72966f69", "tip": "Pi-hole y AdGuard Home necesitan una IP fija en la Pi antes de configurarlos como DNS."}
 {"id": "7793c0258678", "tip": "Las imágenes de OctoPrint (OctoPi) están preparadas para el control de impresoras 3D con una cámara web."}
 {"id": "5c7b5d134441", "tip": "Kodi o LibreELEC convierte una Pi en un centro multimedia con aplicaciones de control remoto."}
@@ -8174,6 +8180,7 @@
 {"id": "30748fd4377e", "tip": "Comprueba el enrutador en busca de dispositivos desconocidos de vez en cuando."}
 {"id": "c48f91da81e2", "tip": "Mantén una lista de dispositivos con direcciones MAC para reconocerlos en el enrutador."}
 {"id": "f0d22a5e3422", "tip": "LibreOffice Writer: los estilos (Título 1, 2) generan una tabla de contenido automática."}
+{"id": "a5b741b69c3b", "tip": "LibreOffice Writer: Insert, Table of Contents updates with right-click Update Index."}
 {"id": "cff27058906e", "tip": "LibreOffice Writer: Formato, Estilo de página configura los márgenes y el tamaño del papel para todo el documento."}
 {"id": "0f043be17719", "tip": "LibreOffice Writer: exporta a PDF con Archivo, Exportar como PDF para mantener el diseño en otros equipos."}
 {"id": "1ba82f278db7", "tip": "LibreOffice Writer: Control de cambios en Editar registra las modificaciones para su revisión."}
@@ -8215,9 +8222,12 @@
 {"id": "57d27b314363", "tip": "El idioma de la corrección ortográfica debe configurarse por documento o párrafo para textos en turco."}
 {"id": "1147361bf32e", "tip": "Instale hunspell-tr y los paquetes de idioma turco de LibreOffice para la corrección ortográfica en turco."}
 {"id": "d0ca4af806bd", "tip": "Los formularios PDF se pueden rellenar en Okular o en el visor de PDF de Firefox."}
+{"id": "9b5f6e5180ea", "tip": "Firmar un PDF con una imagen no es una e-signature legal; las e-signatures oficiales necesitan herramientas certificadas."}
 {"id": "fa6df3969ace", "tip": "Documentos escaneados: 300 DPI en escala de grises es bueno para texto y OCR."}
 {"id": "22c881712bb8", "tip": "Mantenga una carpeta de plantillas para cartas, informes y facturas que reutilice."}
 {"id": "8a500f1dd3e8", "tip": "Nombre las versiones de documentos por fecha en lugar de final, final2, final_really."}
+{"id": "f0913b1a1e23", "tip": "Export important documents to PDF/A for long-term archiving."}
+{"id": "8ed9027aa6bd", "tip": "Password-protected PDFs are only as safe as the password; use strong ones."}
 {"id": "69eefd5751dc", "tip": "Elimine los metadatos ocultos (autor, comentarios) antes de enviar documentos al exterior."}
 {"id": "b26a5cde0956", "tip": "Los archivos adjuntos de correo de más de 20 MB a menudo fallan; comparta un enlace en su lugar."}
 {"id": "d9f651585740", "tip": "Comprime las carpetas antes de enviar muchos archivos por correo electrónico."}
@@ -8238,6 +8248,7 @@
 {"id": "64593ed0406c", "tip": "Si un enfoque falla dos veces por la misma razón, cambia de enfoque en lugar de reintentar."}
 {"id": "469ba251c216", "tip": "Cuando una descarga falle, verifica el acceso a internet y la URL antes de reintentar muchas veces."}
 {"id": "5ff1c7955b65", "tip": "Usa tiempos de espera en comandos de red y largos para que una tarea nunca se quede colgada para siempre."}
+{"id": "ddaade0b28f0", "tip": "Avoid interactive prompts in automated commands; use -y flags or non-interactive modes."}
 {"id": "e0f57a2eee27", "tip": "DEBIAN_FRONTEND=noninteractive evita que apt espere respuestas."}
 {"id": "83800c9d524c", "tip": "Al editar archivos de configuración, cambia solo las líneas necesarias y mantén una copia de seguridad."}
 {"id": "afacff373bd9", "tip": "Antes de eliminar archivos, enumera exactamente lo que se eliminará."}
@@ -8258,6 +8269,7 @@
 {"id": "e86f60c7305c", "tip": "Respeta el idioma del usuario: responde en el idioma en que escribió."}
 {"id": "d437aaef8f5a", "tip": "Mantén las explicaciones simples a menos que el usuario pida detalles técnicos."}
 {"id": "77fd8145ebbf", "tip": "Los modelos pequeños funcionan mejor con pasos cortos y específicos; divide los objetivos grandes en acciones pequeñas."}
+{"id": "ff725cc7b969", "tip": "Re-read the original task before finishing to make sure nothing was forgotten."}
 {"id": "8b767dfd44b6", "tip": "Comprueba que los números solicitados (cantidad, duración, tamaño) coincidan exactamente."}
 {"id": "21791682e0cf", "tip": "Si el usuario pidió una aplicación o formato específico, úsalo en lugar de un sustituto."}
 {"id": "ca186eb2118f", "tip": "Cuando se deba jugar a un juego, interactúa con el juego real y verifica el progreso en las capturas de pantalla."}

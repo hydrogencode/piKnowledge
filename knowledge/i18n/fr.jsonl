@@ -2020,6 +2020,7 @@
 {"id": "c6f5aa933ca6", "tip": "Avant de supprimer avec un caractère générique, exécutez ls avec le même motif et lisez la liste ; rm -i demande pour chaque fichier et vaut bien ces quelques secondes dans un dossier que vous ne connaissez pas."}
 {"id": "90dc7228f8e1", "tip": "Déplacez les fichiers supprimés vers une corbeille au lieu de les effacer : installez trash-cli et utilisez trash-put file, trash-list et trash-restore."}
 {"id": "7ed839fa117b", "tip": "Placez les scripts que vous exécutez souvent dans ~/bin ou /usr/local/bin et rendez-les exécutables ; vérifiez que le dossier est dans PATH avec echo $PATH."}
+{"id": "1a74e5abfbee", "tip": "Les champs cron sont minute hour day-of-month month day-of-week ; */5 * * * * signifie toutes les cinq minutes et 0 3 * * 1 signifie les lundis à 03:00."}
 {"id": "29f16e42d441", "tip": "Cron utilise le fuseau horaire du système ; vérifiez avec timedatectl, et rappelez-vous qu'une tâche prévue à 02:30 peut être ignorée ou répétée le jour du changement d'heure."}
 {"id": "48119beb0db0", "tip": "Une tâche cron qui affiche du texte l'envoie par e-mail sur de nombreux systèmes ; ajoutez >/dev/null 2>&1 ou un fichier journal à une tâche qui s'exécute souvent."}
 {"id": "b58194b504de", "tip": "Les minuteurs systemd sont le remplacement moderne de cron : ils écrivent dans le journal, peuvent rattraper le retard après une interruption avec Persistent=true et affichent leur prochaine exécution avec systemctl list-timers."}
@@ -2732,6 +2733,7 @@
 {"id": "b2103876f201", "tip": "app.test_client() conserve les cookies entre les appels, ce qui permet de tester un flux de connexion : publiez la connexion, puis obtenez une page protégée avec le même client."}
 {"id": "1f43049ba0c9", "tip": "app.test_cli_runner() exécute vos propres commandes flask dans les tests, et @app.cli.command('name') ajoute une commande que vous pouvez appeler comme flask name."}
 {"id": "79895ba7e4e7", "tip": "Réponse en flux : return Response(generator(), mimetype='text/plain') envoie les données au fur et à mesure que le générateur les produit, de sorte que les longs travaux affichent la progression sans attendre la fin."}
+{"id": "92dd11c12c71", "tip": "Server-sent events depuis Flask : yield f'data: {text}\\n\\n' avec mimetype text/event-stream et l'en-tête Cache-Control: no-cache ; gunicorn nécessite des workers multi-threadés ou gevent pour de nombreux flux ouverts."}
 {"id": "1e1687ed24c1", "tip": "after_this_request(func) exécute du code après une réponse spécifique, par exemple pour supprimer un fichier temporaire une fois send_file terminé ; la fonction doit renvoyer la réponse."}
 {"id": "db2a811292fc", "tip": "send_file(path, as_attachment=True, download_name='name.txt') force un téléchargement avec un nom de fichier choisi ; conditional=True prend en charge les en-têtes de plage et de cache."}
 {"id": "7de68cbf6dab", "tip": "La fonction jsonify et le fournisseur par défaut dans Flask trient les clés par ordre alphabétique dans les anciennes versions ; app.json.sort_keys = False conserve l'ordre d'insertion dans Flask 2.2 et versions ultérieures."}
@@ -3509,6 +3511,8 @@
 {"id": "7b23b6f5bd39", "tip": "free -m affiche la mémoire ; un Pi avec 1 Go s'épuise rapidement avec un navigateur, utilisez donc zram ou un fichier d'échange (swap) avec parcimonie, et ne mettez jamais de swap lourd sur une carte SD."}
 {"id": "977b0fd27a06", "tip": "zram-tools ou le générateur zram compressent la mémoire au lieu d'utiliser le swap sur la carte, ce qui aide les petits Pi avec un navigateur et évite l'usure de la carte."}
 {"id": "af28e8878c01", "tip": "Chromium consomme beaucoup de mémoire sur un Pi ; utilisez un seul onglet, désactivez les extensions inutiles et préférez une page légère pour les tableaux de bord et les écrans de kiosque."}
+{"id": "f1d3d6695cfc", "tip": "Une image 64-bit est plus rapide pour certains logiciels et requise pour quelques paquets, mais utilise plus de mémoire ; sur un modèle de 1 GB, l'image 32-bit est souvent le meilleur choix."}
+{"id": "0cdf6a9cf0e5", "tip": "uname -m affiche armv7l pour 32-bit et aarch64 pour 64-bit ; vérifiez-le avant de télécharger un programme, car une mauvaise architecture donne exec format error."}
 {"id": "d320be828b14", "tip": "dpkg --print-architecture affiche armhf ou arm64, les noms qu'utilisent les fichiers de paquets, afin que vous choisissiez le bon fichier .deb."}
 {"id": "d4fbbd8d0fcd", "tip": "Le Pi n'a pas d'horloge temps réel par défaut ; sans heure réseau, l'horloge redémarre à partir de la dernière heure enregistrée, ce qui corrompt les certificats HTTPS jusqu'à ce que timesyncd obtienne l'heure."}
 {"id": "2d5afd6e40f0", "tip": "timedatectl indique si l'horloge système est synchronisée ; timedatectl set-timezone Europe/Istanbul définit le fuseau horaire, et un module RTC alimenté par pile conserve l'heure hors ligne."}
@@ -7677,6 +7681,7 @@
 {"id": "b57dc8e99089", "tip": "Les fichiers statiques vont dans le dossier static ; référencez-les avec url_for('static', filename=...)."}
 {"id": "6ede7b303c62", "tip": "Exécutez gunicorn en tant que service systemd et placez nginx en amont pour le HTTPS."}
 {"id": "a0bc456169c9", "tip": "Le middleware ProxyFix corrige les IP et schémas clients derrière nginx."}
+{"id": "cecfac5dd1c9", "tip": "Les Server-sent events fournissent des mises à jour en direct simples de Flask vers le navigateur."}
 {"id": "b7cc1ad95427", "tip": "Flask-SocketIO ajoute des WebSockets ; utilisez des workers eventlet ou gevent."}
 {"id": "3ff085bb7c19", "tip": "Utilisez app.logger pour les journaux qui apparaissent dans la sortie du serveur et le journal systemd."}
 {"id": "25e04321e332", "tip": "Évitez les traitements lourds dans les requêtes ; utilisez un thread d'arrière-plan ou une file d'attente de tâches et affichez la progression."}
@@ -7870,6 +7875,7 @@
 {"id": "4ae0eaac5021", "tip": "Le démarrage NVMe sur Pi 5 nécessite une mise à jour du chargeur de démarrage et BOOT_ORDER incluant NVMe."}
 {"id": "78d27134741e", "tip": "Le bouton d'alimentation du Pi 5 : appuyez une fois pour un arrêt propre, à nouveau pour démarrer."}
 {"id": "592b7494cec0", "tip": "Le Pi 5 a besoin d'une alimentation 5V 5A pour un courant USB complet ; des alimentations moindres limitent la puissance USB."}
+{"id": "bec7ee91cf82", "tip": "Le Pi Zero 2 W utilise le même OS 64-bit mais ne dispose que de 512 MB de RAM."}
 {"id": "5fa6b53a98d9", "tip": "Les cartes Pico sont des microcontrôleurs, pas des ordinateurs Linux ; programmez-les avec MicroPython ou C."}
 {"id": "b75d19aa26dc", "tip": "Copiez un fichier .uf2 sur le lecteur USB de la Pico (maintenez BOOTSEL enfoncé pendant le branchement) pour flasher le firmware."}
 {"id": "e4294eb38ca9", "tip": "Thonny peut se connecter à une Pico et exécuter du code MicroPython directement."}
