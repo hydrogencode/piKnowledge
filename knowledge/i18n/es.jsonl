@@ -5256,6 +5256,7 @@
 {"id": "2f1cfebb7bc1", "tip": "logging.handlers.SysLogHandler o el registro de journald envía mensajes al registro del sistema, y un StreamHandler a stderr es suficiente bajo systemd, que lo captura en el journal."}
 {"id": "bb9ae24c54cd", "tip": "contextvars mantienen un valor por tarea o solicitud en código asíncrono, como un id de solicitud, y un filtro de registro puede añadirlo a cada línea sin pasarlo a través de cada función."}
 {"id": "2294b1a0b971", "tip": "queue.PriorityQueue devuelve el elemento más pequeño primero, por lo que las tuplas de prioridad y un contador mantienen el orden estable para prioridades iguales y evitan comparar cargas útiles no ordenables."}
+{"id": "957174b92d86", "tip": "sched.scheduler ejecuta funciones en momentos específicos en un solo hilo, una pequeña alternativa in-process a cron para tareas dentro de un programa de larga ejecución."}
 {"id": "58b45c9981ea", "tip": "fractions.Fraction realiza aritmética racional exacta: Fraction(1, 3) + Fraction(1, 6) es Fraction(1, 2), útil cuando los errores de redondeo de floats se acumularían."}
 {"id": "fad92a2af5b0", "tip": "Los contextos decimal controlan la precisión: getcontext().prec = 10 establece los dígitos, y Decimal.quantize redondea a un número fijo de lugares, que es la herramienta correcta para precios."}
 {"id": "6e0bb3f96112", "tip": "statistics.quantiles y statistics.fmean dan percentiles y medias rápidas para lecturas; stdev necesita al menos dos valores, o lanza StatisticsError."}
@@ -7208,6 +7209,7 @@
 {"id": "77926db555ec", "tip": "Cuando una tarea requiera un archivo, verifícalo al final: que exista, tenga un tamaño razonable y se abra correctamente."}
 {"id": "1dc7a71aedef", "tip": "No afirmes un resultado que no hayas comprobado; di qué se verificó y qué no."}
 {"id": "dc58654e61fa", "tip": "Si una página carga contenido lentamente, espera a que aparezca un elemento específico en lugar de usar un sleep fijo."}
+{"id": "d94ef6aa1e16", "tip": "Cierre los banners de cookies y pop-ups antes de hacer clic en el contenido de la página; a menudo cubren el objetivo."}
 {"id": "ea83860849d5", "tip": "Toma una nueva captura de pantalla después de cada clic; las ventanas se mueven y aparecen diálogos, por lo que las coordenadas antiguas quedan obsoletas."}
 {"id": "63ae9d2d3c19", "tip": "wmctrl -l lista las ventanas abiertas y wmctrl -a NAME trae una al frente."}
 {"id": "c0fd8389b86c", "tip": "Ejecuta Flask con el modo debug desactivado en cualquier entorno accesible desde otras máquinas; el depurador permite ejecutar código."}
