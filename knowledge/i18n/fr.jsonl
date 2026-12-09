@@ -8348,3 +8348,29 @@
 {"id": "a75e38658598", "tip": "HTTP/2 nécessite HTTPS dans les navigateurs ; activez-le dans nginx avec http2 sur la ligne listen."}
 {"id": "e6e72be32557", "tip": "La compression Brotli ou gzip accélère considérablement les pages textuelles."}
 {"id": "73d953575b0e", "tip": "Les en-têtes Cache-Control contrôlent la durée pendant laquelle les navigateurs conservent les fichiers."}
+{"id": "0a1903a27239", "tip": "Touches Luanti : W/A/S/D pour se déplacer, Espace pour sauter, Shift pour se faufiler, clic gauche pour creuser, clic droit pour placer, I pour ouvrir l'inventaire."}
+{"id": "af7e8b0acf2c", "tip": "Luanti F5 active la vue de débogage avec les coordonnées et les FPS ; F7 change le mode de caméra."}
+{"id": "a0c39bd754a2", "tip": "Les dossiers de monde Luanti contiennent map.sqlite ; copier le dossier pendant que le jeu est fermé permet de sauvegarder le monde."}
+{"id": "39eb3ba77fcb", "tip": "Pour que Luanti démarre directement un monde, utilisez minetest --go --world PATH en tant qu'utilisateur du bureau."}
+{"id": "47c4a1fab2cc", "tip": "SuperTuxKart : les touches fléchées pour conduire, Espace pour tirer des objets, N pour utiliser le nitro ; maintenez les touches pour diriger."}
+{"id": "7b5abc48dca3", "tip": "Le niveau graphique 1 ou 2 de SuperTuxKart permet de maintenir une fréquence d'images jouable sur un Pi 4."}
+{"id": "5a54baef2e0c", "tip": "Pour une saisie de jeu automatisée, maintenez les touches de mouvement pendant une durée plutôt que d'envoyer de nombreuses pressions uniques."}
+{"id": "d539504a5a00", "tip": "Les jeux en plein écran peuvent masquer les notifications et les boîtes de dialogue ; prenez une capture d'écran pour voir l'état réel."}
+{"id": "1882f5e7dec6", "tip": "Les jeux prennent souvent 10 à 30 secondes pour charger les mondes sur un Pi ; attendez avant d'envoyer des commandes."}
+{"id": "50e18510e00e", "tip": "Une fenêtre de jeu doit avoir le focus pour recevoir les entrées clavier ; cliquez d'abord à l'intérieur."}
+{"id": "b24d3002b747", "tip": "Enregistrez le gameplay à 30 fps et 720p sur un Pi pour garder le jeu fluide pendant l'enregistrement."}
+{"id": "390337f9cb05", "tip": "Les vidéos de gameplay doivent montrer le vrai jeu ; ne remplacez jamais par des images de test générées."}
+{"id": "6031926b1e5e", "tip": "Vérifiez un enregistrement de gameplay en extrayant quelques images et en confirmant que le jeu y est visible."}
+{"id": "15b45f8a5c13", "tip": "Le raccourci clavier RetroArch Select+Start quitte un jeu par défaut lors de l'utilisation d'une manette."}
+{"id": "0b6c24f3f9df", "tip": "Les émulateurs ont besoin de fichiers de jeu obtenus légalement ; les jeux homebrew sont une source légale pour les tests."}
+{"id": "f4f27caf35f0", "tip": "OpenTTD a besoin d'un pack graphique ; installez openttd-opengfx avec le jeu."}
+{"id": "c4a60a0e44b7", "tip": "0 A.D. est lourd ; sur un Pi 4, utilisez les paramètres les plus bas et de petites cartes."}
+{"id": "1c26d3b78751", "tip": "Box64 exécute certains jeux Linux x86 sur ARM, mais attendez-vous à des performances inférieures aux versions natives."}
+{"id": "38c1e941c09e", "tip": "Moonlight diffuse des jeux depuis un PC avec un hôte NVIDIA ou Sunshine ; utilisez Ethernet filaire pour une faible latence."}
+{"id": "c537eb9c6876", "tip": "Les manettes de jeu apparaissent sous les périphériques d'entrée ; jstest-gtk affiche visuellement les boutons et les axes."}
+{"id": "3b3064f9f1bb", "tip": "De nombreux jeux stockent les paramètres dans les dossiers .config ou .local share de l'utilisateur ; les supprimer réinitialise les paramètres."}
+{"id": "89328887fcb2", "tip": "Les jeux pygame devraient limiter la fréquence d'images avec clock.tick pour éviter d'utiliser 100 % du CPU."}
+{"id": "b298cf4a9ec0", "tip": "Les fenêtres pygame nécessitent une session de bureau active ; définissez les variables d'affichage lors du lancement depuis un service."}
+{"id": "ea93f1ceaf28", "tip": "Les serveurs de jeu doivent s'exécuter en tant qu'utilisateur propre avec un service systemd et un redémarrage automatique."}
+{"id": "76047544845f", "tip": "Les serveurs Minecraft Java ont besoin de eula=true et de Java 21 pour les versions récentes."}
+{"id": "fc7f7e3fa845", "tip": "Les serveurs Luanti écoutent sur le port UDP 30000 par défaut ; ouvrez-le uniquement via un VPN ou un tunnel."}

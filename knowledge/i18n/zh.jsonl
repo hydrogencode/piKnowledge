@@ -8348,3 +8348,29 @@
 {"id": "a75e38658598", "tip": "浏览器中的 HTTP/2 需要 HTTPS；在 nginx 的 listen 行中启用 http2 即可。"}
 {"id": "e6e72be32557", "tip": "Brotli 或 gzip 压缩可显著加快文本页面的加载速度。"}
 {"id": "73d953575b0e", "tip": "Cache-Control 头可控制浏览器保留文件的时长。"}
+{"id": "0a1903a27239", "tip": "Luanti 按键：W/A/S/D 移动，Space 跳跃，Shift 潜行，左键单击挖掘，右键单击放置，I 打开物品栏。"}
+{"id": "af7e8b0acf2c", "tip": "Luanti F5 切换带有坐标和 FPS 的调试视图；F7 更改相机模式。"}
+{"id": "a0c39bd754a2", "tip": "Luanti 世界文件夹包含 map.sqlite；在游戏关闭时复制该文件夹即可备份世界。"}
+{"id": "39eb3ba77fcb", "tip": "要让 Luanti 直接启动某个世界，请以桌面用户身份使用 minetest --go --world PATH。"}
+{"id": "47c4a1fab2cc", "tip": "SuperTuxKart：方向键驾驶，space 发射道具，N 使用氮气加速；按住按键进行转向。"}
+{"id": "7b5abc48dca3", "tip": "SuperTuxKart 图形级别 1 或 2 可以让 Pi 4 上的帧率保持在可玩状态。"}
+{"id": "5a54baef2e0c", "tip": "对于自动化游戏输入，请按住移动按键一段时间，而不是发送多次单击。"}
+{"id": "d539504a5a00", "tip": "全屏游戏可能会隐藏通知和对话框；截屏以查看真实状态。"}
+{"id": "1882f5e7dec6", "tip": "游戏在 Pi 上加载世界通常需要 10 到 30 秒；在发送输入前请先等待。"}
+{"id": "50e18510e00e", "tip": "游戏窗口必须获取焦点才能接收键盘输入；请先在窗口内部单击。"}
+{"id": "b24d3002b747", "tip": "在 Pi 上以 30 fps 和 720p 录制游戏过程，以在录制时保持游戏流畅。"}
+{"id": "390337f9cb05", "tip": "游戏视频必须展示真实的游戏过程；绝不要使用生成的测试图像替代。"}
+{"id": "6031926b1e5e", "tip": "通过提取几帧画面并确认其中可以看到游戏来检查游戏录像。"}
+{"id": "15b45f8a5c13", "tip": "使用手柄时，RetroArch 热键 Select+Start 默认会退出游戏。"}
+{"id": "0b6c24f3f9df", "tip": "模拟器需要合法获取的游戏文件；自制游戏是用于测试的合法来源。"}
+{"id": "f4f27caf35f0", "tip": "OpenTTD 需要图形集；请在安装游戏的同时安装 openttd-opengfx。"}
+{"id": "c4a60a0e44b7", "tip": "0 A.D. 较消耗资源；在 Pi 4 上请使用最低设置和小地图。"}
+{"id": "1c26d3b78751", "tip": "Box64 可以在 ARM 上运行某些 x86 Linux 游戏，但性能预计会低于原生版本。"}
+{"id": "38c1e941c09e", "tip": "Moonlight 从带有 NVIDIA 或 Sunshine 主机的 PC 串流游戏；请使用有线以太网以获得低延迟。"}
+{"id": "c537eb9c6876", "tip": "游戏手柄显示在输入设备下；jstest-gtk 可以直观地显示按键和轴。"}
+{"id": "3b3064f9f1bb", "tip": "许多游戏将设置存储在用户的 .config 或 .local share 文件夹中；删除它们会重置设置。"}
+{"id": "89328887fcb2", "tip": "pygame 游戏应该使用 clock.tick 限制帧率，以避免占用 100% 的 CPU。"}
+{"id": "b298cf4a9ec0", "tip": "pygame 窗口需要运行中的桌面会话；从服务启动时请设置 display 变量。"}
+{"id": "ea93f1ceaf28", "tip": "游戏服务器应当作为其独立的用户运行，并配置 systemd 服务和自动重启。"}
+{"id": "76047544845f", "tip": "对于较新的版本，Minecraft Java 服务器需要 eula=true 和 Java 21。"}
+{"id": "fc7f7e3fa845", "tip": "Luanti 服务器默认监听 UDP 端口 30000；仅应通过 VPN 或隧道开放它。"}

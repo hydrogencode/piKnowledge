@@ -8352,3 +8352,28 @@
 {"id": "a75e38658598", "tip": "HTTP/2 requiere HTTPS en los navegadores; habilítalo en nginx con http2 en la línea listen."}
 {"id": "e6e72be32557", "tip": "La compresión Brotli o gzip acelera mucho las páginas de texto."}
 {"id": "73d953575b0e", "tip": "Los encabezados Cache-Control controlan cuánto tiempo guardan los archivos los navegadores."}
+{"id": "af7e8b0acf2c", "tip": "Luanti F5 alterna la vista de depuración con coordenadas y FPS; F7 cambia el modo de cámara."}
+{"id": "a0c39bd754a2", "tip": "Las carpetas de mundo de Luanti contienen map.sqlite; copiar la carpeta mientras el juego está cerrado realiza una copia de seguridad del mundo."}
+{"id": "39eb3ba77fcb", "tip": "Para hacer que Luanti inicie un mundo directamente, usa minetest --go --world PATH como el usuario de escritorio."}
+{"id": "47c4a1fab2cc", "tip": "SuperTuxKart: arrow keys conducen, space dispara objetos, N usa nitro; mantén presionadas las teclas para girar."}
+{"id": "7b5abc48dca3", "tip": "El nivel de gráficos 1 o 2 de SuperTuxKart mantiene tasas de fotogramas jugables en una Pi 4."}
+{"id": "5a54baef2e0c", "tip": "Para la entrada automatizada de juegos, mantén presionadas las teclas de movimiento durante un tiempo en lugar de enviar muchas pulsaciones individuales."}
+{"id": "d539504a5a00", "tip": "Los juegos en pantalla completa pueden ocultar notificaciones y diálogos; toma una captura de pantalla para ver el estado real."}
+{"id": "1882f5e7dec6", "tip": "Los juegos a menudo tardan de 10 a 30 segundos en cargar mundos en una Pi; espera antes de enviar entradas."}
+{"id": "50e18510e00e", "tip": "Una ventana de juego debe tener el foco para recibir entradas del teclado; haz clic dentro de ella primero."}
+{"id": "b24d3002b747", "tip": "Graba partidas a 30 fps y 720p en una Pi para mantener el juego fluido mientras grabas."}
+{"id": "390337f9cb05", "tip": "Los videos de partidas deben mostrar el juego real; nunca sustituyas por imágenes de prueba generadas."}
+{"id": "6031926b1e5e", "tip": "Comprueba una grabación de juego extrayendo unos pocos fotogramas y confirmando que el juego es visible en ellos."}
+{"id": "15b45f8a5c13", "tip": "El acceso rápido Select+Start de RetroArch sale de un juego por defecto cuando se usa un mando."}
+{"id": "0b6c24f3f9df", "tip": "Los emuladores necesitan archivos de juego obtenidos legalmente; los juegos homebrew son una fuente legal para realizar pruebas."}
+{"id": "f4f27caf35f0", "tip": "OpenTTD necesita un conjunto de gráficos; instala openttd-opengfx junto con el juego."}
+{"id": "c4a60a0e44b7", "tip": "0 A.D. es pesado; en una Pi 4 usa la configuración más baja y mapas pequeños."}
+{"id": "1c26d3b78751", "tip": "Box64 ejecuta algunos juegos de Linux para x86 en ARM, pero se debe esperar un rendimiento menor que con las compilaciones nativas."}
+{"id": "38c1e941c09e", "tip": "Moonlight transmite juegos desde una PC con un host NVIDIA o Sunshine; usa Ethernet por cable para una baja latencia."}
+{"id": "c537eb9c6876", "tip": "Los mandos de juego aparecen en los dispositivos de entrada; jstest-gtk muestra botones y ejes de forma visual."}
+{"id": "3b3064f9f1bb", "tip": "Muchos juegos guardan la configuración en las carpetas .config o .local share del usuario; eliminarlas restablece la configuración."}
+{"id": "89328887fcb2", "tip": "Los juegos de pygame deben limitar la tasa de fotogramas con clock.tick para evitar usar el 100 por ciento de la CPU."}
+{"id": "b298cf4a9ec0", "tip": "Las ventanas de pygame necesitan una sesión de escritorio en ejecución; establece las variables de pantalla al ejecutar desde un servicio."}
+{"id": "ea93f1ceaf28", "tip": "Los servidores de juegos deben ejecutarse como su propio usuario con un servicio de systemd y reinicio automático."}
+{"id": "76047544845f", "tip": "Los servidores de Minecraft Java necesitan eula=true y Java 21 para las versiones recientes."}
+{"id": "fc7f7e3fa845", "tip": "Los servidores de Luanti escuchan en el puerto UDP 30000 por defecto; ábrelo solo a través de una VPN o túnel."}
