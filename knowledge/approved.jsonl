@@ -8551,3 +8551,29 @@
 {"id": "a75e38658598", "cat": "network", "tip": "HTTP/2 needs HTTPS in browsers; enable it in nginx with http2 on the listen line.", "n": 0, "a": "seed"}
 {"id": "e6e72be32557", "cat": "network", "tip": "Brotli or gzip compression speeds up text pages a lot.", "n": 0, "a": "seed"}
 {"id": "73d953575b0e", "cat": "network", "tip": "Cache-Control headers control how long browsers keep files.", "n": 0, "a": "seed"}
+{"id": "0a1903a27239", "cat": "general", "tip": "Luanti keys: W/A/S/D move, Space jumps, Shift sneaks, left click digs, right click places, I opens the inventory.", "n": 0, "a": "seed"}
+{"id": "af7e8b0acf2c", "cat": "general", "tip": "Luanti F5 toggles the debug view with coordinates and FPS; F7 changes camera mode.", "n": 0, "a": "seed"}
+{"id": "a0c39bd754a2", "cat": "general", "tip": "Luanti world folders hold map.sqlite; copying the folder while the game is closed backs up the world.", "n": 0, "a": "seed"}
+{"id": "39eb3ba77fcb", "cat": "general", "tip": "To make Luanti start a world directly, use minetest --go --world PATH as the desktop user.", "n": 0, "a": "seed"}
+{"id": "47c4a1fab2cc", "cat": "general", "tip": "SuperTuxKart: arrow keys drive, space fires items, N uses nitro; hold keys for steering.", "n": 0, "a": "seed"}
+{"id": "7b5abc48dca3", "cat": "general", "tip": "SuperTuxKart graphics level 1 or 2 keeps frame rates playable on a Pi 4.", "n": 0, "a": "seed"}
+{"id": "5a54baef2e0c", "cat": "general", "tip": "For automated game input, hold movement keys for a duration instead of sending many single taps.", "n": 0, "a": "seed"}
+{"id": "d539504a5a00", "cat": "general", "tip": "Fullscreen games can hide notifications and dialogs; take a screenshot to see the real state.", "n": 0, "a": "seed"}
+{"id": "1882f5e7dec6", "cat": "general", "tip": "Games often take 10 to 30 seconds to load worlds on a Pi; wait before sending input.", "n": 0, "a": "seed"}
+{"id": "50e18510e00e", "cat": "general", "tip": "A game window must have focus to receive keyboard input; click inside it first.", "n": 0, "a": "seed"}
+{"id": "b24d3002b747", "cat": "general", "tip": "Record gameplay at 30 fps and 720p on a Pi to keep the game smooth while recording.", "n": 0, "a": "seed"}
+{"id": "390337f9cb05", "cat": "general", "tip": "Gameplay videos must show the real game; never substitute generated test images.", "n": 0, "a": "seed"}
+{"id": "6031926b1e5e", "cat": "general", "tip": "Check a gameplay recording by extracting a few frames and confirming the game is visible in them.", "n": 0, "a": "seed"}
+{"id": "15b45f8a5c13", "cat": "general", "tip": "RetroArch hotkey Select+Start quits a game by default when using a controller.", "n": 0, "a": "seed"}
+{"id": "0b6c24f3f9df", "cat": "general", "tip": "Emulators need legally obtained game files; homebrew games are a legal source for testing.", "n": 0, "a": "seed"}
+{"id": "f4f27caf35f0", "cat": "general", "tip": "OpenTTD needs a graphics set; install openttd-opengfx alongside the game.", "n": 0, "a": "seed"}
+{"id": "c4a60a0e44b7", "cat": "general", "tip": "0 A.D. is heavy; on a Pi 4 use the lowest settings and small maps.", "n": 0, "a": "seed"}
+{"id": "1c26d3b78751", "cat": "general", "tip": "Box64 runs some x86 Linux games on ARM but expect lower performance than native builds.", "n": 0, "a": "seed"}
+{"id": "38c1e941c09e", "cat": "general", "tip": "Moonlight streams games from a PC with an NVIDIA or Sunshine host; use wired Ethernet for low lag.", "n": 0, "a": "seed"}
+{"id": "c537eb9c6876", "cat": "general", "tip": "Game controllers appear under the input devices; jstest-gtk shows buttons and axes visually.", "n": 0, "a": "seed"}
+{"id": "3b3064f9f1bb", "cat": "general", "tip": "Many games store settings in the user's .config or .local share folders; deleting them resets settings.", "n": 0, "a": "seed"}
+{"id": "89328887fcb2", "cat": "general", "tip": "pygame games should cap the frame rate with clock.tick to avoid using 100 percent CPU.", "n": 0, "a": "seed"}
+{"id": "b298cf4a9ec0", "cat": "general", "tip": "pygame windows need a running desktop session; set the display variables when launching from a service.", "n": 0, "a": "seed"}
+{"id": "ea93f1ceaf28", "cat": "general", "tip": "Game servers should run as their own user with a systemd service and automatic restart.", "n": 0, "a": "seed"}
+{"id": "76047544845f", "cat": "general", "tip": "Minecraft Java servers need eula=true and Java 21 for recent versions.", "n": 0, "a": "seed"}
+{"id": "fc7f7e3fa845", "cat": "general", "tip": "Luanti servers listen on UDP port 30000 by default; open it only through a VPN or tunnel.", "n": 0, "a": "seed"}
