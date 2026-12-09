@@ -9442,6 +9442,86 @@
   "size": 303
  },
  {
+  "slug": "hw-audio-test",
+  "title": "Test speakers and microphone",
+  "keywords": [
+   "hoparlör test",
+   "mikrofon test"
+  ],
+  "sha": "b8d513ceb89d",
+  "size": 180
+ },
+ {
+  "slug": "hw-button-read",
+  "title": "Read a button on GPIO",
+  "keywords": [
+   "buton oku",
+   "düğmeye basıldı mı"
+  ],
+  "sha": "e3f4dbbb8ec0",
+  "size": 185
+ },
+ {
+  "slug": "hw-camera-check",
+  "title": "Check the camera works",
+  "keywords": [
+   "kamera çalışıyor mu",
+   "kamera test"
+  ],
+  "sha": "9dd6365de5c6",
+  "size": 200
+ },
+ {
+  "slug": "hw-display-touch",
+  "title": "Set up a touchscreen",
+  "keywords": [
+   "dokunmatik ekran kur",
+   "touch ekran"
+  ],
+  "sha": "00bd684594b5",
+  "size": 188
+ },
+ {
+  "slug": "hw-fan-control",
+  "title": "Control a cooling fan",
+  "keywords": [
+   "fan kontrol",
+   "fan çalıştır"
+  ],
+  "sha": "6168c77259cd",
+  "size": 206
+ },
+ {
+  "slug": "hw-gpio-led-test",
+  "title": "Test an LED on GPIO",
+  "keywords": [
+   "led yak",
+   "gpio test"
+  ],
+  "sha": "a40f469f9346",
+  "size": 160
+ },
+ {
+  "slug": "hw-i2c-scan",
+  "title": "Find I2C devices",
+  "keywords": [
+   "i2c cihaz bul",
+   "sensör adresi"
+  ],
+  "sha": "b90fbc846236",
+  "size": 144
+ },
+ {
+  "slug": "hw-power-check",
+  "title": "Check the power supply",
+  "keywords": [
+   "güç yeterli mi",
+   "düşük voltaj"
+  ],
+  "sha": "f0eadca90a77",
+  "size": 173
+ },
+ {
   "slug": "hw-project-air-monitor",
   "title": "Project: air quality station",
   "keywords": [
@@ -9934,6 +10014,26 @@
   ],
   "sha": "2d50c1460b40",
   "size": 193
+ },
+ {
+  "slug": "hw-sensor-read-generic",
+  "title": "Read a sensor and log values",
+  "keywords": [
+   "sensör oku",
+   "değerleri kaydet"
+  ],
+  "sha": "49ae2808a07a",
+  "size": 195
+ },
+ {
+  "slug": "hw-usb-devices-list",
+  "title": "List connected USB devices",
+  "keywords": [
+   "usb cihazları listele",
+   "takılı cihazlar"
+  ],
+  "sha": "9943d3068618",
+  "size": 197
  },
  {
   "slug": "hx711-scale",
@@ -13122,6 +13222,145 @@
   ],
   "sha": "f293172be184",
   "size": 548
+ },
+ {
+  "slug": "net-access-windows-share",
+  "title": "Open a Windows shared folder",
+  "keywords": [
+   "windows paylaşımına bağlan",
+   "ağ klasörü aç"
+  ],
+  "sha": "b543d5811429",
+  "size": 227
+ },
+ {
+  "slug": "net-bluetooth-pair",
+  "title": "Pair a Bluetooth device",
+  "keywords": [
+   "bluetooth eşleştir",
+   "bluetooth bağla"
+  ],
+  "sha": "2ac1c33fef5a",
+  "size": 203
+ },
+ {
+  "slug": "net-copy-to-other",
+  "title": "Copy files to another computer",
+  "keywords": [
+   "dosya gönder başka bilgisayara",
+   "scp"
+  ],
+  "sha": "f9ef7b155e6e",
+  "size": 179
+ },
+ {
+  "slug": "net-dns-change",
+  "title": "Change DNS servers",
+  "keywords": [
+   "dns değiştir",
+   "dns ayarla"
+  ],
+  "sha": "2c4272f2cb93",
+  "size": 189
+ },
+ {
+  "slug": "net-hotspot-create",
+  "title": "Create a Wi-Fi hotspot",
+  "keywords": [
+   "hotspot aç",
+   "wifi paylaş pi"
+  ],
+  "sha": "963ec6460dae",
+  "size": 212
+ },
+ {
+  "slug": "net-port-open-check",
+  "title": "Check if a port is open",
+  "keywords": [
+   "port açık mı",
+   "servis dinliyor mu"
+  ],
+  "sha": "6a1e94932e25",
+  "size": 183
+ },
+ {
+  "slug": "net-share-folder",
+  "title": "Share a folder on the network",
+  "keywords": [
+   "klasör paylaş",
+   "ağda paylaşım"
+  ],
+  "sha": "ac3cb6dc14d3",
+  "size": 187
+ },
+ {
+  "slug": "net-show-ip",
+  "title": "Show the Pi's IP address",
+  "keywords": [
+   "ip adresim ne",
+   "ip öğren"
+  ],
+  "sha": "b65924cfafbd",
+  "size": 210
+ },
+ {
+  "slug": "net-speed-test",
+  "title": "Measure internet speed",
+  "keywords": [
+   "internet hızını ölç",
+   "hız testi"
+  ],
+  "sha": "9923ffb23eff",
+  "size": 203
+ },
+ {
+  "slug": "net-ssh-to-other",
+  "title": "Connect to another computer with SSH",
+  "keywords": [
+   "başka bilgisayara bağlan ssh"
+  ],
+  "sha": "ffbf62def270",
+  "size": 192
+ },
+ {
+  "slug": "net-test-internet",
+  "title": "Test the internet connection",
+  "keywords": [
+   "internet var mı",
+   "bağlantı testi"
+  ],
+  "sha": "ff97e912425f",
+  "size": 198
+ },
+ {
+  "slug": "net-web-server-quick",
+  "title": "Serve a folder over the LAN quickly",
+  "keywords": [
+   "hızlı web sunucu",
+   "dosyaları ağda paylaş"
+  ],
+  "sha": "4194d7867be1",
+  "size": 213
+ },
+ {
+  "slug": "net-wifi-forget",
+  "title": "Forget a Wi-Fi network",
+  "keywords": [
+   "wifi unut",
+   "ağı sil"
+  ],
+  "sha": "b9c5e1f92e17",
+  "size": 151
+ },
+ {
+  "slug": "net-wifi-list-connect",
+  "title": "Connect to Wi-Fi",
+  "keywords": [
+   "wifi bağlan",
+   "kablosuz ağa bağlan"
+  ],
+  "sha": "6dc442bf1f09",
+  "size": 200
  },
  {
   "slug": "netdata-monitor",
@@ -17690,6 +17929,248 @@
   ],
   "sha": "8e867905f2e9",
   "size": 537
+ },
+ {
+  "slug": "sys-backup-sd",
+  "title": "Back up the whole system",
+  "keywords": [
+   "sistemi yedekle",
+   "kartın yedeği"
+  ],
+  "sha": "a5a74db02c10",
+  "size": 203
+ },
+ {
+  "slug": "sys-clean-apt-cache",
+  "title": "Clean package caches",
+  "keywords": [
+   "apt önbelleği temizle",
+   "yer aç apt"
+  ],
+  "sha": "3e1b40948203",
+  "size": 180
+ },
+ {
+  "slug": "sys-clean-logs",
+  "title": "Shrink logs safely",
+  "keywords": [
+   "logları temizle",
+   "journal küçült"
+  ],
+  "sha": "879145328a89",
+  "size": 182
+ },
+ {
+  "slug": "sys-cpu-usage",
+  "title": "Find what uses the CPU",
+  "keywords": [
+   "işlemci kullanımı",
+   "cpu yüksek"
+  ],
+  "sha": "f9eb0df97d59",
+  "size": 173
+ },
+ {
+  "slug": "sys-create-user",
+  "title": "Create a new user account",
+  "keywords": [
+   "yeni kullanıcı oluştur",
+   "hesap aç linux"
+  ],
+  "sha": "a7bca21b7af2",
+  "size": 211
+ },
+ {
+  "slug": "sys-delete-user",
+  "title": "Remove a user account",
+  "keywords": [
+   "kullanıcı sil",
+   "hesabı kaldır"
+  ],
+  "sha": "35c1fa84b852",
+  "size": 200
+ },
+ {
+  "slug": "sys-disk-usage-report",
+  "title": "Show what uses disk space",
+  "keywords": [
+   "disk ne kadar dolu",
+   "yer kaplayanlar"
+  ],
+  "sha": "38ef1ce65631",
+  "size": 202
+ },
+ {
+  "slug": "sys-enable-i2c-spi",
+  "title": "Enable I2C, SPI or serial",
+  "keywords": [
+   "i2c aç",
+   "spi aç",
+   "seri port aç"
+  ],
+  "sha": "1966e9a0b1a2",
+  "size": 189
+ },
+ {
+  "slug": "sys-enable-ssh",
+  "title": "Turn on SSH",
+  "keywords": [
+   "ssh aç",
+   "uzaktan bağlantı aç"
+  ],
+  "sha": "9633b6c2d577",
+  "size": 178
+ },
+ {
+  "slug": "sys-enable-vnc",
+  "title": "Turn on remote desktop",
+  "keywords": [
+   "vnc aç",
+   "uzak masaüstü aç"
+  ],
+  "sha": "04291085d03d",
+  "size": 193
+ },
+ {
+  "slug": "sys-find-big-files",
+  "title": "Find the biggest files",
+  "keywords": [
+   "en büyük dosyalar",
+   "büyük dosya bul"
+  ],
+  "sha": "cf2875f13c23",
+  "size": 187
+ },
+ {
+  "slug": "sys-installed-packages",
+  "title": "List installed software",
+  "keywords": [
+   "yüklü programlar",
+   "kurulu paketler"
+  ],
+  "sha": "47ea880a88d6",
+  "size": 193
+ },
+ {
+  "slug": "sys-keyboard-layout",
+  "title": "Change keyboard layout",
+  "keywords": [
+   "klavye düzeni değiştir",
+   "türkçe q klavye"
+  ],
+  "sha": "4fba17df534b",
+  "size": 207
+ },
+ {
+  "slug": "sys-mount-usb",
+  "title": "Use a USB drive",
+  "keywords": [
+   "usb belleği bağla",
+   "flash disk aç"
+  ],
+  "sha": "2d493201e47c",
+  "size": 203
+ },
+ {
+  "slug": "sys-permanent-mount",
+  "title": "Mount a disk at boot",
+  "keywords": [
+   "diski otomatik bağla",
+   "fstab"
+  ],
+  "sha": "d749e7768a54",
+  "size": 189
+ },
+ {
+  "slug": "sys-ram-usage",
+  "title": "Show memory usage",
+  "keywords": [
+   "ram kullanımı",
+   "bellek doldu mu"
+  ],
+  "sha": "9ff6efb57de8",
+  "size": 182
+ },
+ {
+  "slug": "sys-reboot-safe",
+  "title": "Restart or shut down safely",
+  "keywords": [
+   "yeniden başlat",
+   "kapat bilgisayarı"
+  ],
+  "sha": "5f8c4f010b82",
+  "size": 195
+ },
+ {
+  "slug": "sys-schedule-shutdown",
+  "title": "Schedule a shutdown",
+  "keywords": [
+   "zamanlı kapatma",
+   "belli saatte kapat"
+  ],
+  "sha": "a9a096e38cef",
+  "size": 184
+ },
+ {
+  "slug": "sys-service-list",
+  "title": "List running services",
+  "keywords": [
+   "çalışan servisler",
+   "servis listesi"
+  ],
+  "sha": "d2f45ced7efc",
+  "size": 178
+ },
+ {
+  "slug": "sys-set-locale",
+  "title": "Set system language",
+  "keywords": [
+   "sistem dili",
+   "türkçe yap",
+   "locale ayarla"
+  ],
+  "sha": "f3f598d211d6",
+  "size": 197
+ },
+ {
+  "slug": "sys-set-timezone",
+  "title": "Set time zone and clock",
+  "keywords": [
+   "saat dilimi ayarla",
+   "saati düzelt"
+  ],
+  "sha": "3d8cf4670dc0",
+  "size": 198
+ },
+ {
+  "slug": "sys-temperature-check",
+  "title": "Check the Pi temperature",
+  "keywords": [
+   "pi sıcaklığı",
+   "ısı kontrol"
+  ],
+  "sha": "d14ca4856cc8",
+  "size": 185
+ },
+ {
+  "slug": "sys-update-firmware",
+  "title": "Update Pi firmware",
+  "keywords": [
+   "firmware güncelle",
+   "eeprom güncelle"
+  ],
+  "sha": "0200a3216ba2",
+  "size": 180
+ },
+ {
+  "slug": "sys-uptime-reboots",
+  "title": "When did the Pi restart",
+  "keywords": [
+   "ne zaman yeniden başladı",
+   "uptime"
+  ],
+  "sha": "8b3aefa247a4",
+  "size": 179
  },
  {
   "slug": "system-report",
