@@ -8577,3 +8577,31 @@
 {"id": "ea93f1ceaf28", "cat": "general", "tip": "Game servers should run as their own user with a systemd service and automatic restart.", "n": 0, "a": "seed"}
 {"id": "76047544845f", "cat": "general", "tip": "Minecraft Java servers need eula=true and Java 21 for recent versions.", "n": 0, "a": "seed"}
 {"id": "fc7f7e3fa845", "cat": "general", "tip": "Luanti servers listen on UDP port 30000 by default; open it only through a VPN or tunnel.", "n": 0, "a": "seed"}
+{"id": "ff38a8279995", "cat": "python", "tip": "'ModuleNotFoundError: No module named cv2' means OpenCV is missing; install python3-opencv with apt.", "n": 0, "a": "seed"}
+{"id": "6655bbc29389", "cat": "python", "tip": "'No module named PIL' means Pillow is missing; install python3-pil with apt or pillow in a venv.", "n": 0, "a": "seed"}
+{"id": "b45569e3f551", "cat": "python", "tip": "'RuntimeError: Cannot determine SOC peripheral base address' comes from old RPi.GPIO on new boards; use gpiozero with lgpio.", "n": 0, "a": "seed"}
+{"id": "8b3a4b11a61d", "cat": "python", "tip": "'lgpio.error: GPIO busy' means another process holds the pin; stop it or pick another pin.", "n": 0, "a": "seed"}
+{"id": "c43d1bc47638", "cat": "python", "tip": "'OSError: [Errno 121] Remote I/O error' on I2C means the device did not answer; check wiring and address.", "n": 0, "a": "seed"}
+{"id": "20cec26a9ab4", "cat": "python", "tip": "'OSError: [Errno 16] Device or resource busy' on serial means another program has the port open.", "n": 0, "a": "seed"}
+{"id": "a5edd756715e", "cat": "python", "tip": "'_tkinter.TclError: no display name' means the GUI was started without a desktop session.", "n": 0, "a": "seed"}
+{"id": "ab231b509443", "cat": "python", "tip": "'pygame.error: No available video device' means no display; run inside the desktop session.", "n": 0, "a": "seed"}
+{"id": "12877cda43a9", "cat": "python", "tip": "'ALSA lib ... underrun occurred' warnings are usually harmless; frequent ones mean the CPU is too busy.", "n": 0, "a": "seed"}
+{"id": "eeec40bf89a8", "cat": "python", "tip": "'Killed' with no traceback usually means the kernel stopped the program for using too much memory.", "n": 0, "a": "seed"}
+{"id": "7c12421b9372", "cat": "python", "tip": "'json.decoder.JSONDecodeError: Expecting value: line 1 column 1' usually means the response was empty or HTML.", "n": 0, "a": "seed"}
+{"id": "909cd8fff853", "cat": "python", "tip": "'requests.exceptions.SSLError' often comes from a wrong system clock on the Pi.", "n": 0, "a": "seed"}
+{"id": "26c0c1e322b7", "cat": "python", "tip": "'sqlite3.OperationalError: database is locked' means another connection holds a write lock; add a timeout.", "n": 0, "a": "seed"}
+{"id": "ee1666359085", "cat": "python", "tip": "'ImportError: libGL.so.1' for OpenCV wheels is fixed by installing the system OpenCV or libgl1.", "n": 0, "a": "seed"}
+{"id": "1d826d0b5ff4", "cat": "shell", "tip": "'sudo: unable to resolve host' means the hosts file lacks the current hostname.", "n": 0, "a": "seed"}
+{"id": "6a8f1aea07f1", "cat": "shell", "tip": "'E: Unable to fetch some archives' usually fixes with apt update before installing.", "n": 0, "a": "seed"}
+{"id": "dc8eafa131ae", "cat": "shell", "tip": "'W: Possible missing firmware' during updates is a harmless warning on Raspberry Pi OS.", "n": 0, "a": "seed"}
+{"id": "52f60a8c2e46", "cat": "shell", "tip": "'Operation not permitted' even with sudo can mean the file is immutable (chattr) or on a read-only mount.", "n": 0, "a": "seed"}
+{"id": "40b3508183af", "cat": "shell", "tip": "'cannot open display' from GUI commands means DISPLAY or WAYLAND_DISPLAY is not set for that user.", "n": 0, "a": "seed"}
+{"id": "70a425f1d52f", "cat": "shell", "tip": "'Segmentation fault' from a downloaded tool often means a build for another CPU or a missing library version.", "n": 0, "a": "seed"}
+{"id": "4cb7249dc085", "cat": "shell", "tip": "'Input/output error' when reading files points to disk or power problems; stop writing and back up.", "n": 0, "a": "seed"}
+{"id": "eb1cdc4c833f", "cat": "shell", "tip": "'mount: wrong fs type, bad option' means the file system driver is missing (exfat, ntfs-3g) or the partition is damaged.", "n": 0, "a": "seed"}
+{"id": "c6c554dba4e4", "cat": "shell", "tip": "'rfkill: WLAN soft blocked' means Wi-Fi is disabled; set the country in raspi-config and run rfkill unblock wifi.", "n": 0, "a": "seed"}
+{"id": "f17884512f9f", "cat": "network", "tip": "'Host key verification failed' means the saved SSH key differs; remove it with ssh-keygen -R only if you trust the change.", "n": 0, "a": "seed"}
+{"id": "0587f82fde4b", "cat": "network", "tip": "'Connection timed out' means packets are dropped; 'Connection refused' means the host answered but nothing listens.", "n": 0, "a": "seed"}
+{"id": "d10f6e8d6aa1", "cat": "network", "tip": "'Name or service not known' means DNS failed or the hostname is misspelled.", "n": 0, "a": "seed"}
+{"id": "98506aa7da3b", "cat": "network", "tip": "'502 Bad Gateway' from nginx means the backend app is not running or listens on another port.", "n": 0, "a": "seed"}
+{"id": "714a4883a903", "cat": "network", "tip": "'413 Request Entity Too Large' from nginx means raise client_max_body_size.", "n": 0, "a": "seed"}
