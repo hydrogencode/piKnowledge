@@ -3849,6 +3849,7 @@
 {"id": "fab9bdddd378", "tip": "Führen Sie ein CHANGELOG mit kurzen Einträgen pro Version, und die ersten Zeilen der README sollten sagen, was das Projekt ist, wie man es installiert und wie man es ausführt."}
 {"id": "77e1a1864df7", "tip": "Eine gute README hat einen Quick Start, der funktioniert, wenn man ihn Zeile für Zeile kopiert, eine Liste von Anforderungen und einen Abschnitt für häufige Probleme und deren Lösungen."}
 {"id": "d4b8879c027e", "tip": "Starten Sie Skripte mit einem Shebang und set -u, damit ein Tippfehler in einem Variablennamen das Skript stoppt, anstatt zu einer leeren Zeichenfolge zu expandieren."}
+{"id": "41c1ba86727b", "tip": "Verwenden Sie readonly für Konstanten und local für Funktionsvariablen; versehentliches Überschreiben von globalen Variablen verursacht einige der verwirrendsten Script-Bugs."}
 {"id": "22fa40483bcf", "tip": "Geben Sie $@ immer als \"$@\" an, um Argumente unverändert weiterzugeben, einschließlich Argumenten mit Leerzeichen und leeren Argumenten."}
 {"id": "d3de6141ce62", "tip": "Verwenden Sie printf statt echo für Ausgaben, die Sie parsen werden, da echo sich über verschiedene Shells hinweg mit Backslashes und Optionen wie -n unterschiedlich verhält."}
 {"id": "5a0dcef62b0d", "tip": "Verwenden Sie [[ ]] anstelle von [ ] in Bash sowie = oder == für Strings und -eq für Zahlen; das Mischen dieser ist eine häufige Ursache für Syntaxfehler bei leeren Werten."}
@@ -5232,6 +5233,7 @@
 {"id": "2f1cfebb7bc1", "tip": "logging.handlers.SysLogHandler oder journald-Protokollierung sendet Nachrichten an das Systemprotokoll, und ein StreamHandler für stderr reicht unter systemd aus, das es in das Journal aufnimmt."}
 {"id": "bb9ae24c54cd", "tip": "contextvars halten einen Wert pro Task oder Anfrage in async-Code, wie z. B. eine request id, und ein logging filter kann ihn jeder Zeile hinzufügen, ohne ihn durch jede Funktion weiterzureichen."}
 {"id": "2294b1a0b971", "tip": "queue.PriorityQueue gibt das kleinste Element zuerst zurück, daher halten Tupel aus Priorität und Zähler die Reihenfolge bei gleichen Prioritäten stabil und vermeiden den Vergleich nicht vergleichbarer Payloads."}
+{"id": "957174b92d86", "tip": "sched.scheduler führt Funktionen zu bestimmten Zeiten in einem einzelnen Thread aus – eine kleine in-process Alternative zu cron für Aufgaben innerhalb eines lang laufenden Programms."}
 {"id": "58b45c9981ea", "tip": "fractions.Fraction führt exakte rationale Arithmetik durch: Fraction(1, 3) + Fraction(1, 6) ist Fraction(1, 2), nützlich, wenn sich Rundungsfehler von floats ansammeln würden."}
 {"id": "fad92a2af5b0", "tip": "decimal-Kontexte steuern die Präzision: getcontext().prec = 10 setzt die Ziffern, und Decimal.quantize rundet auf eine feste Anzahl von Stellen, das richtige Werkzeug für Preise."}
 {"id": "6e0bb3f96112", "tip": "statistics.quantiles und statistics.fmean liefern Perzentile und schnelle Mittelwerte für Messwerte; stdev benötigt mindestens zwei Werte, sonst wird ein StatisticsError ausgelöst."}
