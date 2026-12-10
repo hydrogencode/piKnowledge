@@ -1074,6 +1074,7 @@
 {"id": "b96db10aa7e4", "tip": "Verwenden Sie basename -s .txt file.txt, um den Namen ohne Verzeichnis und Endung in einem Aufruf zu erhalten."}
 {"id": "b1dc3884c74e", "tip": "Verwenden Sie ${var@Q} in bash 4.4 und neuer, um einen Wert in Anführungszeichen zu setzen, damit er sicher in einem Shell-Befehl wiederverwendet werden kann."}
 {"id": "482059e24af3", "tip": "wait -n wartet auf den Abschluss des nächsten Hintergrundprozesses und gibt dessen Exit-Code zurück, was es einem Skript ermöglicht, eine begrenzte Anzahl paralleler Jobs auszuführen."}
+{"id": "b76d0e08bc31", "tip": "Das Built-in type -a name zeigt jeden Ort, an dem ein Befehlsname definiert ist: alias, function, builtin und Dateien in PATH."}
 {"id": "8b7dbb61eb7a", "tip": "git switch -c name erstellt einen neuen Branch und wechselt dorthin; git switch - springt zurück zum vorherigen Branch, wie cd -."}
 {"id": "cc77fb83825c", "tip": "git restore file verwirft nicht bereitgestellte Änderungen in einer Datei und git restore --staged file entfernt sie aus der Bereitstellung; beide ersetzen die alten checkout- und reset-Formen."}
 {"id": "142dec38542f", "tip": "git stash push -m \"note\" speichert lokale Änderungen mit einer Bezeichnung, und git stash list zeigt sie an, damit Sie später die richtige finden können."}

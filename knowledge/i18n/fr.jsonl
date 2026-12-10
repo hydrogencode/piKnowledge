@@ -5934,6 +5934,7 @@
 {"id": "f56607e6a569", "tip": "Utilisez les middlewares aiohttp pour l'authentification, la journalisation et la gestion des erreurs en un seul endroit, afin que chaque route ait le même comportement."}
 {"id": "abeee5c9b144", "tip": "Utilisez asyncio.create_task et gardez une référence à chaque tâche ; les tâches sans référence peuvent être collectées par le ramasse-miettes avant de se terminer."}
 {"id": "58ab9c93faf0", "tip": "Utilisez try et finally autour des boucles d'arrière-plan et annulez les tâches à l'arrêt, en les attendant pour que les connexions se ferment correctement."}
+{"id": "c5ea1ac00bc2", "tip": "Utilisez la gestion de asyncio.CancelledError avec précaution ; propagez-la (re-raise) après le nettoyage, sinon la tâche ne peut pas être annulée et l'arrêt se bloque."}
 {"id": "ae6f088a1288", "tip": "Utilisez websockets.serve avec les paramètres max_size et ping_interval, et gérez les exceptions ConnectionClosed dans chaque gestionnaire pour supprimer les clients de votre registre."}
 {"id": "2bd0edd8b842", "tip": "Utilisez un dictionnaire d'appareils connectés indexé par identifiant d'appareil et supprimez les entrées dans un bloc finally, afin que les connexions obsolètes ne s'accumulent pas."}
 {"id": "4be380c94cf0", "tip": "Utilisez json.loads sur les messages entrants dans un try, vérifiez un champ de type et ignorez les types inconnus ; les appareils de différentes versions enverront des messages différents."}
@@ -8225,6 +8226,7 @@
 {"id": "57d27b314363", "tip": "La langue du correcteur orthographique doit être définie par document ou paragraphe pour le texte en turc."}
 {"id": "1147361bf32e", "tip": "Installez hunspell-tr et les packs de langue turque de LibreOffice pour la vérification orthographique en turc."}
 {"id": "d0ca4af806bd", "tip": "Les formulaires PDF peuvent être remplis dans Okular ou la visionneuse PDF de Firefox."}
+{"id": "9b5f6e5180ea", "tip": "Signer un PDF avec une image n'est pas une e-signature légale ; les e-signatures officielles nécessitent des outils certifiés."}
 {"id": "fa6df3969ace", "tip": "Documents numérisés : 300 DPI en niveaux de gris est bon pour le texte et l'OCR."}
 {"id": "22c881712bb8", "tip": "Gardez un dossier de modèles pour les lettres, rapports et factures que vous réutilisez."}
 {"id": "8a500f1dd3e8", "tip": "Nommez les versions de documents par date plutôt que final, final2, final_vraiment."}
