@@ -8378,3 +8378,30 @@
 {"id": "ea93f1ceaf28", "tip": "Los servidores de juegos deben ejecutarse como su propio usuario con un servicio de systemd y reinicio automático."}
 {"id": "76047544845f", "tip": "Los servidores de Minecraft Java necesitan eula=true y Java 21 para las versiones recientes."}
 {"id": "fc7f7e3fa845", "tip": "Los servidores de Luanti escuchan en el puerto UDP 30000 por defecto; ábrelo solo a través de una VPN o túnel."}
+{"id": "ff38a8279995", "tip": "'ModuleNotFoundError: No module named cv2' significa que falta OpenCV; instala python3-opencv con apt."}
+{"id": "6655bbc29389", "tip": "'No module named PIL' significa que falta Pillow; instala python3-pil con apt o pillow en un venv."}
+{"id": "b45569e3f551", "tip": "'RuntimeError: Cannot determine SOC peripheral base address' proviene de un RPi.GPIO antiguo en placas nuevas; usa gpiozero con lgpio."}
+{"id": "8b3a4b11a61d", "tip": "'lgpio.error: GPIO busy' significa que otro proceso ocupa el pin; detenlo o elige otro pin."}
+{"id": "c43d1bc47638", "tip": "'OSError: [Errno 121] Remote I/O error' en I2C significa que el dispositivo no respondió; revisa el cableado y la dirección."}
+{"id": "20cec26a9ab4", "tip": "'OSError: [Errno 16] Device or resource busy' en puerto serie significa que otro programa tiene el puerto abierto."}
+{"id": "a5edd756715e", "tip": "'_tkinter.TclError: no display name' significa que la interfaz gráfica se inició sin una sesión de escritorio."}
+{"id": "ab231b509443", "tip": "'pygame.error: No available video device' significa que no hay pantalla; ejecútalo dentro de la sesión de escritorio."}
+{"id": "12877cda43a9", "tip": "Las advertencias 'ALSA lib ... underrun occurred' suelen ser inofensivas; si son frecuentes, indican que la CPU está muy ocupada."}
+{"id": "eeec40bf89a8", "tip": "'Killed' sin rastreo suele significar que el núcleo detuvo el programa por usar demasiada memoria."}
+{"id": "7c12421b9372", "tip": "'json.decoder.JSONDecodeError: Expecting value: line 1 column 1' suele significar que la respuesta estaba vacía o era HTML."}
+{"id": "909cd8fff853", "tip": "'requests.exceptions.SSLError' suele provenir de un reloj del sistema incorrecto en la Pi."}
+{"id": "26c0c1e322b7", "tip": "'sqlite3.OperationalError: database is locked' significa que otra conexión mantiene un bloqueo de escritura; añade un tiempo de espera (timeout)."}
+{"id": "ee1666359085", "tip": "'ImportError: libGL.so.1' para los paquetes de OpenCV se soluciona instalando el OpenCV del sistema o libgl1."}
+{"id": "1d826d0b5ff4", "tip": "'sudo: unable to resolve host' significa que el archivo hosts carece del nombre de host actual."}
+{"id": "6a8f1aea07f1", "tip": "'E: Unable to fetch some archives' suele solucionarse con apt update antes de instalar."}
+{"id": "dc8eafa131ae", "tip": "'W: Possible missing firmware' durante las actualizaciones es una advertencia inofensiva en Raspberry Pi OS."}
+{"id": "40b3508183af", "tip": "'cannot open display' en comandos de GUI significa que DISPLAY o WAYLAND_DISPLAY no está configurado para ese usuario."}
+{"id": "70a425f1d52f", "tip": "'Segmentation fault' en una herramienta descargada suele significar una compilación para otra CPU o una versión de biblioteca faltante."}
+{"id": "4cb7249dc085", "tip": "'Input/output error' al leer archivos apunta a problemas de disco o energía; deja de escribir y haz una copia de seguridad."}
+{"id": "eb1cdc4c833f", "tip": "'mount: wrong fs type, bad option' significa que falta el controlador del sistema de archivos (exfat, ntfs-3g) o la partición está dañada."}
+{"id": "c6c554dba4e4", "tip": "'rfkill: WLAN soft blocked' significa que el Wi-Fi está deshabilitado; configura el país en raspi-config y ejecuta rfkill unblock wifi."}
+{"id": "f17884512f9f", "tip": "'Host key verification failed' significa que la clave SSH guardada difiere; elimínala con ssh-keygen -R solo si confías en el cambio."}
+{"id": "0587f82fde4b", "tip": "'Connection timed out' significa que los paquetes se descartan; 'Connection refused' significa que el host respondió pero nada escucha."}
+{"id": "d10f6e8d6aa1", "tip": "'Name or service not known' significa que falló el DNS o el nombre de host está mal escrito."}
+{"id": "98506aa7da3b", "tip": "'502 Bad Gateway' de nginx significa que la aplicación de backend no se está ejecutando o escucha en otro puerto."}
+{"id": "714a4883a903", "tip": "'413 Request Entity Too Large' de nginx significa aumentar client_max_body_size."}

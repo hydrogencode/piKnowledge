@@ -8375,3 +8375,30 @@
 {"id": "ea93f1ceaf28", "tip": "游戏服务器应当作为其独立的用户运行，并配置 systemd 服务和自动重启。"}
 {"id": "76047544845f", "tip": "对于较新的版本，Minecraft Java 服务器需要 eula=true 和 Java 21。"}
 {"id": "fc7f7e3fa845", "tip": "Luanti 服务器默认监听 UDP 端口 30000；仅应通过 VPN 或隧道开放它。"}
+{"id": "ff38a8279995", "tip": "'ModuleNotFoundError: No module named cv2' 表示缺少 OpenCV；请使用 apt 安装 python3-opencv。"}
+{"id": "6655bbc29389", "tip": "'No module named PIL' 表示缺少 Pillow；请使用 apt 安装 python3-pil 或在 venv 中安装 pillow。"}
+{"id": "b45569e3f551", "tip": "'RuntimeError: Cannot determine SOC peripheral base address' 是因为在新板子上使用了旧版 RPi.GPIO；请改用带有 lgpio 的 gpiozero。"}
+{"id": "8b3a4b11a61d", "tip": "'lgpio.error: GPIO busy' 表示其他进程占用了该引脚；请停止该进程或选择其他引脚。"}
+{"id": "c43d1bc47638", "tip": "I2C 出现 'OSError: [Errno 121] Remote I/O error' 表示设备未响应；请检查接线和地址。"}
+{"id": "20cec26a9ab4", "tip": "串口出现 'OSError: [Errno 16] Device or resource busy' 表示其他程序占用了该端口。"}
+{"id": "a5edd756715e", "tip": "'_tkinter.TclError: no display name' 表示在没有桌面会话的情况下启动了 GUI。"}
+{"id": "ab231b509443", "tip": "'pygame.error: No available video device' 表示没有显示器；请在桌面会话中运行。"}
+{"id": "12877cda43a9", "tip": "'ALSA lib ... underrun occurred' 警告通常无害；频繁出现则表示 CPU 负载过高。"}
+{"id": "eeec40bf89a8", "tip": "没有回溯信息的 'Killed' 通常意味着内核因程序占用内存过多而将其终止。"}
+{"id": "7c12421b9372", "tip": "'json.decoder.JSONDecodeError: Expecting value: line 1 column 1' 通常表示响应为空或为 HTML。"}
+{"id": "909cd8fff853", "tip": "'requests.exceptions.SSLError' 通常是由 Pi 的系统时间错误引起的。"}
+{"id": "26c0c1e322b7", "tip": "'sqlite3.OperationalError: database is locked' 表示其他连接持有写锁；请增加超时时间。"}
+{"id": "ee1666359085", "tip": "OpenCV wheel 报错 'ImportError: libGL.so.1' 可通过安装系统级 OpenCV 或 libgl1 修复。"}
+{"id": "1d826d0b5ff4", "tip": "'sudo: unable to resolve host' 表示 hosts 文件中缺少当前主机名。"}
+{"id": "6a8f1aea07f1", "tip": "'E: Unable to fetch some archives' 通常在安装前运行 apt update 即可解决。"}
+{"id": "dc8eafa131ae", "tip": "更新期间出现的 'W: Possible missing firmware' 是 Raspberry Pi OS 上的无害警告。"}
+{"id": "40b3508183af", "tip": "GUI 命令报错 'cannot open display' 表示该用户未设置 DISPLAY 或 WAYLAND_DISPLAY。"}
+{"id": "70a425f1d52f", "tip": "下载的工具报错 'Segmentation fault' 通常意味着构建版本不匹配 CPU 或缺少库版本。"}
+{"id": "4cb7249dc085", "tip": "读取文件时出现 'Input/output error' 指向磁盘或电源问题；请停止写入并备份数据。"}
+{"id": "eb1cdc4c833f", "tip": "'mount: wrong fs type, bad option' 表示缺少文件系统驱动 (exfat, ntfs-3g) 或分区已损坏。"}
+{"id": "c6c554dba4e4", "tip": "'rfkill: WLAN soft blocked' 表示 Wi-Fi 已禁用；请在 raspi-config 中设置国家/地区并运行 rfkill unblock wifi。"}
+{"id": "f17884512f9f", "tip": "'Host key verification failed' 表示保存的 SSH 密钥不匹配；仅在确认更改可信时使用 ssh-keygen -R 删除旧密钥。"}
+{"id": "0587f82fde4b", "tip": "'Connection timed out' 表示数据包被丢弃；'Connection refused' 表示主机已响应但没有程序在监听。"}
+{"id": "d10f6e8d6aa1", "tip": "'Name or service not known' 表示 DNS 解析失败或主机名拼写错误。"}
+{"id": "98506aa7da3b", "tip": "nginx 报错 '502 Bad Gateway' 表示后端应用未运行或在其他端口监听。"}
+{"id": "714a4883a903", "tip": "nginx 报错 '413 Request Entity Too Large' 表示需要调大 client_max_body_size。"}

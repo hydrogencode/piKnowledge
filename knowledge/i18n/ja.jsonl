@@ -8329,3 +8329,30 @@
 {"id": "ea93f1ceaf28", "tip": "ゲームサーバーは、systemdサービスと自動再起動を使用して、専用のユーザーとして実行する必要があります。"}
 {"id": "76047544845f", "tip": "Minecraft Javaサーバーの最近のバージョンでは eula=true と Java 21 が必要です。"}
 {"id": "fc7f7e3fa845", "tip": "LuantiサーバーはデフォルトでUDPポート30000をリッスンします。VPNまたはトンネル経由でのみ開放してください。"}
+{"id": "ff38a8279995", "tip": "'ModuleNotFoundError: No module named cv2'はOpenCVが不足していることを意味します。aptでpython3-opencvをインストールしてください。"}
+{"id": "6655bbc29389", "tip": "'No module named PIL'はPillowが不足していることを意味します。aptでpython3-pilをインストールするか、venvでpillowをインストールしてください。"}
+{"id": "b45569e3f551", "tip": "'RuntimeError: Cannot determine SOC peripheral base address'は新しいボードで古いRPi.GPIOを使用している場合に発生します。lgpioと共にgpiozeroを使用してください。"}
+{"id": "8b3a4b11a61d", "tip": "'lgpio.error: GPIO busy'は別のプロセスがピンを保持していることを意味します。そのプロセスを停止するか、別のピンを選択してください。"}
+{"id": "c43d1bc47638", "tip": "I2Cでの'OSError: [Errno 121] Remote I/O error'はデバイスが応答しなかったことを意味します。配線とアドレスを確認してください。"}
+{"id": "20cec26a9ab4", "tip": "シリアル通信での'OSError: [Errno 16] Device or resource busy'は、別のプログラムがポートを開いていることを意味します。"}
+{"id": "a5edd756715e", "tip": "'_tkinter.TclError: no display name'は、デスクトップセッションなしでGUIが起動されたことを意味します。"}
+{"id": "ab231b509443", "tip": "'pygame.error: No available video device'はディスプレイがないことを意味します。デスクトップセッション内で実行してください。"}
+{"id": "12877cda43a9", "tip": "'ALSA lib ... underrun occurred'という警告は通常無害ですが、頻発する場合はCPU負荷が高すぎます。"}
+{"id": "eeec40bf89a8", "tip": "トレースバックなしで'Killed'と表示される場合、通常はメモリ使用量が多すぎるためカーネルがプログラムを停止させたことを意味します。"}
+{"id": "7c12421b9372", "tip": "'json.decoder.JSONDecodeError: Expecting value: line 1 column 1'は、通常レスポンスが空かHTMLであることを意味します。"}
+{"id": "909cd8fff853", "tip": "'requests.exceptions.SSLError'は、多くの場合Piのシステム時計がずれていることが原因です。"}
+{"id": "26c0c1e322b7", "tip": "'sqlite3.OperationalError: database is locked'は別の接続が書き込みロックを保持していることを意味します。タイムアウトを追加してください。"}
+{"id": "ee1666359085", "tip": "OpenCVホイールの'ImportError: libGL.so.1'は、システム版のOpenCVまたはlibgl1をインストールすることで解決します。"}
+{"id": "1d826d0b5ff4", "tip": "'sudo: unable to resolve host'は、hostsファイルに現在のホスト名が不足していることを意味します。"}
+{"id": "6a8f1aea07f1", "tip": "'E: Unable to fetch some archives'は、通常インストール前にapt updateを実行することで解決します。"}
+{"id": "dc8eafa131ae", "tip": "アップデート中の'W: Possible missing firmware'は、Raspberry Pi OSでは無害な警告です。"}
+{"id": "40b3508183af", "tip": "GUIコマンドからの'cannot open display'は、そのユーザーに対してDISPLAYまたはWAYLAND_DISPLAYが設定されていないことを意味します。"}
+{"id": "70a425f1d52f", "tip": "ダウンロードしたツールからの'Segmentation fault'は、多くの場合、別のCPU向けビルドであるか、ライブラリのバージョンが不足していることを意味します。"}
+{"id": "4cb7249dc085", "tip": "ファイル読み取り時の'Input/output error'はディスクや電源の問題を示しています。書き込みを停止してバックアップを取ってください。"}
+{"id": "eb1cdc4c833f", "tip": "'mount: wrong fs type, bad option'は、ファイルシステムドライバー（exfat, ntfs-3g）が不足しているか、パーティションが破損していることを意味します。"}
+{"id": "c6c554dba4e4", "tip": "'rfkill: WLAN soft blocked'はWi-Fiが無効であることを意味します。raspi-configで国を設定し、rfkill unblock wifiを実行してください。"}
+{"id": "f17884512f9f", "tip": "'Host key verification failed'は保存されたSSHキーが異なることを意味します。変更を信頼する場合のみssh-keygen -Rで削除してください。"}
+{"id": "0587f82fde4b", "tip": "'Connection timed out'はパケットが破棄されたことを意味し、'Connection refused'はホストは応答したがリッスンしているものがないことを意味します。"}
+{"id": "d10f6e8d6aa1", "tip": "'Name or service not known'はDNSが失敗したか、ホスト名の綴りが間違っていることを意味します。"}
+{"id": "98506aa7da3b", "tip": "nginxからの'502 Bad Gateway'は、バックエンドアプリが実行されていないか、別のポートでリッスンしていることを意味します。"}
+{"id": "714a4883a903", "tip": "nginxからの'413 Request Entity Too Large'は、client_max_body_sizeを上げる必要があることを意味します。"}

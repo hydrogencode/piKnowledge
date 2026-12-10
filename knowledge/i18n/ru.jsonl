@@ -7894,7 +7894,11 @@
 {"id": "5c7c45ecb509", "tip": "fail2ban читает логи и блокирует адреса с повторяющимися неудачными попытками входа."}
 {"id": "b3a7a200e25d", "tip": "Отключите вход по SSH с паролем после настройки ключей: PasswordAuthentication no."}
 {"id": "48fa85425511", "tip": "Обновляйте прошивку роутера; это парадная дверь вашей домашней сети."}
+<<<<<<< Updated upstream
 {"id": "8714c50bba84", "tip": "Home Assistant OS проще всего использовать на отдельной Pi; при установке через Docker отсутствуют дополнения (add-ons)."}
+=======
+{"id": "8714c50bba84", "tip": "Home Assistant OS проще всего установить на отдельный Pi; при установке через Docker отсутствуют дополнения (add-ons)."}
+>>>>>>> Stashed changes
 {"id": "ebee72966f69", "tip": "Pi-hole и AdGuard Home требуют фиксированного IP-адреса на Pi, прежде чем настраивать их в качестве DNS."}
 {"id": "7793c0258678", "tip": "Образы OctoPrint (OctoPi) подготовлены для управления 3D-принтером с веб-камерой."}
 {"id": "5c7b5d134441", "tip": "Kodi или LibreELEC превращают Pi в медиацентр с приложениями для дистанционного управления."}
@@ -8402,3 +8406,30 @@
 {"id": "ea93f1ceaf28", "tip": "Игровые серверы должны запускаться от собственного пользователя с помощью службы systemd и автоматическим перезапуском."}
 {"id": "76047544845f", "tip": "Серверам Minecraft Java необходимы eula=true и Java 21 для недавних версий."}
 {"id": "fc7f7e3fa845", "tip": "Серверы Luanti прослушивают UDP-порт 30000 по умолчанию; открывайте его только через VPN или туннель."}
+{"id": "ff38a8279995", "tip": "'ModuleNotFoundError: No module named cv2' означает, что OpenCV отсутствует; установите python3-opencv через apt."}
+{"id": "6655bbc29389", "tip": "'No module named PIL' означает, что Pillow отсутствует; установите python3-pil через apt или pillow в venv."}
+{"id": "b45569e3f551", "tip": "'RuntimeError: Cannot determine SOC peripheral base address' возникает из-за старой библиотеки RPi.GPIO на новых платах; используйте gpiozero с lgpio."}
+{"id": "8b3a4b11a61d", "tip": "'lgpio.error: GPIO busy' означает, что другой процесс удерживает пин; остановите его или выберите другой пин."}
+{"id": "c43d1bc47638", "tip": "'OSError: [Errno 121] Remote I/O error' на I2C означает, что устройство не ответило; проверьте проводку и адрес."}
+{"id": "20cec26a9ab4", "tip": "'OSError: [Errno 16] Device or resource busy' на последовательном порту означает, что другая программа открыла этот порт."}
+{"id": "a5edd756715e", "tip": "'_tkinter.TclError: no display name' означает, что графический интерфейс был запущен без сессии рабочего стола."}
+{"id": "ab231b509443", "tip": "'pygame.error: No available video device' означает отсутствие дисплея; запускайте внутри сессии рабочего стола."}
+{"id": "12877cda43a9", "tip": "Предупреждения 'ALSA lib ... underrun occurred' обычно безвредны; частые предупреждения означают, что процессор слишком загружен."}
+{"id": "eeec40bf89a8", "tip": "'Killed' без трассировки обычно означает, что ядро остановило программу из-за нехватки памяти."}
+{"id": "7c12421b9372", "tip": "'json.decoder.JSONDecodeError: Expecting value: line 1 column 1' обычно означает, что ответ был пустым или содержал HTML."}
+{"id": "909cd8fff853", "tip": "'requests.exceptions.SSLError' часто возникает из-за неверных системных часов на Pi."}
+{"id": "26c0c1e322b7", "tip": "'sqlite3.OperationalError: database is locked' означает, что другое соединение удерживает блокировку записи; добавьте таймаут."}
+{"id": "ee1666359085", "tip": "'ImportError: libGL.so.1' для колес OpenCV исправляется установкой системного OpenCV или libgl1."}
+{"id": "1d826d0b5ff4", "tip": "'sudo: unable to resolve host' означает, что в файле hosts отсутствует текущее имя хоста."}
+{"id": "6a8f1aea07f1", "tip": "'E: Unable to fetch some archives' обычно исправляется командой apt update перед установкой."}
+{"id": "dc8eafa131ae", "tip": "'W: Possible missing firmware' во время обновлений — это безвредное предупреждение в Raspberry Pi OS."}
+{"id": "40b3508183af", "tip": "'cannot open display' при выполнении команд GUI означает, что DISPLAY или WAYLAND_DISPLAY не установлены для этого пользователя."}
+{"id": "70a425f1d52f", "tip": "'Segmentation fault' от скачанной утилиты часто означает сборку под другой процессор или отсутствие версии библиотеки."}
+{"id": "4cb7249dc085", "tip": "'Input/output error' при чтении файлов указывает на проблемы с диском или питанием; прекратите запись и сделайте резервную копию."}
+{"id": "eb1cdc4c833f", "tip": "'mount: wrong fs type, bad option' означает, что отсутствует драйвер файловой системы (exfat, ntfs-3g) или раздел поврежден."}
+{"id": "c6c554dba4e4", "tip": "'rfkill: WLAN soft blocked' означает, что Wi-Fi отключен; установите страну в raspi-config и выполните rfkill unblock wifi."}
+{"id": "f17884512f9f", "tip": "'Host key verification failed' означает, что сохраненный SSH-ключ отличается; удалите его с помощью ssh-keygen -R только если вы доверяете изменению."}
+{"id": "0587f82fde4b", "tip": "'Connection timed out' означает отброшенные пакеты; 'Connection refused' означает, что хост ответил, но ничего не прослушивает."}
+{"id": "d10f6e8d6aa1", "tip": "'Name or service not known' означает сбой DNS или опечатку в имени хоста."}
+{"id": "98506aa7da3b", "tip": "'502 Bad Gateway' от nginx означает, что бэкенд-приложение не запущенно или прослушивает другой порт."}
+{"id": "714a4883a903", "tip": "'413 Request Entity Too Large' от nginx означает увеличение client_max_body_size."}
