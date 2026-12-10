@@ -1861,6 +1861,56 @@
   "size": 249
  },
  {
+  "slug": "apt-err-dpkg-interrupted",
+  "title": "dpkg was interrupted",
+  "keywords": [
+   "dpkg was interrupted",
+   "kurulum yarım kaldı"
+  ],
+  "sha": "141261984ec4",
+  "size": 175
+ },
+ {
+  "slug": "apt-err-hash-sum",
+  "title": "Hash Sum mismatch",
+  "keywords": [
+   "hash sum mismatch",
+   "apt güncelleme hatası"
+  ],
+  "sha": "378440b81418",
+  "size": 185
+ },
+ {
+  "slug": "apt-err-lock",
+  "title": "apt says the lock is held",
+  "keywords": [
+   "could not get lock",
+   "apt kilitli"
+  ],
+  "sha": "1257ed2f828f",
+  "size": 181
+ },
+ {
+  "slug": "apt-err-unable-locate",
+  "title": "apt: Unable to locate package",
+  "keywords": [
+   "unable to locate package",
+   "paket bulunamadı"
+  ],
+  "sha": "375870a943d1",
+  "size": 217
+ },
+ {
+  "slug": "apt-err-unmet-deps",
+  "title": "Unmet dependencies",
+  "keywords": [
+   "unmet dependencies",
+   "bağımlılık sorunu"
+  ],
+  "sha": "44b58da5d2c9",
+  "size": 183
+ },
+ {
   "slug": "archive-old-files",
   "title": "Archive old files",
   "keywords": [
@@ -5044,6 +5094,15 @@
   "size": 181
  },
  {
+  "slug": "docker-autostart",
+  "title": "Start containers at boot",
+  "keywords": [
+   "docker açılışta başlat"
+  ],
+  "sha": "80b6a1707312",
+  "size": 166
+ },
+ {
   "slug": "docker-build-image",
   "title": "Build your own image",
   "keywords": [
@@ -5053,6 +5112,16 @@
   ],
   "sha": "6c010300d400",
   "size": 203
+ },
+ {
+  "slug": "docker-check-logs",
+  "title": "See why a container fails",
+  "keywords": [
+   "konteyner çalışmıyor",
+   "docker log"
+  ],
+  "sha": "3ce53110691c",
+  "size": 202
  },
  {
   "slug": "docker-cleanup",
@@ -5089,6 +5158,16 @@
   "size": 232
  },
  {
+  "slug": "docker-compose-stack",
+  "title": "Start a multi-service app with Compose",
+  "keywords": [
+   "docker compose kur",
+   "compose up"
+  ],
+  "sha": "7549948abe5f",
+  "size": 220
+ },
+ {
   "slug": "docker-errors",
   "title": "Common Docker problems",
   "keywords": [
@@ -5115,6 +5194,26 @@
   "size": 521
  },
  {
+  "slug": "docker-install-pi",
+  "title": "Install Docker on the Pi",
+  "keywords": [
+   "docker kur",
+   "docker yükle pi"
+  ],
+  "sha": "40ba37423c07",
+  "size": 321
+ },
+ {
+  "slug": "docker-limit-resources",
+  "title": "Limit a container's memory and CPU",
+  "keywords": [
+   "docker sınırla",
+   "konteyner bellek"
+  ],
+  "sha": "bad6c5631f4a",
+  "size": 197
+ },
+ {
   "slug": "docker-logs-size",
   "title": "Limit container log size",
   "keywords": [
@@ -5135,6 +5234,26 @@
   "size": 207
  },
  {
+  "slug": "docker-persistent-data",
+  "title": "Keep container data safe",
+  "keywords": [
+   "docker veri kalıcı",
+   "volume"
+  ],
+  "sha": "15d9e2f41d29",
+  "size": 182
+ },
+ {
+  "slug": "docker-remove-cleanup",
+  "title": "Remove containers and free space",
+  "keywords": [
+   "docker temizle",
+   "konteyner sil"
+  ],
+  "sha": "4d894b0b5a50",
+  "size": 187
+ },
+ {
   "slug": "docker-resource-limits",
   "title": "Limit container memory and CPU",
   "keywords": [
@@ -5153,6 +5272,36 @@
   ],
   "sha": "68fda6b3efb4",
   "size": 257
+ },
+ {
+  "slug": "docker-run-web-app",
+  "title": "Run a web app container",
+  "keywords": [
+   "konteyner çalıştır",
+   "docker ile site"
+  ],
+  "sha": "0789507bf866",
+  "size": 219
+ },
+ {
+  "slug": "docker-shell-into",
+  "title": "Open a shell in a container",
+  "keywords": [
+   "konteynere gir",
+   "docker exec"
+  ],
+  "sha": "14c87f95392a",
+  "size": 165
+ },
+ {
+  "slug": "docker-update-app",
+  "title": "Update a containerized app",
+  "keywords": [
+   "docker güncelle",
+   "imajı yenile"
+  ],
+  "sha": "0a2c41d2d615",
+  "size": 187
  },
  {
   "slug": "docker-update-images",
@@ -8288,6 +8437,56 @@
   ],
   "sha": "d62c97c35e76",
   "size": 185
+ },
+ {
+  "slug": "git-err-auth-failed",
+  "title": "git authentication failed",
+  "keywords": [
+   "authentication failed git",
+   "şifre kabul edilmiyor"
+  ],
+  "sha": "75e1df38a1c3",
+  "size": 207
+ },
+ {
+  "slug": "git-err-diverged",
+  "title": "Branches have diverged",
+  "keywords": [
+   "diverged",
+   "dallar ayrıştı"
+  ],
+  "sha": "9d6471b475ac",
+  "size": 171
+ },
+ {
+  "slug": "git-err-large-file",
+  "title": "Push rejected for a large file",
+  "keywords": [
+   "large file git",
+   "dosya çok büyük push"
+  ],
+  "sha": "7ad2a689df88",
+  "size": 202
+ },
+ {
+  "slug": "git-err-merge-conflict",
+  "title": "Resolve a git merge conflict",
+  "keywords": [
+   "merge conflict",
+   "git çakışma"
+  ],
+  "sha": "c2e8c1bc7ecd",
+  "size": 197
+ },
+ {
+  "slug": "git-err-not-repo",
+  "title": "fatal: not a git repository",
+  "keywords": [
+   "not a git repository",
+   "git deposu değil"
+  ],
+  "sha": "14cb4a3ccc08",
+  "size": 183
  },
  {
   "slug": "git-github-push",
@@ -13264,6 +13463,56 @@
   "size": 189
  },
  {
+  "slug": "net-err-407-proxy",
+  "title": "Proxy authentication required",
+  "keywords": [
+   "407 proxy",
+   "vekil sunucu hatası"
+  ],
+  "sha": "818da10a6c5a",
+  "size": 208
+ },
+ {
+  "slug": "net-err-could-not-resolve",
+  "title": "Could not resolve host",
+  "keywords": [
+   "could not resolve host",
+   "isim çözülemedi"
+  ],
+  "sha": "8c396253ccd1",
+  "size": 179
+ },
+ {
+  "slug": "net-err-host-key-changed",
+  "title": "SSH host key changed warning",
+  "keywords": [
+   "host key changed",
+   "ssh uyarısı"
+  ],
+  "sha": "d822cff45ce2",
+  "size": 221
+ },
+ {
+  "slug": "net-err-ssh-refused",
+  "title": "SSH connection refused",
+  "keywords": [
+   "ssh connection refused",
+   "ssh bağlanmıyor"
+  ],
+  "sha": "9b22055f6e2f",
+  "size": 206
+ },
+ {
+  "slug": "net-err-ssl",
+  "title": "SSL certificate problem",
+  "keywords": [
+   "ssl certificate problem",
+   "sertifika hatası"
+  ],
+  "sha": "10159777e927",
+  "size": 193
+ },
+ {
   "slug": "net-hotspot-create",
   "title": "Create a Wi-Fi hotspot",
   "keywords": [
@@ -15232,6 +15481,156 @@
   ],
   "sha": "3b62704a0c54",
   "size": 235
+ },
+ {
+  "slug": "py-err-attribute",
+  "title": "Fix AttributeError",
+  "keywords": [
+   "attributeerror",
+   "has no attribute"
+  ],
+  "sha": "c9ac4acf603b",
+  "size": 189
+ },
+ {
+  "slug": "py-err-connection",
+  "title": "Fix connection errors in Python",
+  "keywords": [
+   "connectionerror",
+   "bağlantı hatası python"
+  ],
+  "sha": "862665cd530c",
+  "size": 185
+ },
+ {
+  "slug": "py-err-filenotfound",
+  "title": "Fix FileNotFoundError",
+  "keywords": [
+   "filenotfounderror",
+   "dosya bulunamadı python"
+  ],
+  "sha": "88825521f963",
+  "size": 210
+ },
+ {
+  "slug": "py-err-import-circular",
+  "title": "Fix circular imports",
+  "keywords": [
+   "circular import",
+   "döngüsel import"
+  ],
+  "sha": "34a44cdcaa02",
+  "size": 198
+ },
+ {
+  "slug": "py-err-indentation",
+  "title": "Fix IndentationError",
+  "keywords": [
+   "indentationerror",
+   "girinti hatası python"
+  ],
+  "sha": "4dd60479df3f",
+  "size": 196
+ },
+ {
+  "slug": "py-err-index",
+  "title": "Fix IndexError",
+  "keywords": [
+   "indexerror",
+   "list index out of range"
+  ],
+  "sha": "ef531089b009",
+  "size": 167
+ },
+ {
+  "slug": "py-err-key",
+  "title": "Fix KeyError",
+  "keywords": [
+   "keyerror",
+   "anahtar yok sözlük"
+  ],
+  "sha": "dd01625f3f61",
+  "size": 171
+ },
+ {
+  "slug": "py-err-name",
+  "title": "Fix NameError",
+  "keywords": [
+   "nameerror",
+   "is not defined"
+  ],
+  "sha": "90a714cb7023",
+  "size": 181
+ },
+ {
+  "slug": "py-err-permission",
+  "title": "Fix PermissionError",
+  "keywords": [
+   "permissionerror",
+   "izin hatası python"
+  ],
+  "sha": "4afecb5cf60b",
+  "size": 188
+ },
+ {
+  "slug": "py-err-recursion",
+  "title": "Fix RecursionError",
+  "keywords": [
+   "recursionerror",
+   "maximum recursion"
+  ],
+  "sha": "096325cddfc0",
+  "size": 167
+ },
+ {
+  "slug": "py-err-shadowing",
+  "title": "Script named like a library",
+  "keywords": [
+   "kendi dosyam modülü bozuyor",
+   "isim çakışması"
+  ],
+  "sha": "3f3bac7f288c",
+  "size": 222
+ },
+ {
+  "slug": "py-err-syntax",
+  "title": "Fix SyntaxError",
+  "keywords": [
+   "syntaxerror",
+   "sözdizimi hatası"
+  ],
+  "sha": "30c0917dc1e2",
+  "size": 208
+ },
+ {
+  "slug": "py-err-type",
+  "title": "Fix TypeError",
+  "keywords": [
+   "typeerror",
+   "unsupported operand"
+  ],
+  "sha": "bb4460f1d6f1",
+  "size": 184
+ },
+ {
+  "slug": "py-err-unicode",
+  "title": "Fix Unicode errors",
+  "keywords": [
+   "unicodeerror",
+   "karakter hatası python"
+  ],
+  "sha": "068351bff28c",
+  "size": 185
+ },
+ {
+  "slug": "py-err-value",
+  "title": "Fix ValueError",
+  "keywords": [
+   "valueerror",
+   "invalid literal"
+  ],
+  "sha": "3d20205a17d2",
+  "size": 174
  },
  {
   "slug": "py-tool-age-calc",
@@ -17495,6 +17894,106 @@
   ],
   "sha": "5cc8178d2f68",
   "size": 733
+ },
+ {
+  "slug": "sh-err-argument-list",
+  "title": "Fix 'Argument list too long'",
+  "keywords": [
+   "argument list too long",
+   "çok fazla dosya"
+  ],
+  "sha": "bb3312d54361",
+  "size": 181
+ },
+ {
+  "slug": "sh-err-broken-pipe",
+  "title": "Understand 'Broken pipe'",
+  "keywords": [
+   "broken pipe",
+   "boru kırıldı"
+  ],
+  "sha": "62f7f2d05477",
+  "size": 190
+ },
+ {
+  "slug": "sh-err-cannot-execute",
+  "title": "Fix 'cannot execute binary file'",
+  "keywords": [
+   "cannot execute binary",
+   "çalıştırılamıyor"
+  ],
+  "sha": "a4176658c8b0",
+  "size": 189
+ },
+ {
+  "slug": "sh-err-command-not-found",
+  "title": "Fix 'command not found'",
+  "keywords": [
+   "command not found",
+   "komut bulunamadı"
+  ],
+  "sha": "b1d7244317cd",
+  "size": 204
+ },
+ {
+  "slug": "sh-err-device-busy",
+  "title": "Fix 'Device or resource busy'",
+  "keywords": [
+   "device busy",
+   "kaynak meşgul"
+  ],
+  "sha": "5b354413a22e",
+  "size": 168
+ },
+ {
+  "slug": "sh-err-disk-full",
+  "title": "Fix 'No space left on device'",
+  "keywords": [
+   "no space left",
+   "disk dolu hatası"
+  ],
+  "sha": "20ea68b4cd10",
+  "size": 176
+ },
+ {
+  "slug": "sh-err-no-such-file",
+  "title": "Fix 'No such file or directory'",
+  "keywords": [
+   "no such file or directory",
+   "dosya yok"
+  ],
+  "sha": "97845484b57b",
+  "size": 213
+ },
+ {
+  "slug": "sh-err-permission-denied",
+  "title": "Fix 'Permission denied' in the shell",
+  "keywords": [
+   "permission denied",
+   "izin reddedildi"
+  ],
+  "sha": "2cbfbbdc8bdb",
+  "size": 197
+ },
+ {
+  "slug": "sh-err-read-only",
+  "title": "Fix 'Read-only file system'",
+  "keywords": [
+   "read-only file system",
+   "yazılamıyor"
+  ],
+  "sha": "963674ef99bf",
+  "size": 206
+ },
+ {
+  "slug": "sh-err-text-busy",
+  "title": "Fix 'Text file busy'",
+  "keywords": [
+   "text file busy",
+   "dosya kullanımda"
+  ],
+  "sha": "e8f14d6da72f",
+  "size": 180
  },
  {
   "slug": "site-security-headers",
