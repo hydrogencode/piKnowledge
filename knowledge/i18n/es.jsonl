@@ -7863,6 +7863,7 @@
 {"id": "36cb6845026e", "tip": "Monitorea la expiración de los certificados; las renovaciones automatizadas pueden fallar silenciosamente."}
 {"id": "409a2767915b", "tip": "Los cambios de DNS pueden tardar en propagarse; reduce el TTL antes de cambios planeados."}
 {"id": "6f38d7c0fdd5", "tip": "Coloca una página de estado o un endpoint de verificación de salud en cada servicio para comprobaciones rápidas."}
+{"id": "dbbcd46dc449", "tip": "Limite la tasa (rate-limit) de las páginas públicas de inicio de sesión y API para ralentizar la adivinación de contraseñas."}
 {"id": "5c7c45ecb509", "tip": "fail2ban lee registros y bloquea direcciones con inicios de sesión fallidos repetidos."}
 {"id": "b3a7a200e25d", "tip": "Desactiva el inicio de sesión SSH con contraseña después de configurar las claves: PasswordAuthentication no."}
 {"id": "48fa85425511", "tip": "Mantén actualizado el firmware del router; es la puerta de entrada de la red doméstica."}
