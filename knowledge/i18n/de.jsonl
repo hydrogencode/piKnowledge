@@ -5551,6 +5551,7 @@
 {"id": "397c4d1cb56f", "tip": "Verwenden Sie apt-mark hold name, um ein Paket auf seiner aktuellen Version zu halten, wenn ein Upgrade bekanntermaßen Ihr Setup beschädigt, und heben Sie dies später mit unhold auf."}
 {"id": "3a8cceee9c3a", "tip": "Wenn apt eine Sperre meldet, läuft ein anderes Update; warten Sie, bis es fertig ist, anstatt Sperrdateien zu löschen, was die Paketdatenbank beschädigen kann."}
 {"id": "16d885ee447a", "tip": "Verwenden Sie apt full-upgrade anstelle von upgrade, wenn sich Abhängigkeiten geändert haben; es kann Pakete entfernen oder hinzufügen, um ein Upgrade abzuschließen, das ein einfaches upgrade überspringen würde."}
+{"id": "a4301f0d0ce6", "tip": "Testen Sie Seiten auf einem echten Telefon und nicht nur in einem in der Größe veränderten Desktop-Fenster; Touch, Tastatur, Sicherheitsbereiche und Mikrofonberechtigungen verhalten sich unterschiedlich."}
 {"id": "378d45adc9cd", "tip": "Spracherkennung im Browser benötigt HTTPS oder localhost; bei einfachem HTTP wird die Mikrofonberechtigung nicht angeboten und die Funktion schlägt lautlos fehl."}
 {"id": "142f9f76f94e", "tip": "Der Mikrofonzugriff funktioniert in vielen Browsern erst nach einer Benutzergeste; starten Sie die Aufnahme daher per Tastendruck und zeigen Sie deutlich an, wenn die Aufnahme aktiv ist."}
 {"id": "0cfc4e16ee0c", "tip": "Verwenden Sie die Permissions API, um den Mikrofonstatus zu prüfen und eine hilfreiche Nachricht anzuzeigen, wenn es blockiert ist, einschließlich der Anleitung zur Aktivierung in den Browsereinstellungen."}
@@ -5638,3 +5639,274 @@
 {"id": "adfd52591af8", "tip": "Verwende UTF-8 ohne Byte-Order-Mark für Textdateien und gib die Kodierung an, wenn du sie öffnest; gemischte Kodierungen sind der Hauptgrund, warum türkische Buchstaben zu Fragezeichen werden."}
 {"id": "9e22b14b3511", "tip": "Verwende LF-Zeilenenden in Skripten für Linux; ein mit CRLF gespeichertes Skript schlägt mit einer „bad interpreter“-Meldung fehl, da der Wagenrücklauf Teil des Namens wird."}
 {"id": "49f4e13fb857", "tip": "Setze das Ausführungs-Bit mit chmod +x nur bei Skripten, die es benötigen, und starte Skripte mit einem korrekten Shebang wie #!/usr/bin/env python3."}
+{"id": "df678016b8c4", "tip": "Verwenden Sie chmod 600 für Dateien mit Secrets und 700 für private Ordner; die Standardberechtigungen erlauben anderen Benutzern auf dem Rechner, diese zu lesen."}
+{"id": "d00694df8de9", "tip": "Halten Sie Dateinamen einfach: Kleinbuchstaben, keine Leerzeichen, keine türkischen Buchstaben in Pfaden, die von Programmen verwendet werden; einige Tools und Shells verarbeiten diese fehlerhaft."}
+{"id": "2a06c1187a88", "tip": "Verwenden Sie Symlinks, um zwischen Versionen eines Ordners zu wechseln, z. B. current, das auf release-2 zeigt; das Ändern des Links ist atomar und schnell rückgängig zu machen."}
+{"id": "e621130ab204", "tip": "Verwenden Sie df -h, um den freien Speicherplatz zu prüfen, und du -sh *, um große Ordner zu finden; volle Festplatten stecken hinter vielen mysteriösen Fehlern."}
+{"id": "05add565c16c", "tip": "Verwenden Sie inotifywait oder eine einfache Prüfung der Änderungszeit, um auf sich ändernde Dateien zu reagieren, anstatt in kurzen Intervallen zu pollen."}
+{"id": "be043fcb63bb", "tip": "Verwenden Sie JSON Lines für wachsende Protokolle und Datensätze; jede Zeile ist ein vollständiger Datensatz, daher ist das Anhängen sicher und eine defekte Zeile ruiniert nicht die Datei."}
+{"id": "be8f161b0c4b", "tip": "Verwenden Sie ISO 8601-Daten in Dateinamen und Daten, wie 2026-11-15, da sie korrekt sortiert werden und in jedem Land verstanden werden."}
+{"id": "18860b98b49e", "tip": "Verwenden Sie gzip für Protokollarchive und zip für Dateien, die Sie an Windows-Benutzer senden; beide sind überall ohne zusätzliche Installationen verfügbar."}
+{"id": "4686bed0a548", "tip": "Überprüfen Sie die Prüfsumme heruntergeladener Installationsprogramme, wenn der Herausgeber eine bereitstellt; dies erkennt defekte Downloads und einige Arten von Manipulationen."}
+{"id": "4484f77fff08", "tip": "Verwenden Sie einen separaten Upload-Ordner mit Größenbeschränkung und automatischer Bereinigung; Benutzer-Uploads, die nie ablaufen, füllen früher oder später die Festplatten."}
+{"id": "cd3952084c88", "tip": "Verwenden Sie os.walk oder pathlib.rglob für das Durchlaufen von Bäumen und überspringen Sie versteckte sowie Cache-Ordner explizit; das Durchlaufen des Ordners der virtuellen Umgebung verschwendet Zeit."}
+{"id": "38c7eb7176a6", "tip": "Halten Sie generierte Dateien aus dem Quellordner fern oder listen Sie sie in .gitignore auf; das Mischen macht Diffs unübersichtlich und verbirgt echte Änderungen."}
+{"id": "1b677084e0ad", "tip": "Verwenden Sie curl -I, um nur Antwort-Header zu betrachten, curl -v für die gesamte Konversation und --http1.1, um Protokollunterschiede auszuschließen."}
+{"id": "17da8610d70d", "tip": "Verwenden Sie nslookup oder getent hosts, um zu prüfen, wie ein Name auf diesem Rechner aufgelöst wird; der System-Resolver kann sich von dem unterscheiden, was ein Browser verwendet."}
+{"id": "1f6094c22d41", "tip": "Verwenden Sie ping für die Erreichbarkeit und traceroute oder mtr für den Pfad; ein Verlust, der an einem Hop beginnt und bis zum Ende anhält, ist ein echtes Problem, Verlust an nur einem Hop ist oft Ratenbegrenzung."}
+{"id": "4f4a1b6b4833", "tip": "Verwenden Sie nc -vz host port, um zu testen, ob ein TCP-Port Verbindungen akzeptiert, was Netzwerkprobleme von Anwendungsproblemen trennt."}
+{"id": "4f7a10bf2b90", "tip": "Verwenden Sie einen TCP-Keepalive oder einen Anwendungs-Heartbeat; NAT-Geräte vergessen inaktive Verbindungen nach wenigen Minuten und trennen sie lautlos."}
+{"id": "731b5537dcad", "tip": "Verwenden Sie TLS 1.2 oder neuer und halten Sie Zertifikate automatisch erneuert; ein abgelaufenes Zertifikat legt den gesamten Dienst für jeden Benutzer sofort lahm."}
+{"id": "97ee5af44e9f", "tip": "Verwenden Sie automatische Zertifikate im Let's Encrypt-Stil auf Ihrem eigenen Server und überwachen Sie das Ablaufdatum separat, falls die Erneuerung fehlschlägt."}
+{"id": "597bbbf42729", "tip": "Verwenden Sie ein CDN für große statische Dateien und einen einfachen Server für dynamische Teile; jeder tut, was er gut kann, und Ihre Serverlast sinkt."}
+{"id": "8d01a287bfa1", "tip": "Verwenden Sie HTTP-Statuscodes korrekt: 200 für Erfolg, 400 für fehlerhafte Eingabe, 401 für fehlende Anmeldung, 403 für keine Berechtigung, 404 für unbekannt, 429 für Ratenbegrenzungen, 500 für Serverfehler."}
+{"id": "cf181cd68b0b", "tip": "Verwenden Sie gzip- oder brotli-Kompression bei Textantworten; JSON und HTML schrumpfen oft um 70 Prozent oder mehr, was bei langsamen Mobilfunknetzen hilft."}
+{"id": "bcb042eb7dc4", "tip": "Verwenden Sie einen Namen und einen Port in der Konfiguration, keine Adresse; Namen ermöglichen es Ihnen, Dienste zu verschieben und Hosts zu ändern, ohne jedes Gerät anzufassen."}
+{"id": "17b2972382a9", "tip": "Verwenden Sie separate Ports oder Pfade für die öffentliche API und für Admin-Tools und halten Sie Admin-Tools hinter einer Anmeldung und einer Zulassungsliste."}
+{"id": "21590c3f8bf2", "tip": "Verwenden Sie fail2ban oder eine einfache Ratenbegrenzung bei Anmeldeversuchen für jeden Server, der aus dem Internet erreichbar ist; automatisiertes Raten beginnt innerhalb weniger Stunden nach dem Online-Gehen."}
+{"id": "81d9672cf154", "tip": "Verwenden Sie eine Firewall, die eingehende Verbindungen standardmäßig verweigert und nur die von Ihnen verwendeten Ports öffnet; ufw macht dies auf Debian-basierten Systemen einfach."}
+{"id": "2de4243d0f23", "tip": "Verwenden Sie Wireshark oder tcpdump nur in Ihren eigenen Netzwerken und für Ihren eigenen Datenverkehr; das Mitschneiden ist der letzte Ausweg, wenn Protokolle und curl ein Problem nicht erklären."}
+{"id": "f7256519cca4", "tip": "Verwenden Sie das Flag --user-data-dir, um ein isoliertes Chromium-Profil für einen Kiosk oder einen Test auszuführen, und löschen Sie diesen Ordner, um den gesamten Status zurückzusetzen."}
+{"id": "ecce2dce9948", "tip": "Verwenden Sie --kiosk und --noerrdialogs sowie --disable-infobars für eine Vollbildanzeige und behalten Sie eine Möglichkeit zur Beendigung für Wartungsarbeiten, wie eine SSH-Sitzung."}
+{"id": "90e01ba166e1", "tip": "Verwenden Sie --autoplay-policy=no-user-gesture-required in Kiosk-Browsern, in denen Audio ohne Klick abgespielt werden muss, wie z. B. ein Warnton auf einer Statusanzeige."}
+{"id": "68ec58b7e64e", "tip": "Verwenden Sie chrome://version, um die genaue Befehlszeile und den Profilpfad eines laufenden Chromium zu sehen, was viele Fragen zum unterschiedlichen Verhalten erklärt."}
+{"id": "0e0fd66a0fcb", "tip": "Verwenden Sie chrome://inspect, um Seiten auf einem entfernten Gerät zu debuggen, und halten Sie Remote-Debugging-Ports an localhost gebunden oder durch einen SSH-Tunnel geschützt."}
+{"id": "824d082a05d0", "tip": "Verwenden Sie das Lighthouse-Panel für eine schnelle Überprüfung von Leistung, Barrierefreiheit und Best Practices; beheben Sie zuerst die größten Probleme und ignorieren Sie winzige Punktzahländerungen."}
+{"id": "b379c02b3d25", "tip": "Use the Performance panel to record a slow interaction and look for long tasks; one script that blocks the main thread for half a second is felt as lag."}
+{"id": "64fccea12e88", "tip": "Use the Sensors panel to simulate location and device orientation, and the Network panel throttling to test the page on a slow connection."}
+{"id": "1a0a36cbc1bb", "tip": "Use the Coverage panel to find unused CSS and JavaScript, and remove or lazy load the biggest unused parts."}
+{"id": "4fb2ccd58055", "tip": "Use xdotool search --name pattern to find windows by title and windowactivate to bring one to the front before sending keys."}
+{"id": "96602febe49b", "tip": "Use xdotool key ctrl+l then type then Return to navigate a browser address bar in a script; keyboard shortcuts are more stable than clicks."}
+{"id": "1267e911ee07", "tip": "Use xdotool getmouselocation to read the current pointer position when you build click scripts, and xdotool mousemove with --sync to wait for the move."}
+{"id": "28c1324ee3f2", "tip": "Use xdotool with DISPLAY=:0 when you run it from SSH or a service, and make sure the user owns the X session, or it will fail to connect."}
+{"id": "fbc82874f804", "tip": "Add a short sleep after window changes before sending keys; applications need a moment to show and focus, and keys sent too early are lost."}
+{"id": "ce6c46b7d31c", "tip": "Keep tap targets at least 44 pixels high on touch screens, with space between them, so fingers do not hit the wrong control."}
+{"id": "2cf846b09656", "tip": "Show a loading state for operations longer than a second, and a progress indicator when the length is known; a frozen looking screen invites repeated taps."}
+{"id": "e6e622cc5a81", "tip": "Use color and a second signal, such as an icon or text, for status; about one in twelve men has some form of color vision difference."}
+{"id": "ffd07d681989", "tip": "Use high contrast between text and background; a contrast ratio of at least 4.5 to 1 for body text keeps screens readable outdoors and for older eyes."}
+{"id": "11c06a4b7e1c", "tip": "Make the connection state visible, for example Online or Offline with a clear color and word; users should never wonder whether the data is current."}
+{"id": "50dfa4284f05", "tip": "Keep the primary action in a consistent place on every screen, and make it look different from secondary actions."}
+{"id": "62f9410b5af6", "tip": "Support the keyboard on desktop apps: Enter to confirm, Escape to cancel, Tab order that follows the layout and visible focus outlines."}
+{"id": "06c560a91a53", "tip": "Remember window size and position on desktop apps, and restore them at start; people notice immediately when an app forgets them."}
+{"id": "0e5d56945343", "tip": "Do not block the interface thread with network calls; run them in the background and update the interface when the result arrives."}
+{"id": "86e0056a7ab5", "tip": "Use a splash or wake screen only to cover real loading time; when the app is ready, show it at once instead of making people wait for an animation."}
+{"id": "d318f1b2b83b", "tip": "Test with the system font size increased and with a small window; layouts that only work at one size break for many real users."}
+{"id": "9c97f34ae590", "tip": "Write button labels as verbs: Save, Connect, Restart agent; vague labels such as OK or Submit make people read the whole dialog first."}
+{"id": "f4b4f1d69f01", "tip": "Show the strength or rules of a new password as the person types, and allow pasting from password managers; blocking paste hurts security."}
+{"id": "70608af702aa", "tip": "Let the person sign in with e-mail or a short code instead of a password if the product allows it; fewer passwords mean fewer resets and leaks."}
+{"id": "93f61844978a", "tip": "Lock or slow down sign in after repeated failures per account and per address, and notify the owner; this stops guessing without blocking real users forever."}
+{"id": "c89e7c45e955", "tip": "Keep the sign up form short: e-mail, password and nothing else; ask for more details after the person has seen the value of the product."}
+{"id": "ce932ee4bb9f", "tip": "Use inputmode and type attributes so phones show the right keyboard: email, tel, numeric; typing on the wrong keyboard is a common reason to give up."}
+{"id": "595ee13703b8", "tip": "Keep the submit button enabled and show errors after the click; disabled buttons without an explanation leave people guessing what is missing."}
+{"id": "2631dd5cfce8", "tip": "Use a visible text for invite or access codes and accept both uppercase and lowercase with spaces removed; people paste codes with extra spaces."}
+{"id": "e3bdb38f7928", "tip": "Require re-entering the password, or a fresh code, before changing e-mail, password or deleting an account, even when the person is signed in."}
+{"id": "4b2e107ec1ef", "tip": "Show a clear success message after the form is sent, say what will happen next and when, and give a way to correct mistakes."}
+{"id": "bd01d4604e00", "tip": "Use the Web Speech API only as a convenience; recognition quality, language support and privacy differ between browsers, so keep a typing fallback."}
+{"id": "03010ce2c9e2", "tip": "Set recognition.lang to a language tag such as tr-TR for Turkish; the default follows the browser language and may not match what the person speaks."}
+{"id": "7f1d1ccc29b2", "tip": "Use continuous and interimResults carefully in speech recognition; interim results give quick feedback but can change, so commit text only on final results."}
+{"id": "227ed85e9f54", "tip": "Handle the onerror event of speech recognition: not-allowed means permission was denied, no-speech means silence and network means the service was unreachable."}
+{"id": "31872a14a4c9", "tip": "Use MediaRecorder to record audio and send chunks to your server; check isTypeSupported because the supported formats differ between browsers."}
+{"id": "9d89d7d82953", "tip": "Use getUserMedia constraints such as echoCancellation and noiseSuppression for voice input; they help recognition in noisy rooms."}
+{"id": "bb199eb10b43", "tip": "Stop all tracks of a media stream when you finish with the microphone, or the browser keeps showing the recording indicator."}
+{"id": "1c088a9e2e22", "tip": "Use the Notification API only after a clear user action and explain why; permission requests on page load are often blocked and annoy people."}
+{"id": "f5129835ef17", "tip": "Use history.pushState for navigation inside single page apps and handle the popstate event, so the back button behaves the way people expect."}
+{"id": "7a5f57cf0ad4", "tip": "Use IntersectionObserver for lazy loading and infinite lists; it is more efficient than scroll handlers that run on every pixel."}
+{"id": "27bef45d094c", "tip": "Use requestAnimationFrame for animations and avoid layout reads and writes in the same frame, which causes slow forced reflows."}
+{"id": "dfb1b87922bd", "tip": "Verwenden Sie die Clipboard API mit einer Nutzergeste für Kopieren-Schaltflächen und zeigen Sie eine kurze Copied-Meldung an, damit die Nutzer wissen, dass es funktioniert hat."}
+{"id": "b29f7f2a1fe8", "tip": "Verwenden Sie für Textfelder das input-Ereignis anstelle von keyup; es wird auch bei Einfügen, Ziehen, Sprachdiktat und automatischer Vervollständigung ausgelöst."}
+{"id": "20089a2faa37", "tip": "Verwenden Sie Ereignisdelegation auf einem Elternelement für lange Listen; ein Listener verarbeitet alle Elemente, auch solche, die später hinzugefügt werden."}
+{"id": "25dc55c67cb2", "tip": "Verwenden Sie das dialog-Element für Modals; es bietet Fokus-Handling, die Escape-Taste und einen Hintergrund ohne eine benutzerdefinierte Bibliothek."}
+{"id": "b925e1fb40eb", "tip": "Verwenden Sie CSS grid für zweidimensionale Layouts und flexbox für eindimensionale Zeilen und Spalten; das richtige Kombinieren beseitigt die meisten Layout-Hacks."}
+{"id": "279442d662d6", "tip": "Verwenden Sie dvh-Einheiten für mobile Layouts mit voller Höhe; 100vh auf Smartphones beinhaltet den Bereich hinter der Adressleiste und führt dazu, dass Inhalte abgeschnitten werden."}
+{"id": "9d7af2f0f14c", "tip": "Verwenden Sie env(safe-area-inset-bottom) padding für feste Leisten auf Smartphones mit abgerundeten Ecken und Gestenbereichen, damit Schaltflächen nicht verdeckt werden."}
+{"id": "d77a3097b43b", "tip": "Verwenden Sie font-display swap für Web-Fonts, damit Text sofort sichtbar ist, und bevorzugen Sie System-Fonts für Apps, bei denen Geschwindigkeit wichtiger ist als ein individuelles Aussehen."}
+{"id": "912dd1990e49", "tip": "Verwenden Sie shellcheck für jedes Skript, wenn es verfügbar ist; es findet nicht in Anführungszeichen gesetzte Variablen, fehlende Prüfungen und Portabilitätsfehler, bevor sie Schaden anrichten."}
+{"id": "a2d95a9b8366", "tip": "Verwenden Sie Here-Documents mit einem in Anführungszeichen gesetzten Marker, cat <<'EOF', um Dateien zu schreiben, ohne dass die Shell Variablen innerhalb des Textes expandiert."}
+{"id": "dab2467d366f", "tip": "Verwenden Sie Prozesssubstitution wie diff <(sort a) <(sort b) in Bash, um Befehlsausgaben zu vergleichen, ohne temporäre Dateien zu erstellen."}
+{"id": "4773ae9583a1", "tip": "Verwenden Sie getopts für einfaches Parsen von Optionen in Bash-Skripten und geben Sie eine Usage-Meldung aus, wenn die Argumente falsch sind."}
+{"id": "394ca88aa6b7", "tip": "Verwenden Sie readonly für Konstanten und local für Variablen innerhalb von Funktionen, damit Funktionen nicht versehentlich den globalen Zustand ändern."}
+{"id": "6f0bae9e8718", "tip": "Verwenden Sie Exit-Codes konsistent: 0 für Erfolg, 1 für allgemeine Fehler und andere kleine Zahlen für spezifische Probleme, die Aufrufer testen können."}
+{"id": "9f79a06184df", "tip": "Verwenden Sie read -s -p für Passwortabfragen, damit der Text nicht angezeigt wird, und übergeben Sie niemals Geheimnisse als Befehlszeilenargumente, die andere Benutzer in Prozesslisten sehen können."}
+{"id": "c3796812c96d", "tip": "Verwenden Sie History-Kontrolle, ein führendes Leerzeichen oder HISTCONTROL=ignorespace, um Befehle mit Geheimnissen aus der Shell-History fernzuhalten."}
+{"id": "206882da2b11", "tip": "Verwenden Sie alias und Funktionen in Ihrem Profil für lange Befehle, die Sie wiederholen, und behalten Sie echte Automatisierung in Skripten unter Versionskontrolle."}
+{"id": "e2545b2418b6", "tip": "Verwenden Sie watch -n 2 command, um einen Befehl alle zwei Sekunden zu wiederholen und Änderungen live zu sehen, wie z. B. den Servicestatus oder die Festplattennutzung."}
+{"id": "380b8105cac8", "tip": "Verwenden Sie tmux oder screen für lang laufende Arbeiten über SSH, damit eine unterbrochene Verbindung den Job nicht beendet und Sie sich später wieder verbinden können."}
+{"id": "5efabe3b1734", "tip": "Verwenden Sie nohup oder einen systemd-Service für Hintergrundprogramme, die Ihre Sitzung überdauern müssen; ein einfacher Job mit kaufmännischem Und stirbt, wenn das Terminal geschlossen wird."}
+{"id": "60f5841ab2c9", "tip": "Verwenden Sie ps aux | grep -v grep oder pgrep -af name, um Prozesse zu finden, und pkill -f vorsichtig, da Muster mehr treffen können, als Sie beabsichtigen."}
+{"id": "fbbb916a5536", "tip": "Verwenden Sie kill mit SIGTERM zuerst, damit Programme aufräumen können, und kill -9 nur, wenn sie es ignorieren; SIGKILL kann nicht behandelt werden und kann Lock-Dateien hinterlassen."}
+{"id": "78a9b05db9ec", "tip": "Verwenden Sie lsof -i :8000, um zu sehen, welcher Prozess einen Port belegt, und fuser -n tcp 8000 als Alternative, wenn lsof nicht installiert ist."}
+{"id": "8d54ecd98560", "tip": "Verwenden Sie journalctl --disk-usage und journalctl --vacuum-size, um zu verhindern, dass System-Logs eine kleine SD-Karte füllen."}
+{"id": "413e4eff60f9", "tip": "Verwenden Sie top oder htop, sortiert nach Speicher, um Lecks zu finden, und beobachten Sie die Resident-Größe eines Prozesses über Stunden, nicht Sekunden."}
+{"id": "3561ac8342c1", "tip": "Verwenden Sie uptime, um die Load-Durchschnitte zu sehen; eine Last, die über längere Zeit höher ist als die Anzahl der Kerne, bedeutet, dass die Maschine überlastet ist."}
+{"id": "a20cc592415c", "tip": "Verwenden Sie dmesg -T, um Kernel-Meldungen mit lesbaren Zeiten zu lesen, was Festplattenfehler, Unterspannungswarnungen und Out-of-Memory-Kills anzeigt."}
+{"id": "8bdb0621b31d", "tip": "Verwenden Sie virtuelle Umgebungen pro Projekt und eine requirements-Datei; installieren Sie niemals Projektpakete in das System-Python auf Debian-basierten Systemen, was System-Tools schützt."}
+{"id": "9f5eba72a020", "tip": "Verwenden Sie aiohttp web.Application mit on_startup- und on_cleanup-Hooks, um geteilte Ressourcen wie Datenbank-Pools und Hintergrundaufgaben zu öffnen und zu schließen."}
+{"id": "7df4c0662b23", "tip": "Verwenden Sie aiohttp ClientSession einmal und verwenden Sie sie für viele Anfragen wieder; das Erstellen einer neuen Sitzung für jede Anfrage verschwendet Verbindungen und erzeugt Warnungen."}
+{"id": "7617fd670647", "tip": "Verwenden Sie websockets oder aiohttp Heartbeat-Argumente, um tote Peers zu erkennen; setzen Sie Ping-Intervalle kürzer als das Idle-Timeout Ihres Proxys."}
+{"id": "714850a945ea", "tip": "Verwenden Sie requests.Session, um Verbindungen wiederzuverwenden und Standard-Header zu setzen, und übergeben Sie immer ein timeout; Anfragen ohne Timeout können ewig warten."}
+{"id": "c2ee86c6ea19", "tip": "Verwenden Sie pydantic oder dataclasses, um eingehendes JSON zu validieren, damit fehlerhafte Nachrichten von Geräten mit einem klaren Fehler am Rand des Programms fehlschlagen."}
+{"id": "a8de428861c7", "tip": "Verwenden Sie orjson oder das Standard-json-Modul; für kleine Nachrichten ist das Standardmodul schnell genug und hat keine zusätzliche Abhängigkeit, die auf einem Pi installiert werden muss."}
+{"id": "5690ab9c80b8", "tip": "Verwenden Sie psutil, um CPU-, Speicher-, Festplatten- und Netzwerknutzung auf portable Weise für Agenten-Statusberichte zu lesen, anstatt die Befehlsausgabe zu parsen."}
+{"id": "d35c260a5d05", "tip": "Verwenden Sie platform.node und platform.platform für grundlegende Host-Informationen in Heartbeat-Nachrichten, aber senden Sie nicht mehr persönliche Details als nötig."}
+{"id": "0f33cbd6a283", "tip": "Verwenden Sie einen kleinen Retry-Helfer mit exponentiellem Backoff für Netzwerkaufrufe von Agenten und fügen Sie Jitter hinzu, damit viele Geräte nicht im selben Moment erneut versuchen."}
+{"id": "d5aeb3d1bbca", "tip": "Verwenden Sie time.sleep in kleinen Schritten oder Event.wait innerhalb von Schleifen, damit eine Stopp-Anfrage innerhalb einer Sekunde bemerkt wird, nicht nach einem langen Schlaf."}
+{"id": "358142e30152", "tip": "Verwenden Sie Typ-Hinweise für öffentliche Funktionen; Editoren erkennen dann falsche Argumente, und die Hinweise dienen als kurze Dokumentation dessen, was hinein- und herausgeht."}
+{"id": "90d71d6e4f47", "tip": "Verwenden Sie pathlib.Path.home() / '.config' / name für benutzerspezifische Einstellungen und erstellen Sie den Ordner mit mkdir(parents=True, exist_ok=True)."}
+{"id": "3e45804cac6e", "tip": "Verwenden Sie json-Dateien mit einem version-Feld für den lokalen Status; wenn sich das Format ändert, kann der Loader alte Dateien migrieren, anstatt abzustürzen."}
+{"id": "cc7014292c49", "tip": "Verwenden Sie eine Lock-Datei oder eine Socket-Bind-Prüfung, um sicherzustellen, dass nur eine Kopie eines Agenten läuft; zwei Kopien, die auf denselben Server antworten, verursachen verwirrende doppelte Nachrichten."}
+{"id": "8dcece900ba1", "tip": "Verwenden Sie traceback.format_exc(), um den vollständigen Fehler in Ihre Log-Nachricht aufzunehmen, wenn Sie eine allgemeine Exception am Anfang einer Schleife abfangen, die weiterlaufen muss."}
+{"id": "d819aae4f34d", "tip": "Verwenden Sie importlib.metadata.version('package'), um eine installierte Version zur Laufzeit auszulesen und in die Diagnoseausgabe aufzunehmen."}
+{"id": "9e77367a5909", "tip": "Verwenden Sie sys.version_info für Versionsprüfungen und geben Sie einen klaren Fehler aus, wenn die Python-Version zu alt ist, anstatt eines verwirrenden Syntaxfehlers."}
+{"id": "0a27728086a1", "tip": "Verwenden Sie String-Methoden und in-Prüfungen, bevor Sie zu regulären Ausdrücken greifen; einfacher Code ist leichter zu lesen und enthält weniger wahrscheinlich versteckte Leistungsprobleme."}
+{"id": "c3eed7ce9658", "tip": "Sprachassistenten sollten bestätigen, was sie gehört haben, bevor sie Aktionen mit Nebenwirkungen ausführen; eine falsche Transkription, die eine Nachricht sendet, ist schlimmer als eine zusätzliche Rückfrage."}
+{"id": "afce225968bd", "tip": "Zeigen Sie das Transkript des Erkannten an, auch wenn nur kurz; Menschen vertrauen einer Sprachfunktion mehr, wenn sie sehen und korrigieren können, was verstanden wurde."}
+{"id": "96aa201d6fe3", "tip": "Halten Sie Sprachbefehle kurz und lassen Sie die Leute sie in eigenen Worten sagen; das Abgleichen der Bedeutung funktioniert besser als das Erzwingen exakter Phrasen."}
+{"id": "0adcfac32610", "tip": "Geben Sie Sprachfunktionen eine sichtbare Stopp-Taste und ein gesprochenes oder visuelles Signal, wenn das Zuhören beginnt und endet; versteckte Aufnahmen zerstören das Vertrauen."}
+{"id": "529fbfbde1b3", "tip": "Verarbeiten Sie Audio nur so lange wie nötig und teilen Sie den Leuten mit, wohin es gesendet wird; klare Datenschutzhinweise sind Teil des Produkts, kein rechtlicher Nachtrag."}
+{"id": "d9b60e023ba9", "tip": "Die türkische Spracherkennung hat Probleme mit Eigennamen, gemischtsprachigen Phrasen und Hintergrundgeräuschen; bieten Sie eine einfache Möglichkeit, ein Ergebnis durch Tippen zu korrigieren."}
+{"id": "a4929e38c8bd", "tip": "Fügen Sie eine Push-to-Talk-Option für laute Umgebungen hinzu; kontinuierliches Zuhören nimmt andere Stimmen und Musik auf und erzeugt seltsamen Text."}
+{"id": "39dd12a9a87b", "tip": "Messen Sie die Erkennungsqualität mit echten Aufnahmen von den Geräten Ihrer Benutzer, nicht nur mit sauberen Beispielen von Ihrem eigenen Mikrofon."}
+{"id": "941c6cad7b69", "tip": "Testen Sie Desktop-Diktierwerkzeuge mit mehreren Mikrofonen und den System-Datenschutzeinstellungen; blockierter Mikrofonzugriff ist die häufigste Ursache für stille Fehler."}
+{"id": "ca2e75f7f67f", "tip": "Wenn ein Sprachdienst ausgefallen ist, sagen Sie dies in einfachen Worten und halten Sie den Tipp-Pfad funktionsfähig; eine defekte Sprachfunktion sollte den Rest der App nicht blockieren."}
+{"id": "5301c4be14e5", "tip": "Wake-Words benötigen eine niedrige Fehlaktivierungsrate; testen Sie diese während normaler Unterhaltungen und passen Sie die Empfindlichkeit an, bis versehentliche Auslöser selten sind."}
+{"id": "e1baca727edf", "tip": "Halten Sie eine kleine lokale Warteschlange für Nachrichten bereit, wenn der Server nicht erreichbar ist, und senden Sie diese in der richtigen Reihenfolge, sobald die Verbindung wieder besteht; verwerfen Sie Benutzereingaben nicht stillschweigend."}
+{"id": "fba85b529250", "tip": "Zeigen Sie den Gerätestatus in einfachen Worten an: Çevrimiçi, Çevrimdışı, Güncelleniyor; vermeiden Sie Fachbegriffe, die nur der Entwickler versteht."}
+{"id": "756f140e0c8b", "tip": "Erlauben Sie den Leuten, ihre Geräte zu benennen; ein Gerät namens Salon ist leichter zu erkennen als eine lange Hardware-Kennung."}
+{"id": "9cb8e38ef846", "tip": "Halten Sie das Pairing einfach: ein kurzer Code, der auf einem Bildschirm angezeigt und auf dem anderen eingegeben wird, für einige Minuten gültig und dann verworfen."}
+{"id": "76ccda6711e4", "tip": "Schließen Sie die Registrierung, wenn Sie keine neuen Benutzer wünschen, mit einer Servereinstellung, die wieder umgeschaltet werden kann; ein öffentliches Registrierungsformular zieht schnell Bots an."}
+{"id": "09d98514b3c5", "tip": "Lassen Sie Sitzungen nach einer angemessenen Zeit ablaufen und ermöglichen Sie es den Leuten, sich von allen Geräten abzumelden; verlorene Telefone und gemeinsam genutzte Computer machen dies notwendig."}
+{"id": "a45de75170f1", "tip": "Verwenden Sie niemals echte Benutzerdaten in Screenshots, Test-Fixtures oder öffentlichen Repositories; ersetzen Sie diese vor der Weitergabe durch erfundene Werte."}
+{"id": "77a996dcb213", "tip": "Führen Sie ein Audit-Protokoll für wichtige Aktionen wie Anmeldung, Geräte-Pairing und Einstellungsänderungen mit Zeitstempel und Gerät und zeigen Sie es dem Kontoinhaber an."}
+{"id": "d9d72f3ae593", "tip": "Planen Sie den Update-Pfad für installierte Apps: Versionsprüfung beim Start, eine klare Nachricht, wenn ein Update erforderlich ist, und ein Download, der ohne die App funktioniert."}
+{"id": "c31d53a64f24", "tip": "Testen Sie Installationsprogramme auf einem sauberen Rechner; Software, die auf dem Computer des Entwicklers funktioniert, hängt oft von Bibliotheken ab, die andere nicht haben."}
+{"id": "9df3d058041e", "tip": "Signieren Sie Windows-Installationsprogramme, wenn möglich; unsignierte Programme lösen SmartScreen-Warnungen aus, die viele Benutzer vor dem ersten Start abbrechen lassen."}
+{"id": "b7749addfa23", "tip": "Halten Sie bei Android-Apps die minimal unterstützte Version bescheiden und testen Sie auf einem Low-End-Telefon; die meisten Beschwerden kommen von langsamen alten Geräten."}
+{"id": "008821e1bccc", "tip": "Behalten Sie Versionsnummern in Ihren APK-Dateinamen bei, wie z. B. app-1.6.apk, damit Benutzer und Support immer wissen, welcher Build installiert ist."}
+{"id": "eee28f82c6b0", "tip": "Mobilfunknetze ändern häufig Adressen; Apps sollten sich automatisch wieder verbinden und fortfahren, ohne den Benutzer erneut zur Anmeldung aufzufordern."}
+{"id": "b8dbbc06326b", "tip": "Akkulaufzeit ist auf Telefonen wichtig; vermeiden Sie ständige Wake-Locks und kurzes Polling und verwenden Sie Push-Nachrichten oder langlebige Verbindungen, die das System verwalten kann."}
+{"id": "a58ef719d15d", "tip": "Geben Sie der App einen klaren Offline-Bildschirm mit einer Wiederholen-Schaltfläche anstelle einer leeren Seite oder eines rohen Fehlertextes aus der Web-View."}
+{"id": "8955011267dc", "tip": "Behandeln Sie in einer Web-View-App Zurück-Button, Dateiauswahl, Berechtigungsanfragen und externe Links explizit; die Standardeinstellungen fühlen sich für Benutzer oft defekt an."}
+{"id": "7848d1ae5180", "tip": "Behandeln Sie die Mikrofonberechtigung in der App und auf der Webseite; sie nur an einer Stelle zu erlauben, ist ein häufiger Grund dafür, dass es im Browser funktioniert, aber nicht in der App."}
+{"id": "f52594276f61", "tip": "Versionieren Sie Ihre API und lassen Sie alte Versionen laufen, während installierte Apps aktualisiert werden, damit niemand am Tag der Bereitstellung ausgesperrt wird."}
+{"id": "91cb7aab42c7", "tip": "Cachen Sie statische Dateien in Apps und aktualisieren Sie diese mit einer Versionsnummer; Benutzer in langsamen Netzwerken sollten nicht bei jedem Start dasselbe Logo herunterladen."}
+{"id": "d5b933f75439", "tip": "Verwenden Sie in Fehlermeldungen für türkische Sprecher eine einfache Sprache und vermeiden Sie maschinell übersetzte technische Texte; kurze, klare Sätze werden von jedem verstanden."}
+{"id": "2c87e93eb882", "tip": "Schreiben Sie Release-Notes in ein oder zwei Zeilen pro Änderung, die den Benutzern sagen, was sie jetzt tun können, nicht welche Dateien bearbeitet wurden."}
+{"id": "2d95a252f6ab", "tip": "Führe eine Liste bekannter Probleme im Repository; das spart Support-Zeit und zeigt Nutzern, dass Probleme nachverfolgt werden."}
+{"id": "b6af4de93c40", "tip": "Überprüfe deine eigene Arbeit nach einer Pause; Fehler, die während der intensiven Arbeit unsichtbar waren, werden mit frischem Blick offensichtlich."}
+{"id": "dd896bfe3671", "tip": "Frage frühzeitig einen echten Nutzer um Feedback und beobachte ihn bei der Nutzung des Produkts, ohne zu helfen; seine Verwirrung zeigt, was zuerst behoben werden muss."}
+{"id": "3c814b230a97", "tip": "Automatisiere langweilige Prüfungen: Formatierung, Linting und Tests bei jedem Push, damit sich Reviews auf Design und Verhalten konzentrieren können."}
+{"id": "2dc867452d65", "tip": "Schreibe Tests für behobene Bugs; ein Bug, der zurückkehrt, ist ein größerer Verlust als die Zeit, den kleinen Test zu schreiben."}
+{"id": "bd48f415c711", "tip": "Halte Abhängigkeiten gering und bekannt; jedes Paket fügt Updates, Sicherheitsprobleme und Installationsprobleme auf kleinen Geräten hinzu."}
+{"id": "ec5dffd7d6ef", "tip": "Verwende semantische Versionierung für Releases: major für Breaking Changes, minor für Features und patch für Fixes; es sagt Nutzern, wie riskant ein Update ist."}
+{"id": "4b6ff6c88e57", "tip": "Zeichne die exakten Befehle auf, die dein Release bauen; ein Build, der nur vom Laptop einer Person funktioniert, ist ein Risiko für das gesamte Projekt."}
+{"id": "44a48aa7ef64", "tip": "Überprüfe die Lizenzen der Bibliotheken und Assets, die du auslieferst; einige erfordern Namensnennung und andere verbieten die kommerzielle Nutzung."}
+{"id": "40d3b69c4b48", "tip": "Begrenze, was jedes Token oder jeder Key tun kann; ein Geräte-Key, der nur Heartbeats senden kann, ist bei einem Leak weitaus weniger gefährlich als ein Admin-Key."}
+{"id": "d9d1da802fd6", "tip": "Trenne öffentliche Seiten von privaten in deinem Server-Code und teste die Regel mit einer Anfrage ohne Login; versehentlich öffentliche Daten sind ein häufiger Fehler."}
+{"id": "e4960388147c", "tip": "Entferne Debug-Endpunkte und ausführliche Fehlerseiten vor dem Live-Gang; sie geben Interna preis, die Angreifer nutzen."}
+{"id": "c6cc636a7636", "tip": "Halte zeitbasierte Funktionen testbar, indem du die aktuelle Zeit als Argument übergibst, anstatt die Uhr tief im Code auszulesen."}
+{"id": "b620a85c05bb", "tip": "Rate-limitiere teure Aktionen wie Spracherkennung pro Nutzer; ein hängender Client in einer Schleife kann dein gesamtes Kontingent in Minuten verbrauchen."}
+{"id": "f06b49ed57b1", "tip": "Speichere Passwörter nur als gesalzene, langsame Hashes und biete Passwortänderung und -zurücksetzung an; Klartext oder schnelle Hashes sind für kein Produkt akzeptabel."}
+{"id": "3c87bd3fa52e", "tip": "Plane das Speicherwachstum: Schätze Bytes pro Nachricht und Nutzer und setze Aufbewahrungsregeln; unbegrenzte Historie auf einem kleinen Server führt eines Tages zum Ausfall."}
+{"id": "58bbb6f60dbc", "tip": "Halte die Server-Zeitzone auf UTC und konvertiere nur im Interface; gemischte Zeitzonen verursachen zweimal im Jahr Fehler bei Zeitumstellungen."}
+{"id": "e8334d9640ff", "tip": "Prüfe, ob deine Seite mit Adblockern und strengen Datenschutzeinstellungen funktioniert; Skripte von Drittanbietern werden oft blockiert und können Seiten zerstören."}
+{"id": "b6d2d073a9b5", "tip": "Bereite eine kurze Statusseite oder Nachricht für Ausfälle vor; Nutzern mitzuteilen, was passiert, reduziert Support-Anfragen und schafft Vertrauen."}
+{"id": "c7952eca3f6f", "tip": "Beschrifte jeden Pi mit seinem Namen und seiner Adresse auf einem Aufkleber; wenn mehrere identische Boards im Regal liegen, spart das Etikett viel Zeit."}
+{"id": "97b460f5fc5b", "tip": "Verwende ein schreibgeschütztes Root-Dateisystem oder Overlay für Geräte, die durch Ziehen des Steckers ausgeschaltet werden; es verhindert die Beschädigung der Systemdateien."}
+{"id": "947d6a0e2498", "tip": "Verwende rpi-clone oder dd, um ein funktionierendes System auf eine Ersatzkarte zu kopieren, und halte eine zweite Karte für einen schnellen Austausch bereit."}
+{"id": "ad773c458c94", "tip": "Verwende vcgencmd measure_volts und get_throttled zusammen bei der Diagnose von seltsamem Verhalten; niedrige Spannung zeigt sich oft zuerst als USB- und Wi-Fi-Probleme."}
+{"id": "dcd355641820", "tip": "Verwende einen aktiven USB-Hub für Mikrofone, Festplatten und Kameras, die viel Strom ziehen; die Ports des Pi teilen sich ein begrenztes Budget."}
+{"id": "a31d776ed2d1", "tip": "Verwende rfkill list, um zu prüfen, ob Wi-Fi oder Bluetooth blockiert ist, und setze das Wi-Fi-Land; ein blockiertes Funkmodul sieht exakt wie ein defekter Adapter aus."}
+{"id": "ddb120cf9118", "tip": "Verwende nmcli auf neuerem Raspberry Pi OS, um Wi-Fi und Verbindungen zu verwalten, und nmcli device status, um zu sehen, welches Interface verbunden ist."}
+{"id": "a1c951572386", "tip": "Verwende hostnamectl set-hostname, um jedem Pi einen eindeutigen Namen zu geben; doppelte Namen verwirren DHCP, mDNS und deine eigenen Dashboards."}
+{"id": "0b8d6fda4dc1", "tip": "Verwende arecord -l und aplay -l, um Soundkarten aufzulisten, und setze das Standardgerät in der Audiokonfiguration; Sprachtools nutzen das Standardgerät, nicht das, was du getestet hast."}
+{"id": "e8c0f8e809df", "tip": "Verwende libcamera-Tools auf aktuellem Raspberry Pi OS für Kameras; ältere Befehle für den Legacy-Kamera-Stack funktionieren auf neuen Releases nicht mehr."}
+{"id": "5cddb004d67d", "tip": "Verwende sudo raspi-config nonint-Befehle in Setup-Skripten, um Einstellungen ohne Menüs zu ändern, damit eine frische Karte durch ein Skript konfiguriert werden kann."}
+{"id": "94a3d278ceac", "tip": "Verwende cat /proc/device-tree/model, um zu sehen, auf welchem Board du läufst, und füge es in den Heartbeat ein, um deine Flotte zu kennen."}
+{"id": "9fe21c8410b3", "tip": "Verwende ufw oder nftables auf Pis, die aus dem Internet erreichbar sind, und vermeide es, SSH mit Passwörtern freizugeben; verwende Keys und einen nicht standardmäßigen Ansatz wie ein VPN."}
+{"id": "0f330062e478", "tip": "Verwende einen Kühlkörper und teste unter Last mit einem Stress-Tool, bevor du einen Pi in ein geschlossenes Gehäuse steckst; Sommertemperaturen treiben ihn über das Limit."}
+{"id": "5e1ce7daaecd", "tip": "Verwende cron @reboot oder einen systemd-Service für Startaufgaben und bevorzuge systemd, da es Logs aufzeichnet und fehlgeschlagene Programme neu startet."}
+{"id": "9644b01ad779", "tip": "Verhindere das Ausschalten des Displays auf Kiosk-Pis mit xset s off, xset -dpms und xset s noblank im Session-Startskript."}
+{"id": "e38924024906", "tip": "Verwende unclutter oder die Cursor-Hide-Option, um den Mauszeiger auf Touch-Kiosken zu entfernen."}
+{"id": "248ed0ecaac4", "tip": "Warte auf die Desktop-Session, bevor du grafische Programme startest; Services, die zu früh starten, scheitern mit cannot open display."}
+{"id": "c17de6b35b23", "tip": "Verwende Wayland- oder X11-Tools, die zu deiner Session passen; xdotool steuert nur X11, und auf Wayland bewirkt dasselbe Skript nichts."}
+{"id": "d4c85e573197", "tip": "Teste die gesamte Boot-Kette nach jedem System-Update: Einschalten, Netzwerk, Services, Display und ob der Agent auf dem Server als online angezeigt wird."}
+{"id": "eafdff44d33a", "tip": "Verwende WantedBy=graphical.target für Services, die die Desktop-Session benötigen, und WantedBy=multi-user.target für Headless-Services; das falsche Target kann Reihenfolge-Zyklen erzeugen."}
+{"id": "8586f4b8d1aa", "tip": "Verwenden Sie systemctl enable --now zum Aktivieren und Starten in einem Schritt, sowie systemctl disable --now zum Stoppen und Entfernen aus dem Boot-Vorgang."}
+{"id": "90bb245dd558", "tip": "Verwenden Sie systemctl cat name, um die finale Unit inklusive Drop-in-Dateien zu sehen, und systemctl edit name, um Overrides hinzuzufügen, ohne die Originaldatei zu ändern."}
+{"id": "2703a95b2b99", "tip": "Verwenden Sie systemctl list-units --failed, um fehlgeschlagene Dienste nach dem Booten zu sehen, und systemctl reset-failed, um alte Fehler nach der Behebung zu löschen."}
+{"id": "e42cb825c7d9", "tip": "Verwenden Sie journalctl -p err -b, um nur Fehlermeldungen des aktuellen Boot-Vorgangs aufzulisten – ein schneller erster Blick auf das, was schiefgelaufen ist."}
+{"id": "4c4b7eea6d9c", "tip": "Verwenden Sie StandardOutput=journal und print flush in Python mit -u oder flush=True, damit Log-Zeilen sofort erscheinen und nicht in großen, verzögerten Blöcken."}
+{"id": "ec36d2f6f365", "tip": "Verwenden Sie User= und Group=, um Dienste ohne Root-Rechte auszuführen, sowie ProtectSystem=strict mit ReadWritePaths für nur die Ordner, in die der Dienst schreibt."}
+{"id": "d06286aac415", "tip": "Verwenden Sie PrivateTmp=true und NoNewPrivileges=true als einfache Härtungsoptionen für die meisten simplen Dienste."}
+{"id": "41c97615d86b", "tip": "Verwenden Sie RuntimeDirectory=, um einen sauberen Ordner unter dem run-Verzeichnis für Sockets und PID-Dateien zu erhalten, die systemd für Sie erstellt und entfernt."}
+{"id": "c24d09126c45", "tip": "Verwenden Sie OnFailure=, um eine Benachrichtigungs-Unit zu starten, wenn ein Dienst fehlschlägt, damit Sie von Problemen erfahren, ohne Logs zu überwachen."}
+{"id": "af88848982a1", "tip": "Verwenden Sie Restart=on-failure, wenn ein sauberes Beenden keinen Neustart auslösen soll, und Restart=always für Programme, die niemals stoppen dürfen."}
+{"id": "26999bd8adc1", "tip": "Verwenden Sie WatchdogSec mit sd_notify in Programmen, die ihre Aktivität melden können; systemd startet den Dienst neu, wenn er aufhört zu melden."}
+{"id": "b615e925d090", "tip": "Verwenden Sie Conflicts= und Before= vorsichtig; Fehler bei der Reihenfolge können Zyklen erzeugen, die systemd durch Löschen von Jobs auflöst, was im Log angezeigt wird."}
+{"id": "80fb3231d44b", "tip": "Verwenden Sie ExecReload mit einem Signal für Programme, die Konfigurationen neu laden können, damit Änderungen ohne Verbindungsabbruch übernommen werden."}
+{"id": "d77d75a92f00", "tip": "Verwenden Sie systemd-run --user --scope, um einen einmaligen Befehl mit Limits und Logging unter systemd auszuführen, ohne eine Unit-Datei zu schreiben."}
+{"id": "85e5481b0c74", "tip": "Verwenden Sie apt policy name, um Kandidaten- und installierte Versionen zu sehen, und apt install name=version, um eine spezifische Version zu installieren, wenn eine neuere Probleme verursacht."}
+{"id": "4d7e92ec8b05", "tip": "Verwenden Sie apt download name und dpkg -i für Offline-Installationen und prüfen Sie Abhängigkeiten zuerst mit apt-cache depends."}
+{"id": "bc0f4096a1a0", "tip": "Verwenden Sie apt purge, um ein Paket mitsamt Konfigurationsdateien zu entfernen, und apt remove, um die Einstellungen für eine spätere Neuinstallation zu behalten."}
+{"id": "03ea9f7c4bc1", "tip": "Verwenden Sie unattended-upgrades für Sicherheitsupdates auf Servern, mit deaktivierten automatischen Neustarts, sofern Sie diese nicht akzeptieren können, und prüfen Sie regelmäßig das Log."}
+{"id": "e67990369d15", "tip": "Verwenden Sie apt-get -s install name, um eine Installation zu simulieren und zu sehen, was sich ändern würde, bevor Sie es tatsächlich ausführen."}
+{"id": "d9859025a9f2", "tip": "Verwenden Sie add-apt-repository und Drittanbieter-Quellen sparsam; jede zusätzliche Quelle kann Systempakete ersetzen und Upgrades verkomplizieren."}
+{"id": "f6bad1e2a945", "tip": "Verwenden Sie die signed-by-Option mit einer Schlüsseldatei für Drittanbieter-Repositories anstelle des alten globalen apt-key, das Schlüsseln für alle Quellen vertraute."}
+{"id": "722b7b5fbf33", "tip": "Verwenden Sie apt show name, um die Beschreibung, Abhängigkeiten und Größe eines Pakets vor der Installation zu lesen."}
+{"id": "2ddf1b0c9db2", "tip": "Verwenden Sie apt clean, um Cache-Speicher auf kleinen Festplatten freizugeben, und apt-get check, um defekte Abhängigkeiten nach unterbrochenen Installationen zu finden."}
+{"id": "abac6e65b94e", "tip": "Verwenden Sie dpkg --configure -a, um unterbrochene Installationen abzuschließen, dann apt -f install, um verbleibende Abhängigkeitsprobleme zu beheben."}
+{"id": "c38b0ee370a2", "tip": "Verwenden Sie page.wait_for_selector oder Locator-Erwartungen in Playwright anstelle von festen Wartezeiten; Tests laufen schnell durch, wenn die Seite schnell ist, und warten, wenn sie langsam ist."}
+{"id": "77ccbba38b4c", "tip": "Verwenden Sie Playwright-Locators nach Rolle und Text, wie get_by_role('button', name='Save'), da sie dem entsprechen, was Benutzer sehen, und Markup-Änderungen überstehen."}
+{"id": "95acdedcafc8", "tip": "Verwenden Sie Browser-Kontexte in Playwright für isolierte Sitzungen; jeder Kontext hat eigene Cookies und Speicher, sodass sich Tests nicht gegenseitig beeinflussen."}
+{"id": "24f0e83af661", "tip": "Verwenden Sie page.route in Playwright, um Netzwerkantworten zu mocken und Fehlerzustände wie einen ausfallenden Server zu testen, ohne das echte Backend zu ändern."}
+{"id": "2c017e608757", "tip": "Verwenden Sie Playwright-Traces bei Fehlern; der Trace-Viewer zeigt Screenshots, Netzwerk und Konsole für jeden Schritt und erklärt instabile Tests schnell."}
+{"id": "a6b8cdce35d8", "tip": "Verwenden Sie context.grant_permissions in Playwright für Mikrofon- und Geolokalisierungstests, damit sich die Seite verhält, als hätte der Benutzer den Zugriff erlaubt."}
+{"id": "b45d8a6cc7b9", "tip": "Verwenden Sie page.on('console') und page.on('pageerror') in Playwright, um einen Test fehlschlagen zu lassen, wenn die Seite einen JavaScript-Fehler protokolliert."}
+{"id": "21e0a1cf0fcf", "tip": "Verwenden Sie Screenshots mit deviceScaleFactor 2 für Bilder, die andere betrachten, und 1 für schnelle Prüfungen, die Sie nur selbst lesen."}
+{"id": "9876e7bc4c67", "tip": "Verwenden Sie die Emulation eines Telefongeräts in Playwright, um mobile Layouts, Touch-Events und Viewport-Meta-Verhalten im selben Durchlauf zu testen."}
+{"id": "158644a0e94e", "tip": "Verwenden Sie storage_state in Playwright, um einen Login einmal zu speichern und in späteren Tests wiederzuverwenden, was Test-Suiten schnell hält und wiederholte Anmeldungen vermeidet."}
+{"id": "ba82750788be", "tip": "Verwenden Sie die fetch keepalive-Option für kleine Anfragen während des Entladens der Seite oder navigator.sendBeacon, damit letzte Nachrichten nicht abgebrochen werden."}
+{"id": "e9e3fb0eb2f8", "tip": "Verwenden Sie BroadcastChannel, um den Status zwischen Tabs derselben Seite zu synchronisieren, zum Beispiel um sich in allen Tabs gleichzeitig abzumelden."}
+{"id": "0d36fd468912", "tip": "Verwenden Sie das storage-Event oder BroadcastChannel, um zu vermeiden, dass zwei Tabs beide eine WebSocket-Verbindung aufbauen und dieselben Befehle senden."}
+{"id": "87352c89cff2", "tip": "Verwenden Sie async und defer bei Skripten, damit sie das Rendering nicht blockieren, und platzieren Sie Skripte, die das DOM benötigen, mit defer statt an zufälligen Stellen."}
+{"id": "ac4d41402a55", "tip": "Verwenden Sie JSON.parse innerhalb von try und catch für Daten von extern und prüfen Sie die Form des Ergebnisses vor der Verwendung."}
+{"id": "c82b6e5e519d", "tip": "Verwenden Sie optional chaining und nullish coalescing, obj?.a ?? default, um fehlende Felder ohne lange Prüfungen zu handhaben."}
+{"id": "fb1c99ff9786", "tip": "Verwenden Sie standardmäßig const und let nur bei Neuzuweisungen; vermeiden Sie var, dessen Funktionsumfang die meisten Leute überrascht."}
+{"id": "e3a90ea905d9", "tip": "Verwenden Sie Template-Literale für Strings mit Werten und halten Sie HTML-Erstellung in kleinen Funktionen, die Benutzereingaben immer escapen."}
+{"id": "a356d83105ac", "tip": "Verwenden Sie Intl.DateTimeFormat mit dem tr-TR Locale für türkische Datums- und Zeitangaben und Intl.NumberFormat für Zahlen; formatieren Sie diese nicht manuell."}
+{"id": "6fdfa4ede028", "tip": "Verwenden Sie das lang Attribut im html Element und setzen Sie es auf tr für türkische Seiten, was Screenreadern, Übersetzungen und Silbentrennung hilft."}
+{"id": "41729cbc7b96", "tip": "Verwenden Sie CSS text-transform vorsichtig für Türkisch; die Großschreibung von i in CSS folgt dem lang Attribut, setzen Sie es also korrekt, um das İ richtig zu erhalten."}
+{"id": "f280c86bc066", "tip": "Verwenden Sie das meta theme-color und manifest Icons für eine Web-App, die Benutzer zum Startbildschirm hinzufügen können, damit sie wie eine echte App aussieht."}
+{"id": "e2403cabe6f7", "tip": "Verwenden Sie ein manifest mit display standalone für eine installierbare Web-App und testen Sie die Installationsaufforderung auf einem echten Telefon."}
+{"id": "b9a6b657fc16", "tip": "Verwenden Sie try und catch um await Aufrufe in async Funktionen; ein unbehandeltes Rejection in einem Click-Handler schlägt für den Benutzer lautlos fehl."}
+{"id": "880cd8427c66", "tip": "Verwenden Sie debounce für Sucheingaben und Resize-Handler, damit die Arbeit erst passiert, wenn die Person aufhört zu tippen und nicht bei jedem Tastendruck."}
+{"id": "1fb59331dde4", "tip": "Verwenden Sie AbortController, um eine alte Anfrage abzubrechen, wenn eine neue Suche beginnt, damit langsame alte Ergebnisse niemals neuere ersetzen."}
+{"id": "734761a0d0bc", "tip": "Verwenden Sie aria-live Regionen für Statusmeldungen wie gespeichert oder offline, damit Screenreader Änderungen ankündigen, ohne den Fokus zu verschieben."}
+{"id": "cac7da14e7dd", "tip": "Verwenden Sie focus-visible Styles und entfernen Sie niemals Outlines ohne Ersatz; Tastaturbenutzer müssen sehen, wo sie sich befinden."}
+{"id": "9156e7d69246", "tip": "Verwenden Sie das autocomplete Attribut mit current-password und new-password Werten in Login-Formularen, damit Passwort-Manager korrekt funktionieren."}
+{"id": "439c8fbf0688", "tip": "Verwenden Sie rel noopener bei Links mit target blank, um zu verhindern, dass die geöffnete Seite das ursprüngliche Fenster steuert."}
+{"id": "036280f5106c", "tip": "Verwenden Sie ssh-keygen, um ein Schlüsselpaar zu erstellen, ssh-copy-id, um den öffentlichen Schlüssel zu installieren, und deaktivieren Sie Passwort-Logins auf Servern, sobald Schlüssel funktionieren."}
+{"id": "50ebef6e17cf", "tip": "Verwenden Sie ssh -L für Tunnel zu einem Dienst auf einem entfernten Rechner, wie einen lokalen Port, der das Web-Interface eines Pi erreicht, ohne es für das Internet zu öffnen."}
+{"id": "63586a5fab6d", "tip": "Verwenden Sie scp oder rsync über SSH, um Dateien zu kopieren; rsync -av --dry-run zeigt, was übertragen würde, bevor Sie starten."}
+{"id": "fa61a45c8000", "tip": "Verwenden Sie ssh -o ServerAliveInterval=30, um inaktive Sitzungen durch Router hindurch am Leben zu erhalten, die ruhige Verbindungen trennen."}
+{"id": "98ec3838a8d0", "tip": "Verwenden Sie cron mit flock und einer Lock-Datei für Jobs, die länger als ihr Intervall dauern könnten, damit sich Ausführungen nicht stapeln."}
+{"id": "c7e3b8e690e9", "tip": "Verwenden Sie MAILTO oder explizites Logging für cron Ausgaben; ohne diese verschwinden Fehler in einem lokalen Postfach, das niemand liest."}
+{"id": "459fae1a2024", "tip": "Verwenden Sie systemctl list-timers, um Timer und deren nächste Ausführung zu sehen, und journalctl -u name.timer, um deren Verlauf zu sehen."}
+{"id": "653375ef441d", "tip": "Verwenden Sie curl mit --retry und --retry-delay für Downloads in Setup-Skripten in instabilen Netzwerken und prüfen Sie die Datei danach mit einer Prüfsumme."}
+{"id": "3e3a009550c7", "tip": "Verwenden Sie wget -c oder curl -C -, um unterbrochene große Downloads fortzusetzen, anstatt bei Null zu beginnen."}
+{"id": "8aedbd55969f", "tip": "Verwenden Sie sudo -u user command, um einen einzelnen Befehl als anderer Benutzer auszuführen und zu testen, ob ein Dienstkonto die benötigten Berechtigungen hat."}
+{"id": "7afa09f73a29", "tip": "Verwenden Sie id und groups, um zu sehen, zu welchen Gruppen ein Benutzer gehört; permission denied bei Audio- oder seriellen Geräten bedeutet meist eine fehlende Gruppe wie audio oder dialout."}
+{"id": "6aa45742c42c", "tip": "Verwenden Sie ls -l /dev/ttyUSB0 und die dialout Gruppe für serielle Geräte; fügen Sie den Benutzer der Gruppe hinzu und melden Sie sich erneut an, damit die Änderung wirksam wird."}
+{"id": "de58b54908ff", "tip": "Verwenden Sie udev Regeln, um USB-Geräten stabile Namen zu geben, da sich ttyUSB Nummern ändern, wenn Sie Geräte in einer anderen Reihenfolge einstecken."}
+{"id": "777c5ae81950", "tip": "Verwenden Sie lsusb und lsblk, um USB-Geräte und Festplatten aufzulisten, und dmesg direkt nach dem Einstecken, um zu sehen, was der Kernel damit gemacht hat."}
+{"id": "781a5c663810", "tip": "Verwenden Sie mount mit UUIDs in fstab und der nofail Option für Wechseldatenträger, damit eine fehlende Festplatte den Bootvorgang nicht stoppt."}
+{"id": "cfed9693e984", "tip": "Verwenden Sie fsck nur auf nicht eingehängten Dateisystemen und führen Sie es nach unsauberen Shutdowns auf Pis aus, wenn Dateien beschädigt aussehen."}
+{"id": "7bd5763c5e12", "tip": "Verwenden Sie free -h und vmstat 1, um Speicher- und Swap-Aktivität zu sehen; starkes Swapping auf einer SD-Karte macht einen Pi langsam und verschleißt die Karte."}
+{"id": "302287de99e4", "tip": "Verwenden Sie zram oder eine kleine Swap-Datei für Pis mit wenig Speicher und beobachten Sie die Last; Swapping auf die SD-Karte sollte der letzte Ausweg sein."}
+{"id": "009e019b5378", "tip": "Verwenden Sie aiohttp web.json_response für APIs und validieren Sie request.json() innerhalb von try und except, damit fehlerhafte Bodies eine 400 Antwort statt eines 500 Fehlers erhalten."}
+{"id": "f56607e6a569", "tip": "Verwenden Sie aiohttp Middlewares für Authentifizierung, Logging und Fehlerbehandlung an einem Ort, damit jede Route das gleiche Verhalten erhält."}
+{"id": "abeee5c9b144", "tip": "Verwenden Sie asyncio.create_task und behalten Sie eine Referenz auf jede Aufgabe; Aufgaben ohne Referenzen können vor ihrem Abschluss vom Garbage Collector gelöscht werden."}
+{"id": "58ab9c93faf0", "tip": "Verwenden Sie try und finally um Hintergrundschleifen und brechen Sie Aufgaben beim Herunterfahren ab, wobei Sie auf sie warten, damit Verbindungen ordnungsgemäß geschlossen werden."}
+{"id": "ae6f088a1288", "tip": "Verwenden Sie websockets.serve mit max_size und ping_interval Einstellungen und behandeln Sie ConnectionClosed Exceptions in jedem Handler, um Clients aus Ihrer Registry zu entfernen."}
+{"id": "2bd0edd8b842", "tip": "Verwenden Sie ein Dictionary verbundener Geräte, indiziert nach Geräte-ID, und entfernen Sie Einträge in einem finally Block, damit sich veraltete Verbindungen nicht stapeln."}
+{"id": "4be380c94cf0", "tip": "Verwenden Sie json.loads bei eingehenden Nachrichten innerhalb von try, prüfen Sie ein type Feld und ignorieren Sie unbekannte Typen; Geräte verschiedener Versionen senden unterschiedliche Nachrichten."}
