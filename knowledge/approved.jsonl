@@ -8605,3 +8605,9 @@
 {"id": "d10f6e8d6aa1", "cat": "network", "tip": "'Name or service not known' means DNS failed or the hostname is misspelled.", "n": 0, "a": "seed"}
 {"id": "98506aa7da3b", "cat": "network", "tip": "'502 Bad Gateway' from nginx means the backend app is not running or listens on another port.", "n": 0, "a": "seed"}
 {"id": "714a4883a903", "cat": "network", "tip": "'413 Request Entity Too Large' from nginx means raise client_max_body_size.", "n": 0, "a": "seed"}
+{"id": "cf73e23bed4e", "cat": "system", "tip": "Run `file PROGRAM` first: it tells you whether a binary is ARM, x86 Linux or a Windows exe, which decides the tool to use.", "n": 0, "a": "seed"}
+{"id": "71082c336c30", "cat": "system", "tip": "Exec format error on an existing program usually means it was built for x86; look for an ARM64 build or run it with Box64.", "n": 0, "a": "seed"}
+{"id": "2eac1b7b8334", "cat": "system", "tip": "Box64 runs x86_64 Linux programs on a 64-bit Pi; native ARM64 builds are still much faster, so check apt and GitHub releases first.", "n": 0, "a": "seed"}
+{"id": "2e2632ef6022", "cat": "system", "tip": "Windows exe files on a Pi need x86 Wine on top of Box64; the first start creates the Wine prefix and is slow.", "n": 0, "a": "seed"}
+{"id": "870d4809d6ad", "cat": "system", "tip": "Give each Windows program its own WINEPREFIX so runtime installs for one program do not break another.", "n": 0, "a": "seed"}
+{"id": "33f1c4248901", "cat": "system", "tip": "Box64 does not help Java programs; a jar that crashes on ARM needs ARM64 native libraries instead.", "n": 0, "a": "seed"}

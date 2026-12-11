@@ -1,5 +1,11 @@
-title: Run x86 programs on ARM
-keywords: box64, x86 program, windows programı pi
-1. Box64 and Box86 translate some Linux x86 programs; Wine on top for some Windows apps.
-2. Performance and compatibility vary; check native ARM options first.
-Pitfalls: high expectations.
+title: Run x86 programs on an ARM Raspberry Pi (Box64, Wine)
+keywords: box64, box86, wine, x86 program, x86_64, amd64, exe çalıştır, windows programı pi, windows programı çalıştır, .exe aç, arm64 uyumsuz, exec format error
+1. Find out what the file is: run `file PROGRAM`. "ELF 64-bit ... x86-64" is a Linux x86 program (use Box64, step 4). "PE32+ executable" is a 64-bit Windows program, "PE32 executable" is a 32-bit Windows program (use Wine on Box64, step 5). "ELF 64-bit ... ARM aarch64" already runs natively. A .jar is Java (see the java-native playbook, Box64 does not help).
+2. "cannot execute binary file: Exec format error" or "No such file or directory" on a file that exists usually means the program is x86, not ARM.
+3. Before emulating, look for a native ARM64 version: apt (`apt-cache search NAME`), flatpak, the project's GitHub releases (files named arm64, aarch64 or linux-arm64), or build from source. Native is many times faster and more reliable.
+4. Box64 (x86_64 Linux programs): install it once (Pi-Apps has a "Box64" app, or the box64 Debian package for the Pi 4), then check with `box64 --version`. Run with `box64 ./PROGRAM`; after installing, binfmt usually lets you run `./PROGRAM` directly. Missing x86 libraries show as "Error loading needed lib": install the program's own bundled libs folder next to it or set BOX64_LD_LIBRARY_PATH to it.
+5. Wine (Windows .exe): use the x86 Wine running on Box64 (Pi-Apps "Wine (x64)" app). The first `wine PROGRAM.exe` creates the prefix (~/.wine) and takes a minute or two; later starts are faster. Installers: `wine setup.exe`, then run the installed program from ~/.wine/drive_c. Use `winetricks` for runtimes the program asks for (vcrun2019, corefonts, dotnet48). Keep separate programs in separate prefixes with WINEPREFIX=/path.
+6. GUI programs need the desktop: run them as the desktop user with DISPLAY=:0, in the background, then check with a screenshot.
+7. Expect: light tools, old games and small utilities often work; heavy 3D games, anti-cheat games, DirectX 11/12 titles and programs with kernel drivers usually do not. Use 64-bit Raspberry Pi OS and keep at least 1 GB of RAM free.
+8. If it still fails, tell the user clearly that the program has no ARM version and emulation did not work, and suggest a native ARM alternative.
+Pitfalls: running x86 programs without Box64 (Exec format error); trying Box64 on a .jar; expecting desktop-PC speed; forgetting DISPLAY for GUI apps; mixing many programs in one Wine prefix.
