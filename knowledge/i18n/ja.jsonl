@@ -7210,6 +7210,7 @@
 {"id": "ded0af1f2aee", "tip": "テストトーンを生成するには -f lavfi -i sine=frequency=440:duration=5 を使用します。これは音声確認用であり、タスクの出力として使用しないでください。"}
 {"id": "df8387fff749", "tip": "testsrc のような lavfi テストソースはパイプライン確認用であり、ユーザーに見せる結果用ではありません。"}
 {"id": "8495a322c746", "tip": "ffmpeg で Too many packets buffered と表示されたら、-max_muxing_queue_size 1024 を追加してください。"}
+{"id": "42d5b728cb4d", "tip": "concatenate時のnon-monotonous DTS warningsは、copyの代わりにre-encodingを行うことで解消することがよくあります。"}
 {"id": "b3ee8b987825", "tip": "H.264をMP4からTSストリームに移動する際は -c:v copy -bsf:v h264_mp4toannexb を使用してください。"}
 {"id": "4cd4f7aebc8d", "tip": "ユーザーに完了を伝える前に、ffprobe で出力ファイルに両方のストリームがあるか確認してください。"}
 {"id": "664ed1b96868", "tip": "長時間録画で音声がずれる場合: -async 1 を追加するか、一つのクロックで音声と映像を録画してください。"}
@@ -8265,6 +8266,7 @@
 {"id": "eed4876f0c65", "tip": "PrivateTmp=yes はサービスに独自の /tmp を割り当て、一時ファイルを隔離します。"}
 {"id": "2b86cf2bc42c", "tip": "ReadWritePaths= は、セキュリティ強化されたサービスが書き込みを許可されるフォルダの一覧を指定します。"}
 {"id": "c3f25875474e", "tip": "DynamicUser=yes は、一時的な特権を持たないユーザーとしてサービスを実行します。"}
+{"id": "d0f353069659", "tip": "AmbientCapabilities=CAP_NET_BIND_SERVICE を使用すると、non-root サービスが port 80 を使用できるようになります。"}
 {"id": "bf514a89e47f", "tip": "DeviceAllow= は、サービスがアクセスできるデバイスを制限します。"}
 {"id": "ecbcf7d1b68e", "tip": "SupplementaryGroups=gpio video は、ハードウェアアクセス用にサービスユーザーへグループを追加します。"}
 {"id": "907a6bcd25f2", "tip": "Environment=PYTHONUNBUFFERED=1 により、Python の標準出力がすぐにジャーナルに表示されます。"}
