@@ -7316,3 +7316,170 @@
 {"id": "f1f021609b27", "tip": "DHCP-Reservierung im Router ist einfacher als statische IPs auf jedem Gerät."}
 {"id": "cc9857e882fe", "tip": "ethtool eth0 zeigt die Kabelverbindungsgeschwindigkeit; 100Mb/s an einem Gigabit-Port bedeutet oft ein defektes Kabel."}
 {"id": "9b2b130c1b75", "tip": "ufw status numbered zeigt Regeln mit Nummern zum Löschen an."}
+{"id": "59387c3156b0", "tip": "Das Öffnen eines Ports zum Internet macht den Dienst angreifbar; bevorzugen Sie VPN oder Tunnel für Admin-Tools."}
+{"id": "8f9da2ca5f47", "tip": "ss -tunap zeigt bestehende Verbindungen und welches Programm sie besitzt."}
+{"id": "13d5a3c80606", "tip": "nload oder iftop zeigt die Live-Bandbreite pro Schnittstelle oder Verbindung an."}
+{"id": "df08cf84ff61", "tip": "Eduroam und andere WPA2-Enterprise-Netzwerke benötigen nmcli mit 802-1x-Einstellungen und dem CA-Zertifikat der Institution."}
+{"id": "403fcc1c88db", "tip": "Speedtest-cli (oder das offizielle speedtest-Tool) misst die Internetgeschwindigkeit vom Terminal aus."}
+{"id": "1a826f51d7b0", "tip": "SSH über eine langsame Verbindung: Verwenden Sie -C für Komprimierung und mosh für instabile Verbindungen."}
+{"id": "6ec5a903022f", "tip": "sshd lauscht standardmäßig auf Port 22; das Ändern des Ports reduziert Log-Rauschen, ist aber keine echte Sicherheit."}
+{"id": "c54077565bdd", "tip": "SSH-Key-Login: ssh-keygen -t ed25519 und dann ssh-copy-id user@host."}
+{"id": "24c014b0eec7", "tip": "ssh -o ConnectTimeout=5 vermeidet langes Hängen, wenn ein Host nicht erreichbar ist."}
+{"id": "43f8eae67655", "tip": "scp -r folder user@host:path kopiert Ordner; rsync -avP ist besser für große oder wiederholte Kopiervorgänge."}
+{"id": "dda69e9fbc90", "tip": "sshfs user@host:path mountpoint bindet einen entfernten Ordner über SSH ein."}
+{"id": "f9ea94ea765d", "tip": "ssh -L 8080:localhost:80 host leitet eine entfernte Webseite auf Ihren lokalen Port weiter."}
+{"id": "776aec6da611", "tip": "ssh -D 1080 host erstellt einen SOCKS-Proxy über die entfernte Maschine."}
+{"id": "cf8b88464744", "tip": "Warnung zu bekannten Hosts nach Neuinstallation eines Pi: Entfernen Sie den alten Schlüssel mit ssh-keygen -R host."}
+{"id": "348e6c5c35d1", "tip": "SSH 'Too many authentication failures' tritt bei vielen geladenen Schlüsseln auf; verwenden Sie IdentitiesOnly yes."}
+{"id": "b280b0f735b5", "tip": "Wake-on-LAN-Pakete überqueren normalerweise nicht das Internet; senden Sie diese von einem Gerät im selben LAN."}
+{"id": "b60a00df006e", "tip": "IPv6 kann einem Gerät eine öffentliche Adresse geben; sichern Sie es wie jede öffentliche Maschine per Firewall ab."}
+{"id": "750b1ace0de5", "tip": "DuckDNS und ähnliche kostenlose dynamische DNS-Dienste halten einen Namen auf eine wechselnde Heim-IP gerichtet."}
+{"id": "3dd0a132f21b", "tip": "Uptime-Prüfungen sollten von außerhalb Ihres Netzwerks laufen, um Internetausfälle zu erkennen."}
+{"id": "520959a17ef8", "tip": "Ein minimaler Dienst benötigt [Unit] Description, [Service] ExecStart mit einem absoluten Pfad und [Install] WantedBy=multi-user.target."}
+{"id": "6fa47bb73150", "tip": "User=NAME in einem Dienst führt diesen als diesen Benutzer statt als root aus."}
+{"id": "71ae787770ab", "tip": "WorkingDirectory= legt fest, wo sich relative Pfade im Programm auflösen."}
+{"id": "0acb11e127a0", "tip": "EnvironmentFile= lädt KEY=value Zeilen aus einer Datei in den Dienst."}
+{"id": "084d699a217c", "tip": "After=network-online.target plus Wants=network-online.target wartet vor dem Start auf das Netzwerk."}
+{"id": "363feeaac6bb", "tip": "Type=simple ist richtig für Programme, die im Vordergrund bleiben; verwenden Sie Type=oneshot für Skripte, die abschließen."}
+{"id": "7c87c62b40d5", "tip": "RemainAfterExit=yes hält einen oneshot-Dienst als aktiv markiert, nachdem er beendet wurde."}
+{"id": "f25a9793973c", "tip": "StartLimitBurst und StartLimitIntervalSec stoppen endlose Neustartschleifen eines defekten Dienstes."}
+{"id": "9d2bd17b6b3b", "tip": "systemctl cat NAME zeigt die Unit-Datei und alle verwendeten Overrides an."}
+{"id": "89a57b2a6c85", "tip": "systemctl edit NAME erstellt eine Override-Datei, damit Paket-Updates Ihre Änderungen nicht löschen."}
+{"id": "0aba6a2358d6", "tip": "systemctl is-active NAME gibt active oder inactive aus, praktisch in Skripten."}
+{"id": "8ca8fa120b6d", "tip": "journalctl -u NAME -f verfolgt ein Dienst-Log live."}
+{"id": "74ea57c3b3a6", "tip": "journalctl -u NAME --since '10 min ago' zeigt nur aktuelle Zeilen an."}
+{"id": "3ddcb437d3a7", "tip": "journalctl --vacuum-size=200M begrenzt die Größe der gespeicherten Logs."}
+{"id": "f5d342db7f8c", "tip": "Setzen Sie SystemMaxUse=100M in journald.conf, um die Log-Größe dauerhaft zu begrenzen."}
+{"id": "72f0848da57f", "tip": "Timer: ein .timer mit OnCalendar=daily führt den passenden .service einmal täglich aus."}
+{"id": "c18aab770917", "tip": "Persistent=true in einem Timer führt verpasste Jobs nach dem Einschalten der Maschine aus."}
+{"id": "e1672f8fd398", "tip": "OnBootSec=2min plus OnUnitActiveSec=15min führt etwas alle 15 Minuten nach dem Booten aus."}
+{"id": "c0614ae2f82a", "tip": "Benutzerdienste leben im systemd-Konfigurationsordner des Benutzers und laufen mit systemctl --user."}
+{"id": "9c619768e07a", "tip": "loginctl enable-linger USER lässt Benutzerdienste laufen, ohne dass der Benutzer eingeloggt ist."}
+{"id": "6cf6618446a7", "tip": "Dienste erhalten nicht das DISPLAY des Desktops; GUI-Apps benötigen einen Benutzerdienst oder einen Autostart-Eintrag."}
+{"id": "a113b898c0ec", "tip": "ExecStartPre= führt Prüfungen vor dem Hauptprogramm aus, wie das Warten auf einen Mount."}
+{"id": "f9001ca0bfb7", "tip": "RequiresMountsFor=PATH lässt einen Dienst auf den Datenträger warten, der diesen Pfad enthält."}
+{"id": "5304dc1b14f0", "tip": "TimeoutStopSec= gibt einem Dienst beim Stoppen mehr Zeit, Daten zu speichern."}
+{"id": "0bb74fa28412", "tip": "KillSignal=SIGINT lässt systemd ein Programm so stoppen, als ob Ctrl+C gedrückt wurde."}
+{"id": "e7e417ba3614", "tip": "systemd-run --user --scope -p MemoryMax=500M cmd begrenzt den Speicher eines Befehls."}
+{"id": "2ddf5a3bbbf3", "tip": "MemoryMax= und CPUQuota= in einem Dienst begrenzen dessen Ressourcenverbrauch."}
+{"id": "1b9ec4469d57", "tip": "Nice=10 in einem Dienst senkt dessen CPU-Priorität."}
+{"id": "dcdcb65520bf", "tip": "systemctl mask NAME verhindert, dass ein Dienst startet, selbst als Abhängigkeit."}
+{"id": "379be7424cbc", "tip": "systemctl reboot und poweroff sind sauberer als das Ziehen des Stroms und schützen die SD-Karte."}
+{"id": "6aee5abf1b0c", "tip": "hostnamectl set-hostname NAME ändert den Hostnamen; aktualisieren Sie auch den Eintrag in der hosts-Datei."}
+{"id": "da2c3defa10f", "tip": "timedatectl set-timezone Europe/Istanbul stellt die Zeitzone ein."}
+{"id": "909fd121e271", "tip": "localectl status zeigt Tastatur- und Spracheinstellungen an."}
+{"id": "a293e30feed3", "tip": "systemd-analyze critical-chain zeigt, was das Erreichen des Boot-Ziels verzögert hat."}
+{"id": "212624aa6b2d", "tip": "Ein Dienst, der im Terminal funktioniert, aber nicht unter systemd, unterscheidet sich meist in PATH, Benutzer oder Arbeitsverzeichnis."}
+{"id": "79203e7ff36c", "tip": "Verwenden Sie absolute Pfade zu Interpretern in ExecStart, wie das python des venv, nicht nur python3."}
+{"id": "f3bbbb466dd9", "tip": "apt update aktualisiert Listen; apt full-upgrade installiert Updates inklusive neuer Abhängigkeiten."}
+{"id": "b5a03eeb277c", "tip": "apt search WORD findet Pakete; apt show NAME zeigt Beschreibung und Größe."}
+{"id": "55295476d444", "tip": "apt-file search FILE sagt, welches Paket eine fehlende Datei bereitstellt (zuerst apt-file installieren)."}
+{"id": "f3fecf62270c", "tip": "dpkg -l | grep NAME prüft, ob ein Paket installiert ist."}
+{"id": "3169c62223c7", "tip": "dpkg -L NAME listet die Dateien auf, die ein Paket installiert hat."}
+{"id": "a5bc27dba50f", "tip": "apt remove behält Konfigurationsdateien; apt purge entfernt diese ebenfalls."}
+{"id": "f07c6d14d69a", "tip": "apt clean schafft Platz durch Löschen heruntergeladener Paketdateien."}
+{"id": "c2bdd9037c62", "tip": "apt install --no-install-recommends installiert nur erforderliche Abhängigkeiten und spart Platz."}
+{"id": "8b07c61c47e3", "tip": "apt-mark hold NAME verhindert, dass ein Paket aktualisiert wird."}
+{"id": "aa15f9ca73f6", "tip": "dpkg --configure -a repariert unterbrochene Installationen nach einem Absturz oder Stromausfall."}
+{"id": "2c23439d893e", "tip": "Mischen Sie keine Debian testing oder Ubuntu Repositorys in Raspberry Pi OS; Abhängigkeiten gehen kaputt."}
+{"id": "a21d00c19f96", "tip": "Das Tool rpi-update installiert experimentelle Firmware; normale Benutzer sollten stattdessen apt full-upgrade verwenden."}
+{"id": "cfde215c2437", "tip": "Große Upgrades über langsame SD-Karten dauern lange; führen Sie diese aus, wenn der Pi nicht benötigt wird."}
+{"id": "0053666a42cb", "tip": "apt history befindet sich in den dpkg und apt Logdateien unter var log; nützlich, um zu sehen, was sich vor einem Problem geändert hat."}
+{"id": "23ec48f382b0", "tip": "needrestart oder die Prüfung auf eine reboot-required Datei zeigt an, ob nach Updates ein Neustart erforderlich ist."}
+{"id": "0626637acdb7", "tip": "Flatpak funktioniert auf Raspberry Pi OS für einige Apps, aber ARM-Builds sind nicht immer verfügbar."}
+{"id": "f76038e68080", "tip": "Snap Pakete funktionieren, verursachen aber Overhead; bevorzugen Sie apt Pakete auf einem Pi."}
+{"id": "afe0d410e0f6", "tip": "Globale Installationen von cargo, go und npm landen in den Benutzerordnern; fügen Sie deren bin Ordner zu PATH hinzu."}
+{"id": "56e23bce3814", "tip": "git diff --staged zeigt, was in den nächsten Commit einfließt."}
+{"id": "4a4ae325741f", "tip": "git add -p lässt Sie Teile einer Datei stagen, um nicht zusammenhängende Änderungen aus einem Commit herauszuhalten."}
+{"id": "1d003650430e", "tip": "git show COMMIT:path gibt eine Datei so aus, wie sie in diesem Commit war."}
+{"id": "1ee8aa2885ff", "tip": "git clean -n listet nicht verfolgte Dateien auf, die git clean -f löschen würde; vor dem Löschen prüfen."}
+{"id": "bbd999374cac", "tip": "git remote -v zeigt, wohin push und pull gehen."}
+{"id": "07ee99e94a42", "tip": "git remote set-url origin NEW ändert das Remote-Repository, nachdem es verschoben wurde."}
+{"id": "abdeb34737ec", "tip": "git fetch gefolgt von git log HEAD..origin/main zeigt eingehende Commits vor dem Mergen."}
+{"id": "e023fb90b808", "tip": "git pull --rebase hält die Historie sauber, anstatt Merge-Commits für kleine Updates zu erstellen."}
+{"id": "bfcac5990752", "tip": "Während eines Rebase-Konflikts Dateien korrigieren, git add ausführen und dann git rebase --continue."}
+{"id": "a30f21ed7231", "tip": "git merge --abort bricht einen Merge mit Konflikten ab."}
+{"id": "e7d9cf200a0d", "tip": "git config --global init.defaultBranch main setzt den Standard-Branch-Namen für neue Repositorys."}
+{"id": "2bcf234c28f3", "tip": "gh auth login richtet GitHub CLI und git Anmeldedaten in einem Schritt ein."}
+{"id": "6587952f2496", "tip": "git clone --depth 1 lädt nur die neueste Version herunter und spart Zeit und Platz."}
+{"id": "01e95ea7af48", "tip": "Eine .gitattributes Datei mit text=auto normalisiert Zeilenenden zwischen Windows und Linux."}
+{"id": "224114dabe43", "tip": "git rm --cached FILE beendet die Verfolgung einer Datei, ohne sie zu löschen; fügen Sie sie auch zu .gitignore hinzu."}
+{"id": "b0ab9d7f0a04", "tip": "Wenn ein Geheimnis committet wurde, rotieren Sie zuerst das Geheimnis; es aus der Historie zu entfernen reicht nicht aus."}
+{"id": "507856d7b29f", "tip": "git stash list zeigt gespeicherte Stashes; git stash show -p zeigt deren Inhalt."}
+{"id": "9441cfb3ac04", "tip": "git grep 'text' durchsucht verfolgte Dateien schnell."}
+{"id": "5d7f82f0e587", "tip": "Commit-Nachrichten: kurze Zusammenfassungszeile, Leerzeile, dann warum die Änderung vorgenommen wurde."}
+{"id": "1899151f5150", "tip": "Kleine, fokussierte Commits sind einfacher zu überprüfen und rückgängig zu machen als ein riesiger Commit."}
+{"id": "a7314f51f20e", "tip": "ls -lh zeigt Größen in lesbaren Einheiten; ls -lt sortiert nach Änderungsdatum."}
+{"id": "a4870cae01ed", "tip": "ls -la zeigt versteckte Punkt-Dateien und Berechtigungen an."}
+{"id": "e9309af0b217", "tip": "tree -L 2 zeigt eine Ordnerstruktur zwei Ebenen tief (installiere tree)."}
+{"id": "4d6986b107c4", "tip": "cp -a kopiert unter Beibehaltung von Berechtigungen, Eigentümern und Zeitstempeln."}
+{"id": "ee1922d63a95", "tip": "mv -n überschreibt keine existierenden Dateien; mv -i fragt vorher nach."}
+{"id": "f69aeb185720", "tip": "cp -r src/. dest/ kopiert den Inhalt von src inklusive versteckter Dateien nach dest."}
+{"id": "37b32d291728", "tip": "find . -name '*.log' -mtime +30 listet Log-Dateien auf, die älter als 30 Tage sind."}
+{"id": "31dbc375db8c", "tip": "find . -type f -empty listet leere Dateien auf; -type d -empty listet leere Ordner auf."}
+{"id": "55841896cdde", "tip": "find . -size +100M -type f findet große Dateien."}
+{"id": "ff2e6425a2f1", "tip": "find mit -exec cmd {} + führt den Befehl effizient auf vielen Dateien gleichzeitig aus."}
+{"id": "0136d8c707d5", "tip": "locate NAME durchsucht sofort einen vorgefertigten Index; führe updatedb nach dem Hinzufügen von Dateien aus."}
+{"id": "f182dd8d0d3e", "tip": "grep -rn 'text' folder durchsucht Dateien rekursiv nach Text mit Zeilennummern."}
+{"id": "cfbcba3f6783", "tip": "grep -ril 'text' folder listet nur Dateinamen auf, die den Text enthalten."}
+{"id": "f0e92f27d904", "tip": "ripgrep (rg) ist viel schneller als grep beim Durchsuchen von Code-Ordnern und respektiert .gitignore."}
+{"id": "963ec6f43b96", "tip": "head -n 20 und tail -n 20 zeigen den Anfang und das Ende von Dateien; tail -f folgt wachsenden Logs."}
+{"id": "3ffe3f3b79cb", "tip": "less FILE erlaubt das Scrollen und Durchsuchen (/) großer Dateien, ohne sie in einen Editor zu laden."}
+{"id": "6bb6d99dc87c", "tip": "wc -l zählt Zeilen; nützlich, um CSV-Zeilenanzahlen vor und nach der Verarbeitung zu prüfen."}
+{"id": "db82049d1b90", "tip": "cut -d, -f2 file.csv extrahiert die zweite Spalte einfacher CSV-Dateien."}
+{"id": "07bc3972c18d", "tip": "paste -d, a.txt b.txt fügt zwei Dateien nebeneinander zusammen."}
+{"id": "aa36cb5bd7f1", "tip": "column -t -s, macht CSV als ausgerichtete Tabelle im Terminal lesbar."}
+{"id": "92c0dba1a4d5", "tip": "diff -u old new zeigt Änderungen im Unified-Format; colordiff fügt Farben hinzu."}
+{"id": "ed3f3e8f5f45", "tip": "cmp a b prüft schnell, ob zwei Binärdateien identisch sind."}
+{"id": "7124f39e95f9", "tip": "touch FILE erstellt eine leere Datei oder aktualisiert deren Zeitstempel."}
+{"id": "c1e6311f2c8b", "tip": "stat FILE zeigt detaillierte Zeitstempel, Größe und Berechtigungen."}
+{"id": "1f21c73252fd", "tip": "chattr +i FILE macht eine Datei unveränderlich bis chattr -i, selbst für root."}
+{"id": "94efc5e69254", "tip": "lsof FILE zeigt, welcher Prozess eine Datei geöffnet hat, hilfreich wenn ein Laufwerk nicht ausgehängt werden kann."}
+{"id": "80c169e613be", "tip": "fuser -m mountpoint listet Prozesse auf, die ein eingehängtes Laufwerk verwenden."}
+{"id": "e8d93bf95374", "tip": "zip -r out.zip folder erstellt ein Zip; unzip -l listet Inhalte auf, ohne sie zu entpacken."}
+{"id": "95ff967de984", "tip": "tar -czf out.tar.gz folder erstellt ein komprimiertes Archiv; tar -xzf entpackt es."}
+{"id": "f6c37afe53a8", "tip": "7z x archive.7z entpackt 7-Zip-Dateien (installiere 7zip oder p7zip-full)."}
+{"id": "b2c883a5d86d", "tip": "unrar-free oder 7z können viele RAR-Dateien auf dem Pi öffnen."}
+{"id": "c72ba634f4a5", "tip": "rpicam-still -o photo.jpg --width 1920 --height 1080 nimmt ein Full-HD-Foto auf."}
+{"id": "b02163e0f176", "tip": "rpicam-still --timelapse 10000 -t 3600000 -o img%04d.jpg nimmt eine Stunde lang alle 10 Sekunden ein Foto auf."}
+{"id": "170e55b132bd", "tip": "rpicam-vid -t 10000 -o clip.h264 nimmt 10 Sekunden auf; -t 0 nimmt auf, bis es gestoppt wird."}
+{"id": "d203c0bf728b", "tip": "rpicam-vid --codec mjpeg oder --codec yuv420 liefert andere Ausgabeformate, wenn H.264 nicht gewünscht ist."}
+{"id": "6ad1a2d74b1b", "tip": "rpicam-hello -t 0 zeigt eine Live-Vorschau auf dem angeschlossenen Bildschirm."}
+{"id": "5e56165af76d", "tip": "Kamerabild steht auf dem Kopf: füge --hflip --vflip oder --rotation 180 hinzu."}
+{"id": "edd164aff500", "tip": "Der Pi 5 hat zwei Kameraanschlüsse; wähle einen mit --camera 0 oder 1."}
+{"id": "6477f99505a5", "tip": "Das Camera Module 3 hat einen Autofokus; --autofocus-mode continuous hält bewegte Motive scharf."}
+{"id": "1158552953f3", "tip": "Fotos bei wenig Licht: Verwenden Sie --shutter in Mikrosekunden mit --gain und halten Sie die Kamera ruhig."}
+{"id": "0ac4ba0d9b85", "tip": "Kamerakabel haben eine Kontaktseite; beim Pi 4 zeigen die Kontakte zu den HDMI-Anschlüssen."}
+{"id": "1846f8a59065", "tip": "Das Kamerabandkabel ist empfindlich; öffnen Sie den Anschlussriegel vollständig vor dem Einsetzen."}
+{"id": "35d071c2ba4c", "tip": "USB-Webcams erscheinen als Videogeräte; v4l2-ctl --list-devices zeigt, welches welches ist."}
+{"id": "3d60d97bb3f0", "tip": "Streaming der Pi-Kamera zum Browser: picamera2 hat ein MJPEG-Server-Beispiel, das leicht anzupassen ist."}
+{"id": "9e2d27ad77d2", "tip": "mediamtx kann die Pi-Kamera als RTSP oder WebRTC für andere Geräte im LAN bereitstellen."}
+{"id": "98efa03cee3d", "tip": "raspi-config System Options kann Hostname, Passwort und Booten in Desktop oder Konsole festlegen."}
+{"id": "b68828c121c7", "tip": "raspi-config Interface Options aktiviert SSH, VNC, SPI, I2C, seriell und 1-Wire."}
+{"id": "d6973fe664ca", "tip": "raspi-config Performance Options kann die GPU-Speicheraufteilung und den Lüfter-GPIO festlegen."}
+{"id": "66b5a0cbc325", "tip": "raspi-config Advanced Options kann das Dateisystem erweitern und die Boot-Reihenfolge ändern."}
+{"id": "ab1e62242817", "tip": "Das offizielle 27W-Netzteil wird für den Pi 5 empfohlen, wenn USB-Festplatten betrieben werden."}
+{"id": "096188a198c9", "tip": "Wenn die rote Power-LED ausgeht oder blinkt, bedeutet dies bei vielen Modellen Unterspannung."}
+{"id": "c0819e921859", "tip": "Ein Blitzsymbol auf dem Bildschirm bedeutet Unterspannung; ersetzen Sie das Netzteil oder Kabel."}
+{"id": "4162b7abeb18", "tip": "Die USB-Anschlüsse des Pi 4 teilen sich insgesamt etwa 1,2 A; Festplatten benötigen eventuell einen aktiven Hub."}
+{"id": "5e1c4fa8d405", "tip": "USB-SSD-Boot ist für einen Pi 4 oder 5 viel schneller und zuverlässiger als SD-Karten."}
+{"id": "7c7d09910e3c", "tip": "rpi-eeprom-update zeigt die Bootloader-Version; -a wendet das neueste stabile Update an."}
+{"id": "3e88eacbb91e", "tip": "sudo rpi-eeprom-config --edit ändert die Boot-Reihenfolge und andere Bootloader-Einstellungen."}
+{"id": "bcf23250a342", "tip": "BOOT_ORDER=0xf41 versucht zuerst SD, dann USB; 0xf14 versucht zuerst USB."}
+{"id": "c8a02a1475fb", "tip": "Einige USB-SATA-Adapter benötigen usb-storage.quirks in der cmdline.txt, um zuverlässig zu funktionieren."}
+{"id": "bac0b891b0c3", "tip": "cmdline.txt muss eine einzelne Zeile bleiben; ein Zeilenumbruch verhindert das korrekte Booten des Pi."}
+{"id": "7124f4fb6eb4", "tip": "dtoverlay-Zeilen in der config.txt aktivieren Hardware-Funktionen; dtparam legt deren Optionen fest."}
+{"id": "97ab3431f7e1", "tip": "dtoverlay=gpio-shutdown fügt einen Shutdown-Button an GPIO3 hinzu; erneutes Drücken weckt den Pi auf."}
+{"id": "58e23cd3c99f", "tip": "dtoverlay=gpio-fan,gpiopin=14,temp=60000 schaltet einen Lüfter bei 60 C über einen Transistor ein."}
+{"id": "1501db309735", "tip": "Der Pi 5 Active Cooler wird automatisch von der Firmware gesteuert."}
+{"id": "845a5edebace", "tip": "dtparam=act_led_trigger=none schaltet bei einigen Modellen die Aktivitäts-LED aus."}
+{"id": "e079a08ebd98", "tip": "hdmi_group und hdmi_mode Einstellungen gelten für den alten Grafiktreiber; KMS verwendet die video=-Einstellung in der cmdline.txt."}
+{"id": "0a3ae6736b55", "tip": "video=HDMI-A-1:1920x1080@60 in der cmdline.txt erzwingt eine Auflösung mit dem KMS-Treiber."}
+{"id": "34a623564c23", "tip": "disable_overscan=1 entfernt schwarze Ränder bei einigen Fernsehern."}
+{"id": "074f893ea882", "tip": "Der Pi 4 unterstützt zwei 4K-Bildschirme, läuft aber für Desktop-Anwendungen flüssiger bei 1080p."}
+{"id": "7be371a6bbb2", "tip": "VNC unter Wayland verwendet wayvnc; der RealVNC-Server funktioniert, wenn der Desktop X11 verwendet."}
+{"id": "f82c1aa558c0", "tip": "Der Standardbenutzer pi existiert auf neuen Images nicht mehr; Sie erstellen Ihren eigenen Benutzer."}
+{"id": "ce44926402dc", "tip": "cat /proc/device-tree/model gibt das genaue Board-Modell aus."}
+{"id": "2843b3c37798", "tip": "cat /proc/cpuinfo | grep Serial zeigt die Board-Seriennummer; teilen Sie diese nicht öffentlich."}
+{"id": "db42a05adb1b", "tip": "free -h zeigt den RAM; der Pi 4 ist in 1-, 2-, 4- und 8-GB-Versionen erhältlich."}
+{"id": "a81750323c4b", "tip": "Raspberry Pi OS Lite hat keinen Desktop und verbraucht weniger RAM für Server."}
