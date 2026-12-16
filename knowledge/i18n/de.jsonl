@@ -7712,3 +7712,104 @@
 {"id": "afc8108ae309", "tip": "Die watchdog-Bibliothek reagiert auf Dateiänderungen in Ordnern."}
 {"id": "3afbb1821887", "tip": "paho-mqtt veröffentlicht und abonniert MQTT-Topics für Sensoren und Smart Home."}
 {"id": "629ee764330c", "tip": "Die websockets-Bibliothek erstellt einfache WebSocket-Server und Clients mit asyncio."}
+{"id": "ee2a6863cedc", "tip": "aiohttp betreibt asynchrone Webserver und Clients für viele gleichzeitige Verbindungen."}
+{"id": "c869a9c4edde", "tip": "beautifulsoup4 mit lxml parst HTML-Seiten; select() akzeptiert CSS-Selektoren."}
+{"id": "098703f52456", "tip": "feedparser liest RSS- und Atom-Feeds in einfache Python-Objekte ein."}
+{"id": "e1c6d9b1062f", "tip": "python-telegram-bot oder einfache HTTP-Aufrufe an die Bot API senden Telegram-Nachrichten."}
+{"id": "be6d0f8b4859", "tip": "smtplib mit SMTP_SSL und einem App-Passwort versendet E-Mails von Gmail und ähnlichen Diensten."}
+{"id": "06fdc20f50de", "tip": "email.message.EmailMessage erstellt E-Mails mit Anhängen korrekt."}
+{"id": "3d427772dc04", "tip": "Die qrcode-Bibliothek erstellt QR-Bilder: qrcode.make('text').save('qr.png')."}
+{"id": "9d4c3aed395e", "tip": "reportlab oder fpdf2 erstellt PDFs aus Python mit Text, Tabellen und Bildern."}
+{"id": "ca1cc24e1263", "tip": "python-docx erstellt und bearbeitet Word-Dokumente."}
+{"id": "315d3620568b", "tip": "python-pptx erstellt PowerPoint-Folien aus Daten."}
+{"id": "af193134ae58", "tip": "openpyxl schreibt Formeln als Strings wie '=SUM(A1:A10)'; Excel berechnet diese beim Öffnen."}
+{"id": "5f1f0d1dfccd", "tip": "PyYAML: Verwenden Sie yaml.safe_load, niemals yaml.load bei nicht vertrauenswürdigen Dateien."}
+{"id": "2dc7886c230a", "tip": "Minecraft Java-Server benötigen Java 21 für aktuelle Versionen; prüfen Sie dies mit java -version."}
+{"id": "44372dd5f34c", "tip": "Geben Sie einem Minecraft-Server -Xms und -Xmx Speicher-Flags unterhalb des freien RAMs des Pi, um Platz für das OS zu lassen."}
+{"id": "efaeea67088b", "tip": "Paper- oder Purpur-Server laufen auf einem Pi schneller als Vanilla."}
+{"id": "680082a6560a", "tip": "Verringern Sie view-distance und simulation-distance in der server.properties, um die Serverleistung auf dem Pi zu verbessern."}
+{"id": "0a4b08cff7b9", "tip": "eula=true in der eula.txt ist nach dem Lesen der Minecraft EULA erforderlich."}
+{"id": "2591199dcfce", "tip": "online-mode=true behält die Account-Verifizierung bei; Offline-Server erlauben jedem die Nutzung jedes Namens."}
+{"id": "58fc56f12a35", "tip": "Verwenden Sie eine Whitelist auf kleinen privaten Servern, um Fremde fernzuhalten."}
+{"id": "8e6dc57d0a58", "tip": "Sichern Sie den Minecraft-Weltordner, während der Server gestoppt ist oder nach save-off und save-all."}
+{"id": "6179df41529f", "tip": "Bedrock-Spieler können über das Geyser-Plugin Java-Servern beitreten."}
+{"id": "9020e40282c5", "tip": "Luanti (ehemals Minetest) ist in vielen Releases als minetest in apt verfügbar; Spiele werden separat installiert."}
+{"id": "fbaeb0a25a78", "tip": "Luanti-Welten befinden sich im worlds-Ordner des Minetest-Datenverzeichnisses des Benutzers."}
+{"id": "a654d9e1df2c", "tip": "Luanti-Mods werden pro Welt im Welt-Konfigurationsbildschirm oder in der world.mt aktiviert."}
+{"id": "7d62e53a7e81", "tip": "Starten Sie einen Luanti-Server headless mit minetestserver --world PATH --gameid minetest_game."}
+{"id": "a23c3e085650", "tip": "In Luanti zeigt die F5-Taste Koordinaten an; F12 erstellt einen Screenshot."}
+{"id": "eff36a434190", "tip": "Luanti-Screenshots landen im screenshots-Ordner im Datenverzeichnis des Benutzers."}
+{"id": "7651081c95fb", "tip": "Um ein Spiel automatisch für eine Aufnahme zu spielen, halten Sie Bewegungstasten mit Wartezeiten gedrückt, anstatt sie nur kurz anzutippen."}
+{"id": "4b03068d4029", "tip": "Spielaufnahmen müssen aus dem echten Spielfenster stammen, nicht aus generierten Testmustern."}
+{"id": "4a6c22cbe652", "tip": "Beenden Sie das Spiel sauber, wenn Sie fertig sind, damit Welten korrekt gespeichert werden."}
+{"id": "b3df1dc087d1", "tip": "SuperTuxKart, Mindustry und OpenTTD laufen gut auf einem Pi 4 für Gaming-Demos."}
+{"id": "6a11216c0cdb", "tip": "RetroPie und Batocera machen aus einem Pi eine Retro-Konsole; verwenden Sie nur Spieldateien, die Sie legal besitzen."}
+{"id": "fb5a6d95f185", "tip": "Steam-Spiele laufen nicht nativ auf ARM; Streaming mit Moonlight oder Steam Link ist der übliche Weg."}
+{"id": "b50a179cc126", "tip": "Für Spiel-Benchmarks zeichnen Sie FPS mit dem spielinternen Zähler oder MangoHud auf, wo dies unterstützt wird."}
+{"id": "7fc922a6afcc", "tip": "Reduzieren Sie die Bildschirmauflösung auf 720p für flüssigere 3D-Spiele auf einem Pi 4."}
+{"id": "326ecf2feac8", "tip": "USB-Gamecontroller funktionieren meist als Joystick-Geräte; jstest prüft die Tasten."}
+{"id": "605bb1f41fb2", "tip": "8BitDo-Controller haben einen Modusschalter; der X-input-Modus funktioniert am besten unter Linux."}
+{"id": "00f618deef2d", "tip": "Unity-Spiele benötigen ARM64 Linux-Builds, um auf einem Pi zu laufen."}
+{"id": "f4944acd56ee", "tip": "Godot exportiert nach Linux ARM64, um eigene Spiele auf einem Pi auszuführen."}
+{"id": "afb83706fbc9", "tip": "Scratch 3 läuft auf dem Pi-Desktop und eignet sich gut für die ersten Spiele von Kindern."}
+{"id": "d5773b9998f5", "tip": "Thonny ist der Python-Editor für Anfänger, der in Raspberry Pi OS enthalten ist."}
+{"id": "c9ee86afbc4c", "tip": "Geany ist ein leichter Code-Editor für den Pi; VS Code funktioniert, verbraucht aber mehr RAM."}
+{"id": "313a44288810", "tip": "Zum Schreiben von Dokumenten exportiert LibreOffice Writer nach DOCX und PDF."}
+{"id": "ab89587eb87c", "tip": "LibreOffice Calc öffnet CSV-Dateien mit einem Import-Dialog zur Auswahl von Trennzeichen und Kodierung."}
+{"id": "843fcc55579d", "tip": "Um viele Dokumente zu konvertieren, verwenden Sie libreoffice --headless --convert-to pdf *.docx."}
+{"id": "ce6e44afad9f", "tip": "Pandoc konvertiert zwischen Markdown, Word, HTML und PDF (PDF benötigt eine LaTeX-Engine)."}
+{"id": "72c7ed589b58", "tip": "Für Poster: Inkscape für Vektordesigns und GIMP für die Fotobearbeitung."}
+{"id": "e6d091e3354a", "tip": "Exportieren Sie Druckdesigns als PDF in der richtigen Größe mit Beschnitt; Bildschirme nutzen PNG mit 72 bis 150 DPI."}
+{"id": "27b96d45958b", "tip": "A4 ist 210x297 mm; bei 300 DPI sind das 2480x3508 Pixel."}
+{"id": "3f4d1a8f4d69", "tip": "Für Social-Media-Bilder sind quadratisch 1080x1080 und vertikal 1080x1920 gängige Größen."}
+{"id": "16d4581e3531", "tip": "YouTube-Thumbnails sind 1280x720; halten Sie Text groß genug, um ihn auf Handys lesen zu können."}
+{"id": "42a0195a1b26", "tip": "Vertikale Kurzvideos sind 1080x1920 bei 30 fps, für die meisten Plattformen unter 60 Sekunden."}
+{"id": "3eb172a36f29", "tip": "Geben Sie Quellen und Lizenzen für Bilder und Sounds an, die Sie verwenden."}
+{"id": "e222d1b2838d", "tip": "Stellen Sie bei einem Bericht das Hauptergebnis an den Anfang, gefolgt von unterstützenden Details."}
+{"id": "94745c3a988f", "tip": "Diagramme benötigen Titel, Achsenbeschriftungen und Einheiten, um ohne Erklärung verständlich zu sein."}
+{"id": "09b23e7dc271", "tip": "Vermeiden Sie Kreisdiagramme mit vielen Segmenten; Balkendiagramme vergleichen Werte deutlicher."}
+{"id": "9293550d7b8c", "tip": "Verwenden Sie konsistente Datumsformate in Berichten; YYYY-MM-DD sortiert korrekt."}
+{"id": "36d0eb946f68", "tip": "Prüfen Sie bei türkischen Dokumenten vor dem Export, ob die Schriftarten ş, ğ, ı, İ, ç, ö, ü enthalten."}
+{"id": "67e47a1deac4", "tip": "Führen Sie in jedem Projektordner eine README, die erklärt, was es ist und wie man es ausführt."}
+{"id": "ef566dcbf962", "tip": "Versionieren Sie wichtige Dateien mit Datum oder git, anstatt sie zu überschreiben."}
+{"id": "5793936d8162", "tip": "Speichern Sie Passwörter in einem Passwort-Manager, nicht in Textdateien."}
+{"id": "87a8fa3777c7", "tip": "Sichern Sie Daten vor größeren Änderungen: OS-Upgrades, Festplattenwechsel, große Bearbeitungen."}
+{"id": "f1cad3825d14", "tip": "Eine USV schützt einen Pi-Server vor Stromausfällen, die SD-Karten beschädigen."}
+{"id": "481f41a2193c", "tip": "Beschriften Sie Kabel und Festplatten; das spart Zeit, wenn etwas ausfällt."}
+{"id": "3a5aec5fea62", "tip": "Halten Sie Ersatz-SD-Karten mit einem funktionierenden Image für eine schnelle Wiederherstellung bereit."}
+{"id": "b376a62dd343", "tip": "Notieren Sie die Schritte, die Sie zur Einrichtung verwendet haben; Ihr zukünftiges Ich wird sie brauchen."}
+{"id": "a49cdcddfca2", "tip": "Überprüfe die Lizenz, bevor du Code aus dem Internet in einem Projekt verwendest, das du teilst."}
+{"id": "a91a2a58f2c5", "tip": "Bewahre für Schulprojekte Rohdaten und Fotos deines Aufbaus als Nachweis auf."}
+{"id": "e79e31b0d712", "tip": "Messe mehrmals und berichte den Durchschnitt sowie die Streuung, nicht nur ein glückliches Ergebnis."}
+{"id": "be3eb312a000", "tip": "Docker-Container erreichen den Host über die docker0-Gateway-Adresse oder host.docker.internal mit extra_hosts."}
+{"id": "bda3d7443802", "tip": "Ein Reverse Proxy leitet Anfragen anhand des Namens an verschiedene lokale Ports weiter, sodass sich viele Seiten Port 443 teilen können."}
+{"id": "62f13b606732", "tip": "nginx -t testet die Konfiguration vor dem Neuladen; systemctl reload nginx wendet sie ohne Ausfallzeit an."}
+{"id": "c2df3230b3a3", "tip": "Die Zeilen nginx proxy_set_header Host und X-Forwarded-For leiten Client-Details an die App weiter."}
+{"id": "657176bbbfb3", "tip": "WebSockets hinter nginx benötigen proxy_http_version 1.1 sowie Upgrade- und Connection-Header."}
+{"id": "04cc734f394e", "tip": "HTTP 502 von nginx bedeutet normalerweise, dass die App dahinter ausgefallen ist oder auf einem anderen Port läuft."}
+{"id": "f659edfa5eb6", "tip": "HTTP 504 bedeutet, dass die App zu lange gebraucht hat; erhöhe proxy_read_timeout oder beschleunige die App."}
+{"id": "482020e6b17d", "tip": "Cloudflare Tunnel benötigt keine offenen Ports; cloudflared verbindet sich nach außen und stellt deine lokale Seite bereit."}
+{"id": "c641ca2bc34e", "tip": "Kostenlose Tunnel und dynamisches DNS machen deinen Dienst dennoch sichtbar; behalte Anmeldungen und Updates bei."}
+{"id": "2024fd4fd9ad", "tip": "MQTT-Broker wie Mosquitto sollten Benutzernamen und Passwörter erfordern, selbst im LAN."}
+{"id": "16ccbfc4971e", "tip": "mosquitto_sub -t '#' -v zeigt alle MQTT-Nachrichten zur Fehlersuche auf deinem eigenen Broker an."}
+{"id": "4bbfc34e6d50", "tip": "Home Assistant erkennt viele Geräte automatisch im selben Netzwerk."}
+{"id": "1e92ad6460d3", "tip": "Zigbee-Geräte benötigen einen USB-Coordinator-Dongle und Zigbee2MQTT oder ZHA."}
+{"id": "5d156737c372", "tip": "Samba-Freigaben: Setze ein Samba-Passwort für den Benutzer mit smbpasswd -a USER."}
+{"id": "303dc0edce5d", "tip": "Windows benötigt SMB2 oder neuer; das alte SMB1 ist aus Sicherheitsgründen deaktiviert."}
+{"id": "5d6f7d57f514", "tip": "NFS ist zwischen Linux-Rechnern im LAN schneller als Samba."}
+{"id": "e5c97d228779", "tip": "Syncthing synchronisiert Ordner zwischen Geräten ohne Cloud-Server."}
+{"id": "f113e661ca9e", "tip": "rsync über SSH mit --delete spiegelt einen Ordner; teste dies zuerst mit --dry-run."}
+{"id": "342fa19b1661", "tip": "Rclone unterstützt viele Cloud-Anbieter und kann Dateien vor dem Hochladen verschlüsseln."}
+{"id": "5856890aa453", "tip": "Für Fernhilfe sind Raspberry Pi Connect oder Tailscale plus SSH sicherer als das Öffnen von Ports."}
+{"id": "52ae08306983", "tip": "Überprüfe, ob ein Dienst Neustarts überlebt, indem du ihn tatsächlich neu startest und testest."}
+{"id": "36cb6845026e", "tip": "Überwache das Ablaufdatum von Zertifikaten; automatisierte Erneuerungen können unbemerkt fehlschlagen."}
+{"id": "409a2767915b", "tip": "DNS-Änderungen können Zeit zur Verbreitung benötigen; verringere TTL vor geplanten Änderungen."}
+{"id": "6f38d7c0fdd5", "tip": "Richte für jeden Dienst eine Statusseite oder einen Health-Check-Endpunkt für schnelle Überprüfungen ein."}
+{"id": "5c7c45ecb509", "tip": "fail2ban liest Protokolle und sperrt Adressen mit wiederholten fehlgeschlagenen Anmeldeversuchen."}
+{"id": "b3a7a200e25d", "tip": "Deaktiviere die SSH-Passwortanmeldung nach dem Einrichten von Schlüsseln: PasswordAuthentication no."}
+{"id": "48fa85425511", "tip": "Halte die Router-Firmware aktuell; sie ist das Eingangstor zum Heimnetzwerk."}
+{"id": "8714c50bba84", "tip": "Home Assistant OS ist auf einem dedizierten Pi am einfachsten; Docker-Installationen fehlen Add-ons."}
+{"id": "ebee72966f69", "tip": "Pi-hole und AdGuard Home benötigen eine feste IP auf dem Pi, bevor sie als DNS festgelegt werden."}
+{"id": "7793c0258678", "tip": "OctoPrint-Images (OctoPi) sind für die 3D-Druckersteuerung mit einer Webcam vorbereitet."}
+{"id": "5c7b5d134441", "tip": "Kodi oder LibreELEC verwandelt einen Pi in ein Media-Center mit Fernbedienungs-Apps."}
+{"id": "a553b6067680", "tip": "Ein Pi 4 kann Dateien über Gigabit-Ethernet mit einer SSD mit etwa 100 MB/s bereitstellen."}
