@@ -4494,6 +4494,7 @@
 {"id": "ac218061212b", "tip": "Android WebView-Apps benötigen die INTERNET-Berechtigung, setJavaScriptEnabled(true), aktivierten DOM-Speicher und einen WebViewClient, der die Navigation innerhalb der App hält; ohne dies öffnen sich Links im Browser."}
 {"id": "d48a1ee5ab36", "tip": "Für Mikrofonzugriff in einer Android WebView deklarieren Sie RECORD_AUDIO im Manifest, fordern Sie es zur Laufzeit an und gewähren Sie die Anfrage der Seite in WebChromeClient.onPermissionRequest; das Fehlen eines der drei führt zu einem lautlosen Fehler."}
 {"id": "4e9bf1ae69a2", "tip": "Android-Zurück-Button-Verhalten: Gehen Sie zuerst in der WebView-Historie zurück und beenden Sie die App nur, wenn es nichts mehr zum Zurückgehen gibt, sonst schließen Benutzer die App versehentlich."}
+{"id": "9875b9b25e5e", "tip": "Behandle Netzwerkänderungen in einer Android-App: Zeige eine klare Nachricht an, wenn offline, versuche es erneut, wenn die Verbindung zurückkehrt, und hinterlasse bei Fehlern kein leeres weißes WebView; onReceivedError ist der Ort, um eine benutzerdefinierte Seite anzuzeigen."}
 {"id": "2edc6aaee10d", "tip": "Ein Deckblatt über der WebView während des Ladens der Seite, mit einer kurzen Nachricht wie Waking up the server, verhindert das weiße Aufblitzen und erklärt lange Wartezeiten bei kostenlosem Hosting, das in den Ruhezustand geht."}
 {"id": "5e3cae2476f5", "tip": "Erhöhen Sie versionCode mit jedem APK, das Sie ausliefern; Android verweigert das Update einer App, wenn das neue APK denselben oder einen niedrigeren versionCode als das installierte hat."}
 {"id": "a354ce33fa52", "tip": "Signieren Sie jedes APK mit demselben Schlüssel, sonst schlagen Updates aufgrund eines Signatur-Mismatch fehl und Benutzer müssen die App zuerst deinstallieren, was die Daten der App löscht; bewahren Sie den Keystore und sein Passwort an einem sicheren Ort auf."}
@@ -5293,6 +5294,7 @@
 {"id": "5b9505600569", "tip": "Verwenden Sie ein deque als Ringpuffer für die letzten Messwerte und berechnen Sie gleitende Werte darüber mit sum(d) / len(d); maxlen verwirft den ältesten Wert automatisch."}
 {"id": "34a62fe96de0", "tip": "math.hypot, math.dist und math.atan2 berechnen Abstände und Winkel ohne manuelle Quadratwurzeln, nützlich für Zeigerbewegungen und Bildschirmpositionen in der Automatisierung."}
 {"id": "655148b1099c", "tip": "Begrenzen Sie einen Wert mit min und max: max(lo, min(hi, x)), der Standardweg, um eine Lautstärke oder eine Koordinate ohne if-Kette im Bereich zu halten."}
+{"id": "f2c882aa6565", "tip": "Lineare Interpolation bildet einen Bereich auf einen anderen ab: out = lo2 + (x - lo1) * (hi2 - lo2) / (hi1 - lo1), verwendet zum Skalieren von Sensorwerten und Bildschirmpositionen."}
 {"id": "e6d60482a5fc", "tip": "Die strftime- und strptime-Funktionen des time-Moduls konvertieren zwischen Text und Zeit: time.strptime('2026-11-15', '%Y-%m-%d') parst, und %j sowie %U liefern Tag und Woche des Jahres."}
 {"id": "adaa8c4328b7", "tip": "calendar.monthrange liefert den Wochentag des ersten Tages und die Anzahl der Tage in einem Monat, und calendar.isleap erkennt Schaltjahre, hilfreich für Zeitplan-Code."}
 {"id": "4545d2da263f", "tip": "dateutil ist nicht in der Standardbibliothek; für das Hinzufügen von Monaten verwenden Sie calendar.monthrange oder einen kleinen Helfer, da timedelta keine Monate kennt und das Hinzufügen von 30 Tagen nicht dasselbe ist."}
@@ -6244,6 +6246,8 @@
 {"id": "ea3e92cfc2ef", "tip": "Verwenden Sie realpath, um einen relativen Pfad in einen absoluten umzuwandeln, bevor Sie ihn in einer Konfigurationsdatei speichern."}
 {"id": "d2993a876c95", "tip": "Überprüfen Sie ein Skript mit shellcheck auf häufige Fehler; es findet nicht maskierte Variablen, falsche Tests und Portabilitätsprobleme."}
 {"id": "bfca58614e55", "tip": "env -i führt einen Befehl mit einer leeren Umgebung aus, nützlich um das Verhalten eines Programms unter cron oder systemd zu reproduzieren."}
+{"id": "d914f1edb1c9", "tip": "Cron führt Jobs mit einem minimalen PATH aus; verwenden Sie vollständige Pfade zu Programmen in Cron-Zeilen oder setzen Sie PATH am Anfang der Cron-Tabelle."}
+{"id": "351132b52b7c", "tip": "Prozentzeichen in einer Cron-Tabellenzeile bedeuten für Cron einen Zeilenumbruch; maskieren Sie diese in Datumsformaten als \\%."}
 {"id": "718d696492de", "tip": "Testen Sie eine cron-Zeile, indem Sie den exakten Befehl zuerst mit env -i ausführen; die meisten cron-Fehler entstehen durch einen abweichenden PATH, HOME oder Arbeitsverzeichnis."}
 {"id": "0efcce346fc7", "tip": "Verwenden Sie systemd-Timer anstelle von cron, wenn Sie Logs im Journal und automatische Wiederholungen nach dem Ausschalten des Pi wünschen."}
 {"id": "2fef2e681105", "tip": "Parsen Sie keine ls-Ausgaben in Skripten; Dateinamen mit Leerzeichen oder Zeilenumbrüchen zerstören dies. Verwenden Sie stattdessen globs oder find."}
@@ -6990,6 +6994,7 @@
 {"id": "3be1a06cc70c", "tip": "Einige USB-SATA-Adapter funktionieren mit UAS auf dem Pi nicht; das Hinzufügen von usb-storage.quirks=VID:PID:u zum Anfang von cmdline.txt schaltet UAS für diesen Adapter aus (finden Sie VID:PID mit lsusb)."}
 {"id": "8afe74fc1fd9", "tip": "Überprüfen Sie die CPU-Temperatur mit vcgencmd measure_temp; über 80 C drosselt der Pi, also pausieren Sie rechenintensive Aufgaben und lassen Sie ihn abkühlen, besonders ohne Lüfter."}
 {"id": "7a9cb40c6bad", "tip": "Minecraft Java-Launcher, die x86-Bibliotheken herunterladen, stürzen auf der ARM-CPU des Pi mit LWJGL- oder GLFW-Fehlern ab; verwenden Sie einen Launcher, der ARM64-Natives mitliefert, oder nutzen Sie Minetest."}
+{"id": "f8b0f19cc443", "tip": "Überprüfen Sie mit uname -m, ob das System 64-bit ist: aarch64 ist 64-bit, armv7l ist 32-bit; laden Sie dazu passende ARM-Builds herunter."}
 {"id": "6fd9cc691365", "tip": "dmesg | grep -i -E 'voltage|i/o error|reset' zeigt nach einem Absturz schnell Spannungsabfälle, Festplattenfehler und USB-Resets an."}
 {"id": "b83b44fcbe21", "tip": "Prüfen Sie vor einer langen, rechenintensiven Aufgabe den freien Speicherplatz mit df -h / und den Arbeitsspeicher mit free -h, damit die Aufgabe nicht mittendrin fehlschlägt."}
 {"id": "83b0e2ae3d9c", "tip": "Wenn eine Download-Seite ein CAPTCHA anzeigt, versuchen Sie nicht, es zu lösen; suchen Sie nach derselben Datei in den GitHub-Releases des Projekts, in apt oder über einen offiziellen direkten Link."}
