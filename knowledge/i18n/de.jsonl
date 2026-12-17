@@ -2162,6 +2162,7 @@
 {"id": "7dd5f05e1e0c", "tip": "StartLimitIntervalSec=0 im Abschnitt Unit schaltet das Startratenlimit ab, aber beheben Sie stattdessen die Ursache der Absturzschleife."}
 {"id": "45266a9fd701", "tip": "OnFailure=name.service startet eine andere Unit, wenn diese hier fehlschlägt, zum Beispiel um eine Nachricht zu senden oder eine Abhängigkeit neu zu starten."}
 {"id": "571ca7082c9b", "tip": "Type=notify ermöglicht es einem Programm, systemd über sd_notify mitzuteilen, wann es bereit ist; Type=exec wartet, bis das Programm wirklich gestartet ist."}
+{"id": "702a5f3dbcec", "tip": "WatchdogSec=30 erwartet, dass das Programm innerhalb von 30 Sekunden ein Keep-alive sendet, andernfalls startet systemd es neu; das Programm muss sd_notify WATCHDOG=1 aufrufen."}
 {"id": "8aa30a2af083", "tip": "systemctl show -p MainPID --value name gibt nur die Prozessnummer eines Dienstes aus, bereit für Skripte."}
 {"id": "515e52562bc6", "tip": "systemctl show -p ActiveEnterTimestamp --value name gibt aus, wann ein Dienst zuletzt aktiv wurde."}
 {"id": "c0f78e2de4ab", "tip": "systemctl show --property=NRestarts name gibt an, wie oft systemd einen Dienst seit seinem Start neu gestartet hat, ein schnelles Maß für Flapping."}
@@ -2706,6 +2707,7 @@
 {"id": "a8fe57656c1e", "tip": "Ein nachgestellter Schrägstrich entscheidet über Weiterleitungen: Eine als /about/ definierte Route leitet /about dorthin weiter, während eine als /about definierte Route für /about/ einen 404-Fehler liefert; definieren Sie die Form, die Sie veröffentlichen möchten."}
 {"id": "508d4de6bb2c", "tip": "make_response(body, 201) erstellt eine Antwort, die Sie ändern können, zum Beispiel resp.headers['X-Name'] = 'v' und resp.set_cookie(...) vor der Rückgabe."}
 {"id": "ceb08e539353", "tip": "Eine View kann ein Tupel (body, status, headers) zurückgeben: return 'x', 202, {'X-A': '1'} ist die Kurzform von make_response."}
+{"id": "243036174c43", "tip": "redirect(url_for('name')) nach einem erfolgreichen POST vermeidet ein erneutes Absenden, wenn der Benutzer die Seite neu lädt; das ist das post/redirect/get-Muster."}
 {"id": "d9719c18e55c", "tip": "Flasks g-Objekt lebt für eine Anfrage und enthält Daten wie eine Datenbankverbindung; current_app und request sind Proxys für die aktive App und Anfrage."}
 {"id": "2cdfe96aa394", "tip": "session['key'] = value speichert kleine Werte in einem signierten Cookie; halten Sie es unter etwa 4 KB und setzen Sie session.permanent = True mit PERMANENT_SESSION_LIFETIME für eine längere Anmeldung."}
 {"id": "956a24786310", "tip": "flash('message') speichert eine einmalige Nachricht in der Session und get_flashed_messages() liest sie auf der nächsten Seite, eine einfache Methode, um ein gespeichertes Formular zu bestätigen."}
@@ -2904,6 +2906,7 @@
 {"id": "3dd2782929f0", "tip": "adb logcat -s tag zeigt nur ein Tag an und adb logcat -c löscht das Log; ein schneller Weg, um eine Absturzmeldung Ihrer eigenen App auf einem Telefon zu finden."}
 {"id": "6e73d1dfa873", "tip": "adb shell pm list packages | grep name findet ein installiertes Paket, adb uninstall package entfernt es und adb shell am start -n package/activity startet es."}
 {"id": "fa802377248b", "tip": "Eine APK muss mit demselben Schlüssel signiert sein, um eine installierte App zu aktualisieren; bei unterschiedlicher Signatur verweigert Android das Update und die alte App muss zuerst deinstalliert werden."}
+{"id": "c855846b6802", "tip": "Android WebView-Apps benötigen die Berechtigung INTERNET, und Klartext-HTTP wird ab Android 9 blockiert, es sei denn, das Manifest oder die Network Security Config erlaubt es für einen Host."}
 {"id": "21b2f9ca0fed", "tip": "Android schränkt Hintergrund-Apps ein; die Akkuoptimierung kann Dienste stoppen, bitten Sie Benutzer daher, lang laufende Apps auszunehmen oder einen Vordergrunddienst mit Benachrichtigung zu verwenden."}
 {"id": "f262b54f17bc", "tip": "Ab Android 13 benötigen Benachrichtigungen eine Laufzeitberechtigung, und Mikrofon sowie Kamera benötigen jedes Mal eine Berechtigung, wenn die Richtlinie dies vorschreibt; fordern Sie diese an, wenn der Benutzer die Funktion startet."}
 {"id": "f0239eaf19b9", "tip": "Testen Sie mobile Apps auf einem alten und einem kleinen Telefon, mit einem langsamen Netzwerk und gedrehtem Bildschirm; die meisten echten Probleme treten dort auf."}
