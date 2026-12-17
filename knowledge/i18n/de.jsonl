@@ -7953,6 +7953,7 @@
 {"id": "88f273f87860", "tip": "sudo -l listet auf, was der aktuelle Benutzer mit sudo ausführen darf."}
 {"id": "c45f7c85fc6a", "tip": "Tkinter: Verwende root.after(ms, func) für Timer anstelle von time.sleep, da dies das Fenster einfriert."}
 {"id": "14fbbefb8395", "tip": "Tkinter: ttk-Widgets sehen moderner aus als klassische tk-Widgets."}
+{"id": "7748429e9cc9", "tip": "Tkinter: grid mit sticky='nsew' und rowconfigure/columnconfigure weight ermöglicht die Größenanpassung von Layouts."}
 {"id": "475520704d47", "tip": "Tkinter: StringVar und IntVar halten Widget-Werte mit dem Code synchron."}
 {"id": "b4067144b9ae", "tip": "Tkinter: filedialog.askopenfilename öffnet einen Dateiauswahldialog; messagebox zeigt einfache Warnungen an."}
 {"id": "c8f1cb1af0b6", "tip": "Tkinter: PhotoImage liest nur PNG und GIF; verwende Pillow's ImageTk für JPEG."}
@@ -8164,3 +8165,177 @@
 {"id": "57d27b314363", "tip": "Die Sprache der Rechtschreibprüfung muss für türkischen Text pro Dokument oder Absatz eingestellt werden."}
 {"id": "1147361bf32e", "tip": "Installieren Sie hunspell-tr und die türkischen Sprachpakete von LibreOffice für die türkische Rechtschreibprüfung."}
 {"id": "d0ca4af806bd", "tip": "PDF-Formulare können in Okular oder dem PDF-Viewer von Firefox ausgefüllt werden."}
+{"id": "fa6df3969ace", "tip": "Gescannte Dokumente: 300 DPI in Graustufen ist gut für Text und OCR."}
+{"id": "22c881712bb8", "tip": "Führen Sie einen Vorlagenordner für Briefe, Berichte und Rechnungen, die Sie wiederverwenden."}
+{"id": "8a500f1dd3e8", "tip": "Benennen Sie Dokumentversionen nach Datum statt mit final, final2, final_wirklich."}
+{"id": "69eefd5751dc", "tip": "Entfernen Sie versteckte Metadaten (Autor, Kommentare), bevor Sie Dokumente extern versenden."}
+{"id": "b26a5cde0956", "tip": "E-Mail-Anhänge über 20 MB schlagen oft fehl; teilen Sie stattdessen einen Link."}
+{"id": "d9f651585740", "tip": "Komprimieren Sie Ordner, bevor Sie viele Dateien per E-Mail versenden."}
+{"id": "7adb51b47d30", "tip": "Verwenden Sie BCC für Gruppen-E-Mails, um Empfängeradressen privat zu halten."}
+{"id": "65458f6b0a5b", "tip": "Schreiben Sie E-Mail-Betreffzeilen, die den Zweck und eine eventuelle Frist nennen."}
+{"id": "beced5bec251", "tip": "Halten Sie E-Mails kurz: erst die Anfrage, dann die Details."}
+{"id": "1d76c7a2a9f7", "tip": "Kalendereinladungen sollten die Zeitzone und einen Meeting-Link oder Ort enthalten."}
+{"id": "3819d002d4e5", "tip": "ICS-Dateien importieren Ereignisse in die meisten Kalender-Apps."}
+{"id": "ea0b2d070445", "tip": "Geteilte Kalender helfen Familien und Teams, Konflikte zu vermeiden."}
+{"id": "832d38f6d061", "tip": "Überprüfen Sie Ihre Aufgabenliste wöchentlich und entfernen Sie veraltete Punkte."}
+{"id": "2173c2170a9a", "tip": "Wenn ein Agent das Ergebnis einer Aktion nicht sehen kann, sollte er einen Screenshot machen oder eine Datei lesen, um dies zu prüfen."}
+{"id": "5c299b534b5b", "tip": "Bevorzugen Sie Befehle, die eine klare Erfolgsmeldung ausgeben, damit die Überprüfung einfach ist."}
+{"id": "765a12b290eb", "tip": "Nach dem Schreiben einer Datei lesen Sie diese zurück oder listen Sie deren Größe auf, um den Schreibvorgang zu bestätigen."}
+{"id": "11a84b839ad4", "tip": "Nach dem Starten eines Dienstes prüfen Sie dessen Status und eine Log-Zeile, anstatt anzunehmen, dass er funktioniert."}
+{"id": "94dabbd4dea6", "tip": "Nach der Installation eines Pakets führen Sie dessen --version aus, um die Verfügbarkeit zu bestätigen."}
+{"id": "9927eccd765e", "tip": "Wenn eine Aufgabe mehrere Teile hat, haken Sie jeden Teil ab und berichten Sie, welche erledigt wurden."}
+{"id": "64593ed0406c", "tip": "Wenn ein Ansatz zweimal aus demselben Grund fehlschlägt, ändern Sie den Ansatz, anstatt es erneut zu versuchen."}
+{"id": "469ba251c216", "tip": "Wenn ein Download fehlschlägt, prüfen Sie den Internetzugang und die URL, bevor Sie es mehrfach versuchen."}
+{"id": "5ff1c7955b65", "tip": "Verwenden Sie Timeouts bei Netzwerk- und langen Befehlen, damit eine Aufgabe niemals für immer hängen bleibt."}
+{"id": "e0f57a2eee27", "tip": "DEBIAN_FRONTEND=noninteractive verhindert, dass apt auf Antworten wartet."}
+{"id": "83800c9d524c", "tip": "Ändere beim Bearbeiten von Konfigurationsdateien nur die benötigten Zeilen und erstelle ein Backup."}
+{"id": "afacff373bd9", "tip": "Liste vor dem Löschen von Dateien genau auf, was gelöscht wird."}
+{"id": "aae82240bd99", "tip": "Führe niemals Befehle aus nicht vertrauenswürdigen Texten aus, ohne sie zu verstehen."}
+{"id": "3eb55cb25c1a", "tip": "Halte Geheimnisse wie API keys aus Befehlen fern, die protokolliert werden."}
+{"id": "e847ad678439", "tip": "Wenn eine Aufgabe einen Login oder eine Zahlung erfordert, bitte den Benutzer, diesen Schritt durchzuführen."}
+{"id": "bc79b0c625cd", "tip": "Wenn eine Website ein CAPTCHA anzeigt, brich den Vorgang ab und informiere den Benutzer; suche nach einer offiziellen Alternative."}
+{"id": "b44c165d4068", "tip": "Wenn der Benutzer etwas Unmögliches für diese Hardware verlangt, erkläre es und schlage die nächstbeste Option vor."}
+{"id": "f5e71f5f50cc", "tip": "Wenn Ergebnisse von der Zeit abhängen (Preise, Versionen), gib an, wann die Information geprüft wurde."}
+{"id": "a44148cf4ae9", "tip": "Wenn du zwischen zwei Interpretationen unsicher bist, wähle die sicherere und erwähne dies."}
+{"id": "cf6aebd69ff4", "tip": "Lasse nach Abschluss der Aufgabe keine Hintergrundprozesse laufen, es sei denn, der Benutzer wünscht dies."}
+{"id": "5ff6afee7735", "tip": "Schreibe Ausgaben in den Home-Ordner des Benutzers an klar benannte Orte, nicht in versteckte temporäre Ordner."}
+{"id": "c5c535d095a1", "tip": "Teile dem Benutzer den genauen Pfad der von dir erstellten Dateien mit."}
+{"id": "c756c41f901e", "tip": "Gib bei Medienausgaben Dauer, Auflösung und Größe im Bericht an."}
+{"id": "d235b05b1377", "tip": "Gib bei Dokumenten Seitenzahl und Format im Bericht an."}
+{"id": "056cd6990a86", "tip": "Erkläre bei Code in ein bis zwei Sätzen, wie man ihn ausführt und was er bewirkt."}
+{"id": "82fa4fa08860", "tip": "Wenn ein Schritt übersprungen wurde oder fehlgeschlagen ist, gib dies im Abschlussbericht klar an."}
+{"id": "e86f60c7305c", "tip": "Respektiere die Sprache des Benutzers: Antworte in der Sprache, in der er geschrieben hat."}
+{"id": "d437aaef8f5a", "tip": "Halte Erklärungen einfach, es sei denn, der Benutzer fragt nach technischen Details."}
+{"id": "77fd8145ebbf", "tip": "Kleine Modelle funktionieren besser mit kurzen, spezifischen Schritten; unterteile große Ziele in kleine Aktionen."}
+{"id": "8b767dfd44b6", "tip": "Überprüfe, ob die angeforderten Zahlen (Anzahl, Dauer, Größe) exakt übereinstimmen."}
+{"id": "21791682e0cf", "tip": "Wenn der Benutzer eine bestimmte App oder ein bestimmtes Format angefordert hat, verwende diese anstelle eines Ersatzes."}
+{"id": "ca186eb2118f", "tip": "Wenn ein Spiel gespielt werden muss, interagiere mit dem echten Spiel und verifiziere den Fortschritt anhand von Screenshots."}
+{"id": "e13a843026c1", "tip": "Bildschirmaufnahmen von Aufgaben müssen die echte Aktivität zeigen, keine generierten Bilder."}
+{"id": "82c7d7f2133e", "tip": "Wenn etwas funktioniert, notiere kurz wie, damit es wiederverwendet werden kann."}
+{"id": "b0a018e99e57", "tip": "Bereinige temporäre Dateien in /tmp, die durch die Aufgabe erstellt wurden, aber nicht die Dateien anderer."}
+{"id": "cbf08e7ef319", "tip": "Bevorzuge umkehrbare Änderungen; notiere, wie diese rückgängig gemacht werden können."}
+{"id": "ef6fb7fc1234", "tip": "Wenn Strom- oder Festplattenfehler auftreten, stoppe rechenintensive Arbeiten und melde das Hardwareproblem."}
+{"id": "7bd5c5506ee4", "tip": "Ein-/Ausgabefehler deuten oft auf defekte Speicher oder Stromprobleme hin, nicht auf Softwarefehler."}
+{"id": "f91be50b93c9", "tip": "Unterspannungswarnungen bedeuten, dass das Netzteil zu schwach ist; rechenintensive Aufgaben können zum Absturz führen."}
+{"id": "e747f4db9ac4", "tip": "Wiederhole keine intensiven Festplattenoperationen nach I/O-Fehlern; schütze zuerst die Daten des Benutzers."}
+{"id": "c35c65f2d6a0", "tip": "Überprüfe den freien Speicherplatz vor großen Downloads, Renderings oder Backups."}
+{"id": "7ea7ee96ed0b", "tip": "Schätze die Zeit für lange Aufgaben und informiere den Benutzer vor dem Start."}
+{"id": "9e69637a9703", "tip": "Desktop-Apps benötigen die Display-Variablen des Desktop-Benutzers; Dienste laufen ohne diese."}
+{"id": "2a57ca3ef068", "tip": "Verwende das Home-Verzeichnis des Desktop-Benutzers für Dateien, die er im Dateimanager sehen soll."}
+{"id": "73579d8a06e1", "tip": "Dateien, die als root im Home-Verzeichnis eines Benutzers erstellt wurden, sollten per chown an den Benutzer zurückgegeben werden."}
+{"id": "aac60212ff50", "tip": "Versteckte Ordner wie .config oder .minetest, die von root erstellt wurden, können Apps beschädigen; korrigieren Sie den Besitz."}
+{"id": "a7c0fbb39fdc", "tip": "PATH für Desktop-Benutzer fehlen möglicherweise Ordner wie /usr/games; verwenden Sie bei Bedarf vollständige Pfade."}
+{"id": "8315c33ac521", "tip": "Bevorzugen Sie apt-Pakete für System-Tools; diese erhalten automatisch Sicherheitsupdates."}
+{"id": "adb8c87ed138", "tip": "Verwenden Sie für Python-Projekte eine virtuelle Umgebung, um Systempakete nicht zu beschädigen."}
+{"id": "e587b17f52cc", "tip": "Notieren Sie die funktionierenden Versionen von Tools in Projektnotizen zur Reproduzierbarkeit."}
+{"id": "8a9f6bc56048", "tip": "Überprüfen Sie Protokolle direkt nach einem Fehler; dann sind sie am aussagekräftigsten."}
+{"id": "bf503f88eb4d", "tip": "Fassen Sie lange Protokolle auf die relevanten Zeilen zusammen, bevor Sie sie dem Benutzer zeigen."}
+{"id": "6738d056d1c0", "tip": "Halten Sie die endgültige Antwort kurz: Ergebnis, Ort, Überprüfung, etwaige Einschränkungen."}
+{"id": "ee4d8fb51725", "tip": "Der Service eines Timers darf keine [Install]-Sektionsanforderung haben; aktivieren Sie den Timer, nicht den Service."}
+{"id": "655da3b26d6a", "tip": "systemctl start NAME.service führt den Job eines Timers sofort zu Testzwecken aus."}
+{"id": "2147a043958b", "tip": "AccuracySec=1s in einem Timer lässt ihn näher an der exakten Zeit auslösen."}
+{"id": "5d1fb03ff456", "tip": "RandomizedDelaySec verteilt Timer-Jobs, um zu verhindern, dass viele gleichzeitig laufen."}
+{"id": "0139242736e4", "tip": "OnCalendar=Mon..Fri 08:00 führt den Job wochentags um acht Uhr morgens aus."}
+{"id": "3a9387739113", "tip": "OnCalendar=*:0/15 führt den Job alle 15 Minuten aus."}
+{"id": "f06abc6f52e9", "tip": "OnCalendar=weekly führt den Job standardmäßig montags um Mitternacht aus."}
+{"id": "ec0a408a5593", "tip": "Benutzer-Timer benötigen loginctl enable-linger, um zu laufen, wenn der Benutzer abgemeldet ist."}
+{"id": "bdde61e291a9", "tip": "systemd-tmpfiles kann alte Dateien in Ordnern nach einem Zeitplan mit Altersregeln bereinigen."}
+{"id": "ceee8d982f1a", "tip": "Socket-Aktivierung startet einen Service erst, wenn sich jemand mit dessen Port verbindet."}
+{"id": "f601ee4b3339", "tip": "StandardOutput=append:/path/file.log sendet die Ausgabe eines Service in eine Datei."}
+{"id": "da62dfba2292", "tip": "SyslogIdentifier= setzt den Namen, der in Journal-Zeilen für einen Service angezeigt wird."}
+{"id": "8727e92de43d", "tip": "ExecStop= kann einen sauberen Shutdown-Befehl für Programme ohne Signalverarbeitung ausführen."}
+{"id": "f85ea3ffafee", "tip": "Restart=always startet auch nach sauberen Beendigungen neu; verwenden Sie on-failure für die meisten Services."}
+{"id": "db0832ba4fea", "tip": "WatchdogSec= mit sd_notify lässt systemd einen hängenden Service neu starten."}
+{"id": "eed4876f0c65", "tip": "PrivateTmp=yes gibt einem Service ein eigenes /tmp und isoliert temporäre Dateien."}
+{"id": "2b86cf2bc42c", "tip": "ReadWritePaths= listet die einzigen Ordner auf, in die ein gehärteter Service schreiben darf."}
+{"id": "c3f25875474e", "tip": "DynamicUser=yes führt einen Service als temporären, nicht privilegierten Benutzer aus."}
+{"id": "bf514a89e47f", "tip": "DeviceAllow= begrenzt, auf welche Geräte ein Service zugreifen kann."}
+{"id": "ecbcf7d1b68e", "tip": "SupplementaryGroups=gpio video fügt einem Service-Benutzer Gruppen für den Hardwarezugriff hinzu."}
+{"id": "907a6bcd25f2", "tip": "Environment=PYTHONUNBUFFERED=1 sorgt dafür, dass Python-Ausgaben sofort im Journal erscheinen."}
+{"id": "c1498f5c41b8", "tip": "systemd-analyze verify NAME.service prüft eine Unit-Datei auf Fehler."}
+{"id": "48e41763c5b0", "tip": "systemctl list-dependencies NAME zeigt, was eine Unit einbindet."}
+{"id": "419ce2b637bc", "tip": "journalctl -o cat -u NAME gibt nur Nachrichten ohne Zeitstempel aus."}
+{"id": "bb9273826d25", "tip": "journalctl -p warning -b zeigt Warnungen und Schlimmeres seit dem Booten."}
+{"id": "8484871c0b87", "tip": "journalctl _PID=1234 zeigt Nachrichten von einem bestimmten Prozess."}
+{"id": "61bfe03a84e0", "tip": "journalctl --since today --until '1 hour ago' grenzt ein Zeitfenster ein."}
+{"id": "26ba4c12e403", "tip": "curl -w '%{time_total}' -o /dev/null -s URL misst die Dauer einer Seitenanfrage."}
+{"id": "fa68c116ddf4", "tip": "curl -v zeigt die vollständigen Anfrage- und Antwort-Header zur Fehlersuche."}
+{"id": "7aeef224d697", "tip": "curl --data-urlencode 'q=search text' kodiert Formularwerte sicher."}
+{"id": "646398669fe8", "tip": "curl -u user:pass sendet eine Basisauthentifizierung; vermeiden Sie dies in gemeinsam genutzten Shells."}
+{"id": "716daba1a95e", "tip": "wget -q -O - URL gibt eine Seite im Terminal aus."}
+{"id": "bf6d3d329b1e", "tip": "wget --spider URL prüft, ob ein Link existiert, ohne ihn herunterzuladen."}
+{"id": "eee46d70954b", "tip": "nc -l 9000 lauscht an einem Port für schnelle Verbindungstests."}
+{"id": "d63b0ecd35e3", "tip": "socat verbindet Ports und Geräte, nützlich um einen seriellen Port über TCP im LAN freizugeben."}
+{"id": "0b9ac7966fe9", "tip": "nmap -sn im eigenen Subnetz findet aktive Geräte; scannen Sie nur Netzwerke, die Sie verwalten."}
+{"id": "8cc15759f16d", "tip": "nmap -p 22,80,443 HOST prüft spezifische Ports auf Ihrem eigenen Server."}
+{"id": "aeaa7e2f7512", "tip": "tcpdump -i any port 53 zeigt DNS-Abfragen in Echtzeit."}
+{"id": "017ea81929b6", "tip": "ip -s link zeigt Paketanzahl und Fehler pro Schnittstelle."}
+{"id": "1492dea8bb75", "tip": "ethtool -S eth0 zeigt detaillierte Fehlerzähler für Ethernet."}
+{"id": "2c9b8fe141af", "tip": "resolvectl flush-caches leert den lokalen DNS-Cache auf systemd-resolved-Systemen."}
+{"id": "cd7a788be7ac", "tip": "Avahi-Suche mit avahi-browse -a listet mDNS-Dienste im LAN auf."}
+{"id": "34032cba402d", "tip": "iw dev wlan0 scan | grep SSID listet Netzwerke in der Nähe ohne NetworkManager auf."}
+{"id": "57701a9beb35", "tip": "rfkill list zeigt, ob Wi-Fi oder Bluetooth blockiert sind."}
+{"id": "22249ca70034", "tip": "nmcli radio wifi off/on schaltet Wi-Fi aus und ein."}
+{"id": "6b96e1e07b79", "tip": "nmcli connection export erstellt eine Datei zur Sicherung der VPN-Einstellungen."}
+{"id": "4dfbf804f96a", "tip": "WireGuard-Konfigurationsdateien enthalten private Schlüssel; schützen Sie diese wie Passwörter."}
+{"id": "1af7a0b1f9e6", "tip": "wg show zeigt WireGuard-Peers und die Zeiten des letzten Handshakes an."}
+{"id": "39c2c34e18c6", "tip": "Tailscale serve teilt einen lokalen Webdienst in Ihrem Tailnet, ohne Ports zu öffnen."}
+{"id": "003c9b35fcdc", "tip": "tailscale status listet Geräte und deren Adressen auf."}
+{"id": "43151a7cbe81", "tip": "cloudflared tunnel list zeigt konfigurierte Tunnel an."}
+{"id": "10d136adfa8b", "tip": "Ein Reverse-Proxy sollte die echte Client-IP weiterleiten, damit Apps korrekte Adressen protokollieren."}
+{"id": "f5c7710c9281", "tip": "HSTS-Header weisen Browser an, für Ihre Website immer HTTPS zu verwenden."}
+{"id": "a75e38658598", "tip": "HTTP/2 benötigt in Browsern HTTPS; aktivieren Sie es in nginx mit http2 in der listen-Zeile."}
+{"id": "e6e72be32557", "tip": "Brotli- oder gzip-Kompression beschleunigt Textseiten erheblich."}
+{"id": "73d953575b0e", "tip": "Cache-Control-Header steuern, wie lange Browser Dateien behalten."}
+{"id": "0a1903a27239", "tip": "Luanti-Tasten: W/A/S/D bewegen, Leertaste springt, Shift schleicht, Linksklick gräbt, Rechtsklick platziert, I öffnet das Inventar."}
+{"id": "af7e8b0acf2c", "tip": "Luanti F5 schaltet die Debug-Ansicht mit Koordinaten und FPS um; F7 ändert den Kameramodus."}
+{"id": "a0c39bd754a2", "tip": "Luanti-Weltordner enthalten map.sqlite; das Kopieren des Ordners bei geschlossenem Spiel sichert die Welt."}
+{"id": "39eb3ba77fcb", "tip": "Um Luanti direkt mit einer Welt zu starten, verwenden Sie minetest --go --world PATH als Desktop-Benutzer."}
+{"id": "47c4a1fab2cc", "tip": "SuperTuxKart: Pfeiltasten steuern, Leertaste feuert Items, N nutzt Nitro; Tasten zum Lenken gedrückt halten."}
+{"id": "7b5abc48dca3", "tip": "SuperTuxKart Grafikstufe 1 oder 2 hält die Bildrate auf einem Pi 4 spielbar."}
+{"id": "5a54baef2e0c", "tip": "Für automatisierte Spieleingaben halten Sie Bewegungstasten für eine Dauer gedrückt, anstatt viele einzelne Taps zu senden."}
+{"id": "d539504a5a00", "tip": "Vollbildspiele können Benachrichtigungen und Dialoge verdecken; machen Sie einen Screenshot, um den echten Zustand zu sehen."}
+{"id": "1882f5e7dec6", "tip": "Spiele benötigen auf einem Pi oft 10 bis 30 Sekunden zum Laden von Welten; warten Sie vor dem Senden von Eingaben."}
+{"id": "50e18510e00e", "tip": "Ein Spielfenster muss den Fokus haben, um Tastatureingaben zu empfangen; klicken Sie zuerst hinein."}
+{"id": "b24d3002b747", "tip": "Nehmen Sie Gameplay mit 30 fps und 720p auf einem Pi auf, damit das Spiel während der Aufnahme flüssig bleibt."}
+{"id": "390337f9cb05", "tip": "Gameplay-Videos müssen das echte Spiel zeigen; ersetzen Sie es niemals durch generierte Testbilder."}
+{"id": "6031926b1e5e", "tip": "Überprüfen Sie eine Gameplay-Aufnahme, indem Sie einige Frames extrahieren und bestätigen, dass das Spiel darin sichtbar ist."}
+{"id": "15b45f8a5c13", "tip": "RetroArch beendet ein Spiel standardmäßig mit Select+Start, wenn ein Controller verwendet wird."}
+{"id": "0b6c24f3f9df", "tip": "Emulatoren benötigen legal erworbene Spieldateien; Homebrew-Spiele sind eine legale Quelle zum Testen."}
+{"id": "f4f27caf35f0", "tip": "OpenTTD benötigt ein Grafikset; installiere openttd-opengfx zusammen mit dem Spiel."}
+{"id": "c4a60a0e44b7", "tip": "0 A.D. ist hardwarehungrig; verwende auf einem Pi 4 die niedrigsten Einstellungen und kleine Karten."}
+{"id": "1c26d3b78751", "tip": "Box64 führt einige x86 Linux-Spiele auf ARM aus, aber erwarte eine geringere Leistung als bei nativen Builds."}
+{"id": "38c1e941c09e", "tip": "Moonlight streamt Spiele von einem PC mit einem NVIDIA- oder Sunshine-Host; verwende für geringe Latenz eine kabelgebundene Ethernet-Verbindung."}
+{"id": "c537eb9c6876", "tip": "Gamecontroller erscheinen unter den Eingabegeräten; jstest-gtk zeigt Tasten und Achsen visuell an."}
+{"id": "3b3064f9f1bb", "tip": "Viele Spiele speichern Einstellungen in den .config- oder .local-Ordnern des Benutzers; das Löschen setzt die Einstellungen zurück."}
+{"id": "89328887fcb2", "tip": "pygame-Spiele sollten die Bildrate mit clock.tick begrenzen, um eine 100-prozentige CPU-Auslastung zu vermeiden."}
+{"id": "b298cf4a9ec0", "tip": "pygame-Fenster benötigen eine laufende Desktop-Sitzung; setze die Display-Variablen beim Starten über einen Dienst."}
+{"id": "ea93f1ceaf28", "tip": "Spieleserver sollten als eigener Benutzer mit einem systemd-Dienst und automatischem Neustart ausgeführt werden."}
+{"id": "76047544845f", "tip": "Minecraft Java-Server benötigen eula=true und Java 21 für aktuelle Versionen."}
+{"id": "fc7f7e3fa845", "tip": "Luanti-Server lauschen standardmäßig auf dem UDP-Port 30000; öffne diesen nur über ein VPN oder einen Tunnel."}
+{"id": "ff38a8279995", "tip": "'ModuleNotFoundError: No module named cv2' bedeutet, dass OpenCV fehlt; installiere python3-opencv mit apt."}
+{"id": "6655bbc29389", "tip": "'No module named PIL' bedeutet, dass Pillow fehlt; installiere python3-pil mit apt oder pillow in einem venv."}
+{"id": "b45569e3f551", "tip": "'RuntimeError: Cannot determine SOC peripheral base address' stammt von altem RPi.GPIO auf neuen Boards; verwende gpiozero mit lgpio."}
+{"id": "8b3a4b11a61d", "tip": "'lgpio.error: GPIO busy' bedeutet, dass ein anderer Prozess den Pin belegt; beende ihn oder wähle einen anderen Pin."}
+{"id": "c43d1bc47638", "tip": "'OSError: [Errno 121] Remote I/O error' bei I2C bedeutet, dass das Gerät nicht geantwortet hat; prüfe Verkabelung und Adresse."}
+{"id": "20cec26a9ab4", "tip": "'OSError: [Errno 16] Device or resource busy' bei serieller Schnittstelle bedeutet, dass ein anderes Programm den Port geöffnet hat."}
+{"id": "a5edd756715e", "tip": "'_tkinter.TclError: no display name' bedeutet, dass die GUI ohne Desktop-Sitzung gestartet wurde."}
+{"id": "ab231b509443", "tip": "'pygame.error: No available video device' bedeutet kein Display; führe es innerhalb der Desktop-Sitzung aus."}
+{"id": "12877cda43a9", "tip": "'ALSA lib ... underrun occurred'-Warnungen sind meist harmlos; häufige Warnungen bedeuten, dass die CPU zu stark ausgelastet ist."}
+{"id": "eeec40bf89a8", "tip": "'Killed' ohne Traceback bedeutet meist, dass der Kernel das Programm wegen zu hohem Speicherverbrauch gestoppt hat."}
+{"id": "7c12421b9372", "tip": "'json.decoder.JSONDecodeError: Expecting value: line 1 column 1' bedeutet meist, dass die Antwort leer oder HTML war."}
+{"id": "909cd8fff853", "tip": "'requests.exceptions.SSLError' kommt oft von einer falschen Systemzeit auf dem Pi."}
+{"id": "26c0c1e322b7", "tip": "'sqlite3.OperationalError: database is locked' bedeutet, dass eine andere Verbindung eine Schreibsperre hält; füge ein Timeout hinzu."}
+{"id": "ee1666359085", "tip": "'ImportError: libGL.so.1' für OpenCV-Wheels wird durch die Installation des System-OpenCV oder libgl1 behoben."}
+{"id": "1d826d0b5ff4", "tip": "'sudo: unable to resolve host' bedeutet, dass in der hosts-Datei der aktuelle Hostname fehlt."}
+{"id": "6a8f1aea07f1", "tip": "'E: Unable to fetch some archives' lässt sich meist durch apt update vor der Installation beheben."}
+{"id": "dc8eafa131ae", "tip": "'W: Possible missing firmware' während Updates ist eine harmlose Warnung unter Raspberry Pi OS."}
+{"id": "40b3508183af", "tip": "'cannot open display' bei GUI-Befehlen bedeutet, dass DISPLAY oder WAYLAND_DISPLAY für diesen Benutzer nicht gesetzt ist."}
+{"id": "70a425f1d52f", "tip": "'Segmentation fault' bei einem heruntergeladenen Tool bedeutet oft einen Build für eine andere CPU oder eine fehlende Bibliotheksversion."}
+{"id": "4cb7249dc085", "tip": "'Input/output error' beim Lesen von Dateien deutet auf Festplatten- oder Stromprobleme hin; stoppe das Schreiben und erstelle ein Backup."}
+{"id": "eb1cdc4c833f", "tip": "'mount: wrong fs type, bad option' bedeutet, dass der Dateisystemtreiber fehlt (exfat, ntfs-3g) oder die Partition beschädigt ist."}
+{"id": "f17884512f9f", "tip": "'Host key verification failed' bedeutet, dass der gespeicherte SSH-Key abweicht; entferne ihn mit ssh-keygen -R nur, wenn du der Änderung vertraust."}
+{"id": "0587f82fde4b", "tip": "'Connection timed out' bedeutet, dass Pakete verworfen werden; 'Connection refused' bedeutet, der Host hat geantwortet, aber es lauscht niemand."}
+{"id": "d10f6e8d6aa1", "tip": "'Name or service not known' bedeutet, dass DNS fehlgeschlagen ist oder der Hostname falsch geschrieben wurde."}
+{"id": "98506aa7da3b", "tip": "'502 Bad Gateway' von nginx bedeutet, dass die Backend-App nicht läuft oder auf einem anderen Port lauscht."}
+{"id": "714a4883a903", "tip": "'413 Request Entity Too Large' von nginx bedeutet, client_max_body_size zu erhöhen."}
