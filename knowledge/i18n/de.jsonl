@@ -7313,7 +7313,11 @@
 {"id": "2735f785d9ec", "tip": "nmcli connection modify NAME connection.autoconnect-priority 10 macht ein Netzwerk bevorzugt."}
 {"id": "ad8f8496911d", "tip": "Um eine statische Adresse mit NetworkManager festzulegen, verwenden Sie nmcli con mod NAME ipv4.method manual ipv4.addresses ADDR/24 ipv4.gateway GW ipv4.dns DNS."}
 {"id": "7281b8287ae3", "tip": "Raspberry Pi OS Bookworm verwendet NetworkManager; alte dhcpcd.conf-Änderungen gelten nicht mehr."}
+{"id": "dc303f222e6d", "tip": "iw dev wlan0 link zeigt die Wi-Fi-Signalstärke und Geschwindigkeit der aktuellen Verbindung."}
 {"id": "916e8646eb51", "tip": "Ein Signal um -50 dBm ist ausgezeichnet, -70 ist nutzbar, unter -80 kommt es häufig zu Verbindungsabbrüchen."}
+{"id": "98ab0f5ef022", "tip": "Wi-Fi-Energiesparen kann Verzögerungen verursachen; iw wlan0 set power_save off deaktiviert es bis zum Neustart."}
+{"id": "31cdf33a5006", "tip": "5 GHz Wi-Fi ist schneller, hat aber eine geringere Reichweite; 2,4 GHz durchdringt Wände besser."}
+{"id": "f6915bc5eac5", "tip": "ping -c 4 host testet die Erreichbarkeit; hohe oder schwankende Zeiten deuten auf Wi-Fi-Probleme hin."}
 {"id": "9afe5f2aef75", "tip": "hostname -I gibt die Adressen des Pi schnell aus."}
 {"id": "1966bd2dbd88", "tip": "Router-Admin-Seiten befinden sich normalerweise unter der Standard-Gateway-Adresse."}
 {"id": "bda5dfabea02", "tip": "Portweiterleitung funktioniert nur, wenn der Anbieter eine öffentliche IPv4 bereitstellt; viele Mobilfunk- und einige Heimanschlüsse nutzen CGNAT."}
@@ -7329,12 +7333,16 @@
 {"id": "26205f33c3a6", "tip": "Eine doppelte IP-Adresse verursacht zufällige Verbindungsabbrüche; reservieren Sie Adressen im DHCP des Routers."}
 {"id": "f1f021609b27", "tip": "DHCP-Reservierung im Router ist einfacher als statische IPs auf jedem Gerät."}
 {"id": "cc9857e882fe", "tip": "ethtool eth0 zeigt die Kabelverbindungsgeschwindigkeit; 100Mb/s an einem Gigabit-Port bedeutet oft ein defektes Kabel."}
+{"id": "64e7e21deb32", "tip": "USB Wi-Fi-Adapter unterscheiden sich in der Linux-Unterstützung; prüfen Sie den Chipsatz vor dem Kauf."}
 {"id": "9b2b130c1b75", "tip": "ufw status numbered zeigt Regeln mit Nummern zum Löschen an."}
 {"id": "59387c3156b0", "tip": "Das Öffnen eines Ports zum Internet macht den Dienst angreifbar; bevorzugen Sie VPN oder Tunnel für Admin-Tools."}
 {"id": "8f9da2ca5f47", "tip": "ss -tunap zeigt bestehende Verbindungen und welches Programm sie besitzt."}
 {"id": "13d5a3c80606", "tip": "nload oder iftop zeigt die Live-Bandbreite pro Schnittstelle oder Verbindung an."}
+{"id": "ff8b958f2604", "tip": "Captive-Portal-Wi-Fi (Hotels, Schulen) erfordert einen Browser-Login, bevor anderer Datenverkehr funktioniert."}
 {"id": "df08cf84ff61", "tip": "Eduroam und andere WPA2-Enterprise-Netzwerke benötigen nmcli mit 802-1x-Einstellungen und dem CA-Zertifikat der Institution."}
 {"id": "403fcc1c88db", "tip": "Speedtest-cli (oder das offizielle speedtest-Tool) misst die Internetgeschwindigkeit vom Terminal aus."}
+{"id": "997deab3517c", "tip": "Wi-Fi-Kanalüberlastung: Wählen Sie nach Prüfung benachbarter Netzwerke einen weniger belegten Kanal im Router."}
+{"id": "ab4a344006d5", "tip": "Mesh-Wi-Fi-Systeme funktionieren besser als billige Range-Extender."}
 {"id": "1a826f51d7b0", "tip": "SSH über eine langsame Verbindung: Verwenden Sie -C für Komprimierung und mosh für instabile Verbindungen."}
 {"id": "6ec5a903022f", "tip": "sshd lauscht standardmäßig auf Port 22; das Ändern des Ports reduziert Log-Rauschen, ist aber keine echte Sicherheit."}
 {"id": "c54077565bdd", "tip": "SSH-Key-Login: ssh-keygen -t ed25519 und dann ssh-copy-id user@host."}
@@ -7346,7 +7354,10 @@
 {"id": "cf8b88464744", "tip": "Warnung zu bekannten Hosts nach Neuinstallation eines Pi: Entfernen Sie den alten Schlüssel mit ssh-keygen -R host."}
 {"id": "348e6c5c35d1", "tip": "SSH 'Too many authentication failures' tritt bei vielen geladenen Schlüsseln auf; verwenden Sie IdentitiesOnly yes."}
 {"id": "b280b0f735b5", "tip": "Wake-on-LAN-Pakete überqueren normalerweise nicht das Internet; senden Sie diese von einem Gerät im selben LAN."}
+{"id": "4189347f09c4", "tip": "Wi-Fi-Hotspot auf dem Pi: nmcli device wifi hotspot ssid NAME password PASS erstellt schnell einen."}
+{"id": "5fcd8fd4be8b", "tip": "Ein Pi kann normalerweise nicht zuverlässig gleichzeitig Wi-Fi-Client und Hotspot auf einem Chip sein."}
 {"id": "b60a00df006e", "tip": "IPv6 kann einem Gerät eine öffentliche Adresse geben; sichern Sie es wie jede öffentliche Maschine per Firewall ab."}
+{"id": "2d05a02041a2", "tip": "Verwenden Sie HTTPS auch im LAN für Logins; einfache HTTP-Passwörter können in gemeinsam genutzten Wi-Fi-Netzwerken mitgelesen werden."}
 {"id": "750b1ace0de5", "tip": "DuckDNS und ähnliche kostenlose dynamische DNS-Dienste halten einen Namen auf eine wechselnde Heim-IP gerichtet."}
 {"id": "3dd0a132f21b", "tip": "Uptime-Prüfungen sollten von außerhalb Ihres Netzwerks laufen, um Internetausfälle zu erkennen."}
 {"id": "520959a17ef8", "tip": "Ein minimaler Dienst benötigt [Unit] Description, [Service] ExecStart mit einem absoluten Pfad und [Install] WantedBy=multi-user.target."}
@@ -7492,6 +7503,7 @@
 {"id": "34a623564c23", "tip": "disable_overscan=1 entfernt schwarze Ränder bei einigen Fernsehern."}
 {"id": "074f893ea882", "tip": "Der Pi 4 unterstützt zwei 4K-Bildschirme, läuft aber für Desktop-Anwendungen flüssiger bei 1080p."}
 {"id": "7be371a6bbb2", "tip": "VNC unter Wayland verwendet wayvnc; der RealVNC-Server funktioniert, wenn der Desktop X11 verwendet."}
+{"id": "8b871de14cc7", "tip": "Headless-Einrichtung: Legen Sie Benutzer, Wi-Fi und SSH in der OS-Anpassung des Raspberry Pi Imager vor dem Schreiben fest."}
 {"id": "f82c1aa558c0", "tip": "Der Standardbenutzer pi existiert auf neuen Images nicht mehr; Sie erstellen Ihren eigenen Benutzer."}
 {"id": "ce44926402dc", "tip": "cat /proc/device-tree/model gibt das genaue Board-Modell aus."}
 {"id": "2843b3c37798", "tip": "cat /proc/cpuinfo | grep Serial zeigt die Board-Seriennummer; teilen Sie diese nicht öffentlich."}
@@ -8187,6 +8199,7 @@
 {"id": "1d76c7a2a9f7", "tip": "Kalendereinladungen sollten die Zeitzone und einen Meeting-Link oder Ort enthalten."}
 {"id": "3819d002d4e5", "tip": "ICS-Dateien importieren Ereignisse in die meisten Kalender-Apps."}
 {"id": "ea0b2d070445", "tip": "Geteilte Kalender helfen Familien und Teams, Konflikte zu vermeiden."}
+{"id": "e36e864515f3", "tip": "To-do-Listen funktionieren am besten mit einer nächsten Aktion pro Punkt."}
 {"id": "832d38f6d061", "tip": "Überprüfen Sie Ihre Aufgabenliste wöchentlich und entfernen Sie veraltete Punkte."}
 {"id": "2173c2170a9a", "tip": "Wenn ein Agent das Ergebnis einer Aktion nicht sehen kann, sollte er einen Screenshot machen oder eine Datei lesen, um dies zu prüfen."}
 {"id": "5c299b534b5b", "tip": "Bevorzugen Sie Befehle, die eine klare Erfolgsmeldung ausgeben, damit die Überprüfung einfach ist."}
@@ -8259,6 +8272,7 @@
 {"id": "eed4876f0c65", "tip": "PrivateTmp=yes gibt einem Service ein eigenes /tmp und isoliert temporäre Dateien."}
 {"id": "2b86cf2bc42c", "tip": "ReadWritePaths= listet die einzigen Ordner auf, in die ein gehärteter Service schreiben darf."}
 {"id": "c3f25875474e", "tip": "DynamicUser=yes führt einen Service als temporären, nicht privilegierten Benutzer aus."}
+{"id": "d0f353069659", "tip": "AmbientCapabilities=CAP_NET_BIND_SERVICE ermöglicht einem Nicht-root-Dienst die Nutzung von Port 80."}
 {"id": "bf514a89e47f", "tip": "DeviceAllow= begrenzt, auf welche Geräte ein Service zugreifen kann."}
 {"id": "ecbcf7d1b68e", "tip": "SupplementaryGroups=gpio video fügt einem Service-Benutzer Gruppen für den Hardwarezugriff hinzu."}
 {"id": "907a6bcd25f2", "tip": "Environment=PYTHONUNBUFFERED=1 sorgt dafür, dass Python-Ausgaben sofort im Journal erscheinen."}
