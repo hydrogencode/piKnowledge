@@ -1030,6 +1030,7 @@
 {"id": "21d0e244aa9e", "tip": "Erstellen Sie einen Teilstring mit ${var:offset:length}; ein negativer Offset benötigt ein Leerzeichen oder Klammern, wie in ${var: -3}."}
 {"id": "d5b97f0d2a65", "tip": "Brace Expansion generiert Listen und Bereiche: mkdir -p proj/{src,docs,tests} und echo {1..5} sparen viel Tipparbeit."}
 {"id": "17fdbdda48b0", "tip": "Process Substitution <(command) erlaubt es einem Befehl, der eine Datei benötigt, die Ausgabe eines anderen Befehls zu lesen, z. B. diff <(sort a) <(sort b)."}
+{"id": "bd9ace4aa64f", "tip": "Verwende here-strings (cmd <<< \"text\"), um einem Befehl einen kurzen Text als Standardeingabe zu übergeben, ganz ohne echo und Pipe."}
 {"id": "eb6437338d86", "tip": "Ein unquoted here-document delimiter (<<EOF) expandiert Variablen; setze den Delimiter daher in Anführungszeichen, wenn der Text ein Dollarzeichen enthält, das wörtlich bleiben muss."}
 {"id": "7bcdbdd876bc", "tip": "Verwende <<-EOF, damit ein here-document führende Tabulatoren ignoriert, sodass es innerhalb von Funktionen eingerückt werden kann."}
 {"id": "f4fd52a7b32b", "tip": "$? enthält den Exit-Code des letzten Befehls; speichere ihn sofort (rc=$?), da der nächste Befehl ihn überschreibt."}
