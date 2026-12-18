@@ -3913,6 +3913,7 @@
 {"id": "5e2c7c15710c", "tip": "Verlasse dich nicht nur auf Farbe; füge Statuspunkten ein Symbol oder Text hinzu, wie Online und Offline, für farbenblinde Benutzer und für Bildschirme mit schlechter Farbe."}
 {"id": "43da52fe15be", "tip": "Halte Fokus-Outlines sichtbar; verwende :focus-visible, um sie nur für Tastaturbenutzer anzuzeigen, und schreibe niemals outline: none ohne Ersatz."}
 {"id": "e55155df414b", "tip": "Stelle Alt-Text für Bilder bereit, die Bedeutung tragen, und einen leeren Alt für Dekoration, damit Screenreader reine Dekoration überspringen."}
+{"id": "3fae02756fb3", "tip": "Geben Sie Icon-only-Buttons ein aria-label oder einen visuell versteckten Text, wie z. B. Close, da ein Screenreader sonst nur button ansagt."}
 {"id": "8338e086b34f", "tip": "Verwende aria-live=\"polite\" in einem Statusbereich, damit Änderungen wie Connected oder Saved angekündigt werden, ohne den Fokus zu bewegen."}
 {"id": "18a91063b440", "tip": "Setze loading=\"lazy\" auf Bilder unterhalb des Falzes und width- sowie height-Attribut auf alle Bilder, damit die Seite nicht springt, während Bilder laden."}
 {"id": "4fc756f7d4a8", "tip": "Verwende das picture-Element oder srcset mit sizes, um kleineren Bildern Handys zu servieren; ein riesiges Bild für jedes Gerät verschwendet mobile Daten."}
@@ -6634,6 +6635,7 @@
 {"id": "d24d57f09631", "tip": "Wenn ein Dialog nach einem Passwort fragt, kann es eine Schlüsselbund- oder Polkit-Abfrage sein; die Person muss darauf antworten, raten Sie nicht."}
 {"id": "50ea83770a6f", "tip": "Die Zwischenablage kann per Skript mit xclip -selection clipboard gesetzt und auf demselben Weg ausgelesen werden, ein zuverlässiger Weg, um Text in GUI-Apps zu verschieben."}
 {"id": "0c0e76349376", "tip": "Einfügen mit ctrl+v in ein Terminal oder einige Spiele funktioniert nicht; verwenden Sie ctrl+shift+v oder die eigene Einfüge-Option des Programms."}
+{"id": "f332289ec196", "tip": "High DPI Scaling macht Schaltflächen auf dem Bildschirm größer als ihre logische Größe; Barrierefreiheitskoordinaten müssen dann möglicherweise ebenfalls skaliert werden."}
 {"id": "b891cc85521f", "tip": "Zwei Monitore bilden einen großen X-Bildschirm; die Koordinaten des zweiten Monitors beginnen nach der Breite des ersten."}
 {"id": "8f403a8f7e57", "tip": "Virtuelle Tastaturen und Bildschirmtastaturen können den unteren Teil des Bildschirms verdecken; schließen Sie diese, bevor Sie dort klicken."}
 {"id": "085b71ca2383", "tip": "Wenn ein Fenster nicht mit der Maus verschoben werden kann, hilft bei vielen Window-Managern Alt plus Ziehen an einer beliebigen Stelle im Fenster."}
@@ -7105,8 +7107,10 @@
 {"id": "c210ece0ca93", "tip": "Nimm fünf Sekunden von einem Mikrofon mit arecord -d 5 -f cd test.wav auf und spiele es mit aplay test.wav ab, um zu prüfen, ob der Eingang funktioniert."}
 {"id": "110eb17f32fb", "tip": "Wenn kein Ton zu hören ist, prüfe, wohin er geht: HDMI und der Kopfhöreranschluss sind separate Ausgänge und der Standard ist möglicherweise der falsche."}
 {"id": "9457d5f874a0", "tip": "nmcli device wifi list zeigt Netzwerke in der Nähe; nmcli device wifi connect \"NAME\" password \"PASS\" verbindet sich mit einem und speichert es für später."}
+{"id": "e72ea0e5f86f", "tip": "rfkill list zeigt, ob Wi-Fi blockiert ist; rfkill unblock wifi schaltet es wieder ein, und das Wi-Fi-Land muss auf Raspberry Pi OS eingestellt sein."}
 {"id": "42b3b82aca04", "tip": "Um DNS-Probleme von fehlendem Internet zu unterscheiden, pinge zuerst eine öffentliche numerische Adresse und dann einen Hostnamen; nur wenn der Name fehlschlägt, liegt es an DNS."}
 {"id": "7e1c8714335e", "tip": "hostname -I gibt die Adressen des Pi im lokalen Netzwerk aus; gib die erste dem Benutzer für SSH oder eine lokale Webseite."}
+{"id": "fcc359e7cb0c", "tip": "Ein Hotel- oder Schul-Wi-Fi, das eine Anmeldeseite (Captive Portal) erfordert, muss vom Benutzer in einem Browser geöffnet werden; der Agent kann dies nicht allein abschließen."}
 {"id": "47a13d80a70d", "tip": "Schalte SSH mit sudo systemctl enable --now ssh ein; bei neuen Raspberry Pi OS Images ist es standardmäßig deaktiviert."}
 {"id": "c79b81fb01b1", "tip": "Kopiere eine Datei mit scp FILE USER@ADDRESS:~/ von einem anderen Computer auf den Pi und mit scp USER@ADDRESS:~/FILE . zurück."}
 {"id": "369b42803596", "tip": "Leite keine SSH- oder VNC-Ports am Router für den Zugriff von außen weiter; verwende ein VPN oder einen Tunnel, damit der Pi nicht dem Internet ausgesetzt ist."}
