@@ -5919,6 +5919,7 @@
 {"id": "f56607e6a569", "tip": "Verwenden Sie aiohttp Middlewares für Authentifizierung, Logging und Fehlerbehandlung an einem Ort, damit jede Route das gleiche Verhalten erhält."}
 {"id": "abeee5c9b144", "tip": "Verwenden Sie asyncio.create_task und behalten Sie eine Referenz auf jede Aufgabe; Aufgaben ohne Referenzen können vor ihrem Abschluss vom Garbage Collector gelöscht werden."}
 {"id": "58ab9c93faf0", "tip": "Verwenden Sie try und finally um Hintergrundschleifen und brechen Sie Aufgaben beim Herunterfahren ab, wobei Sie auf sie warten, damit Verbindungen ordnungsgemäß geschlossen werden."}
+{"id": "c5ea1ac00bc2", "tip": "Verwenden Sie die Behandlung von asyncio.CancelledError mit Vorsicht; werfen Sie es nach dem Aufräumen erneut aus (re-raise), sonst kann die Task nicht abgebrochen werden und das Herunterfahren hängt."}
 {"id": "ae6f088a1288", "tip": "Verwenden Sie websockets.serve mit max_size und ping_interval Einstellungen und behandeln Sie ConnectionClosed Exceptions in jedem Handler, um Clients aus Ihrer Registry zu entfernen."}
 {"id": "2bd0edd8b842", "tip": "Verwenden Sie ein Dictionary verbundener Geräte, indiziert nach Geräte-ID, und entfernen Sie Einträge in einem finally Block, damit sich veraltete Verbindungen nicht stapeln."}
 {"id": "4be380c94cf0", "tip": "Verwenden Sie json.loads bei eingehenden Nachrichten innerhalb von try, prüfen Sie ein type Feld und ignorieren Sie unbekannte Typen; Geräte verschiedener Versionen senden unterschiedliche Nachrichten."}
@@ -6887,6 +6888,7 @@
 {"id": "e3da2d15dad4", "tip": "Wählen Sie bei Adressformularen zuerst das Land; dies ändert die Felder und Formate für Postleitzahl und Telefonnummer."}
 {"id": "3c114dad3805", "tip": "Senden Sie keine Formulare ab, die Geld überweisen, Verträge unterzeichnen oder Inhalte veröffentlichen, ohne eine klare Aufforderung genau dazu."}
 {"id": "f000c01ed9fc", "tip": "Suchen Sie nach dem Absenden nach einer Bestätigungsnummer oder Nachricht und fügen Sie diese dem Bericht hinzu."}
+{"id": "e48482f055ce", "tip": "Chromium-Flags in chrome://flags ändern sich pro Profil; skripte Ausführungen mit einem sauberen Profil haben sie nicht."}
 {"id": "5c5881278d95", "tip": "Um eine lokale HTML-Datei in Chromium zu öffnen, übergeben Sie den absoluten Dateipfad als Adresse; relative Pfade funktionieren nicht."}
 {"id": "2f5a4d281b56", "tip": "Chromium blockiert Pop-up-Fenster standardmäßig; eine Seite, die ein neues Fenster öffnet, benötigt möglicherweise die Freigabe des Pop-ups im Adressleisten-Symbol."}
 {"id": "356bdf5bf687", "tip": "Downloads in Chromium können nach dem Speicherort fragen, wenn diese Einstellung aktiviert ist; deaktivieren Sie dies in einem dedizierten Automatisierungsprofil."}
@@ -7571,6 +7573,7 @@
 {"id": "c66f000df914", "tip": "Prüfen Sie vor dem Tippen, welches Fenster fokussiert ist; Text könnte an der falschen Stelle landen."}
 {"id": "67799ac8bfb3", "tip": "Verwenden Sie nach Möglichkeit Tastaturkürzel statt Klicks; sie sind zuverlässiger als Koordinaten."}
 {"id": "a8e30e4e5478", "tip": "Dialogboxen erscheinen möglicherweise hinter anderen Fenstern; machen Sie einen Screenshot, um deren Sichtbarkeit zu bestätigen."}
+{"id": "1151e0d8eceb", "tip": "Bildschirmskalierung ändert Koordinaten; machen Sie Screenshots in der realen Auflösung, wenn Sie Klicks berechnen."}
 {"id": "411d9e47ebb2", "tip": "Datei-Öffnen-Dialoge akzeptieren meist die Eingabe eines vollständigen Pfads nach Drücken von Ctrl+L."}
 {"id": "bf8d0e2ae4df", "tip": "Viele Apps können direkt mit einem Datei-Argument gestartet werden, was den Öffnen-Dialog vermeidet."}
 {"id": "5c348aba1b67", "tip": "Schließen Sie geöffnete Apps nach Abschluss der Aufgabe, es sei denn, der Benutzer möchte sie offen lassen."}
