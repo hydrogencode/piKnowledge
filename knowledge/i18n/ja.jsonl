@@ -2158,6 +2158,7 @@
 {"id": "7dd5f05e1e0c", "tip": "Unit セクションの StartLimitIntervalSec=0 は起動レート制限をオフにしますが、クラッシュループの原因を代わりに修正してください。"}
 {"id": "45266a9fd701", "tip": "OnFailure=name.service は、このユニットが失敗したときに別のユニットを開始します（メッセージの送信や依存関係の再起動など）。"}
 {"id": "571ca7082c9b", "tip": "Type=notify を使用すると、プログラムは sd_notify を通じて準備ができたことを systemd に伝えることができ、Type=exec はプログラムが実際に開始されるまで待ちます。"}
+{"id": "702a5f3dbcec", "tip": "WatchdogSec=30はプログラムが30秒以内にkeep-aliveを送信することを期待します。そうでなければsystemdが再起動します。プログラムはsd_notify WATCHDOG=1を呼び出す必要があります。"}
 {"id": "8aa30a2af083", "tip": "systemctl show -p MainPID --value nameは、スクリプトの準備ができているサービスのプロセス番号のみを出力します。"}
 {"id": "515e52562bc6", "tip": "systemctl show -p ActiveEnterTimestamp --value nameは、サービスが最後にアクティブになった時刻を出力します。"}
 {"id": "c0f78e2de4ab", "tip": "systemctl show --property=NRestarts nameは、起動以降にsystemdがサービスを何回再起動したかを示し、フラッピングの素早い測定基準になります。"}
