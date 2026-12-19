@@ -7358,6 +7358,7 @@
 {"id": "5fcd8fd4be8b", "tip": "Ein Pi kann normalerweise nicht zuverlässig gleichzeitig Wi-Fi-Client und Hotspot auf einem Chip sein."}
 {"id": "b60a00df006e", "tip": "IPv6 kann einem Gerät eine öffentliche Adresse geben; sichern Sie es wie jede öffentliche Maschine per Firewall ab."}
 {"id": "2d05a02041a2", "tip": "Verwenden Sie HTTPS auch im LAN für Logins; einfache HTTP-Passwörter können in gemeinsam genutzten Wi-Fi-Netzwerken mitgelesen werden."}
+{"id": "cf78fdde388f", "tip": "Let's Encrypt benötigt eine öffentliche Domain; für LAN-only-Namen verwenden Sie die DNS-Challenge."}
 {"id": "750b1ace0de5", "tip": "DuckDNS und ähnliche kostenlose dynamische DNS-Dienste halten einen Namen auf eine wechselnde Heim-IP gerichtet."}
 {"id": "3dd0a132f21b", "tip": "Uptime-Prüfungen sollten von außerhalb Ihres Netzwerks laufen, um Internetausfälle zu erkennen."}
 {"id": "520959a17ef8", "tip": "Ein minimaler Dienst benötigt [Unit] Description, [Service] ExecStart mit einem absoluten Pfad und [Install] WantedBy=multi-user.target."}
