@@ -6875,6 +6875,7 @@
 {"id": "6f4c67e8dae8", "tip": "xdotool behave kann Befehle ausführen, wenn ein Fenster den Fokus erhält, aber eine einfache Abfrageschleife ist leichter zu debuggen."}
 {"id": "363a36ebff89", "tip": "xdotool set_desktop und get_desktop wechseln und lesen den virtuellen Desktop auf Window-Managern, die dies unterstützen."}
 {"id": "fcbd976f1030", "tip": "Überprüfen Sie nach einem langen xdotool type Befehl erneut das aktive Fenster; ein Popup während des Tippens kann den Rest des Textes stehlen."}
+{"id": "52f055a95f78", "tip": "Halten Sie Koordinaten für xdotool in echten Bildschirmpixeln; rechnen Sie skalierte Screenshots mithilfe des Verhältnisses von Bild- zu echter Größe um."}
 {"id": "62cfa733ceb5", "tip": "Verwenden Sie xdotool mousemove --sync, um zu warten, bis sich der Zeiger wirklich bewegt hat, bevor die nächste Aktion erfolgt."}
 {"id": "64bb41a4f6c1", "tip": "xdotool click benötigt den Zeiger bereits über dem Ziel; kombinieren Sie mousemove und click in einem Befehl."}
 {"id": "496ac34bb867", "tip": "xdotool key super+d oder ctrl+alt+d zeigt den Desktop auf einigen Window-Managern; das Tastenkürzel unterscheidet sich je nach Desktop."}
