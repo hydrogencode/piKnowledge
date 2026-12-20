@@ -6733,6 +6733,7 @@
 {"id": "1bc4ed6613a1", "tip": "multiprocessing.Pool nutzt mehrere CPU-Kerne für CPU-intensive Arbeit, was Threads wegen des GIL nicht können."}
 {"id": "7f5bf003296b", "tip": "socket.create_connection mit einem Timeout testet, ob ein TCP-Port von Python aus erreichbar ist."}
 {"id": "9a4f09523f26", "tip": "socket.gethostname gibt den Hostnamen der Maschine zurück."}
+{"id": "bb656c657c58", "tip": "http.server mit einer BaseHTTPRequestHandler Unterklasse erstellt einen winzigen Webdienst ohne Framework."}
 {"id": "3abfa090fdc7", "tip": "urllib.request.urlopen löst HTTPError für 4xx- und 5xx-Antworten aus; fangen Sie diesen ab, um Status und Body zu lesen."}
 {"id": "78d3b0de2c71", "tip": "Übergeben Sie immer ein Timeout an urlopen oder requests; der Standardwert kann bei einem toten Server Minuten warten."}
 {"id": "cd599961d652", "tip": "requests.get(url, timeout=10) mit r.raise_for_status() stoppt bei HTTP-Fehlern frühzeitig, anstatt eine Fehlerseite zu verarbeiten."}
