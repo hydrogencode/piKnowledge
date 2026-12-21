@@ -7499,6 +7499,8 @@
 {"id": "ce44926402dc", "tip": "cat /proc/device-tree/model で正確なボードモデルが表示されます。"}
 {"id": "2843b3c37798", "tip": "cat /proc/cpuinfo | grep Serial でボードのシリアル番号が表示されます。公開しないでください。"}
 {"id": "db42a05adb1b", "tip": "free -h でRAMが表示されます。Pi 4には1、2、4、8 GBのバージョンがあります。"}
+{"id": "0767bf0df6a5", "tip": "getconf LONG_BIT は 64-bit システムの場合に 64 を出力します。ほとんどの新しいソフトウェアは 64-bit を想定しています。"}
+{"id": "3e5091760a14", "tip": "uname -m は、64-bit の Raspberry Pi OS では aarch64 を、32-bit では armv7l を表示します。"}
 {"id": "a81750323c4b", "tip": "Raspberry Pi OS Liteにはデスクトップがなく、サーバー用途でRAM消費を抑えられます。"}
 {"id": "c86fdfe44e28", "tip": "DS18B20のような1-Wireセンサーは、インターフェースを有効にするとw1デバイスフォルダーの下に表示されます。"}
 {"id": "51aea6c2a78c", "tip": "GPIO14と15のUARTをプログラムで使用するには、シリアルコンソールを無効にする必要があります。"}
