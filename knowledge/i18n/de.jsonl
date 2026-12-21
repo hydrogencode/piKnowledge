@@ -6625,6 +6625,7 @@
 {"id": "9c805f02d358", "tip": "Desktop-Benachrichtigungen können per Skript mit notify-send title text gesendet werden, was hilft, der Person mitzuteilen, dass eine lange Aufgabe abgeschlossen ist."}
 {"id": "0cf6bd30d291", "tip": "xdg-open file öffnet eine Datei oder Adresse mit dem Standardprogramm für diesen Typ, genau wie ein Doppelklick im Dateimanager."}
 {"id": "4f51fc0228b4", "tip": "xdg-mime query default type zeigt, welches Programm einen Dateityp öffnet; xdg-mime default app.desktop type ändert es."}
+{"id": "19f6b9394996", "tip": "Ein Programm in der Desktop-Sitzung automatisch starten durch Platzieren einer .desktop-Datei in ~/.config/autostart."}
 {"id": "b4be388a036b", "tip": "Auf Raspberry Pi OS mit labwc oder wayfire liegen Autostart-Einträge in anderen Dateien als auf dem alten LXDE-Desktop; prüfen Sie zuerst, welcher Compositor läuft."}
 {"id": "cf25cb0b8ba7", "tip": "Die Bildschirmauflösung kann mit xrandr unter X11 ausgelesen werden; xrandr --output name --mode WIDTHxHEIGHT ändert sie für die Sitzung."}
 {"id": "4f54147314b9", "tip": "xset s off -dpms deaktiviert das Ausschalten des Bildschirms für die aktuelle X-Sitzung, nützlich für Displays, die an bleiben müssen."}
