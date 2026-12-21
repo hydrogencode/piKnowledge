@@ -7855,6 +7855,7 @@
 {"id": "d422897f43c9", "tip": "DHT11やDHT22は読み取りが遅く失敗することもあります。再試行し、読み取りの間隔を2秒空けてください。"}
 {"id": "d9c5fd87ab9a", "tip": "BME280はI2C経由で温度、湿度、気圧を取得でき、DHTセンサーよりも信頼性が高いです。"}
 {"id": "d3eea3e4d302", "tip": "超音波センサーHC-SR04のエコーピンは5Vを出力します。Piを保護するために分圧回路を使用してください。"}
+{"id": "bf31b5a0c08d", "tip": "PIR motion sensors need a minute to settle after power-up."}
 {"id": "501b91a41a4f", "tip": "縦型のショート動画では、最初の2秒でフックを作り、次にメインコンテンツ、最後に短いエンディングを計画してください。"}
 {"id": "6ff2d4b9e04c", "tip": "縦型動画のテキストは、アプリのボタンで隠れる上下15%の範囲を避けて配置してください。"}
 {"id": "c215e79a9045", "tip": "字幕は視聴時間を延ばします。多くの人は音なしでショート動画を視聴しています。"}
@@ -7873,12 +7874,15 @@
 {"id": "8072da641344", "tip": "1つの動画内では、タイトルの一貫したフォントと配色を使用してください。"}
 {"id": "b15db4cd962a", "tip": "チュートリアルでは、スマホでも読めるように小さなUIパーツをズームしてください。"}
 {"id": "d978d97c3a70", "tip": "タイムラプス：1枚の写真を5〜10秒間隔で撮影すると、1時間を25 fpsの短いクリップにできます。"}
+{"id": "e309034083d9", "tip": "Stop-motion looks smooth at 12 frames per second."}
 {"id": "1e4762708040", "tip": "動画のファイルサイズを減らすには、画質設定を下げる前に解像度を下げてください。"}
 {"id": "b98b3a9985b7", "tip": "H.264 MP4はどこでも再生できるため、ユーザーから別の形式の指定がない限りこれを使用してください。"}
 {"id": "17e3609b8790", "tip": "VP9を使用したWebMはサイズが小さいですが、Piでのエンコードは低速です。"}
 {"id": "b22142df4e6e", "tip": "GIFは品質の割にサイズが大きいため、共有には短いMP4ループの方が適していることが多いです。"}
 {"id": "415ea5a5b3b6", "tip": "サムネイルは小さいサイズでも読めるようにし、20パーセントズームで表示して確認してください。"}
 {"id": "ce46940948bc", "tip": "ポッドキャストでは、可能であれば各話者を個別のトラックに録音してください。"}
+{"id": "741f4932e0aa", "tip": "Room echo hurts recordings more than cheap microphones; record in a soft-furnished room."}
+{"id": "bd54bc4db564", "tip": "A pop filter or speaking slightly off-axis reduces harsh P and B sounds."}
 {"id": "ae94e562dfca", "tip": "背景ノイズは、Audacityのノイズプロファイルやffmpegのafftdnで軽減できます。"}
 {"id": "5a184da93d69", "tip": "音声録音はMP3の96〜128 kbpsモノラルで書き出し、ファイルサイズを小さく保ってください。"}
 {"id": "b7f57c757b12", "tip": "音楽ファイル：プレイヤーやライブラリのためにタグ（アーティスト、タイトル、アルバム）を正しく保持してください。"}
@@ -7894,6 +7898,7 @@
 {"id": "e07235dac253", "tip": "画像上のテキストの読みやすさには、色の選択よりもコントラストが重要です。"}
 {"id": "6aea7cb2437a", "tip": "ポスター：メインメッセージは1つにし、大きなタイトルは3メートル先から読めるようにし、連絡先や日付を明確に表示してください。"}
 {"id": "a5594d235ad0", "tip": "印刷デザインには余白を残してください。プリンターは塗り足しなしでは端まで印刷できません。"}
+{"id": "fd49eaf6c28b", "tip": "Use CMYK-safe colors for print; very bright screen colors may print dull."}
 {"id": "fde052d05e7e", "tip": "デザインが販売される、またはビジネスで使用される場合、フォントは商用利用可能である必要があります。"}
 {"id": "94c3ef6c8c33", "tip": "Google Fontsのような無料フォントソースにはライセンスが記載されています。オフラインで使用するためにダウンロードしてローカルにインストールしてください。"}
 {"id": "0e1e4438de9e", "tip": "無料セットのアイコンは帰属表示が必要な場合が多いため、ライセンスを読んでください。"}
@@ -7933,6 +7938,7 @@
 {"id": "95f10230a8bd", "tip": "sqlite3 db.sqlite '.mode csv' '.import data.csv t' はCSVをテーブルにインポートします。"}
 {"id": "c27589ca1836", "tip": "sqlite3 -header -csv db.sqlite 'select ...' > out.csv はクエリ結果をエクスポートします。"}
 {"id": "1abb9bb86030", "tip": "yq はjqがJSONに対して行うように、YAMLを読み取り編集します。"}
+{"id": "fdaa42af9f64", "tip": "xmllint --format file.xml pretty-prints XML."}
 {"id": "b1b604dfab6b", "tip": "html2text または lynx -dump はウェブページをプレーンテキストに変換します。"}
 {"id": "17784316dd93", "tip": "curl -s URL | grep -o 'href=\"[^\"]*\"' はページ上のリンクを素早くリストアップします。"}
 {"id": "bcf2410f266c", "tip": "qrencode -o qr.png 'text' はQRコードを作成します。-t ansiutf8 はターミナルに表示します。"}
@@ -7963,16 +7969,20 @@
 {"id": "0e8858ae27f2", "tip": "htop F6 は列でソートし、F9 はプロセスにシグナルを送信します。"}
 {"id": "efaf377289a9", "tip": "iotop はディスクの読み書きが最も多いプロセスを表示します（root権限が必要）。"}
 {"id": "9c757ea26948", "tip": "vmstat 1 はメモリ、スワップ、CPUの情報を毎秒表示します。"}
+{"id": "5b7533e85376", "tip": "uptime shows load averages; on a 4-core Pi, a load above 4 means waiting work."}
 {"id": "0540ffd8d9d3", "tip": "lscpu はCPUモデル、コア数、周波数を表示します。"}
 {"id": "146027f2caa9", "tip": "sensors (lm-sensors) はPCの温度を表示します。Piでは vcgencmd measure_temp を使用してください。"}
 {"id": "daebc17d7ec1", "tip": "journalctl --disk-usage はログが使用しているディスク容量を表示します。"}
 {"id": "1e3f8e1928fa", "tip": "last reboot は最近の再起動履歴を時刻付きで表示します。"}
+{"id": "e073ed995361", "tip": "who and w show logged-in users and what they run."}
 {"id": "88f273f87860", "tip": "sudo -l は現在のユーザーがsudoで実行可能なコマンドを一覧表示します。"}
 {"id": "c45f7c85fc6a", "tip": "Tkinter: time.sleep はウィンドウをフリーズさせるため、タイマーには root.after(ms, func) を使用してください。"}
 {"id": "14fbbefb8395", "tip": "Tkinter: ttkウィジェットは従来のtkウィジェットよりもモダンな外観です。"}
 {"id": "7748429e9cc9", "tip": "Tkinter: sticky='nsew' を指定したgridとrowconfigure/columnconfigureのweight設定でレイアウトのリサイズが可能になります。"}
 {"id": "475520704d47", "tip": "Tkinter: StringVar と IntVar はウィジェットの値をコードと同期させます。"}
 {"id": "b4067144b9ae", "tip": "Tkinter: filedialog.askopenfilename はファイル選択ダイアログを開き、messagebox は簡易アラートを表示します。"}
+{"id": "ebcb5117d22a", "tip": "Tkinter: run long tasks in a thread and update widgets via root.after to stay thread-safe."}
+{"id": "e222fb4e80df", "tip": "Tkinter: root.attributes('-fullscreen', True) makes kiosk-style apps."}
 {"id": "c8f1cb1af0b6", "tip": "Tkinter: PhotoImage はPNGとGIFのみ読み込めます。JPEGにはPillowのImageTkを使用してください。"}
 {"id": "63fbbffe066b", "tip": "Tkinter: ガベージコレクションによる消失を防ぐため、画像への参照を保持してください。"}
 {"id": "97229d8e263f", "tip": "pygame: pygame.init()を呼び出し、pygame.display.set_mode((w, h))でウィンドウを作成します。"}
@@ -8017,6 +8027,7 @@
 {"id": "62293c9812a5", "tip": "requests-cacheは、繰り返し行われるAPI呼び出しに対して透過的なキャッシュを追加します。"}
 {"id": "80296d45bf32", "tip": "tenacityは、あらゆる関数にバックオフ付きのリトライデコレータを追加します。"}
 {"id": "6f857ff2f00a", "tip": "loguruは、1回のインポートでローテーション付きのシンプルでカラーのログ出力機能を提供します。"}
+{"id": "953379e67061", "tip": "click and typer make command-line tools with subcommands and help text."}
 {"id": "1533bea4bc75", "tip": "pydanticはデータ構造を検証し、不正な入力に対して明確なエラーを返します。"}
 {"id": "a0464ba119e5", "tip": "httpx.AsyncClientは、多くのAPI呼び出しを同時に処理します。"}
 {"id": "0db69bc7a0c4", "tip": "Python用playwrightはブラウザを自動操作します。ブラウザをインストールするにはplaywright install chromiumを実行します。"}
@@ -8030,11 +8041,14 @@
 {"id": "f0ba264ee86b", "tip": "paramikoは、PythonからSSHコマンドとファイル転送を実行します。"}
 {"id": "18ea8aed9e2c", "tip": "fabricはparamikoを基に構築されており、複数のサーバー上でコマンドを実行できます。"}
 {"id": "49bb3b6c9ba7", "tip": "watchfilesは、シンプルなAPIを備えた高速なファイル変更ウォッチャーです。"}
+{"id": "d979709e7c1d", "tip": "apscheduler schedules jobs with cron-like rules inside a Python app."}
 {"id": "b49d44a675cf", "tip": "humanizeは、数値や日付を「3 minutes ago」や「1.2 MB」のような分かりやすいテキストに変換します。"}
+{"id": "50a712bb6a59", "tip": "python-slugify makes URL-safe names from titles, handling Turkish letters."}
 {"id": "ba5bba60db6b", "tip": "unidecodeは、トルコ語などの文字をプレーンなASCII近似値に変換します。"}
 {"id": "2286160eb13d", "tip": "arrowとpendulumは、datetime単体よりも日付とタイムゾーンの処理を簡単にします。"}
 {"id": "b83c8075f5d2", "tip": "tabulateは、端末やMarkdownでリストを綺麗な表として出力します。"}
 {"id": "ea47056490a5", "tip": "openpyxlの条件付き書式は、値に基づいてセルの色を変更できます。"}
+{"id": "25e5ebc90baa", "tip": "xlsxwriter writes Excel files with charts and formatting quickly (write-only)."}
 {"id": "1631b6ba65e5", "tip": "matplotlibは、ドキュメント内で鮮明なグラフを描くためにSVGを保存できます。"}
 {"id": "387b2e777486", "tip": "plotlyは、ブラウザで開くインタラクティブなHTMLグラフを作成します。"}
 {"id": "0e133ad227f5", "tip": "seabornは、より少ないコードでmatplotlibの上に統計プロットを作成します。"}
@@ -8043,11 +8057,15 @@
 {"id": "b171fd84e234", "tip": "Arduino: Serial.beginのボーレートはシリアルモニタまたはPiスクリプトと一致させる必要があり、そうしないとテキスト化けします。"}
 {"id": "a781ba8b76f7", "tip": "Arduino: analogReadは5Vボードで0から1023を返し、map()で他の範囲に変換します。"}
 {"id": "1fd5b3f9a653", "tip": "Arduino: ボタンにはINPUT_PULLUPを使用すると外付け抵抗が不要になり、押すとLOWを読み取ります。"}
+{"id": "1a93bc557185", "tip": "Arduino: the built-in LED is on pin 13 on Uno and Nano boards."}
+{"id": "aacfc38c5b25", "tip": "Arduino: Servo library disables PWM on pins 9 and 10 on Uno-class boards."}
 {"id": "97e5845ffdad", "tip": "Arduino: tone()はブザーピンで周波数を鳴らします。"}
 {"id": "08d2a788db15", "tip": "Arduino: EEPROMライブラリは、電源喪失後も保持される小さな設定を保存します。"}
+{"id": "c38f35e6068d", "tip": "Arduino: avoid String objects in long-running sketches; they fragment memory."}
 {"id": "33935b720b35", "tip": "Arduino: F()マクロは定数文字列をフラッシュメモリに保持し、RAMを節約します。"}
 {"id": "dd6ae9b5ba70", "tip": "Arduino Nanoの互換品は、アップロード時に「ATmega328P (Old Bootloader)」のプロセッサオプションが必要なことが多いです。"}
 {"id": "205dfe938143", "tip": "Arduinoのアップロードエラー「not in sync」は、通常、ボード、ポート、またはブートローダーの設定ミスを意味します。"}
+{"id": "b30f05e56846", "tip": "ESP32: GPIO 34 to 39 are input only and have no pull-ups."}
 {"id": "1b395fcd3c2a", "tip": "ESP32: ADC2ピンはWi-Fiが有効な間は機能しないため、ADC1ピンを使用してください。"}
 {"id": "fdd9fe142e2e", "tip": "ESP32: ディープスリープにより、バッテリーセンサーの消費電力をマイクロアンペア単位まで削減できます。"}
 {"id": "9d4176e4875f", "tip": "ESP8266ボードは3.3Vロジックで動作します。5Vの信号を入力しないでください。"}
@@ -8063,8 +8081,10 @@
 {"id": "4e5a09acb9c5", "tip": "18650セルには保護回路が必要ですので、専用のホルダーを使用してください。"}
 {"id": "ad13ccc13499", "tip": "バックコンバータは電圧を効率的に降圧します。バッテリー駆動の場合、リニアレギュレータよりも優れています。"}
 {"id": "7eaac2f2a9fd", "tip": "接続された部品を駆動する外部電源とPiの間には、共通のグラウンドが必要です。"}
+{"id": "f37aafddee98", "tip": "LEDs need current-limiting resistors; 220 to 330 ohms is typical at 3.3V."}
 {"id": "b3aa894a7f50", "tip": "GPIOから数ミリアンペアを超える負荷を駆動するには、トランジスタまたはMOSFETを使用してください。"}
 {"id": "295f197f77f8", "tip": "フライバックダイオードは、リレーやモーターなどのコイルを切り替える際にトランジスタを保護します。"}
+{"id": "8f90d017b7ca", "tip": "Pull-up resistors of 4.7k are typical for I2C and 1-Wire lines."}
 {"id": "d9b76f12593c", "tip": "I2Cの配線は短く保ってください。長いケーブルは読み取りエラーの原因になります。"}
 {"id": "56e3c7b07ca7", "tip": "SPIには4つの配線が必要です: clock、MOSI、MISO、chip select。"}
 {"id": "034e424d632c", "tip": "UART接続はTXとRX、RXとTXをクロスさせます。"}
@@ -8081,6 +8101,7 @@
 {"id": "3ea131053134", "tip": "適切なトレーニングなしに、商用電源の回路で絶対に作業しないでください。"}
 {"id": "a380be9b9f24", "tip": "長期間稼働させ続けるものには、エンクロージャとストレインリリーフを使用してください。"}
 {"id": "306c8d565010", "tip": "ハンダ付けの際は換気が重要です。フラックスの煙は刺激性があります。"}
+{"id": "0a7f75064870", "tip": "Lead-free solder needs a hotter iron, around 350 C."}
 {"id": "9a237d10f926", "tip": "良好な熱伝導のために、ハンダごての先端を頻繁に清掃してください。"}
 {"id": "e2794d5bc1f8", "tip": "熱収縮チューブは、テープよりも良好にジョイントを絶縁します。"}
 {"id": "2c333c3ede21", "tip": "予備の抵抗器、LED、ジャンパーワイヤー、ヒューズの小さなキットを手元に置いておきましょう。"}
@@ -8089,6 +8110,7 @@
 {"id": "012eb34aeff1", "tip": "超音波センサーは、柔らかい表面や角度のある表面の測定が苦手です。"}
 {"id": "4d0e06bcc37c", "tip": "IRセンサーは日光の影響を受けるため、実際の環境でテストしてください。"}
 {"id": "b9d75c3e55fd", "tip": "ホール効果センサーは磁石を検知し、回転数のカウントに役立ちます。"}
+{"id": "090c65f0801d", "tip": "Rotary encoders need debounce or interrupt-based reading to avoid missed steps."}
 {"id": "61f994b165bd", "tip": "ロードセルは安定した取り付けが必要で、フレームのたわみはドリフトの原因となります。"}
 {"id": "fa73c68eaafb", "tip": "Piの近くにある温度センサーは本体の熱で高く読み取られるため、ケーブルを使用して離してください。"}
 {"id": "3e578ba66e04", "tip": "Pi上のDockerにはARM64イメージが必要です。pullする前にイメージページでlinux/arm64を確認してください。"}
@@ -8098,6 +8120,7 @@
 {"id": "9e6c3f8422c3", "tip": "composeファイルの隣にある .env ファイル内の環境変数は、${VAR} プレースホルダーを埋めます。"}
 {"id": "712c38728685", "tip": "TZ=Europe/Istanbul を設定するかホストのタイムゾーンをマウントしない限り、コンテナはUTCを使用します。"}
 {"id": "01a53ab8b6a5", "tip": "多くのポートを公開するのではなく、コンテナをリバースプロキシの背後に配置してください。"}
+{"id": "e6b549b25634", "tip": "Watchtower can auto-update containers, but updates may break things; prefer manual updates for important services."}
 {"id": "975684d416de", "tip": "Docker上のHome Assistantでデバイスを検出するには network_mode: host が必要です。"}
 {"id": "eb46476ef9c0", "tip": "Docker上のPi-holeは、一部のシステムでポート53において systemd-resolved と競合します。"}
 {"id": "706d6c8a0e7d", "tip": "Uptime Kuma、Homepage、Vaultwarden、JellyfinにはすべてARM64イメージがあります。"}
@@ -8105,6 +8128,9 @@
 {"id": "49da1810c2d8", "tip": "docker compose down はボリュームを保持しますが、docker compose down -v はボリュームも削除します。"}
 {"id": "8507c03eaa69", "tip": "SDカードの容量不足を防ぐため、コンテナごとのログサイズを制限してください。"}
 {"id": "4eca3e1b39d8", "tip": "composeファイルとデータフォルダはサービス全体を構成するため、一緒にバックアップしてください。"}
+{"id": "ce32959c8da2", "tip": "Self-hosted services should be updated monthly for security fixes."}
+{"id": "6052dab8fa3e", "tip": "Use strong unique admin passwords for each self-hosted app."}
+{"id": "f48f1bb16561", "tip": "Expose self-hosted services through a VPN or tunnel with login, not open ports."}
 {"id": "cd64d67c99ac", "tip": "Piでのデータベースやメディアサーバーには、SSDの使用を強く推奨します。"}
 {"id": "1ef1014cbf16", "tip": "サーバーの空きディスク容量を監視してください。ディスクが満杯になるとデータベースが破損します。"}
 {"id": "79a2fad3caf5", "tip": "各サービス、そのポート、データフォルダ、および更新方法をリスト化したテキストファイルを保持してください。"}
@@ -8116,13 +8142,16 @@
 {"id": "f6c676415c61", "tip": "InfluxDB 2にはARM64ビルドがあります。ストレージ使用量を制限するために保持ポリシーを設定してください。"}
 {"id": "8465ed4c690a", "tip": "Node-REDのフローは、バックアップ用にJSONとしてエクスポートできます。"}
 {"id": "4e921caab197", "tip": "Mosquitto 2は設定ファイル内にリスナーと認証設定が必要です。デフォルトではリモートクライアントを拒否します。"}
+{"id": "335076395827", "tip": "Zigbee2MQTT stores pairing data; back up its data folder to avoid re-pairing devices."}
 {"id": "e39eb8c9af5f", "tip": "Home Assistantのバックアップは、Webインターフェースからダウンロードできます。"}
 {"id": "d9dd18c2e620", "tip": "ESPHomeデバイスは、最初のUSBフラッシュ以降は無線（OTA）で更新可能です。"}
 {"id": "2698792940e8", "tip": "Tasmota devicesはファームウェア更新後も設定を保持しますが、念のため設定をバックアップしてください。"}
 {"id": "413baeefc899", "tip": "ローカル制御可能なスマートプラグは、クラウドサービスへの依存を回避します。"}
 {"id": "2920d7c9004f", "tip": "リスクを制限するために、スマートデバイスには別のSSIDまたはVLANを使用してください。"}
 {"id": "5777410090d0", "tip": "自動化には、センサーが故障した場合に備えて手動オーバーライドを設けるべきです。"}
+{"id": "f9328b4108f6", "tip": "Avoid automating safety-critical things like heaters without hardware limits."}
 {"id": "b413cc2d87e5", "tip": "家族が理解できるように、自動化の設定を文書化してください。"}
+{"id": "c3f28fdd0a3a", "tip": "Keep a non-smart fallback for lights and locks."}
 {"id": "80a53439946c", "tip": "夜間、停電、インターネット切断など、さまざまな条件下で自動化をテストしてください。"}
 {"id": "f03db4a793e3", "tip": "通知は頻繁に行わず、意味のあるものにしてください。さもないと無視されるようになります。"}
 {"id": "036ebb038b10", "tip": "電話のWi-Fiによる在宅検知は、電話がWi-Fiをスリープさせるため信頼性が低いです。"}
@@ -8130,11 +8159,14 @@
 {"id": "88a8412ea21b", "tip": "誤作動を避けるため、人感センサーはヒーターや窓から離れた場所に設置してください。"}
 {"id": "a4d09273d22f", "tip": "正確な測定のため、温度センサーは日光や電子機器から離してください。"}
 {"id": "d97873b1eb1e", "tip": "ドアセンサーは、閉じた状態でマグネットを約1cm以内に配置する必要があります。"}
+{"id": "b6f3d05fc882", "tip": "Battery-powered sensors report battery level; set alerts at 20 percent."}
+{"id": "6895299de9db", "tip": "Zigbee range improves with mains-powered devices acting as routers."}
 {"id": "8ee3a1f643fd", "tip": "Wi-Fiスマートデバイスは2.4 GHz専用です。ペアリングに失敗する場合はルーター設定を確認してください。"}
 {"id": "f15adce50544", "tip": "工場出荷時設定へのリセット手順はデバイスごとに異なります。マニュアルやリンクを保管してください。"}
 {"id": "f59e0ce48f76", "tip": "カメラ：ローカルに記録し、保存期間を制限し、家族や訪問者に知らせてください。"}
 {"id": "e352501b48f1", "tip": "ビデオドアベルは、必要以上に公共の歩道を記録すべきではありません。地域のルールを確認してください。"}
 {"id": "08da1e2ceaed", "tip": "オフラインの音声アシスタント（Rhasspy、Home Assistant Assist）は音声をプライベートに保ちます。"}
+{"id": "f84da0ad1b6c", "tip": "Use wake words or push buttons to avoid always-on recording."}
 {"id": "014809806bea", "tip": "子供用デバイスには、家族で合意したコンテンツフィルターと時間制限が必要です。"}
 {"id": "dba1a4ee39c7", "tip": "QRコード付きのゲスト用Wi-Fiは便利で、メインネットワークをプライベートに保てます。"}
 {"id": "b915821d4bbc", "tip": "すべての新しいデバイスでデフォルトのパスワードを変更してください。"}
@@ -8142,6 +8174,7 @@
 {"id": "30748fd4377e", "tip": "ルーターに未知のデバイスがないか時々確認してください。"}
 {"id": "c48f91da81e2", "tip": "ルーターで認識できるように、MACアドレスを含むデバイスリストを保管してください。"}
 {"id": "f0d22a5e3422", "tip": "LibreOffice Writer：スタイル（見出し1、2）を使用すると自動目次が作成されます。"}
+{"id": "a5b741b69c3b", "tip": "LibreOffice Writer: Insert, Table of Contents updates with right-click Update Index."}
 {"id": "cff27058906e", "tip": "LibreOffice Writer：書式、ページスタイルでドキュメント全体の余白と用紙サイズを設定します。"}
 {"id": "0f043be17719", "tip": "LibreOffice Writer：ファイル、PDFとしてエクスポートでPDF出力し、他PCでのレイアウトを維持します。"}
 {"id": "1ba82f278db7", "tip": "LibreOffice Writer：編集の「変更の記録」で編集内容を記録し、確認できます。"}
@@ -8183,9 +8216,12 @@
 {"id": "57d27b314363", "tip": "トルコ語のテキストの場合、スペルチェックの言語は文書または段落ごとに設定する必要があります。"}
 {"id": "1147361bf32e", "tip": "トルコ語のスペルチェックにはhunspell-trとLibreOfficeのトルコ語言語パックをインストールします。"}
 {"id": "d0ca4af806bd", "tip": "PDFフォームはOkularやFirefoxのPDFビューアで入力可能です。"}
+{"id": "9b5f6e5180ea", "tip": "Signing a PDF with an image is not a legal e-signature; official e-signatures need certified tools."}
 {"id": "fa6df3969ace", "tip": "スキャン文書: 300 DPIのグレースケールがテキストやOCRに適しています。"}
 {"id": "22c881712bb8", "tip": "再利用する手紙、レポート、請求書用のテンプレートフォルダを作成しておきます。"}
 {"id": "8a500f1dd3e8", "tip": "文書のバージョン名はfinal, final2, final_reallyではなく日付で管理します。"}
+{"id": "f0913b1a1e23", "tip": "Export important documents to PDF/A for long-term archiving."}
+{"id": "8ed9027aa6bd", "tip": "Password-protected PDFs are only as safe as the password; use strong ones."}
 {"id": "69eefd5751dc", "tip": "文書を外部に送信する前に、隠れたメタデータ（作成者、コメント）を削除します。"}
 {"id": "b26a5cde0956", "tip": "20 MBを超えるメール添付ファイルは失敗しやすいため、代わりにリンクを共有します。"}
 {"id": "d9f651585740", "tip": "多数のファイルをメールで送る前にフォルダを圧縮します。"}
@@ -8206,7 +8242,9 @@
 {"id": "9927eccd765e", "tip": "タスクに複数の部分がある場合は、各部分にチェックを入れ、どれが完了したかを報告してください。"}
 {"id": "64593ed0406c", "tip": "同じ理由で1つのアプローチが2回失敗した場合は、再試行せずにアプローチを変更してください。"}
 {"id": "469ba251c216", "tip": "ダウンロードが失敗した場合は、何度も再試行する前に、インターネット接続とURLを確認してください。"}
+{"id": "c2ae6f89229d", "tip": "Long-running commands should run with progress output or in the background with a log file."}
 {"id": "5ff1c7955b65", "tip": "タスクが永久にハングしないように、ネットワークコマンドや長時間のコマンドにはタイムアウトを設定してください。"}
+{"id": "ddaade0b28f0", "tip": "Avoid interactive prompts in automated commands; use -y flags or non-interactive modes."}
 {"id": "e0f57a2eee27", "tip": "DEBIAN_FRONTEND=noninteractiveを使用すると、aptが入力を待機するのを防ぐことができます。"}
 {"id": "83800c9d524c", "tip": "設定ファイルを編集する場合は、必要な行のみを変更し、バックアップを保持してください。"}
 {"id": "afacff373bd9", "tip": "ファイルを削除する前に、何が削除されるかを正確にリストアップしてください。"}
@@ -8227,12 +8265,14 @@
 {"id": "e86f60c7305c", "tip": "ユーザーの言語を尊重し、ユーザーが書いた言語で返信してください。"}
 {"id": "d437aaef8f5a", "tip": "ユーザーから技術的な詳細を求められない限り、説明はシンプルに保ってください。"}
 {"id": "77fd8145ebbf", "tip": "小規模なモデルは、短く具体的なステップでより良く機能します。大きな目標は小さなアクションに分割してください。"}
+{"id": "ff725cc7b969", "tip": "Re-read the original task before finishing to make sure nothing was forgotten."}
 {"id": "8b767dfd44b6", "tip": "要求された数値（カウント、期間、サイズ）が正確に一致しているか確認してください。"}
 {"id": "21791682e0cf", "tip": "ユーザーが特定のアプリや形式を要求した場合は、代替品ではなくそれを使用してください。"}
 {"id": "ca186eb2118f", "tip": "ゲームをプレイする必要がある場合は、実際のゲームと対話し、スクリーンショットで進行状況を確認してください。"}
 {"id": "e13a843026c1", "tip": "タスクの画面録画には、生成された画像ではなく実際の動作を表示する必要があります。"}
 {"id": "82c7d7f2133e", "tip": "何かがうまくいった場合は、再利用できるようにその方法を短いヒントとしてメモしてください。"}
 {"id": "b0a018e99e57", "tip": "タスクによって作成された /tmp 内の一時ファイルをクリーンアップしてください。ただし、他のユーザーのファイルは削除しないでください。"}
+{"id": "a76dace05b0f", "tip": "Avoid changing system-wide settings when a user-level setting is enough."}
 {"id": "cbf08e7ef319", "tip": "元に戻せる変更を優先し、その取り消し方法をメモしてください。"}
 {"id": "ef6fb7fc1234", "tip": "電源やディスクのエラーが発生した場合は、負荷の高い作業を停止し、ハードウェアの問題を報告してください。"}
 {"id": "7bd5c5506ee4", "tip": "入出力エラーは、ソフトウェアのバグではなく、ストレージの故障や電源の問題を意味することがよくあります。"}
