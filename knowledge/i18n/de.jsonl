@@ -6542,6 +6542,7 @@
 {"id": "b37603382b69", "tip": "'Killed' ohne weitere Meldung bedeutet normalerweise, dass der Kernel den Prozess wegen zu hohem Speicherverbrauch gestoppt hat; dmesg zeigt eine oom-kill-Zeile."}
 {"id": "fced2b730396", "tip": "'Segmentation fault' in einem Programm, das Sie nicht selbst geschrieben haben, ist oft ein Build für die falsche Architektur oder ein Bibliothekskonflikt, kein Problem in Ihrer Eingabe."}
 {"id": "aebb91c20ce5", "tip": "'Operation not permitted' selbst mit sudo kann von Dateiattributen stammen; lsattr zeigt ein unveränderliches Flag, das chattr -i entfernt."}
+{"id": "26c509863865", "tip": "Ein Befehl, der ohne Ausgabe ewig wartet, stellt möglicherweise eine Frage in einer Eingabeaufforderung, die Sie nicht sehen können; führen Sie ihn erneut aus mit einer Ja-Option oder einer Eingabe von /dev/null."}
 {"id": "ce99fba72b4d", "tip": "'host key verification failed' bei ssh bedeutet, dass sich der Schlüssel des Servers geändert hat oder unbekannt ist; prüfen Sie warum, bevor Sie den alten Eintrag mit ssh-keygen -R entfernen."}
 {"id": "11b37ce7c02c", "tip": "'sudo: unable to resolve host' bedeutet, dass der Hostname in /etc/hosts fehlt; fügen Sie ihn neben der Loopback-Zeile hinzu."}
 {"id": "d2f23a85ac35", "tip": "Locale-Warnungen wie 'cannot change locale' werden durch das Generieren der Locale mit raspi-config oder locale-gen behoben, nicht durch Ignorieren in jedem Skript."}
