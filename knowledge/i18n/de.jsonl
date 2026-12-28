@@ -6766,6 +6766,7 @@
 {"id": "630a1e15da14", "tip": "isinstance akzeptiert ein Tupel von Typen, was mehrere Typen gleichzeitig prüft."}
 {"id": "02790d31ba2e", "tip": "bool einer leeren Liste, eines dict, eines Strings oder einer Null ist False, daher ist if items: die übliche Prüfung auf Leerheit."}
 {"id": "6f71d1dde14e", "tip": "print mit sep und end steuert Trennzeichen und Zeilenenden, ohne Strings zusammenbauen zu müssen."}
+{"id": "04948b782339", "tip": "sys.argv enthält Befehlszeilenargumente; sys.argv[0] ist der Name des Skripts selbst."}
 {"id": "da9ca5e2cf44", "tip": "Lies die Standardeingabe in einem Skript mit sys.stdin, um es in Pipes verwendbar zu machen."}
 {"id": "924e899196ab", "tip": "os.getpid und os.getppid identifizieren einen Prozess und dessen Elternprozess, nützlich in Logzeilen von Multiprozess-Programmen."}
 {"id": "2b02972a4ff8", "tip": "Path.exists, is_file und is_dir prüfen Pfade ohne try und except."}
