@@ -2016,6 +2016,7 @@
 {"id": "c6f5aa933ca6", "tip": "在使用通配符删除之前，先运行带相同模式的 ls 并仔细阅读列表；rm -i 会对每个文件进行确认，在一个不熟悉的文件夹中花这点时间是值得的。"}
 {"id": "90dc7228f8e1", "tip": "将删除的文件移动到回收站而不是直接移除：安装 trash-cli 并使用 trash-put file、trash-list 和 trash-restore。"}
 {"id": "7ed839fa117b", "tip": "把你经常运行的脚本放到 ~/bin 或 /usr/local/bin 中并赋予它们可执行权限；使用 echo $PATH 检查该文件夹是否在 PATH 变量中。"}
+{"id": "1a74e5abfbee", "tip": "cron 字段分别为 minute hour day-of-month month day-of-week；*/5 * * * * 表示每五分钟一次，0 3 * * 1 表示每周一的 03:00。"}
 {"id": "29f16e42d441", "tip": "Cron 使用系统时区；请用 timedatectl 检查，并记住在时钟调整的那天，02:30 的任务可能会被跳过或重复执行。"}
 {"id": "48119beb0db0", "tip": "在许多系统中，会打印信惯的 cron 任务会通过邮件发送；对于频绯运行的任务，请添加 >/dev/null 2>&1 或日志文件。"}
 {"id": "b58194b504de", "tip": "systemd 定时器是 cron 的现代替代品：它们会记录日志，可以通过 Persistent=true 在停机后补运，并通过 systemctl list-timers 显示下一次运行时间。"}

@@ -504,6 +504,7 @@
 {"id": "6a04e2bd4215", "tip": "Verwenden Sie StandardOutput=append:/var/log/name.log, wenn Sie zusätzlich zum Journal eine einfache Protokolldatei wünschen."}
 {"id": "e91ddd181b92", "tip": "Verwenden Sie logrotate für einfache Protokolldateien; ohne Rotation wachsen diese, bis die Festplatte voll ist."}
 {"id": "9c84c3a72977", "tip": "Verwenden Sie dmesg -T, um Kernel-Meldungen mit lesbarer Zeit zu sehen; suchen Sie dort nach Festplatten-, USB- und Stromproblemen."}
+{"id": "5f052e4dbe05", "tip": "Meldungen über Unterspannung (under-voltage) in dmesg auf einem Raspberry Pi bedeuten, dass das Netzteil oder Kabel zu schwach ist."}
 {"id": "309693d46c2f", "tip": "Verwenden Sie udevadm monitor, um Geräteereignisse beim Anschließen von USB-Hardware zu beobachten."}
 {"id": "59a7f55e7bea", "tip": "Verwenden Sie eine udev-Regel mit einem SYMLINK, um einem USB-Gerät einen stabilen Namen zu geben, der sich nicht mit der Anschlussreihenfolge ändert."}
 {"id": "af51aa6af19a", "tip": "Verwenden Sie lsusb, um USB-Geräte aufzulisten, und lsblk, um Festplatten und Partitionen aufzulisten."}
