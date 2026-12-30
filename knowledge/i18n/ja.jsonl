@@ -6990,6 +6990,7 @@
 {"id": "3be1a06cc70c", "tip": "一部のUSB-SATAアダプターはPiでUASが失敗します。cmdline.txtの先頭に usb-storage.quirks=VID:PID:u を追加すると、そのアダプターのUASが無効になります（lsusbでVID:PIDを見つけてください）。"}
 {"id": "8afe74fc1fd9", "tip": "vcgencmd measure_tempでCPU温度を確認します。80 Cを超えるとPiの速度が低下するため、特にファンがない場合は、重いジョブを一時停止して冷却させてください。"}
 {"id": "7a9cb40c6bad", "tip": "x86ライブラリをダウンロードするMinecraft Javaランチャーは、LWJGLまたはGLFWエラーでPiのARM CPUでクラッシュします。ARM64ネイティブが同梱されているランチャーを使用するか、Minetestを使用してください。"}
+{"id": "f8b0f19cc443", "tip": "uname -m でシステムが 64-bit かどうかを確認します。aarch64 は 64-bit、armv7l は 32-bit です。一致する ARM ビルドをダウンロードしてください。"}
 {"id": "6fd9cc691365", "tip": "dmesg | grep -i -E 'voltage|i/o error|reset' を実行すると、クラッシュ後の電圧低下、ディスクエラー、USBリセットを素早く確認できます。"}
 {"id": "b83b44fcbe21", "tip": "長くて重いタスクの前に、df -h /で空きディスク容量を、free -hでメモリを確認し、タスクが途中で失敗しないようにします。"}
 {"id": "83b0e2ae3d9c", "tip": "ダウンロードページにCAPTCHAが表示された場合は、解決しようとしないでください。プロジェクトのGitHubリリース、apt、または公式の直リンクから同じファイルを探してください。"}

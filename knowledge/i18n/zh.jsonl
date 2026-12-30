@@ -7040,6 +7040,7 @@
 {"id": "3be1a06cc70c", "tip": "某些 USB-SATA 转接器在 Pi 上使用 UAS 会失败；在 cmdline.txt 开始处添加 usb-storage.quirks=VID:PID:u 可为该转接器关闭 UAS（用 lsusb 查找 VID:PID）。"}
 {"id": "8afe74fc1fd9", "tip": "使用 vcgencmd measure_temp 检查 CPU 温度；温度超过 80 C 时 Pi 会降频，因此请暂停重载任务并让其冷卵，特别是在没有风扇的情况下。"}
 {"id": "7a9cb40c6bad", "tip": "下载 x86 库的 Minecraft Java 启动器在 Pi 的 ARM CPU 上会因 LWJGL 或 GLFW 闩错误而崩溃；请使用内置 ARM64 本地库的启动器，或者使用 Minetest。"}
+{"id": "f8b0f19cc443", "tip": "使用 uname -m 检查系统是否为 64-bit：aarch64 为 64-bit，armv7l 为 32-bit；下载与之一致的 ARM 构建版本。"}
 {"id": "6fd9cc691365", "tip": "dmesg | grep -i -E 'voltage|i/o error|reset' 可以在崩溃后快速显示电压下降、磁盘閙误和 USB 重置。"}
 {"id": "b83b44fcbe21", "tip": "在进行长时间重载任务之前，请用 df -h / 检查磁盘剩余空间，用 free -h 检查内存，以防任务进行到半途失败。"}
 {"id": "83b0e2ae3d9c", "tip": "当下载页面显示验证码时，不要尝试去破解它；请在项目的 GitHub releases、apt 或通过官方直接链接中寻找相同的文件。"}
