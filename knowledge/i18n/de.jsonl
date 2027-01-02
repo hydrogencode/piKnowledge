@@ -7694,6 +7694,7 @@
 {"id": "398d3fcd4441", "tip": "Eine klare, kurze Zusammenfassung dessen, was getan und geprüft wurde, ist besser als ein langes Protokoll."}
 {"id": "1d713655cb98", "tip": "Wenn etwas nicht machbar ist, sagen Sie dies klar und erklären Sie, was erforderlich wäre."}
 {"id": "e23b5c79131c", "tip": "Fragen Sie den Benutzer nur nach Dingen, die er selbst entscheiden oder tun muss."}
+{"id": "a88d524197b0", "tip": "Time-boxe Experimente; wenn ein Ansatz zweimal fehlschlägt, versuche einen anderen."}
 {"id": "e843ba2d62ee", "tip": "Messen Sie vor dem Optimieren; Vermutungen über Langsamkeit sind oft falsch."}
 {"id": "adbacae461ef", "tip": "Zuerst kleine funktionierende Ergebnisse, dann verbessern; vermeiden Sie es, alles auf einmal zu bauen."}
 {"id": "8e98ef13fcb8", "tip": "Benennen Sie Dateien und Ordner klar, damit der Benutzer Ergebnisse später finden kann."}
@@ -7988,6 +7989,7 @@
 {"id": "7748429e9cc9", "tip": "Tkinter: grid mit sticky='nsew' und rowconfigure/columnconfigure weight ermöglicht die Größenanpassung von Layouts."}
 {"id": "475520704d47", "tip": "Tkinter: StringVar und IntVar halten Widget-Werte mit dem Code synchron."}
 {"id": "b4067144b9ae", "tip": "Tkinter: filedialog.askopenfilename öffnet einen Dateiauswahldialog; messagebox zeigt einfache Warnungen an."}
+{"id": "ebcb5117d22a", "tip": "Tkinter: Führe lange Aufgaben in einem Thread aus und aktualisiere Widgets über root.after, um thread-safe zu bleiben."}
 {"id": "c8f1cb1af0b6", "tip": "Tkinter: PhotoImage liest nur PNG und GIF; verwende Pillow's ImageTk für JPEG."}
 {"id": "63fbbffe066b", "tip": "Tkinter: Behalte eine Referenz auf Bilder, sonst verschwinden sie durch die Garbage Collection."}
 {"id": "97229d8e263f", "tip": "pygame: Rufe pygame.init() auf und erstelle das Fenster mit pygame.display.set_mode((w, h))."}
